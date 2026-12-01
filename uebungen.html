@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calmpass · Übung 1 und 2 (Website-Job und Sitemap)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; color: #222; background: #fafafa; line-height: 1.5; }
+  main { max-width: 1000px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+  h2 { font-size: 1.25rem; margin: 2.5rem 0 .5rem; padding-top: 1rem; border-top: 2px solid #222; }
+  h3 { font-size: 1rem; margin: 1.5rem 0 .5rem; }
+  .klein { font-size: .85rem; color: #666; }
+  .leiste { position: sticky; top: 0; background: #fafafa; border-bottom: 1px solid #ddd; padding: .5rem 0; display: flex; gap: .5rem; flex-wrap: wrap; z-index: 2; }
+  button { font: inherit; padding: .35rem .7rem; border: 1px solid #222; background: #fff; cursor: pointer; }
+  button:hover { background: #eee; }
+  button.leise { border-color: #bbb; color: #555; }
+  .karten { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .75rem; }
+  .karte { background: #fff; border: 1px solid #ccc; padding: .75rem; cursor: pointer; }
+  .karte.aktiv { border: 2px solid #222; }
+  .karte b { display: block; }
+  .satz { background: #fff; border: 2px solid #222; padding: 1rem; font-size: 1.1rem; font-weight: 600; }
+  [contenteditable] { outline: none; }
+  [contenteditable]:hover { background: #fffbe6; }
+  [contenteditable]:focus { background: #fff6cc; }
+  table { width: 100%; border-collapse: collapse; background: #fff; font-size: .9rem; }
+  th, td { border: 1px solid #ddd; padding: .4rem .5rem; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  td select { font: inherit; width: 100%; }
+  .x { border: none; background: none; color: #999; padding: 0 .3rem; }
+  .tabs button.aktiv { background: #222; color: #fff; }
+  .diagramm { background: #fff; border: 1px solid #ccc; padding: 1rem; }
+  .zone { margin: .5rem 0; }
+  .zone > .label { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: #777; margin-bottom: .3rem; }
+  .reihe { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .box { border: 1.5px solid #222; background: #fff; padding: .5rem .6rem; width: 175px; font-size: .8rem; }
+  .box b { display: block; font-size: .9rem; }
+  .box code { color: #555; }
+  .box.cta { border-width: 3px; }
+  .box.versteckt { border-style: dashed; color: #555; }
+  .box.footer { background: #f3f3f3; }
+  .pfeil { text-align: center; color: #aaa; font-size: .8rem; }
+  .check li { list-style: none; }
+  .ok::before { content: "✔ "; } .nein::before { content: "✘ "; color: #b00; }
+  .zuordnung { font-size: .75rem; color: #666; margin-top: .3rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Calmpass · Website, Phase 1</h1>
+  <p class="klein">Woche 2, Tag 1 · Übung 1 (Website-Job) und Übung 2 (Sitemap). Neutrales Design, Branding kommt später.<br>
+  <b>Ändern:</b> gelb hinterlegte Texte anklicken und überschreiben. Alles wird automatisch in diesem Browser gespeichert.</p>
+
+  <div class="leiste">
+    <button id="md">Als Markdown herunterladen</button>
+    <button id="kopie">Markdown kopieren</button>
+    <button class="leise" id="reset">Auf Vorschlag zurücksetzen</button>
+    <span class="klein" id="status"></span>
+  </div>
+
+  <h2>Übung 1 · Der eine Job der Website</h2>
+  <p class="klein">Drei Vorschläge aus dem Fundament. Einen anklicken, dann ist er gewählt. Text direkt änderbar.</p>
+  <div class="karten" id="jobs"></div>
+  <h3>Mein Satz</h3>
+  <div class="satz" id="satz"></div>
+
+  <h2>Übung 2 · Sitemap</h2>
+  <h3>1. Die 10 wichtigsten Fragen vor der Aktion</h3>
+  <table id="fragen"><thead><tr><th>#</th><th>Frage der Zielgruppe</th><th>Wer</th><th>Variante A (Section)</th><th>Variante B (Seite)</th><th></th></tr></thead><tbody></tbody></table>
+  <p><button class="leise" id="frage-neu">+ Frage</button></p>
+
+  <h3>2. Variante wählen</h3>
+  <div class="tabs leiste" style="position:static;border:none">
+    <button data-v="A">A · One-Pager</button>
+    <button data-v="B">B · vier Hauptseiten</button>
+  </div>
+  <p class="klein" id="empfehlung" contenteditable></p>
+
+  <div id="varA">
+    <h3>Variante A · Sections des One-Pagers (alle auf <code>/</code>)</h3>
+    <table id="sections"><thead><tr><th>Section</th><th>Sprungmarke</th><th>Job</th><th></th></tr></thead><tbody></tbody></table>
+    <p><button class="leise" id="section-neu">+ Section</button></p>
+  </div>
+
+  <h3>3. Alle Seiten</h3>
+  <table id="seiten"><thead><tr><th>Seite</th><th>URL</th><th>Platz</th><th>Job in einem Satz</th><th></th></tr></thead><tbody></tbody></table>
+  <p><button class="leise" id="seite-neu">+ Seite</button></p>
+
+  <h3>4. Diagramm</h3>
+  <p class="klein">Hauptnavigation oben, Footer unten, versteckte Seiten gestrichelt. Aktualisiert sich bei jeder Änderung.</p>
+  <div class="diagramm" id="diagramm"></div>
+
+  <h3>5. Checkliste</h3>
+  <ul class="check" id="check"></ul>
+</main>
+
+<script>
+const VORSCHLAG = {
+  jobGewaehlt: 0,
+  jobs: [
+    { titel: 'Leads sammeln', satz: 'Meine Website bringt junge Berufstätige, die eine Fernreise planen, dazu, den Gratis-Check für ihr Reiseziel zu starten.', warum: 'Der Gratis-Check ist der Einstieg in die Preislogik (Check → Testwoche → Pass) und liefert eine E-Mail für den nächsten Schritt.' },
+    { titel: 'Warteliste füllen', satz: 'Meine Website bringt junge Berufstätige, die in den nächsten 12 Monaten eine Fernreise planen, dazu, sich auf die Warteliste für den Start von Calmpass einzutragen.', warum: 'Ehrlich, solange es die App noch nicht gibt, und mit einem einfachen Formular messbar.' },
+    { titel: 'Vertrauen aufbauen', satz: 'Meine Website bringt junge Berufstätige, die vor einer Fernreise stehen, dazu, Calmpass als verlässliche Quelle zu sehen und den Länder-Check für ihr Ziel zu lesen.', warum: 'Der größte Einwand ist „Stimmen die Infos?“, und Länderseiten zahlen auf SEO in Woche 3 ein.' },
+  ],
+  variante: 'B',
+  empfehlung: 'Empfehlung: Variante B. Calmpass hat ein Angebot mit Preislogik und zwei Zielgruppen mit unterschiedlichen Fragen, das passt auf einem One-Pager nur gedrängt. Eigene Seiten für Angebot und Über uns beantworten die Vertrauensfrage ausführlicher und zahlen in Woche 3 auf SEO ein. Der Gratis-Check bleibt von jeder Seite mit einem Klick erreichbar.',
+  fragen: [
+    ['Was ist Calmpass, in einem Satz?', 'alle', 'Hero', 'Home · Hero'],
+    ['Betrifft mich das, ich reise doch nur?', 'alle', 'Problem', 'Home · Problem'],
+    ['Warum nicht einfach googeln oder ChatGPT fragen?', 'Tim', 'Lösung', 'Home · Lösung'],
+    ['Gibt es das für mein Reiseziel?', 'alle', 'Reiseziele', 'Angebot · Startländer'],
+    ['Reicht die Zeit noch, wenn ich in 3 Wochen fliege?', 'Tim', "So geht's", "Home · So geht's, LP Last-Minute"],
+    ['Bekomme ich Bescheid, wenn sich Regeln ändern?', 'Mara', "So geht's", 'Angebot · Was es bringt, LP Frühplaner'],
+    ['Stimmen die Infos, woher kommen sie?', 'Mara', 'Quellen', 'Home · Beweise, Über uns'],
+    ['Was kostet das, ist das ein Abo?', 'alle', 'Preis', 'Angebot · Preis'],
+    ['Was muss ich eingeben, brauche ich ein Konto?', 'Tim', 'Gratis-Check', 'Gratis-Check'],
+    ['Was passiert mit meinen Daten?', 'alle', 'FAQ', 'Gratis-Check · Hinweis, Datenschutz'],
+  ],
+  sections: [
+    ['Hero', '#start', 'Sagt in Sekunden, was Calmpass ist, mit Button Gratis-Check.'],
+    ['Problem', '#problem', 'Benennt den Stress: 30 Tabs, Foren, Angst etwas zu vergessen.'],
+    ['Lösung', '#loesung', 'Zeigt, was anders ist als Googeln, KI-Chat und Excel.'],
+    ["So geht's", '#so-gehts', 'Drei Schritte, egal ob 9 Monate oder 9 Tage vorher.'],
+    ['Reiseziele', '#reiseziele', 'Die 15 Startländer.'],
+    ['Quellen', '#quellen', 'Nur offizielle Quellen, mit Stand-Datum.'],
+    ['Preis', '#preis', 'Gratis-Check, 7 Tage testen, Pass ca. 10 € pro Reise, kein Abo.'],
+    ['Über uns', '#ueber-uns', 'Wer dahintersteht, kurz und menschlich.'],
+    ['FAQ', '#faq', 'Beantwortet Einwände (Daten, Konto, Abo).'],
+    ['Gratis-Check', '#gratis-check', 'Formular: Reiseziel, Datum, E-Mail.'],
+  ],
+  seiten: [
+    ['Home', '/', 'nav', 'Erklärt in Sekunden, was Calmpass ist, und führt zum Gratis-Check.'],
+    ["So funktioniert's", '/angebot', 'nav', 'Verkauft das Angebot: was du bekommst, wie es läuft, was es kostet.'],
+    ['Über uns', '/ueber-uns', 'nav', 'Schafft Vertrauen: wer dahintersteht und woher die Infos kommen.'],
+    ['Kontakt', '/kontakt', 'nav', 'Macht Fragen leicht: Formular, Mail, Antwortzeit.'],
+    ['Gratis-Check', '/gratis-check', 'cta', 'Haupt-CTA: Reiseziel und Datum eingeben, Liste „Das brauchst du“ erhalten.'],
+    ['Impressum', '/impressum', 'footer', 'Pflichtangaben nach § 5 DDG.'],
+    ['Datenschutz', '/datenschutz', 'footer', 'Datenschutzerklärung nach DSGVO, auch für das Formular.'],
+    ['AGB', '/agb', 'footer', 'Regeln für Testwoche und Reise-Pass (nötig, sobald verkauft wird).'],
+    ['Danke', '/danke', 'versteckt', 'Bestätigt den Gratis-Check und nennt den nächsten Schritt.'],
+    ['Landingpage Frühplaner', '/lp/fruehplaner', 'versteckt', 'Für Mara aus Ads und Newsletter: jede Woche nur das nächste To-do.'],
+    ['Landingpage Last-Minute', '/lp/last-minute', 'versteckt', 'Für Tim aus Ads: sofort wissen, was zwingend ist und ob die Zeit reicht.'],
+    ['404', '/404', 'versteckt', 'Fängt tote Links ab und führt zurück zu Home und Gratis-Check.'],
+  ],
+};
+const PLATZ = { nav: 'Navigation', cta: 'Button (Haupt-CTA)', footer: 'Footer', versteckt: 'versteckt, noindex' };
+const KEY = 'calmpass-uebung-1-2';
+let d = laden();
+
+function laden() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || structuredClone(VORSCHLAG); }
+  catch { return structuredClone(VORSCHLAG); }
+}
+function speichern() {
+  localStorage.setItem(KEY, JSON.stringify(d));
+  const s = document.getElementById('status');
+  s.textContent = 'gespeichert ' + new Date().toLocaleTimeString('de-DE');
+}
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// Editierbare Zelle: schreibt beim Tippen in d zurück
+function feld(tag, wert, setzen, live = true) {
+  const el = document.createElement(tag);
+  el.contentEditable = true;
+  el.textContent = wert;
+  el.addEventListener('input', () => { setzen(el.textContent.trim()); speichern(); if (live) zeichnen(); });
+  return el;
+}
+
+function renderJobs() {
+  const box = $('#jobs'); box.innerHTML = '';
+  d.jobs.forEach((j, i) => {
+    const k = document.createElement('div');
+    k.className = 'karte' + (i === d.jobGewaehlt ? ' aktiv' : '');
+    k.append(Object.assign(document.createElement('b'), { textContent: (i === d.jobGewaehlt ? '● ' : '○ ') + (i + 1) + '. ' + j.titel }));
+    const satz = feld('p', j.satz, (v) => { j.satz = v; satzZeigen(); }, false);
+    const warum = feld('p', j.warum, (v) => (j.warum = v), false);
+    warum.className = 'klein';
+    k.append(satz, warum);
+    k.addEventListener('click', (e) => {
+      if (e.target.isContentEditable) return;
+      d.jobGewaehlt = i; speichern(); renderJobs();
+    });
+    box.append(k);
+  });
+  satzZeigen();
+}
+function satzZeigen() { $('#satz').textContent = d.jobs[d.jobGewaehlt].satz; zeichnen(); }
+
+function zeilen(id, liste, spalten, extra) {
+  const tb = $(id + ' tbody'); tb.innerHTML = '';
+  liste.forEach((z, i) => {
+    const tr = document.createElement('tr');
+    if (extra === 'nummer') tr.append(Object.assign(document.createElement('td'), { textContent: i + 1 }));
+    spalten.forEach((c) => {
+      const td = document.createElement('td');
+      if (extra === 'platz' && c === 2) {
+        const sel = document.createElement('select');
+        Object.entries(PLATZ).forEach(([k, v]) => sel.add(new Option(v, k, false, z[2] === k)));
+        sel.addEventListener('change', () => { z[2] = sel.value; speichern(); zeichnen(); });
+        td.append(sel);
+      } else {
+        td.append(feld('div', z[c], (v) => (z[c] = v)));
+      }
+      tr.append(td);
+    });
+    const del = document.createElement('td');
+    const b = Object.assign(document.createElement('button'), { className: 'x', textContent: '✕', title: 'Zeile löschen' });
+    b.addEventListener('click', () => { liste.splice(i, 1); speichern(); alles(); });
+    del.append(b); tr.append(del); tb.append(tr);
+  });
+}
+
+function zeichnen() {
+  const s = d.seiten;
+  const box = (p, kl) => `<div class="box ${kl}"><b>${esc(p[0])}</b><code>${esc(p[1])}</code><div>${esc(p[3])}</div></div>`;
+  const zone = (titel, html) => `<div class="zone"><div class="label">${titel}</div><div class="reihe">${html}</div></div>`;
+  let navHtml = s.filter((p) => p[2] === 'nav').map((p) => box(p, '')).join('') + s.filter((p) => p[2] === 'cta').map((p) => box(p, 'cta')).join('');
+  if (d.variante === 'A') {
+    const home = s.find((p) => p[1] === '/') || ['Home', '/', 'nav', ''];
+    navHtml = `<div class="box" style="width:100%"><b>${esc(home[0])} · One-Pager</b><code>/</code><div>${d.sections.map((x) => esc(x[0]) + ' <code>' + esc(x[1]) + '</code>').join(' → ')}</div></div>`;
+  }
+  $('#diagramm').innerHTML =
+    zone('Hauptnavigation' + (d.variante === 'A' ? ' (Sprungmarken)' : ''), navHtml) +
+    '<div class="pfeil">↓ Formular Gratis-Check → Danke-Seite · Landingpages → Gratis-Check ↓</div>' +
+    zone('Versteckt · nicht verlinkt, noindex, nicht in sitemap.xml', s.filter((p) => p[2] === 'versteckt').map((p) => box(p, 'versteckt')).join('')) +
+    zone('Footer', s.filter((p) => p[2] === 'footer').map((p) => box(p, 'footer')).join(''));
+
+  const navAnzahl = d.variante === 'A' ? 4 : s.filter((p) => p[2] === 'nav' || p[2] === 'cta').length;
+  const urls = s.map((p) => p[1]);
+  const pruef = [
+    [d.jobs[d.jobGewaehlt].satz.length > 20, 'Es gibt ein klares Hauptziel (Übung 1)'],
+    [s.every((p) => p[3].length > 5), 'Jede Seite hat einen eigenen Job'],
+    [s.some((p) => p[2] === 'cta'), 'Haupt-CTA in höchstens zwei Klicks erreichbar (Button in der Navigation = 1 Klick)'],
+    [navAnzahl <= 7, `Hauptnavigation hat höchstens 5–7 Punkte (jetzt ${navAnzahl})`],
+    [d.fragen.length >= 10, `Fragen der Zielgruppe sind Seiten zugeordnet (${d.fragen.length} Fragen)`],
+    [['/impressum', '/datenschutz'].every((u) => urls.includes(u)), 'Pflichtseiten Impressum und Datenschutz eingezeichnet'],
+    [s.some((p) => p[2] === 'versteckt'), 'Versteckte Seiten eingezeichnet (Danke, 404, Landingpages)'],
+    [urls.every((u) => /^\/[a-z0-9\-\/]*$/.test(u)), 'Saubere URLs: klein, mit Bindestrichen'],
+  ];
+  $('#check').innerHTML = pruef.map(([ok, t]) => `<li class="${ok ? 'ok' : 'nein'}">${t}</li>`).join('');
+}
+
+function variante() {
+  document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('aktiv', b.dataset.v === d.variante));
+  $('#varA').style.display = d.variante === 'A' ? '' : 'none';
+}
+
+function alles() {
+  renderJobs();
+  zeilen('#fragen', d.fragen, [0, 1, 2, 3], 'nummer');
+  zeilen('#sections', d.sections, [0, 1, 2]);
+  zeilen('#seiten', d.seiten, [0, 1, 2, 3], 'platz');
+  $('#empfehlung').textContent = d.empfehlung;
+  variante(); zeichnen();
+}
+
+function markdown() {
+  const job = d.jobs[d.jobGewaehlt];
+  const t = (kopf, rows) => `| ${kopf.join(' | ')} |\n| ${kopf.map(() => '---').join(' | ')} |\n` + rows.map((r) => `| ${r.join(' | ')} |`).join('\n');
+  let m = `# Calmpass · Übung 1 und 2\n\n## Übung 1 · Website-Job\n\n> **${job.satz}**\n\nJob: ${job.titel}. ${job.warum}\n\n`;
+  m += '## Übung 2 · Sitemap\n\n### Die 10 wichtigsten Fragen\n\n' + t(['#', 'Frage', 'Wer', 'Variante A', 'Variante B'], d.fragen.map((f, i) => [i + 1, ...f])) + '\n\n';
+  m += `### Gewählt: Variante ${d.variante}\n\n${d.empfehlung}\n\n`;
+  if (d.variante === 'A') m += t(['Section', 'Sprungmarke', 'Job'], d.sections) + '\n\n';
+  m += '### Seiten\n\n' + t(['Seite', 'URL', 'Platz', 'Job'], d.seiten.map((p) => [p[0], '`' + p[1] + '`', PLATZ[p[2]], p[3]])) + '\n';
+  return m;
+}
+
+document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => { d.variante = b.dataset.v; speichern(); variante(); zeichnen(); }));
+$('#empfehlung').addEventListener('input', (e) => { d.empfehlung = e.target.textContent; speichern(); });
+$('#frage-neu').onclick = () => { d.fragen.push(['Neue Frage', 'alle', '', '']); speichern(); alles(); };
+$('#section-neu').onclick = () => { d.sections.push(['Neue Section', '#neu', '']); speichern(); alles(); };
+$('#seite-neu').onclick = () => { d.seiten.push(['Neue Seite', '/neue-seite', 'nav', 'Job in einem Satz']); speichern(); alles(); };
+$('#reset').onclick = () => { if (confirm('Alle Änderungen verwerfen und den Vorschlag wiederherstellen?')) { d = structuredClone(VORSCHLAG); speichern(); alles(); } };
+$('#kopie').onclick = async () => { await navigator.clipboard.writeText(markdown()); $('#status').textContent = 'Markdown kopiert'; };
+$('#md').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([markdown()], { type: 'text/markdown' }));
+  a.download = 'calmpass-uebung-1-2.md'; a.click();
+};
+alles();
+</script>
+</body>
+</html>

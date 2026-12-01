@@ -1,0 +1,50 @@
+---
+// Neutrales Grundlayout: nur Struktur, noch kein Design (kommt in Phase 2).
+import { nav, cta, footer, byUrl } from '../data/pages.mjs';
+
+const { url, sections = [] } = Astro.props;
+const page = byUrl(url);
+const noindex = page?.bereich === 'versteckt';
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{page?.titel} · Calmpass</title>
+    {noindex && <meta name="robots" content="noindex" />}
+    <style is:global>
+      body { margin: 0; font-family: system-ui, sans-serif; color: #222; background: #fff; line-height: 1.5; }
+      header, footer, main { max-width: 960px; margin: 0 auto; padding: 1rem; }
+      header { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; border-bottom: 1px solid #ddd; }
+      header nav { display: flex; gap: 1rem; flex: 1; flex-wrap: wrap; }
+      a { color: #222; }
+      .cta { border: 2px solid #222; padding: .4rem .8rem; text-decoration: none; font-weight: 600; }
+      .job { background: #f2f2f2; padding: .75rem 1rem; border-left: 4px solid #888; }
+      .section { border: 1px dashed #aaa; padding: 1.5rem 1rem; margin: 1rem 0; color: #555; }
+      .section strong { color: #222; }
+      .hinweis { font-size: .85rem; color: #777; }
+      footer { border-top: 1px solid #ddd; display: flex; gap: 1rem; flex-wrap: wrap; font-size: .9rem; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/"><strong>calmpass</strong></a>
+      <nav>{nav.filter((p) => p.url !== '/').map((p) => <a href={p.url}>{p.titel}</a>)}</nav>
+      <a class="cta" href={cta.url}>{cta.titel} starten</a>
+    </header>
+    <main>
+      <p class="hinweis">Wireframe · {page?.url}{noindex && ' · versteckt, noindex'}</p>
+      <h1>{page?.titel}</h1>
+      <p class="job"><strong>Job dieser Seite:</strong> {page?.job}</p>
+      {sections.map((s) => (
+        <div class="section"><strong>{s[0]}</strong>{s[1] && <> · beantwortet: „{s[1]}“</>}</div>
+      ))}
+      <slot />
+    </main>
+    <footer>
+      {footer.map((p) => <a href={p.url}>{p.titel}</a>)}
+      <span>Kontakt: <a href="/kontakt">/kontakt</a></span>
+    </footer>
+  </body>
+</html>
