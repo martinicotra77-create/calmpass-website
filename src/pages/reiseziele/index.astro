@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import { laender } from '../../data/pages.mjs';
+const sections = [
+  ['Suche: Wohin fliegst du?', 'Gibt es das für mein Reiseziel?'],
+  ['Hinweis: Nur offizielle Quellen (Auswärtiges Amt, offizielle Antragsseiten), mit Stand-Datum', 'Stimmen die Infos?'],
+];
+---
+<Base url="/reiseziele" sections={sections}>
+  <h2>Die 15 Startländer</h2>
+  <ul>{laender.map((l) => <li><a href={`/reiseziele/${l.slug}`}>{l.name}</a></li>)}</ul>
+</Base>

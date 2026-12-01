@@ -97,55 +97,57 @@
 
 <script>
 const VORSCHLAG = {
-  jobGewaehlt: 0,
+  jobGewaehlt: 2,
   jobs: [
     { titel: 'Leads sammeln', satz: 'Meine Website bringt junge Berufstätige, die eine Fernreise planen, dazu, den Gratis-Check für ihr Reiseziel zu starten.', warum: 'Der Gratis-Check ist der Einstieg in die Preislogik (Check → Testwoche → Pass) und liefert eine E-Mail für den nächsten Schritt.' },
     { titel: 'Warteliste füllen', satz: 'Meine Website bringt junge Berufstätige, die in den nächsten 12 Monaten eine Fernreise planen, dazu, sich auf die Warteliste für den Start von Calmpass einzutragen.', warum: 'Ehrlich, solange es die App noch nicht gibt, und mit einem einfachen Formular messbar.' },
-    { titel: 'Vertrauen aufbauen', satz: 'Meine Website bringt junge Berufstätige, die vor einer Fernreise stehen, dazu, Calmpass als verlässliche Quelle zu sehen und den Länder-Check für ihr Ziel zu lesen.', warum: 'Der größte Einwand ist „Stimmen die Infos?“, und Länderseiten zahlen auf SEO in Woche 3 ein.' },
+    { titel: 'Vertrauen aufbauen', satz: 'Meine Website bringt junge Berufstätige, die vor einer Fernreise stehen, dazu, Calmpass als verlässliche Quelle zu sehen und den Länder-Check für ihr Ziel zu lesen, damit sie ihre Reise ohne Stress planen und alles unter Kontrolle haben.', warum: 'Der größte Einwand ist „Stimmen die Infos?“. Wer sieht, dass die Infos stimmen und die App das Planen abnimmt, startet danach den Gratis-Check. Länderseiten zahlen auf SEO in Woche 3 ein.' },
   ],
   variante: 'B',
-  empfehlung: 'Empfehlung: Variante B. Calmpass hat ein Angebot mit Preislogik und zwei Zielgruppen mit unterschiedlichen Fragen, das passt auf einem One-Pager nur gedrängt. Eigene Seiten für Angebot und Über uns beantworten die Vertrauensfrage ausführlicher und zahlen in Woche 3 auf SEO ein. Der Gratis-Check bleibt von jeder Seite mit einem Klick erreichbar.',
+  empfehlung: 'Empfehlung: Variante B. Der Website-Job ist Vertrauen über den Länder-Check, und das braucht eine eigene Seite pro Land mit Quelle und Stand-Datum, die passt nicht auf einen One-Pager. Jede Länderseite beantwortet die Suchfrage „Was brauche ich für [Land]?“, die Lücke aus dem Wettbewerber-Check und stark für SEO. Der Länder-Check bleibt von jeder Seite mit einem Klick erreichbar, das eigene Land mit zwei.',
   fragen: [
     ['Was ist Calmpass, in einem Satz?', 'alle', 'Hero', 'Home · Hero'],
     ['Betrifft mich das, ich reise doch nur?', 'alle', 'Problem', 'Home · Problem'],
+    ['Gibt es den Check für mein Reiseziel?', 'alle', 'Länder-Check', 'Länder-Check (Übersicht)'],
+    ['Stimmen die Infos, woher kommen sie?', 'Mara', 'Quellen', 'Länder-Check [Land], Home · Beweise, Über uns'],
+    ['Wie aktuell ist das, wann wurde es geprüft?', 'Mara', 'Quellen', 'Länder-Check [Land] · Stand-Datum'],
     ['Warum nicht einfach googeln oder ChatGPT fragen?', 'Tim', 'Lösung', 'Home · Lösung'],
-    ['Gibt es das für mein Reiseziel?', 'alle', 'Reiseziele', 'Angebot · Startländer'],
-    ['Reicht die Zeit noch, wenn ich in 3 Wochen fliege?', 'Tim', "So geht's", "Home · So geht's, LP Last-Minute"],
-    ['Bekomme ich Bescheid, wenn sich Regeln ändern?', 'Mara', "So geht's", 'Angebot · Was es bringt, LP Frühplaner'],
-    ['Stimmen die Infos, woher kommen sie?', 'Mara', 'Quellen', 'Home · Beweise, Über uns'],
-    ['Was kostet das, ist das ein Abo?', 'alle', 'Preis', 'Angebot · Preis'],
-    ['Was muss ich eingeben, brauche ich ein Konto?', 'Tim', 'Gratis-Check', 'Gratis-Check'],
+    ['Reicht die Zeit noch, wenn ich in 3 Wochen fliege?', 'Tim', "So geht's", 'Länder-Check [Land] · Zeitachse, LP Last-Minute'],
+    ['Wie hilft mir die App beim Planen, damit ich alles im Griff habe?', 'Mara', 'Planen ohne Stress', "Home · Planen ohne Stress, So funktioniert's"],
+    ['Was kostet das, ist das ein Abo?', 'alle', 'Preis', "So funktioniert's · Preis"],
     ['Was passiert mit meinen Daten?', 'alle', 'FAQ', 'Gratis-Check · Hinweis, Datenschutz'],
   ],
   sections: [
-    ['Hero', '#start', 'Sagt in Sekunden, was Calmpass ist, mit Button Gratis-Check.'],
+    ['Hero', '#start', 'Sagt in Sekunden, was Calmpass ist, mit Button Länder-Check.'],
     ['Problem', '#problem', 'Benennt den Stress: 30 Tabs, Foren, Angst etwas zu vergessen.'],
     ['Lösung', '#loesung', 'Zeigt, was anders ist als Googeln, KI-Chat und Excel.'],
-    ["So geht's", '#so-gehts', 'Drei Schritte, egal ob 9 Monate oder 9 Tage vorher.'],
-    ['Reiseziele', '#reiseziele', 'Die 15 Startländer.'],
+    ['Länder-Check', '#laender-check', 'Die 15 Startländer als Kurzliste.'],
     ['Quellen', '#quellen', 'Nur offizielle Quellen, mit Stand-Datum.'],
+    ['Planen ohne Stress', '#planen', 'Erinnerungen, Änderungs-Alarm, alles an einem Ort.'],
     ['Preis', '#preis', 'Gratis-Check, 7 Tage testen, Pass ca. 10 € pro Reise, kein Abo.'],
     ['Über uns', '#ueber-uns', 'Wer dahintersteht, kurz und menschlich.'],
     ['FAQ', '#faq', 'Beantwortet Einwände (Daten, Konto, Abo).'],
     ['Gratis-Check', '#gratis-check', 'Formular: Reiseziel, Datum, E-Mail.'],
   ],
   seiten: [
-    ['Home', '/', 'nav', 'Erklärt in Sekunden, was Calmpass ist, und führt zum Gratis-Check.'],
-    ["So funktioniert's", '/angebot', 'nav', 'Verkauft das Angebot: was du bekommst, wie es läuft, was es kostet.'],
+    ['Home', '/', 'nav', 'Erklärt in Sekunden, was Calmpass ist, und führt zum Länder-Check.'],
+    ["So funktioniert's", '/angebot', 'nav', 'Zeigt, wie die App beim Planen hilft: Timeline, Erinnerungen, Änderungs-Alarm, Preis.'],
     ['Über uns', '/ueber-uns', 'nav', 'Schafft Vertrauen: wer dahintersteht und woher die Infos kommen.'],
     ['Kontakt', '/kontakt', 'nav', 'Macht Fragen leicht: Formular, Mail, Antwortzeit.'],
-    ['Gratis-Check', '/gratis-check', 'cta', 'Haupt-CTA: Reiseziel und Datum eingeben, Liste „Das brauchst du“ erhalten.'],
+    ['Länder-Check', '/reiseziele', 'cta', 'Haupt-CTA: Reiseziel wählen und sehen, was du wann brauchst.'],
+    ['Länder-Check [Land] · 15×', '/reiseziele/japan', 'unterseite', 'Visum, Impfungen, Dokumente auf einer Zeitachse, mit Quelle und Stand-Datum.'],
+    ['Gratis-Check', '/gratis-check', 'unterseite', 'Nächster Schritt nach dem Länder-Check: persönliche Liste für dein Reisedatum per Mail.'],
     ['Impressum', '/impressum', 'footer', 'Pflichtangaben nach § 5 DDG.'],
     ['Datenschutz', '/datenschutz', 'footer', 'Datenschutzerklärung nach DSGVO, auch für das Formular.'],
     ['AGB', '/agb', 'footer', 'Regeln für Testwoche und Reise-Pass (nötig, sobald verkauft wird).'],
     ['Danke', '/danke', 'versteckt', 'Bestätigt den Gratis-Check und nennt den nächsten Schritt.'],
     ['Landingpage Frühplaner', '/lp/fruehplaner', 'versteckt', 'Für Mara aus Ads und Newsletter: jede Woche nur das nächste To-do.'],
     ['Landingpage Last-Minute', '/lp/last-minute', 'versteckt', 'Für Tim aus Ads: sofort wissen, was zwingend ist und ob die Zeit reicht.'],
-    ['404', '/404', 'versteckt', 'Fängt tote Links ab und führt zurück zu Home und Gratis-Check.'],
+    ['404', '/404', 'versteckt', 'Fängt tote Links ab und führt zurück zu Home und Länder-Check.'],
   ],
 };
-const PLATZ = { nav: 'Navigation', cta: 'Button (Haupt-CTA)', footer: 'Footer', versteckt: 'versteckt, noindex' };
-const KEY = 'calmpass-uebung-1-2';
+const PLATZ = { nav: 'Navigation', cta: 'Button (Haupt-CTA)', unterseite: 'Unterseite (verlinkt)', footer: 'Footer', versteckt: 'versteckt, noindex' };
+const KEY = 'calmpass-uebung-1-2-v2';
 let d = laden();
 
 function laden() {
@@ -224,7 +226,9 @@ function zeichnen() {
   }
   $('#diagramm').innerHTML =
     zone('Hauptnavigation' + (d.variante === 'A' ? ' (Sprungmarken)' : ''), navHtml) +
-    '<div class="pfeil">↓ Formular Gratis-Check → Danke-Seite · Landingpages → Gratis-Check ↓</div>' +
+    '<div class="pfeil">↓ Länder-Check → Land → Gratis-Check ↓</div>' +
+    zone('Unterseiten · nicht im Menü, aber verlinkt und bei Google', s.filter((p) => p[2] === 'unterseite').map((p) => box(p, '')).join('')) +
+    '<div class="pfeil">↓ Gratis-Check → Danke · Landingpages → Länder-Check ↓</div>' +
     zone('Versteckt · nicht verlinkt, noindex, nicht in sitemap.xml', s.filter((p) => p[2] === 'versteckt').map((p) => box(p, 'versteckt')).join('')) +
     zone('Footer', s.filter((p) => p[2] === 'footer').map((p) => box(p, 'footer')).join(''));
 
@@ -233,7 +237,7 @@ function zeichnen() {
   const pruef = [
     [d.jobs[d.jobGewaehlt].satz.length > 20, 'Es gibt ein klares Hauptziel (Übung 1)'],
     [s.every((p) => p[3].length > 5), 'Jede Seite hat einen eigenen Job'],
-    [s.some((p) => p[2] === 'cta'), 'Haupt-CTA in höchstens zwei Klicks erreichbar (Button in der Navigation = 1 Klick)'],
+    [s.some((p) => p[2] === 'cta'), 'Haupt-CTA in höchstens zwei Klicks erreichbar (Button oben = 1 Klick, eigenes Land = 2 Klicks)'],
     [navAnzahl <= 7, `Hauptnavigation hat höchstens 5–7 Punkte (jetzt ${navAnzahl})`],
     [d.fragen.length >= 10, `Fragen der Zielgruppe sind Seiten zugeordnet (${d.fragen.length} Fragen)`],
     [['/impressum', '/datenschutz'].every((u) => urls.includes(u)), 'Pflichtseiten Impressum und Datenschutz eingezeichnet'],

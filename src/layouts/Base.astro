@@ -3,7 +3,8 @@
 import { nav, cta, footer, byUrl } from '../data/pages.mjs';
 
 const { url, sections = [] } = Astro.props;
-const page = byUrl(url);
+// Länderseiten geben ihre Seite direkt mit, alle anderen werden über die URL gefunden.
+const page = Astro.props.page ?? byUrl(url);
 const noindex = page?.bereich === 'versteckt';
 ---
 <!doctype html>

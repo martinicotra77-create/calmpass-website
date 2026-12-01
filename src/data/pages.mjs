@@ -1,22 +1,47 @@
 // Einzige Quelle für alle Seiten der Website (Variante B).
 // Hier änderst du Titel, URL, Job und Platz einer Seite.
-// bereich: "nav" = Hauptnavigation, "cta" = Button oben rechts,
+// bereich: "nav" = Hauptnavigation, "cta" = Button oben rechts (Haupt-CTA),
+//          "unterseite" = nicht im Menü, aber verlinkt und bei Google (z. B. Länderseiten),
 //          "footer" = Footer, "versteckt" = nicht verlinkt, noindex, nicht in sitemap.xml
 
 export const websiteJob =
-  'Meine Website bringt junge Berufstätige, die eine Fernreise planen, dazu, den Gratis-Check für ihr Reiseziel zu starten.';
+  'Meine Website bringt junge Berufstätige, die vor einer Fernreise stehen, dazu, Calmpass als verlässliche Quelle zu sehen und den Länder-Check für ihr Ziel zu lesen, damit sie ihre Reise ohne Stress planen und alles unter Kontrolle haben.';
+
+// Die 15 MVP-Startländer. Jedes Land bekommt eine eigene Länder-Check-Seite.
+export const laender = [
+  { name: 'Thailand', slug: 'thailand' },
+  { name: 'Japan', slug: 'japan' },
+  { name: 'USA', slug: 'usa' },
+  { name: 'Malediven', slug: 'malediven' },
+  { name: 'Mexiko', slug: 'mexiko' },
+  { name: 'Kenia', slug: 'kenia' },
+  { name: 'Dominikanische Republik', slug: 'dominikanische-republik' },
+  { name: 'Sri Lanka', slug: 'sri-lanka' },
+  { name: 'Vietnam', slug: 'vietnam' },
+  { name: 'Indonesien (Bali)', slug: 'indonesien' },
+  { name: 'Tansania (Sansibar)', slug: 'tansania' },
+  { name: 'Südafrika', slug: 'suedafrika' },
+  { name: 'Australien', slug: 'australien' },
+  { name: 'Indien', slug: 'indien' },
+  { name: 'Peru', slug: 'peru' },
+];
 
 export const pages = [
   { titel: 'Home', url: '/', bereich: 'nav',
-    job: 'Erklärt in Sekunden, was Calmpass ist, und führt zum Gratis-Check.' },
+    job: 'Erklärt in Sekunden, was Calmpass ist, und führt zum Länder-Check.' },
   { titel: "So funktioniert's", url: '/angebot', bereich: 'nav',
-    job: 'Verkauft das Angebot: was du bekommst, wie es läuft, was es kostet.' },
+    job: 'Zeigt, wie die App beim Planen hilft: Timeline, Erinnerungen, Änderungs-Alarm, Preis.' },
   { titel: 'Über uns', url: '/ueber-uns', bereich: 'nav',
     job: 'Schafft Vertrauen: wer dahintersteht und woher die Infos kommen.' },
   { titel: 'Kontakt', url: '/kontakt', bereich: 'nav',
     job: 'Macht Fragen leicht: Formular, Mail, Antwortzeit.' },
-  { titel: 'Gratis-Check', url: '/gratis-check', bereich: 'cta',
-    job: 'Haupt-CTA: Reiseziel und Datum eingeben, Liste „Das brauchst du“ erhalten.' },
+  { titel: 'Länder-Check', url: '/reiseziele', bereich: 'cta',
+    job: 'Haupt-CTA: Reiseziel wählen und sehen, was du wann brauchst.' },
+
+  { titel: 'Länder-Check [Land]', url: '/reiseziele/[land]', bereich: 'unterseite',
+    job: 'Eine Seite pro Startland: Visum, Impfungen, Dokumente auf einer Zeitachse, mit Quelle und Stand-Datum.' },
+  { titel: 'Gratis-Check', url: '/gratis-check', bereich: 'unterseite',
+    job: 'Nächster Schritt nach dem Länder-Check: persönliche Liste für dein Reisedatum per Mail.' },
 
   { titel: 'Impressum', url: '/impressum', bereich: 'footer',
     job: 'Pflichtangaben nach § 5 DDG.' },
@@ -32,7 +57,7 @@ export const pages = [
   { titel: 'Landingpage Last-Minute', url: '/lp/last-minute', bereich: 'versteckt',
     job: 'Für Tim aus Ads: sofort wissen, was zwingend ist und ob die Zeit reicht.' },
   { titel: '404', url: '/404', bereich: 'versteckt',
-    job: 'Fängt tote Links ab und führt zurück zu Home und Gratis-Check.' },
+    job: 'Fängt tote Links ab und führt zurück zu Home und Länder-Check.' },
 ];
 
 export const nav = pages.filter((p) => p.bereich === 'nav');

@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { laender, byUrl } from '../../data/pages.mjs';
+
+export function getStaticPaths() {
+  return laender.map((l) => ({ params: { land: l.slug }, props: { land: l } }));
+}
+const { land } = Astro.props;
+const vorlage = byUrl('/reiseziele/[land]');
+const page = { ...vorlage, titel: `Länder-Check ${land.name}`, url: `/reiseziele/${land.slug}` };
+const sections = [
+  [`Kurz: Was du für ${land.name} brauchst`, 'Was muss ich tun?'],
+  ['Zeitachse: was bis wann (Visum, Einreiseformular, Impfungen, Dokumente)', 'Reicht die Zeit noch?'],
+  ['Quelle und Stand-Datum bei jedem Punkt · „maßgeblich ist die offizielle Stelle“', 'Stimmen die Infos?'],
+  ['So hilft dir die App beim Planen: Erinnerungen, Änderungs-Alarm, alles an einem Ort', 'Wie behalte ich alles im Griff?'],
+  ['CTA: Gratis-Check für dein Reisedatum', 'Was jetzt?'],
+];
+---
+<Base page={page} sections={sections} />
