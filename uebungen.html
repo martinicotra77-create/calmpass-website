@@ -23,8 +23,10 @@
   .verworfen button { font-size: .7rem; padding: .1rem .4rem; border-color: #ccc; color: #777; }
   .satz { background: #fff; border: 2px solid #222; padding: 1rem; font-size: 1.1rem; font-weight: 600; }
   [contenteditable] { outline: none; }
-  [contenteditable]:hover { background: #fffbe6; }
-  [contenteditable]:focus { background: #fff6cc; }
+  [contenteditable="true"]:hover { background: #fffbe6; }
+  [contenteditable="true"]:focus { background: #fff6cc; }
+  /* Reine Ansicht (online, z. B. in Miro): keine Knöpfe, nichts zum Tippen */
+  .ansicht button, .ansicht .nur-lokal { display: none !important; }
   table { width: 100%; border-collapse: collapse; background: #fff; font-size: .9rem; }
   th, td { border: 1px solid #ddd; padding: .4rem .5rem; text-align: left; vertical-align: top; }
   th { background: #eee; }
@@ -51,9 +53,9 @@
 <main>
   <h1>Calmpass · Website, Phase 1</h1>
   <p class="klein">Woche 2, Tag 1 · Übung 1 (Website-Job) und Übung 2 (Sitemap). Neutrales Design, Branding kommt später.<br>
-  <b>Ändern:</b> gelb hinterlegte Texte anklicken und überschreiben. Alles wird automatisch in diesem Browser gespeichert.</p>
+  <span class="nur-lokal"><b>Ändern:</b> gelb hinterlegte Texte anklicken und überschreiben. Alles wird automatisch in diesem Browser gespeichert.</span></p>
 
-  <div class="leiste">
+  <div class="leiste nur-lokal">
     <button id="md">Als Markdown herunterladen</button>
     <button id="kopie">Markdown kopieren</button>
     <button class="leise" id="reset">Auf Vorschlag zurücksetzen</button>
@@ -153,13 +155,17 @@ const VORSCHLAG = {
 };
 const PLATZ = { nav: 'Navigation', cta: 'Button (Haupt-CTA)', unterseite: 'Unterseite (verlinkt)', footer: 'Footer', versteckt: 'versteckt, noindex' };
 const KEY = 'calmpass-uebung-1-2-v3';
+// Online (GitHub Pages) oder mit ?ansicht: nur anzeigen, nicht bearbeiten. Lokal bleibt alles änderbar.
+const NUR_LESEN = location.hostname.endsWith('github.io') || new URLSearchParams(location.search).has('ansicht');
 let d = laden();
 
 function laden() {
+  if (NUR_LESEN) return structuredClone(VORSCHLAG);
   try { return JSON.parse(localStorage.getItem(KEY)) || structuredClone(VORSCHLAG); }
   catch { return structuredClone(VORSCHLAG); }
 }
 function speichern() {
+  if (NUR_LESEN) return;
   localStorage.setItem(KEY, JSON.stringify(d));
   const s = document.getElementById('status');
   s.textContent = 'gespeichert ' + new Date().toLocaleTimeString('de-DE');
@@ -170,7 +176,7 @@ const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 // Editierbare Zelle: schreibt beim Tippen in d zurück
 function feld(tag, wert, setzen, live = true) {
   const el = document.createElement(tag);
-  el.contentEditable = true;
+  el.contentEditable = !NUR_LESEN;
   el.textContent = wert;
   el.addEventListener('input', () => { setzen(el.textContent.trim()); speichern(); if (live) zeichnen(); });
   return el;
@@ -206,7 +212,9 @@ function zeilen(id, liste, spalten, extra) {
     if (extra === 'nummer') tr.append(Object.assign(document.createElement('td'), { textContent: i + 1 }));
     spalten.forEach((c) => {
       const td = document.createElement('td');
-      if (extra === 'platz' && c === 2) {
+      if (extra === 'platz' && c === 2 && NUR_LESEN) {
+        td.textContent = PLATZ[z[2]];
+      } else if (extra === 'platz' && c === 2) {
         const sel = document.createElement('select');
         Object.entries(PLATZ).forEach(([k, v]) => sel.add(new Option(v, k, false, z[2] === k)));
         sel.addEventListener('change', () => { z[2] = sel.value; speichern(); zeichnen(); });
@@ -293,7 +301,13 @@ $('#md').onclick = () => {
   a.href = URL.createObjectURL(new Blob([markdown()], { type: 'text/markdown' }));
   a.download = 'calmpass-uebung-1-2.md'; a.click();
 };
+if (NUR_LESEN) {
+  document.body.classList.add('ansicht');
+  $('#empfehlung').contentEditable = false;
+  document.querySelectorAll('[contenteditable]').forEach((e) => (e.contentEditable = false));
+}
 alles();
+if (NUR_LESEN) document.querySelectorAll('[contenteditable]').forEach((e) => (e.contentEditable = false));
 </script>
 </body>
 </html>
