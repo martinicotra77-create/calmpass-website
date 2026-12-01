@@ -11,7 +11,7 @@ Auszug aus dem Business Architecture Cockpit, Part 1. Stand 01.12.2026.
 - **Problem:** Info-Überfluss, 30 Tabs, widersprüchliche Foren, Angst etwas zu vergessen, teure Drittanbieter-Visa-Seiten.
 - **Value Proposition:** Calmpass sagt aus offiziellen Quellen, was du für deine Fernreise wann tun musst, egal ob 9 Monate oder 9 Tage vorher.
 - **Abgrenzung:** Anders als Excel und TripIt meldet sich Calmpass bei Regeländerungen, mit Quelle und Stand-Datum. Anders als Googeln und KI-Chats ist alles nach Frist sortiert, mit Link zur offiziellen Quelle.
-- **Angebot:** Gratis-Check (immer gratis) · 7 Tage alles testen (spätestens bis 14 Tage vor Abflug) · Reise-Pass ca. 10 € pro Reise, kein Abo.
+- **Angebot:** Gratis-Check (immer gratis) · 7 Tage alles testen (spätestens bis 14 Tage vor Abflug) · Reise-Pass ca. 10 € pro Reise, kein Abo · Gruppen-Pass ca. 20 € (ein Konto für die ganze Reisegruppe) · im Pass: Erinnerungen, Änderungs-Alarm, Dokumenten-Tresor, KI-Agenten.
 - **MVP:** 15 Fernreiseziele (Thailand, Japan, USA, Malediven, Mexiko, Kenia, Dominikanische Republik, Sri Lanka, Vietnam, Indonesien, Tansania, Südafrika, Australien, Indien, Peru).
 - **Einwände:** „Stimmen die Infos?“ · „Googeln ist gratis.“ · „Noch eine App?“ · „Ich hab doch meine Excel-Liste.“
 - **Recht (keine Rechtsberatung):** Impf-Check nur nach Reiseziel, nie nach Gesundheitsdaten · Partner-Links als „Werbung“ · Quelle und Prüfdatum bei jeder Regel.

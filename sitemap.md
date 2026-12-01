@@ -13,15 +13,15 @@
 | 5 | Wie aktuell ist das, wann wurde es geprüft? | Mara | Quellen | Länder-Check [Land] · Stand-Datum |
 | 6 | Warum nicht einfach googeln oder ChatGPT fragen? | Tim | Lösung | Home · Lösung |
 | 7 | Reicht die Zeit noch, wenn ich in 3 Wochen fliege? | Tim | So geht's | Länder-Check [Land] · Zeitachse, LP Last-Minute |
-| 8 | Wie hilft mir die App beim Planen, damit ich alles im Griff habe? | Mara | Planen ohne Stress | Home · Planen ohne Stress, So funktioniert's |
+| 8 | Wie hilft mir die App beim Planen, damit ich alles im Griff habe, auch mit Dokumenten und in der Gruppe? | Mara | Planen ohne Stress | Home · Planen ohne Stress, So funktioniert's |
 | 9 | Was kostet das, ist das ein Abo? | alle | Preis | So funktioniert's · Preis |
-| 10 | Was passiert mit meinen Daten? | alle | FAQ | Gratis-Check · Hinweis, Datenschutz |
+| 10 | Was passiert mit meinen Daten und Dokumenten im Tresor? | alle | FAQ | Gratis-Check · Hinweis, Datenschutz |
 
 ## 2. Zwei Varianten
 
 ### Variante A · One-Pager
 
-Eine Seite `/` mit Sprungmarken: Hero `#start` · Problem `#problem` · Lösung `#loesung` · Länder-Check `#laender-check` · Quellen `#quellen` · Planen ohne Stress `#planen` · Preis `#preis` · Über uns `#ueber-uns` · FAQ `#faq` · Gratis-Check `#gratis-check` · Footer.
+Eine Seite `/` mit Sprungmarken: Hero `#start` · Problem `#problem` · Lösung `#loesung` · Länder-Check `#laender-check` · Quellen `#quellen` · Planen ohne Stress (Erinnerungen, Dokumenten-Tresor, Gruppenreisen) `#planen` · Preis `#preis` · Über uns `#ueber-uns` · FAQ `#faq` · Gratis-Check `#gratis-check` · Footer.
 Schwäche: Die 15 Länder passen nur als Kurzliste darauf, keine eigene Seite pro Land.
 
 ### Variante B · vier Hauptseiten + Länder-Check (empfohlen)
@@ -29,7 +29,7 @@ Schwäche: Die 15 Länder passen nur als Kurzliste darauf, keine eigene Seite pr
 | Seite | URL | Platz | Job |
 | --- | --- | --- | --- |
 | Home | `/` | Navigation | Erklärt in Sekunden, was Calmpass ist, und führt zum Länder-Check. |
-| So funktioniert's | `/angebot` | Navigation | Zeigt, wie die App beim Planen hilft: Timeline, Erinnerungen, Änderungs-Alarm, Preis. |
+| So funktioniert's | `/angebot` | Navigation | Zeigt, wie die App beim Planen hilft: Timeline, Erinnerungen, Änderungs-Alarm, Dokumenten-Tresor, Gruppenreisen, Preis. |
 | Über uns | `/ueber-uns` | Navigation | Schafft Vertrauen: wer dahintersteht und woher die Infos kommen. |
 | Kontakt | `/kontakt` | Navigation | Macht Fragen leicht: Formular, Mail, Antwortzeit. |
 | Länder-Check | `/reiseziele` | Button in der Navigation (Haupt-CTA) | Reiseziel wählen und sehen, was du wann brauchst. |

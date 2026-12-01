@@ -30,7 +30,7 @@ export const pages = [
   { titel: 'Home', url: '/', bereich: 'nav',
     job: 'Erklärt in Sekunden, was Calmpass ist, und führt zum Länder-Check.' },
   { titel: "So funktioniert's", url: '/angebot', bereich: 'nav',
-    job: 'Zeigt, wie die App beim Planen hilft: Timeline, Erinnerungen, Änderungs-Alarm, Preis.' },
+    job: 'Zeigt, wie die App beim Planen hilft: Timeline, Erinnerungen, Änderungs-Alarm, Dokumenten-Tresor, Gruppenreisen, Preis.' },
   { titel: 'Über uns', url: '/ueber-uns', bereich: 'nav',
     job: 'Schafft Vertrauen: wer dahintersteht und woher die Infos kommen.' },
   { titel: 'Kontakt', url: '/kontakt', bereich: 'nav',

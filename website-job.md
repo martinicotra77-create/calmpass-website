@@ -4,7 +4,7 @@
 
 - **Job:** Vertrauen aufbauen (entschieden am 01.12.2026)
 - **Aktion:** den Länder-Check für das eigene Reiseziel lesen (`/reiseziele/[land]`)
-- **Warum:** Der größte Einwand ist „Stimmen die Infos?“. Wer sieht, dass die Infos stimmen und die App das Planen abnimmt, startet danach den Gratis-Check. Länderseiten zahlen auf SEO in Woche 3 ein.
+- **Warum:** Der größte Einwand ist „Stimmen die Infos?“. Wer sieht, dass die Infos stimmen und die App das Planen abnimmt (Erinnerungen, Dokumenten-Tresor, ein Konto auch für Gruppenreisen), startet danach den Gratis-Check. Länderseiten zahlen auf SEO in Woche 3 ein.
 - **Länder-Check vs. Gratis-Check:** Der Länder-Check ist eine offene Seite pro Land, ohne Formular. Der Gratis-Check ist der nächste Schritt: eine persönliche Liste für dein Reisedatum per Mail.
 - **Was das ausschließt:** keine Blog-Startseite, kein Shop, keine App-Store-Buttons als Haupt-CTA. Alles auf der Website führt zum Länder-Check.
 
