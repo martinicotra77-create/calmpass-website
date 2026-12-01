@@ -16,10 +16,11 @@
   button { font: inherit; padding: .35rem .7rem; border: 1px solid #222; background: #fff; cursor: pointer; }
   button:hover { background: #eee; }
   button.leise { border-color: #bbb; color: #555; }
-  .karten { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .75rem; }
-  .karte { background: #fff; border: 1px solid #ccc; padding: .75rem; cursor: pointer; }
-  .karte.aktiv { border: 2px solid #222; }
-  .karte b { display: block; }
+  .verworfen { margin-top: 4rem; font-size: .75rem; color: #888; }
+  .verworfen summary { cursor: pointer; }
+  .verworfen .alt { border-top: 1px solid #e5e5e5; padding: .4rem 0; }
+  .verworfen p { margin: .2rem 0; }
+  .verworfen button { font-size: .7rem; padding: .1rem .4rem; border-color: #ccc; color: #777; }
   .satz { background: #fff; border: 2px solid #222; padding: 1rem; font-size: 1.1rem; font-weight: 600; }
   [contenteditable] { outline: none; }
   [contenteditable]:hover { background: #fffbe6; }
@@ -60,10 +61,9 @@
   </div>
 
   <h2>Übung 1 · Der eine Job der Website</h2>
-  <p class="klein">Drei Vorschläge aus dem Fundament. Einen anklicken, dann ist er gewählt. Text direkt änderbar.</p>
-  <div class="karten" id="jobs"></div>
   <h3>Mein Satz</h3>
   <div class="satz" id="satz"></div>
+  <p class="klein" id="warum"></p>
 
   <h2>Übung 2 · Sitemap</h2>
   <h3>1. Die 10 wichtigsten Fragen vor der Aktion</h3>
@@ -93,6 +93,11 @@
 
   <h3>5. Checkliste</h3>
   <ul class="check" id="check"></ul>
+
+  <details class="verworfen">
+    <summary>Verworfene Vorschläge (Übung 1)</summary>
+    <div id="jobs"></div>
+  </details>
 </main>
 
 <script>
@@ -171,25 +176,28 @@ function feld(tag, wert, setzen, live = true) {
   return el;
 }
 
+// Oben: nur der gewählte Satz (änderbar). Unten klein: die verworfenen Vorschläge.
 function renderJobs() {
+  const job = d.jobs[d.jobGewaehlt];
+  $('#satz').replaceChildren(feld('div', job.satz, (v) => (job.satz = v)));
+  $('#warum').replaceChildren(
+    document.createTextNode('Job: ' + job.titel + '. '),
+    feld('span', job.warum, (v) => (job.warum = v), false)
+  );
   const box = $('#jobs'); box.innerHTML = '';
   d.jobs.forEach((j, i) => {
+    if (i === d.jobGewaehlt) return;
     const k = document.createElement('div');
-    k.className = 'karte' + (i === d.jobGewaehlt ? ' aktiv' : '');
-    k.append(Object.assign(document.createElement('b'), { textContent: (i === d.jobGewaehlt ? '● ' : '○ ') + (i + 1) + '. ' + j.titel }));
-    const satz = feld('p', j.satz, (v) => { j.satz = v; satzZeigen(); }, false);
-    const warum = feld('p', j.warum, (v) => (j.warum = v), false);
-    warum.className = 'klein';
-    k.append(satz, warum);
-    k.addEventListener('click', (e) => {
-      if (e.target.isContentEditable) return;
-      d.jobGewaehlt = i; speichern(); renderJobs();
-    });
+    k.className = 'alt';
+    k.append(Object.assign(document.createElement('p'), { textContent: j.titel + ': ' + j.satz }));
+    k.append(Object.assign(document.createElement('p'), { textContent: j.warum }));
+    const b = Object.assign(document.createElement('button'), { textContent: 'doch diesen wählen' });
+    b.addEventListener('click', () => { d.jobGewaehlt = i; speichern(); renderJobs(); });
+    k.append(b);
     box.append(k);
   });
-  satzZeigen();
+  zeichnen();
 }
-function satzZeigen() { $('#satz').textContent = d.jobs[d.jobGewaehlt].satz; zeichnen(); }
 
 function zeilen(id, liste, spalten, extra) {
   const tb = $(id + ' tbody'); tb.innerHTML = '';
@@ -269,6 +277,7 @@ function markdown() {
   m += `### Gewählt: Variante ${d.variante}\n\n${d.empfehlung}\n\n`;
   if (d.variante === 'A') m += t(['Section', 'Sprungmarke', 'Job'], d.sections) + '\n\n';
   m += '### Seiten\n\n' + t(['Seite', 'URL', 'Platz', 'Job'], d.seiten.map((p) => [p[0], '`' + p[1] + '`', PLATZ[p[2]], p[3]])) + '\n';
+  m += '\n---\n\n<small>Verworfene Vorschläge (Übung 1): ' + d.jobs.filter((_, i) => i !== d.jobGewaehlt).map((j) => j.titel + ': ' + j.satz).join(' · ') + '</small>\n';
   return m;
 }
 
