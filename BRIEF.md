@@ -192,7 +192,7 @@ Texte ✅ (02.12.2026): `texte/ueber-uns.md`.
 | Beweise: Referenzen, Stimmen, Zahlen | ✅ `texte/beweise.md` · offen: Thailand-Beispiel prüfen, Stimmen später | vor Livegang |
 | Kontakt: Antwortzeit, Mail-Adresse | ✅ 2 Werktage, hallo@calmpass.de, `texte/kontakt.md` | – |
 | Text Danke-Seite | ✅ `texte/danke.md` | – |
-| Inhalte der 15 Länderseiten (Auswärtiges Amt, Prüfdatum) | offen | Texte: morgen |
+| Inhalte der 15 Länderseiten (Auswärtiges Amt, Prüfdatum) | offen | eigene Sitzung (Recherche mit Quelle und Prüfdatum) |
 | Terminbuchung ja/nein | offen | Woche 3 |
 | CRM/Mail-Tool | offen | Woche 3 |
 | Preise final | offen | Woche 3 |
