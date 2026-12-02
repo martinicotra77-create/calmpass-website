@@ -11,7 +11,7 @@ Woche 2: Übung 1 (Website-Job) und Übung 2 (Sitemap), danach BRIEF.md (v1.2), 
 | `sitemap.md` | Übung 2 als Text: 10 Fragen, Variante A und B, Empfehlung, Mermaid-Diagramm, Checkliste |
 | `fundament.md` | Kurzfassung des Strategischen Fundaments für die Website |
 | `BRIEF.md` | Briefing für die Website, Version 1.2 |
-| `DESIGN.md` | Look der Website, Version 1.3: Farben, Schrift, Abstände, Formen, Animationen, Referenzen, CSS-Tokens |
+| `DESIGN.md` | Look der Website, Version 1.4: Farben, Schrift, Abstände, Formen, Animationen, Gestaltungsregeln mit Abschluss-Check, Referenzen, CSS-Tokens |
 | `texte/` | Website-Texte: `angebot.md`, `ueber-uns.md`, `beweise.md`, `kontakt.md`, `danke.md`. Länderseiten folgen. |
 | `vorlagen/handy-vorfuehrung.html` | Vorlage für die Animationen (Doppelklick): Handy-Vorführung Vor der Reise · Während · Danach, ruhige Buttons, Karten. Grundlage für den Einbau |
 | Website-Gerüst | Im Ordner im Terminal: `npm run dev`, dann http://localhost:4321 öffnen. Graue Wireframes für jede Seite. |

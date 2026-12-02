@@ -1,8 +1,8 @@
 # DESIGN.md · Calmpass Website
 
-**Version 1.3 · 02.12.2026** · Phase 2 (Design). 1.1: Section 5 mit Beweis-Block, Verweis auf Website-Texte. 1.2: Abstände (Handy luftig, Computer Mischung), Formen dezenter, Button auf Navy in Maize. 1.3: Referenzen gewählt, Animationen entschieden (Vorlage `vorlagen/handy-vorfuehrung.html`), alles gegen die Referenzen geprüft und fertig. Gliederung nach Kurs-Leitfaden „Von der Marke zum Website-Design“, Schritt 3.
+**Version 1.4 · 02.12.2026** · Phase 2 (Design). 1.1: Section 5 mit Beweis-Block, Verweis auf Website-Texte. 1.2: Abstände (Handy luftig, Computer Mischung), Formen dezenter, Button auf Navy in Maize. 1.3: Referenzen gewählt, Animationen entschieden (Vorlage `vorlagen/handy-vorfuehrung.html`), alles gegen die Referenzen geprüft und fertig. 1.4: Punkt 6 „Nicht so“ wird zu „So gestalten wir“ (Regeln positiv formuliert, Abschluss-Check). Gliederung nach Kurs-Leitfaden „Von der Marke zum Website-Design“, Schritt 3.
 
-**BRIEF.md** sagt, *was* auf die Website kommt. **DESIGN.md** sagt, *wie es aussieht*. Claude hält sich bei allem, was gebaut wird, an beide Dateien, besonders an Punkt 6 „Nicht so“. Wenn etwas fehlt oder sich widerspricht: zuerst fragen.
+**BRIEF.md** sagt, *was* auf die Website kommt. **DESIGN.md** sagt, *wie es aussieht*. Claude hält sich bei allem, was gebaut wird, an beide Dateien, besonders an Punkt 6 „So gestalten wir“ (nach dem Bauen den Abschluss-Check abhaken). Wenn etwas fehlt oder sich widerspricht: zuerst fragen.
 
 **Grundlage:** Brand Board `../branding/calmpass-branding-v4.html` (Branding v4, alle Entscheidungen mit Begründung) · Logos in `../branding/logo/` · Schriften in `../branding/schriften/`
 
@@ -142,34 +142,47 @@
 
 ---
 
-## 6 · Nicht so
+## 6 · So gestalten wir
 
-**KI-Look (Kurs-Liste):**
-- ✕ keine lila-blauen Verläufe, keine Glas-Effekte, keine leuchtenden Ränder, überhaupt keine Verläufe
-- ✕ keine Standardschriften (Inter, Roboto, Arial, System-Schrift als Gestaltung)
-- ✕ kein zentrierter Hero mit drei gleich großen Feature-Karten darunter
-- ✕ keine Emojis als Icons
-- ✕ keine Floskeln: „revolutionär“, „nahtlos“, „die Reise deines Lebens“, „all-in-one“, „smarte Lösung“
-- ✕ nicht alles gleich groß: Hero-Headline und CTA haben das meiste Gewicht
+### Eigenständiger Stil
 
-**Calmpass-Regeln:**
-- ✕ keine neuen Farben außer denen in Punkt 2, kein Rot für normale Hinweise
-- ✕ kein Text in Maize oder Aqua Splash auf hellem Grund
-- ✕ keine weichen, verschwommenen Schatten, nur harte, kleine Navy-Schatten (auf Navy: Creme)
-- ✕ keine Postkarten-Strände, keine Hochglanz- oder KI-Bilder, keine Panik-Stockfotos
-- ✕ kein Text im Bild
-- ✕ nicht mehr als 3 Sticker pro Bild oder Section
-- ✕ keine Panik-Optik: keine roten Banner, keine Ausrufezeichen-Ketten, keine Countdown-Hektik
-- ✕ Wortlogo nicht mit Schrift nachbauen, nicht umfärben, Punkt bleibt vorn
-- ✕ kein Preis auf der Homepage (nur `/angebot`)
-- ✕ nicht mehr als ein Haupt-Button pro Ansicht (Tiefes Aqua, auf Navy-Flächen Maize)
+- **Flächen:** nur Volltöne aus Punkt 2. Tiefe entsteht durch harte Schatten, Abstände und Schriftgrößen.
+- **Schrift:** nur **Lexend**, für Headlines und für Fließtext. Bricolage Grotesque steckt nur im Wortlogo-SVG.
+- **Hero:** asymmetrisch und linksbündig, die Headline dominiert. Features folgen in unterschiedlicher Gewichtung, z. B. 1 großes + 2 kleine Elemente oder eine Liste.
+- **Icons:** nur aus **Lucide** (Linien, 2 px Strich, runde Enden, 24 px), einfarbig in Navy, auf Navy-Flächen in Creme.
+- **Sprache:** konkret und prüfbar: Situationen, Orte, Zahlen, Nutzen in einem Satz. Ton: ruhig, direkt, auf Augenhöhe.
+- **Hierarchie:** Hero-Headline und CTA tragen das meiste Gewicht. Alles andere ordnet sich darunter in klar abgestuften Größen ein (Punkt 3).
 
-**Mobile (Pflicht):**
-- Jede Seite funktioniert bei **375 px** Breite (Test: Browser → Untersuchen → Handy → iPhone SE)
-- Text ab **16 px**, Formularfelder ab 16 px (sonst zoomt das iPhone)
-- Tap-Flächen ab **44 × 44 px**, mindestens 8 px Abstand dazwischen
-- Nichts scrollt quer (Ausnahme: Tabellen in einem eigenen wischbaren Bereich)
-- Text lässt sich auf 200 % vergrößern, ohne dass etwas abgeschnitten wird
+### Calmpass-Regeln
+
+- **Farben:** ausschließlich die Palette aus Punkt 2. Normale Hinweise in **Maize** (`! Bald fällig`), Dringend-Rot nur für `!! Dringend`.
+- **Text auf hellem Grund:** in **Navy**, Links in Tiefem Aqua (unterstrichen). Maize und Aqua Splash sind für Flächen, Sticker und Akzente da.
+- **Schatten:** hart, klein, in Navy (auf Navy-Flächen in Creme).
+- **Bilder:** Bildsprache aus Punkt 5 („Reise-Scrapbook aus der Kamerarolle“): echte Reisemomente im Handy-Look, ungestellt.
+- **Bild und Text:** Text steht nie im Bild, sondern daneben, darüber oder darunter, als HTML.
+- **Sticker:** max. 3 pro Bild oder Section.
+- **Tonalität:** ruhige Optik. Wichtiges wird durch Position und Größe hervorgehoben. Höchstens ein Ausrufezeichen, nie mehrere hintereinander. Fristen als Datum oder ruhiger Countdown (ohne Sekunden, ohne Blinken).
+- **Logo:** immer als Originaldatei aus `../branding/logo/` (im Kopf `calmpass-logo-kombi-hell.svg`, im Footer `calmpass-logo-kombi-dunkel.svg`), in Originalfarbe, Punkt vorn.
+- **Preis:** erscheint ausschließlich auf `/angebot`.
+- **Haupt-Button:** genau einer pro Ansicht, in Tiefem Aqua (auf Navy-Flächen in Maize). Weitere Aktionen sind sekundäre Buttons oder Links.
+
+**Vermeiden** (typische KI-Standards): Verläufe, Glas-Effekte, leuchtende Ränder, weiche Schatten, Emojis als Icons, Postkarten-Strände, Hochglanz- und KI-Bilder.
+
+### Mobile (Pflicht)
+
+- Jede Seite funktioniert bei **375 px** Breite (Test: Browser → Untersuchen → Handy → iPhone SE).
+- Text ab **16 px**, Formularfelder ab 16 px (sonst zoomt das iPhone).
+- Tap-Flächen ab **44 × 44 px**, mit mindestens 8 px Abstand dazwischen.
+- Inhalte passen in die Bildschirmbreite. Tabellen liegen in einem eigenen wischbaren Bereich.
+- Text lässt sich auf 200 % vergrößern und bleibt vollständig sichtbar.
+
+### Abschluss-Check (nach dem Bauen prüfen)
+
+- [ ] Alle Farben im Code kommen aus Punkt 2.
+- [ ] Die Schrift ist Lexend (statt Inter/Roboto/Arial/System).
+- [ ] Die Texte sind frei von Werbe-Floskeln wie „revolutionär“, „nahtlos“, „all-in-one“, „smarte Lösung“, „Reise deines Lebens“.
+- [ ] Es gibt genau 1 Haupt-Button pro Ansicht.
+- [ ] Die Seite funktioniert bei 375 px.
 
 ---
 
