@@ -1,6 +1,6 @@
 # DESIGN.md · Calmpass Website
 
-**Version 1.0 · 02.12.2026** · Phase 2 (Design). Gliederung nach Kurs-Leitfaden „Von der Marke zum Website-Design“, Schritt 3.
+**Version 1.1 · 02.12.2026** · Phase 2 (Design). 1.1: Section 5 mit Beweis-Block, Verweis auf Website-Texte. Gliederung nach Kurs-Leitfaden „Von der Marke zum Website-Design“, Schritt 3.
 
 **BRIEF.md** sagt, *was* auf die Website kommt. **DESIGN.md** sagt, *wie es aussieht*. Claude hält sich bei allem, was gebaut wird, an beide Dateien, besonders an Punkt 6 „Nicht so“. Wenn etwas fehlt oder sich widerspricht: zuerst fragen.
 
@@ -118,7 +118,7 @@
 | 2 | Problem | Weiß | kurzer Text + „Chaos“-Liste (30 Tabs, Forum sagt ja, Forum sagt nein …), locker gesetzt, leicht schräg |
 | 3 | Lösung | Creme | Vorher/Nachher, zwei Spalten (Handy: untereinander): links Chaos, rechts Calmpass-Liste im App-Look |
 | 4 | So geht's in 3 Schritten | Navy (Text Creme) | nummerierter Weg mit gepunkteter Flugroute zwischen ① ② ③, **keine drei gleichen Karten** |
-| 5 | Quellen | Weiß | großes Zitat-artiges Statement + Beispiel-Punkt mit Quelle, Stand-Datum und Änderungs-Alarm |
+| 5 | Quellen | Weiß | Beweis-Block aus `texte/beweise.md`: großes Statement „Warum du uns vertrauen kannst“ + Beispielkarte (Quelle, Stand-Datum) + kurze Punkte (15 Länder, offizielle Visa-Seiten, EU-Server) + ehrlicher Satz zu Kundenstimmen |
 | 6 | Planen ohne Stress | Creme | Handy-Mockup + Liste der 4 Funktionen daneben |
 | 7 | FAQ | Weiß | Akkordeon, 7 Fragen, eine offen |
 | 8 | Schluss-CTA | Navy | ein Satz + ein Button „Länder-Check starten“, sonst nichts |
@@ -181,7 +181,7 @@
 
 **Referenzen (Kurs Schritt 2):** ⚠️ **offen**, noch drei Websites mit je einem Satz Begründung wählen (Godly, Awwwards, Land-book, One Page Love; gleicher Seitentyp, kein direkter Wettbewerber). Danach Punkt 4 und 5 gegen die Referenzen abgleichen.
 
-**Erledigt 02.12.2026:** Brand Guidelines als Canva-Präsentation, 10 Folien (https://www.canva.com/design/DAHclsjVljQ/edit) · BRIEF.md Punkt 4 „Marke“ auf v4 nachgezogen (BRIEF.md v1.1).
+**Erledigt 02.12.2026:** Brand Guidelines als Canva-Präsentation, 10 Folien (https://www.canva.com/design/DAHclsjVljQ/edit) · BRIEF.md Punkt 4 „Marke“ auf v4 nachgezogen · Website-Texte in `texte/` (BRIEF.md v1.2), Quellen-Section nutzt den Beweis-Block.
 
 **Offen:** Menschen auf Fotos (Mara und Tim) oder nur Dinge und Orte, im Lauf des Projekts entscheiden.
 
