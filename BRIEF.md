@@ -182,8 +182,8 @@ Texte ✅ (02.12.2026): `texte/ueber-uns.md`.
 | Punkt | Status | Wann |
 | --- | --- | --- |
 | Tonalität: entspannt, smart, verspielt | ✅ 02.12. | |
-| Logo, Farben, Schriften, Fotos (Brand Kit) | ✅ 02.12. (Branding v4, Brand-Guidelines-PDF) | |
-| DESIGN.md | ✅ Version 1.0, Abstände/Raster/Bewegung noch von mir prüfen | Design: heute |
+| Logo, Farben, Schriften, Fotos (Brand Kit) | ✅ 02.12. (Branding v4, Brand Guidelines in Canva) | |
+| DESIGN.md | ✅ Version 1.3: Abstände, Formen, Animationen mit mir entschieden und gegen die Referenzen geprüft | – |
 | Drei Referenz-Websites mit Begründung (Kurs Schritt 2) | ✅ Flighty, Headspace, Gumroad fürs Design, Monzo für die Sprache (DESIGN.md Punkt 7) | – |
 | Menschen auf Fotos ja/nein | offen | im Lauf des Projekts |
 | Name „Calmpass“ in TMview/DPMA prüfen (Marke „Calm“) | offen | vor einem echten Start |
