@@ -1,6 +1,7 @@
 # BRIEF.md · Calmpass Website
 
-**Version 1.0 · 02.12.2026** · Abschluss Phase 1 (Briefing), Weg B (eigene Sitemap).
+**Version 1.2 · 02.12.2026** · Texte der Angebotsseite (Punkt 8) und Über uns (Punkt 9), Beweise (Punkt 10), Kontakt und Danke (Punkt 11) in `texte/`. Version 1.1 (Punkt 4 „Marke“ mit Branding v4) liegt als `BRIEF-v1.1.md` daneben, Version 1.0 als `BRIEF-v1.0.md`.
+Abschluss Phase 1 (Briefing), Weg B (eigene Sitemap).
 Gliederung nach „BRIEF.md in 10 Minuten“ (Woche 2). Quellen: Cockpit Part 1 (`notizen/calmpass-cockpit/` im Second Brain), `fundament.md`, `website-job.md`, `sitemap.md`, `src/data/pages.mjs`, Wireframes in `src/pages/`, `../Calmpass_Core_Architecture.html` (Anhang C).
 
 > **offen** = fehlt noch. **Vorschlag** = Idee, die ich noch bestätigen muss. ✅ = von mir geprüft und entschieden.
@@ -57,15 +58,23 @@ Bewusst nicht: Pauschalreisende, Geschäftsreisende, Kurztrips in Europa.
 - **Kurz:** Andere helfen dir zu planen, wohin du reist. Calmpass sorgt dafür, dass du entspannt ankommst.
 - **Elevator Pitch:** Deutsche machen rund 5,8 Millionen Fernreisen im Jahr, und fast jede:r kennt den Stress: Visum? Impfungen? Bis wann? Zehn Websites, und trotzdem die Angst, etwas zu vergessen. Calmpass löst das. Reiseziel und Datum eingeben, und unsere KI-Agenten sagen dir aus offiziellen Quellen, was du wann brauchst, egal ob du 9 Monate oder 9 Tage vorher anfängst. Der Check ist gratis, 7 Tage kannst du alles testen, danach kostet ein Pass ca. 10 € pro Reise, ohne Abo.
 
-## 4. Marke
+## 4. Marke ✅ (Branding v4, von mir Schritt für Schritt geprüft am 02.12.2026)
+
+Alles mit Begründung, Barrierefreiheit und Beispielen: `../branding/calmpass-branding-v4.html` · Brand Guidelines (10 Folien, Canva): https://www.canva.com/design/DAHclsjVljQ/edit · Look der Website im Detail: `DESIGN.md`
 
 - **Ansprache:** du
-- **Tonalität in drei Adjektiven:** entspannt, smart, verspielt · **Vorschlag** (aus meinem Branding-Entwurf v2, noch zu bestätigen)
-- **Logo:** offen
-- **Farben:** offen
-- **Schriften:** offen
-- **Fotos / Bildsprache:** offen
-- Der Rest kommt mit dem Brand Kit, das mache ich selbst.
+- **Tonalität in drei Adjektiven:** entspannt, smart, verspielt ✅. Wie eine Nachricht von einer Freundin, höchstens ein Emoji.
+- **Logo:** Wortlogo „.calmpass“ (Punkt vorn, einfarbig: Navy auf hell, Creme auf dunkel) + Bildmarke Koffer-Sticker (runder Navy-Sticker, Aqua-C, Flugzeug). Dateien in `../branding/logo/`. Mindestgröße Wortlogo 80 px, Bildmarke 16 px.
+- **Farben:**
+  - Calm Navy `#0E2F4E`: Hauptfarbe, Text, Konturen
+  - Tiefes Aqua `#1F6B70`: Akzent für den CTA, Buttons, Links
+  - Aqua Splash `#85CED1`: Fortschritt, „erledigt“ (Pantone 2027)
+  - Maize `#F2C14E`: Sticker, Countdown, Vorfreude
+  - Cloud Creme `#F4F1E8` und Weiß `#FFFFFF`: Neutraltöne
+  - Alle Text- und Button-Kombinationen WCAG 2.2 AA
+- **Schriften:** Lexend (Google Fonts) für alles, Bricolage Grotesque nur im Wortlogo. Lokal in `../branding/schriften/`.
+- **Fotos / Bildsprache:** „Reise-Scrapbook aus der Kamerarolle“: Fotos im Handy-Look, freigestellt mit Creme-Rand und Navy-Kontur, leicht schräg, 1–3 Sticker. Kein Text im Bild. Menschen auf Fotos ja/nein: offen.
+- **Name:** Calmpass bleibt fürs Capstone. Keine gleichnamige Marke gefunden, Restrisiko Marke „Calm“ (Calm.com), vor echtem Start in TMview/DPMA prüfen.
 
 ---
 
@@ -133,7 +142,7 @@ Aufbau aus meinem Wireframe `src/pages/angebot.astro`:
 **Preise (stehen im Fundament):** Gratis-Check immer gratis · 7 Tage alles testen (endet spätestens 14 Tage vor Abflug) · Reise-Pass ca. 10 € pro Reise, kein Abo · Gruppen-Pass ca. 20 €. Feinschliff der Preise: Woche 3.
 **Partner-Links:** immer als „Werbung“ gekennzeichnet.
 
-Texte: offen.
+Texte ✅ (02.12.2026): `texte/angebot.md`. Noch offen: Preise ohne „ca.“ (Woche 3) und prüfen, ob die Testphase von allein endet (kein automatischer Pass).
 
 ## 9. Über uns
 
@@ -141,16 +150,16 @@ Aus meinem Wireframe `src/pages/ueber-uns.astro`:
 
 - Mission: weniger Reisestress, mehr Vorfreude
 - Woher die Infos kommen: Auswärtiges Amt, offizielle Antragsseiten, Prüfdatum
-- Wer dahintersteht: offen
+- Wer dahintersteht ✅: Martina, Geschichte von der Mauritius-Reise mit der besten Freundin (sie plant alles früh, Martina findet Organisieren stressig)
 - CTA Länder-Check
 
-Weitere Kernaussagen: offen.
+Texte ✅ (02.12.2026): `texte/ueber-uns.md`.
 
 ## 10. Beweise
 
-- Referenzen: offen
-- Kundenstimmen: offen
-- Zahlen zu Calmpass (Nutzer:innen, Länder-Checks): offen
+- Text ✅ (02.12.2026): `texte/beweise.md`, Block für Startseite Abschnitt 5 „Quellen“, gekürzt auf der Angebotsseite. Nur, was es schon gibt.
+- Kundenstimmen: erst nach den ersten echten Reisen, keine erfundenen
+- Zahlen zu Calmpass (Nutzer:innen, Länder-Checks): später · offen: Beispielkarte Thailand (6-Monats-Regel) vor Livegang beim Auswärtigen Amt prüfen
 - Was es schon gibt: Quelle und Stand-Datum bei jedem Punkt (Arbeitsweise, kein Beweis von außen)
 
 ## 11. CTA und Kontakt
@@ -159,9 +168,9 @@ Weitere Kernaussagen: offen.
 - **Gratis-Check-Formular** ✅: Reiseziel (Auswahl 15), Abflugdatum, E-Mail, Einwilligung · Button „Meine Liste anfordern“ → `/danke`, Liste per Mail. Kein Konto, keine Gesundheitsdaten.
   - Aus dem Abflugdatum: > 6 Wochen = A (jede Woche ein To-do per Mail), ≤ 6 Wochen = B (sofort die dringendsten Punkte) ✅
   - Double-Opt-in ✅
-- **Kontaktformular:** Name, E-Mail, Nachricht, Datenschutz-Einwilligung. Antwortzeit und Mail-Adresse: offen
+- **Kontaktformular:** Name, E-Mail, Nachricht, Datenschutz-Einwilligung. Antwortzeit 2 Werktage, Mail hallo@calmpass.de (ausgedacht fürs Capstone) ✅ · Text: `texte/kontakt.md`
 - **Terminbuchung:** offen
-- **Danke-Seite:** `/danke`, bestätigt den Gratis-Check und nennt den nächsten Schritt. Text: offen
+- **Danke-Seite:** `/danke`, bestätigt den Gratis-Check und nennt den nächsten Schritt. Text ✅: `texte/danke.md` (Button „Testwoche starten“ führt im Capstone auf `/angebot`)
 - **CRM/Mail-Tool:** offen (Woche 3). Muss können: Double-Opt-in, zwei Mail-Strecken A und B, Felder E-Mail, Reiseziel, Abflugdatum, Cluster A/B, Quelle (Seite/LP).
 
 ---
@@ -172,13 +181,17 @@ Weitere Kernaussagen: offen.
 
 | Punkt | Status | Wann |
 | --- | --- | --- |
-| Tonalität: entspannt, smart, verspielt | Vorschlag | Design: heute |
-| Logo, Farben, Schriften, Fotos (Brand Kit) | offen | Design: heute |
-| Texte Angebotsseite | offen | Texte: morgen |
-| Über uns: wer dahintersteht, weitere Kernaussagen | offen | Texte: morgen |
-| Beweise: Referenzen, Stimmen, Zahlen | offen | Texte: morgen |
-| Kontakt: Antwortzeit, Mail-Adresse | offen | Texte: morgen |
-| Text Danke-Seite | offen | Texte: morgen |
+| Tonalität: entspannt, smart, verspielt | ✅ 02.12. | |
+| Logo, Farben, Schriften, Fotos (Brand Kit) | ✅ 02.12. (Branding v4, Brand-Guidelines-PDF) | |
+| DESIGN.md | ✅ Version 1.0, Abstände/Raster/Bewegung noch von mir prüfen | Design: heute |
+| Drei Referenz-Websites mit Begründung (Kurs Schritt 2) | offen, mache ich selbst | Design: heute |
+| Menschen auf Fotos ja/nein | offen | im Lauf des Projekts |
+| Name „Calmpass“ in TMview/DPMA prüfen (Marke „Calm“) | offen | vor einem echten Start |
+| Texte Angebotsseite | ✅ `texte/angebot.md` · offen: Testphase endet von allein? | Preise final: Woche 3 |
+| Über uns: wer dahintersteht, weitere Kernaussagen | ✅ `texte/ueber-uns.md` | – |
+| Beweise: Referenzen, Stimmen, Zahlen | ✅ `texte/beweise.md` · offen: Thailand-Beispiel prüfen, Stimmen später | vor Livegang |
+| Kontakt: Antwortzeit, Mail-Adresse | ✅ 2 Werktage, hallo@calmpass.de, `texte/kontakt.md` | – |
+| Text Danke-Seite | ✅ `texte/danke.md` | – |
 | Inhalte der 15 Länderseiten (Auswärtiges Amt, Prüfdatum) | offen | Texte: morgen |
 | Terminbuchung ja/nein | offen | Woche 3 |
 | CRM/Mail-Tool | offen | Woche 3 |

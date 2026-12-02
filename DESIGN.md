@@ -1,0 +1,225 @@
+# DESIGN.md · Calmpass Website
+
+**Version 1.0 · 02.12.2026** · Phase 2 (Design). Gliederung nach Kurs-Leitfaden „Von der Marke zum Website-Design“, Schritt 3.
+
+**BRIEF.md** sagt, *was* auf die Website kommt. **DESIGN.md** sagt, *wie es aussieht*. Claude hält sich bei allem, was gebaut wird, an beide Dateien, besonders an Punkt 6 „Nicht so“. Wenn etwas fehlt oder sich widerspricht: zuerst fragen.
+
+**Grundlage:** Brand Board `../branding/calmpass-branding-v4.html` (Branding v4, alle Entscheidungen mit Begründung) · Logos in `../branding/logo/` · Schriften in `../branding/schriften/`
+
+---
+
+## 1 · Marke
+
+- **Drei Adjektive:** entspannt · smart · verspielt
+- **Zielgruppe:** junge Berufstätige (25–35), die eine Fernreise selbst planen. A Frühplaner:innen (Mara, > 6 Wochen vor Abflug), B Last-Minute (Tim, ≤ 6 Wochen). Sie sind mit dem Handy unterwegs und lesen die Website zuerst dort.
+- **Gewünschte Wirkung:** „Hier kann ich mich drauf verlassen, und es macht sogar Spaß.“ Ruhig wie ein Plan, mit Vorfreude wie ein Reisetagebuch. Nie Panik, nie Behörde, nie Hochglanz.
+- **Ansprache:** du. Locker, klar, mit Augenzwinkern, wie eine Nachricht von einer Freundin. Kurze Sätze, höchstens ein Emoji pro Textblock (nur im Text, nie als Icon).
+- **Leitsatz:** Du sagst, wohin du fliegst. Calmpass sagt dir, was du brauchst.
+
+---
+
+## 2 · Farbe
+
+| Rolle | Name | Hex | Einsatz |
+|---|---|---|---|
+| Hauptfarbe | Calm Navy | `#0E2F4E` | Text, Überschriften, Konturen, Schatten, Logo, dunkle Sections |
+| **Akzent für den CTA** | Tiefes Aqua | `#1F6B70` | Haupt-Buttons, Links, Häkchen. **Nur für Aktionen** |
+| Akzent Ruhe | Aqua Splash (Pantone 2027) | `#85CED1` | Fortschritt, „erledigt“, Hervorhebungs-Flächen, Sticker |
+| Akzent Vorfreude | Maize | `#F2C14E` | Sticker, Countdown, Abzeichen. Nur kleine Flächen |
+| Neutral 1 | Cloud Creme | `#F4F1E8` | Seiten-Hintergrund |
+| Neutral 2 | Weiß | `#FFFFFF` | Karten, Formulare, wechselnde Sections |
+| Signal (keine Markenfarbe) | Dringend | `#B54A2A` | nur „!! Dringend“, sehr sparsam |
+
+**Mengen pro Seite:** ca. 50 % Creme · 22 % Weiß · 12 % Navy · 7 % Aqua Splash · 5 % Tiefes Aqua · 4 % Maize. Neutraltöne tragen, Tiefes Aqua führt zum CTA.
+
+**Kontrast (WCAG 2.2, selbst nachgerechnet):**
+
+| Kombination | Verhältnis | Ergebnis |
+|---|---|---|
+| Navy auf Creme / Weiß | 12,11 : 1 / 13,68 : 1 | ✓ AAA, Fließtext |
+| Weiß auf Tiefem Aqua | 6,19 : 1 | ✓ AA, Button-Text |
+| Tiefes Aqua auf Creme | 5,48 : 1 | ✓ AA, Links (immer unterstrichen) |
+| Navy auf Aqua Splash | 7,65 : 1 | ✓ AAA |
+| Navy auf Maize | 8,15 : 1 | ✓ AAA |
+| Creme auf Navy | 12,11 : 1 | ✓ AAA, dunkle Sections |
+| Aqua Splash auf Navy | 7,65 : 1 | ✓ AAA, Links/Akzente in dunklen Sections |
+| Weiß auf Dringend | 5,28 : 1 | ✓ AA |
+| Maize / Aqua Splash als Schrift auf Creme | 1,49 / 1,58 : 1 | ✕ **verboten** |
+
+**Status:** nie nur über Farbe, immer Symbol + Wort: `✓ Erledigt` (Aqua Splash) · `! Bald fällig` (Maize) · `!! Dringend` (Dringend) · `○ Offen` (Weiß mit Navy-Kontur).
+
+---
+
+## 3 · Schrift
+
+- **Lexend** (Google Fonts, variabel 100–900) für **alles**: Überschriften, Text, Buttons, Zahlen. Lokal eingebunden aus `../branding/schriften/lexend/` (WOFF2), **kein Abruf bei Google** (DSGVO).
+- **Bricolage Grotesque** nur im Wortlogo, und das kommt als SVG (`calmpass-wortlogo-hell.svg`). Auf der Website wird Bricolage **nicht** als Schrift geladen.
+- Warum eine Schrift: Lexend ist für leichtes Lesen gebaut, trennt I, l, 1 und O, 0 klar (wichtig bei Passnummern), lädt auf dem Handy schnell.
+
+**Größen** (fließend zwischen 375 px und 1280 px Breite, CSS `clamp()`):
+
+| Stufe | Handy → Desktop | Gewicht | Zeilenhöhe | Einsatz |
+|---|---|---|---|---|
+| Display | 44 → 80 px | 800 | 1,0 | nur Hero-Headline |
+| H1 | 40 → 64 px | 800 | 1,05 | Seitentitel |
+| H2 | 30 → 44 px | 800 | 1,1 | Section-Titel |
+| H3 | 20 → 24 px | 700 | 1,2 | Karten, Zwischentitel |
+| Groß | 18 → 20 px | 400 | 1,6 | Sublines, Einleitungen |
+| Text | 16 → 18 px | 400 | 1,6 | Fließtext |
+| Klein | 14 px | 400 | 1,5 | Quellen, Stand-Datum, Hinweise |
+| Label | 12 px | 700, Großbuchstaben, Abstand 0,14 em | 1,4 | Kicker über Section-Titeln (nur kurze Wörter) |
+| Button | 16 px | 700 | 1 | Buttons |
+
+- Kontrast H1 zu Text mindestens 2,5 : 1 in der Größe.
+- Text nie unter 16 px (Ausnahme: Klein und Label). Zeilenlänge max. 70 Zeichen (`max-width: 68ch`).
+- Überschriften links bündig, nie kursiv, nie ganz in Großbuchstaben. Buchstabenabstand Überschriften −0,02 em.
+- Zahlen im Countdown: Gewicht 800, `font-variant-numeric: tabular-nums`.
+
+---
+
+## 4 · Abstände und Raster
+
+**Abstands-System (nur diese Werte):** 4 · 8 · 16 · 24 · 32 · 48 · 64 · 96 · 128 px
+
+| Wo | Handy | Desktop |
+|---|---|---|
+| Zwischen Sections (oben und unten) | 64 px | 96 px |
+| Section-Titel → Inhalt | 24 px | 32 px |
+| Zwischen Karten | 16 px | 24 px |
+| Innenabstand Karten | 24 px | 32 px |
+| Innenabstand Buttons | 14 × 24 px | 14 × 28 px |
+| Seitenrand | 20 px | 32 px |
+
+**Raster:**
+- Maximale Breite Inhalt **1120 px**, Text-Spalten max. 68 Zeichen.
+- **Mobile first:** Basis 375 px, eine Spalte. Ab 768 px zwei Spalten, ab 1024 px bis zu drei. Breakpoints: 768 · 1024 · 1280 px.
+- 12-Spalten-Raster auf Desktop, Gutter 24 px.
+
+**Formen:**
+- Eckenradien: Karten und Bilder **24 px** · Formularfelder **14 px** · Buttons, Sticker, Chips **ganz rund** (999 px) · kleine Elemente 10 px.
+- Konturen: **2 px Navy** um Karten, Buttons, Felder, Fotos, Sticker.
+- Schatten: **hart, ohne Weichzeichner.** Karten `6px 6px 0 #0E2F4E`, Buttons `3px 3px 0 #0E2F4E`. Keine weichen Schatten.
+- Tap-Flächen mindestens **44 × 44 px**.
+- Fokus-Rahmen: **3 px Navy**, 3 px Abstand (auf Navy-Flächen: 3 px Aqua Splash). Immer sichtbar.
+
+**Icons:** einfache Linien-Icons, 2 px Strich in Navy, runde Enden (z. B. Lucide), 24 px. Keine Emojis als Icons.
+
+**Logo im Kopf:** Kombination `calmpass-logo-kombi-hell.svg`, Höhe 32 px (Handy) / 40 px (Desktop), Alt-Text „calmpass, zur Startseite“. Im Footer auf Navy: `calmpass-logo-kombi-dunkel.svg`. Favicon: `favicon.svg`.
+
+---
+
+## 5 · Rhythmus und Bewegung
+
+**Hintergrund-Wechsel** (nie zwei gleiche Sections hintereinander) und **Form-Wechsel** auf der Homepage (Storyline aus BRIEF.md, Punkt 7):
+
+| # | Section | Hintergrund | Form |
+|---|---|---|---|
+| 1 | Hero | Creme | Text links (Headline, Subline, Länder-Auswahl „Wohin fliegst du?“), rechts Collage: 2 schräge Fotos + Sticker + Logo-Sticker. Auf dem Handy: Collage unter dem Text, kleiner |
+| 2 | Problem | Weiß | kurzer Text + „Chaos“-Liste (30 Tabs, Forum sagt ja, Forum sagt nein …), locker gesetzt, leicht schräg |
+| 3 | Lösung | Creme | Vorher/Nachher, zwei Spalten (Handy: untereinander): links Chaos, rechts Calmpass-Liste im App-Look |
+| 4 | So geht's in 3 Schritten | Navy (Text Creme) | nummerierter Weg mit gepunkteter Flugroute zwischen ① ② ③, **keine drei gleichen Karten** |
+| 5 | Quellen | Weiß | großes Zitat-artiges Statement + Beispiel-Punkt mit Quelle, Stand-Datum und Änderungs-Alarm |
+| 6 | Planen ohne Stress | Creme | Handy-Mockup + Liste der 4 Funktionen daneben |
+| 7 | FAQ | Weiß | Akkordeon, 7 Fragen, eine offen |
+| 8 | Schluss-CTA | Navy | ein Satz + ein Button „Länder-Check starten“, sonst nichts |
+
+**Bildsprache:** „Reise-Scrapbook aus der Kamerarolle“. Fotos im Handy-Look (Blitz, Fensterplatz, Pass in der Hand), freigestellt mit Creme-Rand + Navy-Kontur, 2–6° schräg, 1–3 Sticker, Logo-Sticker einmal. Kein Text im Bild. Jedes Foto mit Alt-Text, Deko-Sticker mit `alt=""`. Bis echte Fotos da sind: neutrale Flächen mit Beschriftung.
+
+**Bewegung: sanft und mit Absicht.**
+- Dauer **150–250 ms**, Kurve `ease-out`. Nichts länger als 600 ms.
+- Buttons: beim Drüberfahren Farbe etwas dunkler, beim Klicken wandert der Button 2 px nach unten rechts und der Schatten wird kleiner (wie ein gedrückter Sticker).
+- Karten: beim Drüberfahren 2 px nach oben, Schatten 8 px.
+- Sections: beim Hineinscrollen einmal sanft einblenden (Deckkraft 0 → 1, 12 px nach oben), nur einmal, nicht bei jedem Scrollen.
+- Logo: Das Flugzeug hebt beim ersten Laden einmal ab (600 ms). Sticker im Hero wackeln beim Laden einmal leicht.
+- Countdown und Fortschritt: Balken füllt sich beim Erscheinen einmal.
+- **`prefers-reduced-motion`:** alle Animationen aus, Inhalte sofort sichtbar.
+- Keine Endlos-Animationen, kein Parallax, keine Effekte, die vom CTA ablenken.
+
+---
+
+## 6 · Nicht so
+
+**KI-Look (Kurs-Liste):**
+- ✕ keine lila-blauen Verläufe, keine Glas-Effekte, keine leuchtenden Ränder, überhaupt keine Verläufe
+- ✕ keine Standardschriften (Inter, Roboto, Arial, System-Schrift als Gestaltung)
+- ✕ kein zentrierter Hero mit drei gleich großen Feature-Karten darunter
+- ✕ keine Emojis als Icons
+- ✕ keine Floskeln: „revolutionär“, „nahtlos“, „die Reise deines Lebens“, „all-in-one“, „smarte Lösung“
+- ✕ nicht alles gleich groß: Hero-Headline und CTA haben das meiste Gewicht
+
+**Calmpass-Regeln:**
+- ✕ keine neuen Farben außer denen in Punkt 2, kein Rot für normale Hinweise
+- ✕ kein Text in Maize oder Aqua Splash auf hellem Grund
+- ✕ keine weichen, verschwommenen Schatten, nur harte Navy-Schatten
+- ✕ keine Postkarten-Strände, keine Hochglanz- oder KI-Bilder, keine Panik-Stockfotos
+- ✕ kein Text im Bild
+- ✕ nicht mehr als 3 Sticker pro Bild oder Section
+- ✕ keine Panik-Optik: keine roten Banner, keine Ausrufezeichen-Ketten, keine Countdown-Hektik
+- ✕ Wortlogo nicht mit Schrift nachbauen, nicht umfärben, Punkt bleibt vorn
+- ✕ kein Preis auf der Homepage (nur `/angebot`)
+- ✕ nicht mehr als ein Haupt-Button (Tiefes Aqua) pro Ansicht
+
+**Mobile (Pflicht):**
+- Jede Seite funktioniert bei **375 px** Breite (Test: Browser → Untersuchen → Handy → iPhone SE)
+- Text ab **16 px**, Formularfelder ab 16 px (sonst zoomt das iPhone)
+- Tap-Flächen ab **44 × 44 px**, mindestens 8 px Abstand dazwischen
+- Nichts scrollt quer (Ausnahme: Tabellen in einem eigenen wischbaren Bereich)
+- Text lässt sich auf 200 % vergrößern, ohne dass etwas abgeschnitten wird
+
+---
+
+## 7 · Entscheidungen
+
+| Was | Entscheidung | Datum |
+|---|---|---|
+| Branding | v4, Schritt für Schritt geprüft (Markenkern, Voice und Stil aus v2; Farben, Schrift, Logo, Bildsprache neu) | 02.12.2026 |
+| Farben | Palette 1 „Aqua Splash + Maize“: barrierefrei, Trend 2026/27, macht Spaß | 02.12.2026 |
+| Schrift | Lexend für alles, Bricolage nur im Wortlogo (Atkinson verworfen wegen 0 mit Strich, DM Sans wegen I/l/1) | 02.12.2026 |
+| Logo | „.calmpass“ einfarbig + Bildmarke Koffer-Sticker E1 | 02.12.2026 |
+| Name | Calmpass bleibt fürs Capstone (keine gleichnamige Marke gefunden; Restrisiko Marke „Calm“, vor echtem Start prüfen) | 02.12.2026 |
+| Abstände, Raster, Bewegung | Vorschlag Claude nach Kurs-Leitfaden (5 Hebel), **von mir zu prüfen** | 02.12.2026 |
+
+**Referenzen (Kurs Schritt 2):** ⚠️ **offen**, noch drei Websites mit je einem Satz Begründung wählen (Godly, Awwwards, Land-book, One Page Love; gleicher Seitentyp, kein direkter Wettbewerber). Danach Punkt 4 und 5 gegen die Referenzen abgleichen.
+
+**Erledigt 02.12.2026:** Brand Guidelines als Canva-Präsentation, 10 Folien (https://www.canva.com/design/DAHclsjVljQ/edit) · BRIEF.md Punkt 4 „Marke“ auf v4 nachgezogen (BRIEF.md v1.1).
+
+**Offen:** Menschen auf Fotos (Mara und Tim) oder nur Dinge und Orte, im Lauf des Projekts entscheiden.
+
+---
+
+## Anhang · Design-Tokens (CSS)
+
+Zum direkten Einbau in die Astro-Website (`src/styles/tokens.css`):
+
+```css
+@font-face{font-family:"Lexend";src:url("/fonts/lexend-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Lexend";src:url("/fonts/lexend-latin-ext.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20C0,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  /* Farbe */
+  --c-navy:#0E2F4E; --c-aqua-tief:#1F6B70; --c-aqua:#85CED1; --c-maize:#F2C14E;
+  --c-creme:#F4F1E8; --c-weiss:#FFFFFF; --c-dringend:#B54A2A;
+  /* Schrift */
+  --font:"Lexend",system-ui,sans-serif;
+  --fs-display:clamp(2.75rem,1.6rem + 4.9vw,5rem);
+  --fs-h1:clamp(2.5rem,1.8rem + 3vw,4rem);
+  --fs-h2:clamp(1.875rem,1.5rem + 1.6vw,2.75rem);
+  --fs-h3:clamp(1.25rem,1.15rem + .45vw,1.5rem);
+  --fs-gross:clamp(1.125rem,1.07rem + .22vw,1.25rem);
+  --fs-text:clamp(1rem,.95rem + .22vw,1.125rem);
+  --fs-klein:.875rem; --fs-label:.75rem;
+  /* Abstände */
+  --s-1:4px; --s-2:8px; --s-3:16px; --s-4:24px; --s-5:32px; --s-6:48px; --s-7:64px; --s-8:96px; --s-9:128px;
+  --section-y:clamp(64px,8vw,96px); --rand:clamp(20px,4vw,32px); --max:1120px;
+  /* Form */
+  --r-karte:24px; --r-feld:14px; --r-klein:10px; --r-rund:999px;
+  --kontur:2px solid var(--c-navy);
+  --schatten:6px 6px 0 var(--c-navy); --schatten-btn:3px 3px 0 var(--c-navy);
+  --fokus:3px solid var(--c-navy);
+  /* Bewegung */
+  --t-schnell:150ms; --t-normal:250ms; --ease:cubic-bezier(.2,.7,.3,1);
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+```
+
+Für den Einbau: `lexend-latin.woff2` und `lexend-latin-ext.woff2` aus `../branding/schriften/lexend/` nach `public/fonts/` kopieren, Logos aus `../branding/logo/` nach `public/`.
