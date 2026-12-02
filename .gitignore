@@ -3,5 +3,3 @@ dist/
 .astro/
 .env
 
-# Testseite zum Vergleichen (nur lokal)
-test-abstaende.html

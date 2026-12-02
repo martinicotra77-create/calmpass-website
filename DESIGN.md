@@ -1,6 +1,6 @@
 # DESIGN.md · Calmpass Website
 
-**Version 1.2 · 02.12.2026** · Phase 2 (Design). 1.1: Section 5 mit Beweis-Block, Verweis auf Website-Texte. 1.2: Abstände (Handy luftig, Computer Mischung), Formen dezenter, Button auf Navy in Maize, Bewegung mit ruhigem Button-Klick. Alles vorläufig bis zu den Referenzen. Gliederung nach Kurs-Leitfaden „Von der Marke zum Website-Design“, Schritt 3.
+**Version 1.3 · 02.12.2026** · Phase 2 (Design). 1.1: Section 5 mit Beweis-Block, Verweis auf Website-Texte. 1.2: Abstände (Handy luftig, Computer Mischung), Formen dezenter, Button auf Navy in Maize. 1.3: Referenzen gewählt, Animationen entschieden (Vorlage `vorlagen/handy-vorfuehrung.html`), alles gegen die Referenzen geprüft und fertig. Gliederung nach Kurs-Leitfaden „Von der Marke zum Website-Design“, Schritt 3.
 
 **BRIEF.md** sagt, *was* auf die Website kommt. **DESIGN.md** sagt, *wie es aussieht*. Claude hält sich bei allem, was gebaut wird, an beide Dateien, besonders an Punkt 6 „Nicht so“. Wenn etwas fehlt oder sich widerspricht: zuerst fragen.
 
@@ -123,21 +123,22 @@
 | 3 | Lösung | Creme | Vorher/Nachher, zwei Spalten (Handy: untereinander): links Chaos, rechts Calmpass-Liste im App-Look |
 | 4 | So geht's in 3 Schritten | Navy (Text Creme) | nummerierter Weg mit gepunkteter Flugroute zwischen ① ② ③, **keine drei gleichen Karten** |
 | 5 | Quellen | Weiß | Beweis-Block aus `texte/beweise.md`: großes Statement „Warum du uns vertrauen kannst“ + Beispielkarte (Quelle, Stand-Datum) + kurze Punkte (15 Länder, offizielle Visa-Seiten, EU-Server) + ehrlicher Satz zu Kundenstimmen |
-| 6 | Planen ohne Stress | Creme | Handy-Mockup + Liste der 4 Funktionen daneben |
+| 6 | Planen ohne Stress | Creme | **Handy-Vorführung zum Anklicken** (Idee Flighty): Handy links, Text rechts (Handy: untereinander). Drei Knöpfe **Vor der Reise · Während · Danach** wechseln Bildschirm, schwebende Hinweise und Text. Vorlage: `vorlagen/handy-vorfuehrung.html` |
 | 7 | FAQ | Weiß | Akkordeon, 7 Fragen, eine offen |
 | 8 | Schluss-CTA | Navy | ein Satz + ein Button „Länder-Check starten“ in **Maize** (siehe Formen), sonst nichts |
 
 **Bildsprache:** „Reise-Scrapbook aus der Kamerarolle“. Fotos im Handy-Look (Blitz, Fensterplatz, Pass in der Hand), freigestellt mit Creme-Rand + Navy-Kontur, 2–6° schräg, 1–3 Sticker, Logo-Sticker einmal. Kein Text im Bild. Jedes Foto mit Alt-Text, Deko-Sticker mit `alt=""`. Bis echte Fotos da sind: neutrale Flächen mit Beschriftung.
 
 **Bewegung: sanft und mit Absicht.**
-- Dauer **150–250 ms**, Kurve `ease-out`. Nichts länger als 600 ms.
-- Buttons: beim Drüberfahren Farbe etwas dunkler. Beim Klicken **leicht und ruhig**: nur 1 px nach unten rechts, Schatten von 2 px auf 1 px, 250 ms weich (entschieden 02.12.2026, vorher 2 px wirkte zu sprunghaft).
-- Karten: beim Drüberfahren 2 px nach oben, Schatten 5 px.
+- Dauer **200–450 ms**, Kurve weich federnd `cubic-bezier(.32,.94,.6,1)` (Idee Headspace). Nichts länger als 900 ms.
+- **Buttons: nichts bewegt sich, der Schatten bleibt fest.** Nur die Farbe ändert sich: Drüberfahren etwas dunkler (Tiefes Aqua `#185a5e`, Maize `#e6b23c`), Klicken noch dunkler (`#12474a`, `#d9a52f`), 200 ms. (Entschieden 02.12.2026: Bewegen und bunte Lagen wie bei Gumroad waren zu unruhig.)
+- Karten (Idee Gumroad): beim Drüberfahren 2 px nach oben links, Schatten von 3 auf 5 px, der kleine Sticker in der Karte kippt von −6° auf 6°.
 - Sections: beim Hineinscrollen einmal sanft einblenden (Deckkraft 0 → 1, 12 px nach oben), nur einmal, nicht bei jedem Scrollen.
 - Logo: Das Flugzeug hebt beim ersten Laden einmal ab (600 ms). Sticker im Hero wackeln beim Laden einmal leicht.
 - Countdown und Fortschritt: Balken füllt sich beim Erscheinen einmal.
+- **Handy-Vorführung:** wechselt **nur per Klick**, nicht beim Scrollen. Neuer Bildschirm blendet weich ein (450 ms), die zwei Hinweise kommen nacheinander wie Nachrichten (250 ms / 700 ms), Fortschrittsbalken füllt sich. Inhalt: **Vor der Reise** To-dos nach Frist · **Während** Tresor offline, Erinnerung Rückflug · **Danach** Rückblick, Dokumente löschen oder behalten, Calmpass weiterempfehlen (aus 1.2 „Rückblick und Empfehlung“).
 - **`prefers-reduced-motion`:** alle Animationen aus, Inhalte sofort sichtbar.
-- Keine Endlos-Animationen, kein Parallax, keine Effekte, die vom CTA ablenken.
+- Keine Endlos-Animationen, kein Parallax, kein Mitscrollen (Scroll-Effekte), keine Effekte, die vom CTA ablenken.
 
 ---
 
@@ -183,10 +184,19 @@
 | Name | Calmpass bleibt fürs Capstone (keine gleichnamige Marke gefunden; Restrisiko Marke „Calm“, vor echtem Start prüfen) | 02.12.2026 |
 | Abstände | ✅ Handy luftig, Computer Mischung (Sections 80 px, Titel→Inhalt 24 px), mit Testseite verglichen | 02.12.2026 |
 | Raster und Formen | ✅ Raster wie vorgeschlagen; Formen dezenter (Ecken 16 px, Linie 1,5 px, Schatten 3/2 px); Button auf Navy in Maize | 02.12.2026 |
-| Bewegung | ✅ vorläufig: wie vorgeschlagen, Button-Klick leichter und ruhiger (1 px). Nach den Referenz-Websites nochmal prüfen | 02.12.2026 |
-| Abstände, Formen, Bewegung | Alle vorläufig: nach der Wahl der drei Referenzen nochmal gegenprüfen, wahrscheinlich kleine Änderungen | später |
+| Bewegung | ✅ weich federnd (Headspace), Buttons nur Farbwechsel, Karten heben sich (Gumroad), Handy-Vorführung zum Anklicken mit Vor der Reise · Während · Danach (Flighty) | 02.12.2026 |
+| Gegenprüfung | ✅ Abstände, Formen und Bewegung gegen die Referenzen geprüft, passt | 02.12.2026 |
 
-**Referenzen (Kurs Schritt 2):** ⚠️ **offen**, noch drei Websites mit je einem Satz Begründung wählen (Godly, Awwwards, Land-book, One Page Love; gleicher Seitentyp, kein direkter Wettbewerber). Danach Punkt 4 und 5 gegen die Referenzen abgleichen.
+**Referenzen (Kurs Schritt 2) ✅ gewählt am 02.12.2026:**
+
+| Website | Was ich mir abschaue | Für |
+|---|---|---|
+| [flighty.com](https://flighty.com) (Flug-Tracker-App) | Reise-App, die Stress nimmt: klare Infos auf einen Blick, ruhig, wirkt verlässlich | Design: Vertrauen, Aufbau der Infos |
+| [headspace.com](https://www.headspace.com) (Meditations-App) | ruhig und trotzdem verspielt, freundliche Illustrationen, warme Farben, sanfte Bewegung | Design: Stimmung, Bewegung |
+| [gumroad.com](https://gumroad.com) | Sticker-Look mit harten Schatten und Linien, mutig. Bei uns bewusst dezenter umgesetzt | Design: Formen, Buttons |
+| [monzo.com](https://monzo.com) (Banking-App) | spricht junge Leute in einfacher Sprache an und wirkt trotzdem seriös | Sprache (Brand Voice), nicht Design |
+
+Gleicher Seitentyp (App für Privatleute), kein direkter Wettbewerber.
 
 **Erledigt 02.12.2026:** Brand Guidelines als Canva-Präsentation, 10 Folien (https://www.canva.com/design/DAHclsjVljQ/edit) · BRIEF.md Punkt 4 „Marke“ auf v4 nachgezogen · Website-Texte in `texte/` (BRIEF.md v1.2), Quellen-Section nutzt den Beweis-Block.
 
@@ -225,7 +235,7 @@ Zum direkten Einbau in die Astro-Website (`src/styles/tokens.css`):
   --schatten-btn-navy:2px 2px 0 var(--c-creme); /* Maize-Button auf Navy */
   --fokus:3px solid var(--c-navy);
   /* Bewegung */
-  --t-schnell:150ms; --t-normal:250ms; --ease:cubic-bezier(.2,.7,.3,1);
+  --t-schnell:150ms; --t-normal:250ms; --ease:cubic-bezier(.32,.94,.6,1);
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 ```

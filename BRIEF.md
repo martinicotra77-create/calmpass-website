@@ -121,7 +121,7 @@ Geprüft gegen das Default-Setup: Home, Angebot (`/angebot`), Über uns, Kontakt
 3. **Lösung** · Aufgabe: „Warum nicht einfach googeln?“ · Vorher/Nachher: links das Chaos (30 Tabs, Forum sagt ja, Forum sagt nein, veraltete Excel-Liste), rechts eine Calmpass-Liste (To-dos nach Frist, Quelle + Stand-Datum).
 4. **So geht's in 3 Schritten** · Aufgabe: „Reicht die Zeit noch?“ · ① Ziel + Datum eingeben ② Deine Liste, nach Frist sortiert ③ Erinnerungen bis zum Abflug.
 5. **Quellen** · Aufgabe: „Stimmen die Infos?“ · Link zur offiziellen Stelle bei jedem Punkt, Stand-Datum, „maßgeblich ist die offizielle Stelle“, Änderungs-Alarm: Ändert sich eine offizielle Quelle, sagt Calmpass, was sich geändert hat. Kein Vergleich mit anderen Apps.
-6. **Planen ohne Stress** · Aufgabe: „Wie behalte ich alles im Griff?“ · Erinnerungen, Änderungs-Alarm, Dokumenten-Tresor (verschlüsselt, EU-Server), ein Konto für Gruppenreisen.
+6. **Planen ohne Stress** · Aufgabe: „Wie behalte ich alles im Griff?“ · Erinnerungen, Änderungs-Alarm, Dokumenten-Tresor (verschlüsselt, EU-Server), ein Konto für Gruppenreisen. Gezeigt als Handy-Vorführung zum Anklicken: Vor der Reise · Während · Danach (DESIGN.md Punkt 5).
 7. **FAQ kurz** · Aufgabe: Zweifel ausräumen · Stimmen die Infos? · Googeln ist doch gratis? · Noch eine App? · Ich hab doch meine Excel-Liste. · Was passiert mit meinen Daten? · Ist das ein Abo? (Link zu `/angebot`) · Gibt es mein Reiseziel?
 8. **Schluss-CTA** · Button „Länder-Check starten“ → `/reiseziele`
 
@@ -184,7 +184,7 @@ Texte ✅ (02.12.2026): `texte/ueber-uns.md`.
 | Tonalität: entspannt, smart, verspielt | ✅ 02.12. | |
 | Logo, Farben, Schriften, Fotos (Brand Kit) | ✅ 02.12. (Branding v4, Brand-Guidelines-PDF) | |
 | DESIGN.md | ✅ Version 1.0, Abstände/Raster/Bewegung noch von mir prüfen | Design: heute |
-| Drei Referenz-Websites mit Begründung (Kurs Schritt 2) | offen, mache ich selbst | Design: heute |
+| Drei Referenz-Websites mit Begründung (Kurs Schritt 2) | ✅ Flighty, Headspace, Gumroad fürs Design, Monzo für die Sprache (DESIGN.md Punkt 7) | – |
 | Menschen auf Fotos ja/nein | offen | im Lauf des Projekts |
 | Name „Calmpass“ in TMview/DPMA prüfen (Marke „Calm“) | offen | vor einem echten Start |
 | Texte Angebotsseite | ✅ `texte/angebot.md` · offen: Testphase endet von allein? | Preise final: Woche 3 |
