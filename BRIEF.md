@@ -1,6 +1,6 @@
 # BRIEF.md · Calmpass Website
 
-**Version 1.2 · 02.12.2026** · Texte der Angebotsseite (Punkt 8) und Über uns (Punkt 9), Beweise (Punkt 10), Kontakt und Danke (Punkt 11) in `texte/`. Enthält auch Punkt 4 „Marke“ (Branding v4, seit Version 1.1). Ältere Versionen gelöscht, sie stehen in der Git-Historie.
+**Version 1.2 · 02.12.2026** · Texte der Angebotsseite (Punkt 8) und Über uns (Punkt 9), Beweise (Punkt 10), Kontakt und Danke (Punkt 11) in `texte/`. Enthält auch Punkt 4 „Marke“ (Branding v4, seit Version 1.1). Teil C zeigt nur noch Offenes. Ältere Versionen gelöscht, sie stehen in der Git-Historie.
 Abschluss Phase 1 (Briefing), Weg B (eigene Sitemap).
 Gliederung nach „BRIEF.md in 10 Minuten“ (Woche 2). Quellen: Cockpit Part 1 (`notizen/calmpass-cockpit/` im Second Brain), `fundament.md`, `website-job.md`, `sitemap.md`, `src/data/pages.mjs`, Wireframes in `src/pages/`, `../Calmpass_Core_Architecture.html` (Anhang C).
 
@@ -179,19 +179,15 @@ Texte ✅ (02.12.2026): `texte/ueber-uns.md`.
 
 ## 12. Offene Punkte
 
+Hier steht nur, was noch offen ist. Erledigtes ist oben in den Abschnitten mit ✅ markiert.
+
 | Punkt | Status | Wann |
 | --- | --- | --- |
-| Tonalität: entspannt, smart, verspielt | ✅ 02.12. | |
-| Logo, Farben, Schriften, Fotos (Brand Kit) | ✅ 02.12. (Branding v4, Brand Guidelines in Canva) | |
-| DESIGN.md | ✅ Version 1.3: Abstände, Formen, Animationen mit mir entschieden und gegen die Referenzen geprüft | – |
-| Drei Referenz-Websites mit Begründung (Kurs Schritt 2) | ✅ Flighty, Headspace, Gumroad fürs Design, Monzo für die Sprache (DESIGN.md Punkt 7) | – |
+| Texte und Design in die Astro-Seiten einbauen | offen | nächster Schritt |
 | Menschen auf Fotos ja/nein | offen | im Lauf des Projekts |
 | Name „Calmpass“ in TMview/DPMA prüfen (Marke „Calm“) | offen | vor einem echten Start |
-| Texte Angebotsseite | ✅ `texte/angebot.md` · offen: Testphase endet von allein? | Preise final: Woche 3 |
-| Über uns: wer dahintersteht, weitere Kernaussagen | ✅ `texte/ueber-uns.md` | – |
-| Beweise: Referenzen, Stimmen, Zahlen | ✅ `texte/beweise.md` · offen: Thailand-Beispiel prüfen, Stimmen später | vor Livegang |
-| Kontakt: Antwortzeit, Mail-Adresse | ✅ 2 Werktage, hallo@calmpass.de, `texte/kontakt.md` | – |
-| Text Danke-Seite | ✅ `texte/danke.md` | – |
+| Angebotsseite: prüfen, ob die 7-Tage-Testphase von allein endet (`texte/angebot.md`) | offen | vor Livegang |
+| Beweise: Thailand-Beispiel (6-Monats-Regel) beim Auswärtigen Amt prüfen; Stimmen und Zahlen (`texte/beweise.md`) | offen | vor Livegang, Stimmen später |
 | Inhalte der 15 Länderseiten (Auswärtiges Amt, Prüfdatum) | offen | eigene Sitzung (Recherche mit Quelle und Prüfdatum) |
 | Terminbuchung ja/nein | offen | Woche 3 |
 | CRM/Mail-Tool | offen | Woche 3 |
