@@ -1,6 +1,6 @@
 # DESIGN.md · Calmpass Website
 
-**Version 1.1 · 02.12.2026** · Phase 2 (Design). 1.1: Section 5 mit Beweis-Block, Verweis auf Website-Texte. Gliederung nach Kurs-Leitfaden „Von der Marke zum Website-Design“, Schritt 3.
+**Version 1.2 · 02.12.2026** · Phase 2 (Design). 1.1: Section 5 mit Beweis-Block, Verweis auf Website-Texte. 1.2: Abstände (Handy luftig, Computer Mischung), Formen dezenter, Button auf Navy in Maize, Bewegung mit ruhigem Button-Klick. Alles vorläufig bis zu den Referenzen. Gliederung nach Kurs-Leitfaden „Von der Marke zum Website-Design“, Schritt 3.
 
 **BRIEF.md** sagt, *was* auf die Website kommt. **DESIGN.md** sagt, *wie es aussieht*. Claude hält sich bei allem, was gebaut wird, an beide Dateien, besonders an Punkt 6 „Nicht so“. Wenn etwas fehlt oder sich widerspricht: zuerst fragen.
 
@@ -25,7 +25,7 @@
 | Hauptfarbe | Calm Navy | `#0E2F4E` | Text, Überschriften, Konturen, Schatten, Logo, dunkle Sections |
 | **Akzent für den CTA** | Tiefes Aqua | `#1F6B70` | Haupt-Buttons, Links, Häkchen. **Nur für Aktionen** |
 | Akzent Ruhe | Aqua Splash (Pantone 2027) | `#85CED1` | Fortschritt, „erledigt“, Hervorhebungs-Flächen, Sticker |
-| Akzent Vorfreude | Maize | `#F2C14E` | Sticker, Countdown, Abzeichen. Nur kleine Flächen |
+| Akzent Vorfreude | Maize | `#F2C14E` | Sticker, Countdown, Abzeichen, **Button auf Navy-Flächen** (mit Navy-Schrift). Sonst nur kleine Flächen |
 | Neutral 1 | Cloud Creme | `#F4F1E8` | Seiten-Hintergrund |
 | Neutral 2 | Weiß | `#FFFFFF` | Karten, Formulare, wechselnde Sections |
 | Signal (keine Markenfarbe) | Dringend | `#B54A2A` | nur „!! Dringend“, sehr sparsam |
@@ -79,12 +79,14 @@
 
 ## 4 · Abstände und Raster
 
-**Abstands-System (nur diese Werte):** 4 · 8 · 16 · 24 · 32 · 48 · 64 · 96 · 128 px
+**Abstands-System (nur diese Werte):** 4 · 8 · 16 · 24 · 32 · 48 · 64 · 80 · 96 · 128 px
+
+**Entschieden 02.12.2026 (mit Testseite verglichen):** Handy **luftig**, Computer **Mischung** aus luftig und kompakt: oben/unten etwas knapper, innen in Karten und am Rand luftig.
 
 | Wo | Handy | Desktop |
 |---|---|---|
-| Zwischen Sections (oben und unten) | 64 px | 96 px |
-| Section-Titel → Inhalt | 24 px | 32 px |
+| Zwischen Sections (oben und unten) | 64 px | 80 px |
+| Section-Titel → Inhalt | 24 px | 24 px |
 | Zwischen Karten | 16 px | 24 px |
 | Innenabstand Karten | 24 px | 32 px |
 | Innenabstand Buttons | 14 × 24 px | 14 × 28 px |
@@ -96,9 +98,11 @@
 - 12-Spalten-Raster auf Desktop, Gutter 24 px.
 
 **Formen:**
-- Eckenradien: Karten und Bilder **24 px** · Formularfelder **14 px** · Buttons, Sticker, Chips **ganz rund** (999 px) · kleine Elemente 10 px.
-- Konturen: **2 px Navy** um Karten, Buttons, Felder, Fotos, Sticker.
-- Schatten: **hart, ohne Weichzeichner.** Karten `6px 6px 0 #0E2F4E`, Buttons `3px 3px 0 #0E2F4E`. Keine weichen Schatten.
+**Entschieden 02.12.2026 (Testseite): dezenter Sticker-Look.** Gleiche Idee wie im Branding, aber feiner, damit die Website ruhig und erwachsen wirkt.
+- Eckenradien: Karten und Bilder **16 px** · Formularfelder und FAQ **10 px** · Buttons, Sticker, Chips **ganz rund** (999 px) · kleine Elemente 8 px.
+- Konturen: **1,5 px Navy** um Karten, Buttons, Felder, Fotos, Sticker.
+- Schatten: **hart, ohne Weichzeichner, klein.** Karten `3px 3px 0 #0E2F4E`, Buttons `2px 2px 0 #0E2F4E`. Keine weichen Schatten.
+- **Button auf Navy-Flächen** (Schluss-CTA, Footer): **Maize** mit Navy-Schrift (8,15 : 1), Creme-Rand, Creme-Schatten `2px 2px 0 #F4F1E8`. Tiefes Aqua hebt sich auf Navy nicht genug ab.
 - Tap-Flächen mindestens **44 × 44 px**.
 - Fokus-Rahmen: **3 px Navy**, 3 px Abstand (auf Navy-Flächen: 3 px Aqua Splash). Immer sichtbar.
 
@@ -121,14 +125,14 @@
 | 5 | Quellen | Weiß | Beweis-Block aus `texte/beweise.md`: großes Statement „Warum du uns vertrauen kannst“ + Beispielkarte (Quelle, Stand-Datum) + kurze Punkte (15 Länder, offizielle Visa-Seiten, EU-Server) + ehrlicher Satz zu Kundenstimmen |
 | 6 | Planen ohne Stress | Creme | Handy-Mockup + Liste der 4 Funktionen daneben |
 | 7 | FAQ | Weiß | Akkordeon, 7 Fragen, eine offen |
-| 8 | Schluss-CTA | Navy | ein Satz + ein Button „Länder-Check starten“, sonst nichts |
+| 8 | Schluss-CTA | Navy | ein Satz + ein Button „Länder-Check starten“ in **Maize** (siehe Formen), sonst nichts |
 
 **Bildsprache:** „Reise-Scrapbook aus der Kamerarolle“. Fotos im Handy-Look (Blitz, Fensterplatz, Pass in der Hand), freigestellt mit Creme-Rand + Navy-Kontur, 2–6° schräg, 1–3 Sticker, Logo-Sticker einmal. Kein Text im Bild. Jedes Foto mit Alt-Text, Deko-Sticker mit `alt=""`. Bis echte Fotos da sind: neutrale Flächen mit Beschriftung.
 
 **Bewegung: sanft und mit Absicht.**
 - Dauer **150–250 ms**, Kurve `ease-out`. Nichts länger als 600 ms.
-- Buttons: beim Drüberfahren Farbe etwas dunkler, beim Klicken wandert der Button 2 px nach unten rechts und der Schatten wird kleiner (wie ein gedrückter Sticker).
-- Karten: beim Drüberfahren 2 px nach oben, Schatten 8 px.
+- Buttons: beim Drüberfahren Farbe etwas dunkler. Beim Klicken **leicht und ruhig**: nur 1 px nach unten rechts, Schatten von 2 px auf 1 px, 250 ms weich (entschieden 02.12.2026, vorher 2 px wirkte zu sprunghaft).
+- Karten: beim Drüberfahren 2 px nach oben, Schatten 5 px.
 - Sections: beim Hineinscrollen einmal sanft einblenden (Deckkraft 0 → 1, 12 px nach oben), nur einmal, nicht bei jedem Scrollen.
 - Logo: Das Flugzeug hebt beim ersten Laden einmal ab (600 ms). Sticker im Hero wackeln beim Laden einmal leicht.
 - Countdown und Fortschritt: Balken füllt sich beim Erscheinen einmal.
@@ -150,14 +154,14 @@
 **Calmpass-Regeln:**
 - ✕ keine neuen Farben außer denen in Punkt 2, kein Rot für normale Hinweise
 - ✕ kein Text in Maize oder Aqua Splash auf hellem Grund
-- ✕ keine weichen, verschwommenen Schatten, nur harte Navy-Schatten
+- ✕ keine weichen, verschwommenen Schatten, nur harte, kleine Navy-Schatten (auf Navy: Creme)
 - ✕ keine Postkarten-Strände, keine Hochglanz- oder KI-Bilder, keine Panik-Stockfotos
 - ✕ kein Text im Bild
 - ✕ nicht mehr als 3 Sticker pro Bild oder Section
 - ✕ keine Panik-Optik: keine roten Banner, keine Ausrufezeichen-Ketten, keine Countdown-Hektik
 - ✕ Wortlogo nicht mit Schrift nachbauen, nicht umfärben, Punkt bleibt vorn
 - ✕ kein Preis auf der Homepage (nur `/angebot`)
-- ✕ nicht mehr als ein Haupt-Button (Tiefes Aqua) pro Ansicht
+- ✕ nicht mehr als ein Haupt-Button pro Ansicht (Tiefes Aqua, auf Navy-Flächen Maize)
 
 **Mobile (Pflicht):**
 - Jede Seite funktioniert bei **375 px** Breite (Test: Browser → Untersuchen → Handy → iPhone SE)
@@ -177,7 +181,10 @@
 | Schrift | Lexend für alles, Bricolage nur im Wortlogo (Atkinson verworfen wegen 0 mit Strich, DM Sans wegen I/l/1) | 02.12.2026 |
 | Logo | „.calmpass“ einfarbig + Bildmarke Koffer-Sticker E1 | 02.12.2026 |
 | Name | Calmpass bleibt fürs Capstone (keine gleichnamige Marke gefunden; Restrisiko Marke „Calm“, vor echtem Start prüfen) | 02.12.2026 |
-| Abstände, Raster, Bewegung | Vorschlag Claude nach Kurs-Leitfaden (5 Hebel), **von mir zu prüfen** | 02.12.2026 |
+| Abstände | ✅ Handy luftig, Computer Mischung (Sections 80 px, Titel→Inhalt 24 px), mit Testseite verglichen | 02.12.2026 |
+| Raster und Formen | ✅ Raster wie vorgeschlagen; Formen dezenter (Ecken 16 px, Linie 1,5 px, Schatten 3/2 px); Button auf Navy in Maize | 02.12.2026 |
+| Bewegung | ✅ vorläufig: wie vorgeschlagen, Button-Klick leichter und ruhiger (1 px). Nach den Referenz-Websites nochmal prüfen | 02.12.2026 |
+| Abstände, Formen, Bewegung | Alle vorläufig: nach der Wahl der drei Referenzen nochmal gegenprüfen, wahrscheinlich kleine Änderungen | später |
 
 **Referenzen (Kurs Schritt 2):** ⚠️ **offen**, noch drei Websites mit je einem Satz Begründung wählen (Godly, Awwwards, Land-book, One Page Love; gleicher Seitentyp, kein direkter Wettbewerber). Danach Punkt 4 und 5 gegen die Referenzen abgleichen.
 
@@ -209,12 +216,13 @@ Zum direkten Einbau in die Astro-Website (`src/styles/tokens.css`):
   --fs-text:clamp(1rem,.95rem + .22vw,1.125rem);
   --fs-klein:.875rem; --fs-label:.75rem;
   /* Abstände */
-  --s-1:4px; --s-2:8px; --s-3:16px; --s-4:24px; --s-5:32px; --s-6:48px; --s-7:64px; --s-8:96px; --s-9:128px;
-  --section-y:clamp(64px,8vw,96px); --rand:clamp(20px,4vw,32px); --max:1120px;
+  --s-1:4px; --s-2:8px; --s-3:16px; --s-4:24px; --s-5:32px; --s-6:48px; --s-7:64px; --s-8:80px; --s-9:96px; --s-10:128px;
+  --section-y:clamp(64px,7vw,80px); --rand:clamp(20px,4vw,32px); --max:1120px;
   /* Form */
-  --r-karte:24px; --r-feld:14px; --r-klein:10px; --r-rund:999px;
-  --kontur:2px solid var(--c-navy);
-  --schatten:6px 6px 0 var(--c-navy); --schatten-btn:3px 3px 0 var(--c-navy);
+  --r-karte:16px; --r-feld:10px; --r-klein:8px; --r-rund:999px;
+  --kontur:1.5px solid var(--c-navy);
+  --schatten:3px 3px 0 var(--c-navy); --schatten-btn:2px 2px 0 var(--c-navy);
+  --schatten-btn-navy:2px 2px 0 var(--c-creme); /* Maize-Button auf Navy */
   --fokus:3px solid var(--c-navy);
   /* Bewegung */
   --t-schnell:150ms; --t-normal:250ms; --ease:cubic-bezier(.2,.7,.3,1);
