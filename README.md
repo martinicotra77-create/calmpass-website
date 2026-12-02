@@ -1,6 +1,6 @@
 # Calmpass · Capstone-Website
 
-Woche 2, Phase 1 (Briefing). Hier liegen Übung 1 (Website-Job) und Übung 2 (Sitemap). Das Design ist bewusst neutral, das Branding kommt später.
+Woche 2: Übung 1 (Website-Job) und Übung 2 (Sitemap), danach BRIEF.md (v1.2), DESIGN.md (Look nach Branding v4) und die Website-Texte in `texte/`. Die Wireframes im Gerüst sind noch neutral grau, das Calmpass-Design kommt beim Bauen dazu.
 
 ## Ansehen und ändern
 
@@ -10,6 +10,9 @@ Woche 2, Phase 1 (Briefing). Hier liegen Übung 1 (Website-Job) und Übung 2 (Si
 | `website-job.md` | Übung 1 als Text: drei Vorschläge und meine Entscheidung (Vorschlag 3, Vertrauen + Planen ohne Stress) |
 | `sitemap.md` | Übung 2 als Text: 10 Fragen, Variante A und B, Empfehlung, Mermaid-Diagramm, Checkliste |
 | `fundament.md` | Kurzfassung des Strategischen Fundaments für die Website |
+| `BRIEF.md` | Briefing für die Website, Version 1.2 (ältere Versionen als `BRIEF-v1.0.md` und `BRIEF-v1.1.md` daneben) |
+| `DESIGN.md` | Look der Website: Farben, Schrift, Abstände, CSS-Tokens (Branding v4) |
+| `texte/` | Website-Texte: `angebot.md`, `ueber-uns.md`, `beweise.md`, `kontakt.md`, `danke.md`. Länderseiten folgen. |
 | Website-Gerüst | Im Ordner im Terminal: `npm run dev`, dann http://localhost:4321 öffnen. Graue Wireframes für jede Seite. |
 
 ## Seiten ändern im Gerüst
