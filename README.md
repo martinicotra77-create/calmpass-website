@@ -10,7 +10,7 @@ Woche 2: Übung 1 (Website-Job) und Übung 2 (Sitemap), danach BRIEF.md (v1.2), 
 | `website-job.md` | Übung 1 als Text: drei Vorschläge und meine Entscheidung (Vorschlag 3, Vertrauen + Planen ohne Stress) |
 | `sitemap.md` | Übung 2 als Text: 10 Fragen, Variante A und B, Empfehlung, Mermaid-Diagramm, Checkliste |
 | `fundament.md` | Kurzfassung des Strategischen Fundaments für die Website |
-| `BRIEF.md` | Briefing für die Website, Version 1.2 (ältere Versionen als `BRIEF-v1.0.md` und `BRIEF-v1.1.md` daneben) |
+| `BRIEF.md` | Briefing für die Website, Version 1.2 |
 | `DESIGN.md` | Look der Website: Farben, Schrift, Abstände, CSS-Tokens (Branding v4) |
 | `texte/` | Website-Texte: `angebot.md`, `ueber-uns.md`, `beweise.md`, `kontakt.md`, `danke.md`. Länderseiten folgen. |
 | Website-Gerüst | Im Ordner im Terminal: `npm run dev`, dann http://localhost:4321 öffnen. Graue Wireframes für jede Seite. |
