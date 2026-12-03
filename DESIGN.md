@@ -127,7 +127,7 @@ Helle Status-Flächen: Petrol `#E4F1F1` · Maize `#FCF1D6` · Navy `#ECEFF2` · 
 | 6 | FAQ | Off-White | links Titel, rechts Akkordeon, 7 Fragen, eine offen |
 | 7 | Foto-Band | Foto Strand + Navy-Verlauf, gerundet | „Weniger Tabs. *Mehr Vorfreude.*“ + heller Button „Länder-Check starten“ + 3 Fakten (15 Fernziele · Quelle und Prüfdatum · 1× pro Reise, kein Abo) |
 
-**Bildsprache:** hochwertige, echte Reisefotografie (Orte, Licht, Weite), keine gestellten Stockfoto-Menschen, keine KI-Bilder. Fotos randlos mit 24 px Ecken. Text auf Fotos nur mit Navy-Verlauf (Punkt 2). Jedes inhaltliche Foto mit Alt-Text, Hintergrundfotos mit `alt=""`. Quelle aktuell: **Unsplash** (freie Lizenz), Dateien in `public/bilder/`. Vor dem Launch die Fotografen im Impressum oder unter den Bildern nennen (freiwillig, aber fair).
+**Bildsprache:** hochwertige, echte Reisefotografie (Orte, Licht, Weite), keine gestellten Stockfoto-Menschen, keine KI-Bilder. Fotos randlos mit 24 px Ecken. Text auf Fotos nur mit Navy-Verlauf (Punkt 2). Jedes inhaltliche Foto mit Alt-Text, Hintergrundfotos mit `alt=""`. Quelle aktuell: **Unsplash** (freie Lizenz), Dateien in `public/bilder/`. Vor dem Launch die Fotografen im Impressum oder unter den Bildern nennen (freiwillig, aber fair). **Moodboard** (Kurs Tag 4):  mit 5 Fotos (Bangkok Abendlicht, Chiang Mai Nebel, Phang Nga, Kenia, Krabi): Weite, goldene Stunde, ruhiges Wasser, keine Menschen im Vordergrund. Leitbild-Prompt fürs Hero-Bild: .
 
 **Bewegung: ruhig.**
 - **Intro** (nur Startseite, einmal pro Besuch): Navy-Fläche, Wortlogo, Off-White-Karte zieht auf und wird zur Seite, ca. 2,1 s. Klick oder Taste überspringt. `?intro` erzwingt es zum Testen.
