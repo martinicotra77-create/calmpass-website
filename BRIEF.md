@@ -192,7 +192,8 @@ Hier steht nur, was noch offen ist. Erledigtes ist oben in den Abschnitten mit �
 | --- | --- | --- |
 | Texte und Design in die übrigen Astro-Seiten einbauen (Homepage steht seit 03.12.2026) | offen | nächster Schritt |
 | Seite `/reiseziele` mit Länder-Auswahl bauen (Ziel des Hero-Buttons) | offen | nächster Schritt |
-| Echte Fotos statt der beschrifteten Flächen | offen | im Lauf des Projekts |
+| Hero-Bild: KI-Bild aus `moodboard/leitbild-prompt.md` nur testen oder für den Hero nehmen (DESIGN.md sagt bisher „keine KI-Bilder“) | offen | Kurs Tag 5 |
+| Echte Fotos auf den Unterseiten | offen | im Lauf des Projekts |
 | Menschen auf Fotos ja/nein | offen | im Lauf des Projekts |
 | Name „Calmpass“ in TMview/DPMA prüfen (Marke „Calm“) | offen | vor einem echten Start |
 | Angebotsseite: prüfen, ob die 7-Tage-Testphase von allein endet (`texte/angebot.md`) | offen | vor Livegang |

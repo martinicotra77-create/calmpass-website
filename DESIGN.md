@@ -193,6 +193,7 @@ Helle Status-Flächen: Petrol `#E4F1F1` · Maize `#FCF1D6` · Navy `#ECEFF2` · 
 | /angebot | ✅ Dashboard aus dem Konzept als „Einblick in die App“ (Beispiel, Tage und Häkchen bedienbar) + Handy-Vorführung Vor · Während · Danach im Look 2.0 | 03.12.2026 |
 
 **Offen:**
+- Hero-Bild (Kurs Tag 5): Regel in Punkt 5 sagt „echte Reisefotos, keine KI-Bilder“. Entscheiden: KI-Bild nur ausprobieren (echte Fotos bleiben) oder KI-Bild für den Hero nehmen (dann Regel ändern). Prompt in `moodboard/leitbild-prompt.md`.
 - Übrige Texte in `texte/` (Über uns, Beweise) erwähnen die KI-Agenten noch nicht.
 - Übrige Unterseiten (Über uns, Kontakt, Länder-Check, Länderseiten) vom Wireframe ins Design 2.0 holen.
 
