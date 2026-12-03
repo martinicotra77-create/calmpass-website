@@ -198,7 +198,6 @@ Hier steht nur, was noch offen ist. Erledigtes ist oben in den Abschnitten mit �
 | Brand Guidelines in Canva (Version 4.1): Titel auf Instrument Serif, von Hand (Konnektor kann keine Schriftart wechseln) | offen | bald |
 | Seite `/reiseziele` mit Länder-Auswahl bauen (Ziel des Hero-Buttons) | offen | nächster Schritt |
 | H2 von Quellen-Leiste und Stimmen schreiben (jetzt Platzhalter „text, text, text“) | offen | später |
-| Hero-Bild: KI-Bild aus `moodboard/leitbild-prompt.md` nur testen oder für den Hero nehmen (DESIGN.md sagt bisher „keine KI-Bilder“) | offen | Kurs Tag 5 |
 | Echte Fotos auf den Unterseiten | offen | im Lauf des Projekts |
 | Menschen auf Fotos ja/nein | offen | im Lauf des Projekts |
 | Name „Calmpass“ in TMview/DPMA prüfen (Marke „Calm“) | offen | vor einem echten Start |

@@ -1,0 +1,53 @@
+---
+// Handy mit Beispiel-App und schwebendem Hinweis eines Agenten. Reine Deko, für Screenreader ausgeblendet.
+// 03.12.2026: aus dem Hero in die helle Section „Agenten“ verschoben (neben das Karussell).
+// Auf hellem Grund: Handy mit Navy-Rahmen und weichem Schatten, Hinweis mit feiner Kontur.
+import Icon from '../Icon.astro';
+
+const todos = [
+  ['chip-ok', 'Erledigt', 'Reisepass geprüft', 'Quelle: Auswärtiges Amt'],
+  ['chip-warn', 'Bald', 'Impfberatung buchen', 'am besten diese Woche'],
+  ['chip-ok', 'Erledigt', 'Flugticket', 'liegt im Tresor'],
+];
+---
+<div class="handy-beispiel" aria-hidden="true">
+  <div class="handy">
+    <div class="notch"></div>
+    <p class="h-kopf">Thailand · noch 42 Tage</p>
+    <p class="h-titel">Heute nur eins: Impfberatung buchen</p>
+    <div class="h-balken"><i></i></div>
+    {todos.map(([chip, wort, titel, info]) => (
+      <div class="todo"><span><b>{titel}</b><small>{info}</small></span><span class:list={['chip', chip]}>{wort}</span></div>
+    ))}
+    <p class="h-bsp">Beispiel</p>
+  </div>
+  <div class="note"><b><Icon name="glocke" size={14} />Gesundheits-Agent</b>Noch 42 Tage. Heute nur eins, den Rest haben wir im Blick.</div>
+</div>
+
+<style>
+  /* Platz links für den Hinweis (er ragt über das Handy hinaus), oben und unten für Neigung und Schatten.
+     So wird nichts abgeschnitten und nichts überlappt das Karussell. */
+  .handy-beispiel{position:relative;width:max-content;margin:0 auto;padding:16px 8px 24px 56px}
+  .handy{position:relative;width:240px;height:490px;padding:46px 14px 14px;border:7px solid var(--c-navy);border-radius:40px;background:var(--c-offwhite);color:var(--c-navy);
+    box-shadow:0 0 0 1px rgba(14,47,78,.10),0 2px 6px rgba(14,47,78,.08),0 24px 60px rgba(14,47,78,.18);rotate:3deg}
+  .notch{position:absolute;top:9px;left:50%;width:80px;height:20px;margin-left:-40px;background:var(--c-navy);border-radius:var(--r-rund)}
+  .h-kopf{font-size:.6875rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--c-text-3)}
+  .h-titel{margin-top:6px;font-family:var(--serif);font-size:1.5rem;line-height:1.05}
+  .h-balken{height:6px;margin:14px 0 16px;border-radius:var(--r-rund);background:var(--c-f-navy);overflow:hidden}
+  .h-balken i{display:block;width:64%;height:100%;border-radius:inherit;background:var(--c-petrol)}
+  .todo{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;padding:10px 12px;border:var(--kontur);border-radius:var(--r-m);background:var(--c-weiss)}
+  .todo b{display:block;font-size:.8125rem;line-height:1.3}
+  .todo small{display:block;font-size:.6875rem;color:var(--c-text-2)}
+  .h-bsp{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:.6875rem;color:var(--c-text-3)}
+  /* Hinweis: feine Kontur + weicher Schatten, damit er sich vom hellen Grund abhebt */
+  .note{position:absolute;left:0;bottom:72px;width:200px;padding:12px 14px;border:1px solid rgba(14,47,78,.10);border-radius:var(--r-m);background:var(--c-weiss);color:var(--c-navy);
+    box-shadow:0 2px 6px rgba(14,47,78,.06),0 14px 32px rgba(14,47,78,.14);font-size:.8125rem;line-height:1.4;rotate:-2deg}
+  .note b{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:.75rem;color:var(--c-petrol)}
+
+  @media (min-width:1024px){
+    .handy-beispiel{padding:20px 12px 28px 120px}
+    .handy{width:260px;height:530px;padding:48px 16px 16px;border-radius:42px}
+    .h-titel{font-size:1.625rem}
+    .note{width:220px;bottom:80px}
+  }
+</style>

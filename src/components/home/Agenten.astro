@@ -1,7 +1,9 @@
 ---
 // Agenten-Karussell (03.12.2026): immer genau eine Karte sichtbar, die nächste per Pfeil (am Handy auch wischen).
 // Erste Karte: Visa-Agent mit Beispiel-Chat. Ohne JavaScript bleibt die Reihe wischbar.
+// 03.12.2026: Karussell links (7 von 12 Spalten), Handy mit Beispiel-App rechts (5 Spalten). Unter 1024 px untereinander.
 import Icon from '../Icon.astro';
+import HandyBeispiel from './HandyBeispiel.astro';
 
 const agenten = [
   { icon: 'spritze', titel: 'Gesundheit & Impfungen', text: 'Plant Impfberatung und Fristen rückwärts vom Abflug.' },
@@ -22,6 +24,7 @@ const gesamt = agenten.length + 1;
       <div><p>Jeder Agent kennt sein Thema genau. Zusammen behalten sie deine Reise im Blick, und du kannst alles selbst ändern.</p></div>
     </div>
 
+    <div class="agenten-raster">
     <div class="karussell rein" role="region" aria-roledescription="Karussell" aria-label="Agenten">
       <ul class="spur" role="list" tabindex="0" data-spur>
         <li class="agent agent-visa" aria-label={`1 von ${gesamt}`}>
@@ -56,6 +59,9 @@ const gesamt = agenten.length + 1;
         <a class="link-pfeil" href="/angebot">So funktioniert's <Icon name="arrow-right" size={16} /></a>
       </div>
     </div>
+
+    <div class="handy-spalte rein"><HandyBeispiel /></div>
+    </div>
   </div>
 </section>
 
@@ -84,7 +90,15 @@ const gesamt = agenten.length + 1;
 </script>
 
 <style>
-  .karussell{max-width:880px}
+  /* Raster: am Handy untereinander, ab 1024 px Karussell 7 Spalten links, Handy 5 Spalten rechts */
+  .agenten-raster{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-6);align-items:center}
+  .karussell{min-width:0;max-width:880px}
+  .handy-spalte{display:flex;justify-content:center;min-width:0}
+  @media (min-width:1024px){
+    .agenten-raster{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s-7)}
+    .karussell{grid-column:span 7;max-width:none}
+    .handy-spalte{grid-column:span 5}
+  }
   .spur{display:flex;margin:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:var(--r-l)}
   .spur::-webkit-scrollbar{display:none}
   .spur:focus-visible{outline-offset:3px}
@@ -122,5 +136,11 @@ const gesamt = agenten.length + 1;
   @media (min-width:768px){
     .agent{flex-direction:row;align-items:center;gap:var(--s-5);min-height:280px;padding:40px}
     .agent-visa{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  }
+  /* Ab 1024 px steht das Handy daneben, die Karte ist schmaler: Visa-Karte als Stapel, Chat unter Titel und Text */
+  @media (min-width:1024px){
+    .agent{padding:36px}
+    .agent-visa{display:flex;flex-direction:column;align-items:stretch;gap:var(--s-4)}
+    .agent-visa .chat{max-width:460px}
   }
 </style>

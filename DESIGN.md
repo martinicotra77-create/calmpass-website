@@ -118,10 +118,10 @@ Helle Status-Flächen: Petrol `#E4F1F1` · Maize `#FCF1D6` · Navy `#ECEFF2` · 
 
 | # | Section | Hintergrund | Form |
 |---|---|---|---|
-| 1 | Hero | Foto Wat Arun + Navy-Verlauf | Kicker, Serif-Headline, Subline (Agenten + „Route und Tagesplan passt du selbst an“), **ein Button** „Länder-Check starten“. Kein Suchfeld, kein Foto-Ort, keine Agenten-Chips. **Ab 1024 px Handy mit Beispiel-App** (Thailand, 3 To-dos mit Chips) leicht gedreht rechts über dem Foto, daneben Hinweis vom Gesundheits-Agent (Hero-Variante 3, Kurs Tag 4). Am Handy ohne Handy-Bild |
+| 1 | Hero | Foto Wat Arun + Navy-Verlauf | Kicker, Serif-Headline, Subline (Agenten + „Route und Tagesplan passt du selbst an“), **ein Button** „Länder-Check starten“. Kein Suchfeld, kein Foto-Ort, keine Agenten-Chips. Ab 1024 px Text links, Verlauf von links, rechts zeigt sich das Foto. Seit 03.12.2026 ohne Handy-Bild (das steht jetzt bei den Agenten). Kurs Tag 5: Hero ohne Foto getestet, entschieden: echtes Foto bleibt |
 | 2 | Quellen | Off-White, Linie unten | „Unsere Agenten prüfen gegen offizielle Stellen“ + Namen in Serif (Auswärtiges Amt, RKI, STIKO, Botschaften, Visa-Portale), keine fremden Logos. H2 noch Platzhalter „text, text, text“ |
 | 2b | Problem | Off-White | Kicker „Das Problem“, H2 „Kommt dir das *bekannt vor?*“, **drei Karten**: 30 Tabs offen · Nachts noch googeln · Angst vor dem Gate (aus BRIEF Zielgruppe A/B) |
-| 3 | Agenten | Off-White | **Karussell mit genau einer Karte**: Visa-Agent (Navy, Beispiel-Chat) + 8 Agenten, Pfeile mit Zähler „1 / 9“ unter der Karte (Handy und Desktop), wischen, Pfeiltasten |
+| 3 | Agenten | Off-White | **Karussell mit genau einer Karte**: Visa-Agent (Navy, Beispiel-Chat) + 8 Agenten, Pfeile mit Zähler „1 / 9“ unter der Karte (Handy und Desktop), wischen, Pfeiltasten. **Ab 1024 px daneben das Handy mit Beispiel-App** (Raster 7 + 5 Spalten, `HandyBeispiel.astro`, leicht gedreht, Hinweis vom Gesundheits-Agent mit feiner Kontur), Visa-Karte dann als Stapel (Chat unter dem Text). Unter 1024 px untereinander |
 | 4 | So funktioniert's | Papier, Linien oben/unten | 3 Schritte 01 Ziel, Datum und Ticket · 02 Agenten prüfen alles · 03 Entspannt bis zum Abflug, je Beispielzeilen mit Chip |
 | 4b | Stimmen | Off-White | Baustein „Zitat“ über 8 Spalten, **Platzhalter** (H2 „text, text, text“, Zitat „Platzhalter …“). Nur echte Stimmen einsetzen, erst nach der Testphase |
 | 5 | Reiseziele | Off-White | Section-Kopf + „Alle 15 Länder“ klappt die Länderliste auf (Pillen mit Link zur Länderseite). Keine Foto-Kacheln |
@@ -196,7 +196,6 @@ Helle Status-Flächen: Petrol `#E4F1F1` · Maize `#FCF1D6` · Navy `#ECEFF2` · 
 **Offen:**
 - Brand Guidelines in Canva (seit 03.12.2026 Version 4.1, Texte und Farben auf Look 2.0): Logos (PNG Off-White), Hintergrund Folie 5 und Fotos (Folien 4, 8, 9) am 03.12.2026 erledigt; noch von Hand: Titel auf Instrument Serif.
 - Echte Stimmen statt Platzhalter in der Section „Stimmen“, H2 von Stimmen und Quellen-Leiste schreiben.
-- Hero-Bild (Kurs Tag 5): Regel in Punkt 5 sagt „echte Reisefotos, keine KI-Bilder“. Entscheiden: KI-Bild nur ausprobieren (echte Fotos bleiben) oder KI-Bild für den Hero nehmen (dann Regel ändern). Prompt in `moodboard/leitbild-prompt.md`.
 - Übrige Texte in `texte/` (Über uns, Beweise) erwähnen die KI-Agenten noch nicht.
 - Übrige Unterseiten (Über uns, Kontakt, Länder-Check, Länderseiten) vom Wireframe ins Design 2.0 holen.
 

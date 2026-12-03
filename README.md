@@ -31,7 +31,7 @@ Woche 2: Übung 1 (Website-Job) und Übung 2 (Sitemap), danach BRIEF.md (v1.6), 
 | `src/styles/intro.css` | Intro mit Wortlogo beim Öffnen der Startseite (einmal pro Besuch, `?intro` zum Testen) |
 | `src/layouts/Site.astro` | Kopf (auf der Startseite durchsichtig über dem Foto), Hamburger-Menü unter 1024 px, Fuß, Intro. Gilt für alle Seiten |
 | `src/layouts/Base.astro` | Wireframe-Inhalt der Unterseiten (innerhalb von `Site`) |
-| `src/components/home/` | Die 9 Sections der Homepage: Hero (Foto mit schwebendem Handy ab 1024 px), QuellenLeiste, Problem, Agenten (Karussell), Ablauf, Stimmen (Platzhalter), Reiseziele, Faq, FotoBand |
+| `src/components/home/` | Die 9 Sections der Homepage: Hero (Foto Wat Arun mit Navy-Verlauf), QuellenLeiste, Problem, Agenten (Karussell + HandyBeispiel daneben), Ablauf, Stimmen (Platzhalter), Reiseziele, Faq, FotoBand |
 | `src/components/angebot/` | AppEinblick (Dashboard mit Karte, Tagesplan, Checkliste) und ReiseVorfuehrung (Handy Vor · Während · Danach) für `/angebot` |
 | `public/fonts/`, `public/logo/`, `public/bilder/` | Schriften, Logos, Reisefotos (Unsplash, freie Lizenz) |
 
