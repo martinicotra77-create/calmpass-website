@@ -1,7 +1,8 @@
 ---
-// Agenten-Karussell (03.12.2026): immer genau eine Karte sichtbar, die nächste per Pfeil (am Handy auch wischen).
-// Erste Karte: Visa-Agent mit Beispiel-Chat. Ohne JavaScript bleibt die Reihe wischbar.
-// 03.12.2026: Karussell links (7 von 12 Spalten), Handy mit Beispiel-App rechts (5 Spalten). Unter 1024 px untereinander.
+// Agenten als Kartenstapel („Card shuffle“, Figma-Referenz, 03.12.2026): Die oberste Karte fliegt weg,
+// die anderen rücken mit Tiefe nach vorn. Tippen, Klicken, Wischen oder Taste. Keine Pfeile, kein Zähler.
+// Ohne JavaScript stehen alle Karten untereinander. Bei „weniger Bewegung“ wechselt die Karte ohne Flug.
+// Daneben (ab 1024 px) das Handy mit Beispiel-App, darunter dauerhaft der Button „So funktioniert's“.
 import Icon from '../Icon.astro';
 import HandyBeispiel from './HandyBeispiel.astro';
 
@@ -15,132 +16,149 @@ const agenten = [
   { icon: 'sonne', titel: 'Wetter & Packliste', text: 'Reisezeit, Klima und was in den Koffer gehört.' },
   { icon: 'funken', titel: 'Dein eigener Agent', text: 'Sag, was dir wichtig ist. Calmpass lernt mit.', bald: true },
 ];
-const gesamt = agenten.length + 1;
+// Farben der Karten im Wechsel (alle mit Kontrast AA): Navy, Petrol, Aqua (Navy-Schrift), Navy-2
+const farben = ['f-petrol', 'f-aqua', 'f-navy2', 'f-navy'];
+const nr = (i: number) => String(i).padStart(2, '0');
 ---
 <section class="section" id="agenten" aria-labelledby="agenten-titel">
   <div class="inner">
-    <div class="sek-kopf rein">
+    <div class="sek-kopf sek-kopf-stapel rein">
       <div><p class="kicker">Ein Team für deine Reise</p><h2 id="agenten-titel">Ein Team, das <em>für dich mitdenkt.</em></h2></div>
       <div><p>Jeder Agent kennt sein Thema genau. Zusammen behalten sie deine Reise im Blick, und du kannst alles selbst ändern.</p></div>
     </div>
 
     <div class="agenten-raster">
-    <div class="karussell rein" role="region" aria-roledescription="Karussell" aria-label="Agenten">
-      <ul class="spur" role="list" tabindex="0" data-spur>
-        <li class="agent agent-visa" aria-label={`1 von ${gesamt}`}>
-          <div class="agent-text">
-            <span class="punkt">Visa-Agent</span>
+      <div class="stapel-spalte rein">
+        <ul class="stapel" role="list" aria-label="Die Agenten" data-stapel>
+          <li class="karte-a f-visa" data-karte>
+            <div class="k-kopf"><span class="k-nr" aria-hidden="true">01</span><span class="k-pille">Visa-Agent</span></div>
             <h3>Frag einfach. Mit Quelle zurück.</h3>
-            <p>Liest die offiziellen Einreiseregeln für dein Ziel und sagt dir, was für deinen Pass gilt.</p>
-          </div>
-          <div class="chat" aria-label="Beispiel-Unterhaltung">
-            <p class="bubble du">Brauche ich für 14 Tage Thailand ein Visum?</p>
-            <p class="bubble cp">Ich prüfe die Einreiseregeln für deutsche Staatsangehörige.<small>Quelle: Auswärtiges Amt · mit Prüfdatum</small></p>
-          </div>
-        </li>
-        {agenten.map((a, i) => (
-          <li class="agent" aria-label={`${i + 2} von ${gesamt}`}>
-            <span class:list={['agent-ico', { bald: a.bald }]}><Icon name={a.icon} size={26} /></span>
-            <div class="agent-text">
-              <span class:list={['punkt', a.bald ? 'info' : 'ok']}>{a.bald ? 'Kommt bald' : 'Dabei'}</span>
-              <h3>{a.titel}</h3>
-              <p>{a.text}</p>
+            <div class="chat" aria-label="Beispiel-Unterhaltung">
+              <p class="bubble du">Brauche ich für 14 Tage Thailand ein Visum?</p>
+              <p class="bubble cp">Ich prüfe die Einreiseregeln für deutsche Staatsangehörige.<small>Quelle: Auswärtiges Amt · mit Prüfdatum</small></p>
             </div>
           </li>
-        ))}
-      </ul>
-
-      <div class="steuerung">
-        <div class="pfeile">
-          <button type="button" class="pfeil" data-schritt="-1" aria-label="Vorheriger Agent"><Icon name="arrow-right" size={20} /></button>
-          <span class="zaehler" aria-live="polite"><b data-nr>1</b> / {gesamt}</span>
-          <button type="button" class="pfeil" data-schritt="1" aria-label="Nächster Agent"><Icon name="arrow-right" size={20} /></button>
-        </div>
-        <a class="link-pfeil" href="/angebot">So funktioniert's <Icon name="arrow-right" size={16} /></a>
+          {agenten.map((a, i) => (
+            <li class:list={['karte-a', farben[i % farben.length]]} data-karte>
+              <div class="k-kopf"><span class="k-nr" aria-hidden="true">{nr(i + 2)}</span><span class="k-pille">{a.bald ? 'Kommt bald' : 'Dabei'}</span></div>
+              <span class="k-ico" aria-hidden="true"><Icon name={a.icon} size={28} /></span>
+              <div class="k-fuss"><h3>{a.titel}</h3><p>{a.text}</p></div>
+            </li>
+          ))}
+        </ul>
+        <p class="stapel-tipp" aria-hidden="true">Tippe auf die Karte oder wische für den nächsten Agenten.</p>
+        <button type="button" class="nur-sr" data-weiter>Nächster Agent</button>
+        <p class="nur-sr" aria-live="polite" data-ansage></p>
+        <a class="btn btn-zweit so-btn" href="/angebot">So funktioniert's</a>
       </div>
-    </div>
 
-    <div class="handy-spalte rein"><HandyBeispiel /></div>
+      <div class="handy-spalte rein"><HandyBeispiel /></div>
     </div>
   </div>
 </section>
 
 <script>
-  // Eine Karte = volle Breite der Spur. Pfeile blättern um eine Karte, Zähler zeigt die aktuelle.
-  const spur = document.querySelector<HTMLElement>('[data-spur]');
-  const pfeile = document.querySelectorAll<HTMLButtonElement>('[data-schritt]');
-  const nr = document.querySelector<HTMLElement>('[data-nr]');
-  if (spur && nr) {
-    const anzahl = spur.children.length;
-    const aktuell = () => Math.round(spur.scrollLeft / spur.clientWidth);
-    const gehe = (i: number) => spur.scrollTo({ left: Math.max(0, Math.min(anzahl - 1, i)) * spur.clientWidth, behavior: 'smooth' });
-    const status = () => {
-      const i = aktuell();
-      nr.textContent = String(i + 1);
-      pfeile[0].disabled = i <= 0;
-      pfeile[1].disabled = i >= anzahl - 1;
-    };
-    pfeile.forEach((p) => p.addEventListener('click', () => gehe(aktuell() + +p.dataset.schritt!)));
-    spur.addEventListener('scroll', status, { passive: true });
-    spur.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); gehe(aktuell() + (e.key === 'ArrowRight' ? 1 : -1)); }
+  // Stapel: Reihenfolge als Liste. Position 0 = oben. Oberste Karte fliegt weg und kommt nach hinten.
+  const stapel = document.querySelector<HTMLElement>('[data-stapel]');
+  if (stapel) {
+    const karten = [...stapel.querySelectorAll<HTMLElement>('[data-karte]')];
+    const ansage = document.querySelector<HTMLElement>('[data-ansage]');
+    const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
+    let reihe = karten.map((_, i) => i);
+    let laeuft = false;
+    stapel.classList.add('an');
+
+    const zeichne = () => reihe.forEach((k, pos) => {
+      const el = karten[k];
+      el.dataset.pos = String(Math.min(pos, 4));
+      el.style.zIndex = String(karten.length - pos);
+      // Nur die oberste Karte ist für Screenreader und Tastatur da
+      el.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
+      el.inert = pos !== 0;
     });
-    status();
+
+    const weiter = () => {
+      if (laeuft) return;
+      const oben = karten[reihe[0]];
+      const fertig = () => {
+        oben.classList.remove('weg');
+        reihe = [...reihe.slice(1), reihe[0]];
+        zeichne();
+        laeuft = false;
+        if (ansage) ansage.textContent = karten[reihe[0]].querySelector('h3')?.textContent ?? '';
+      };
+      laeuft = true;
+      if (ruhig.matches) return fertig();
+      oben.classList.add('weg');
+      setTimeout(fertig, 380);
+    };
+
+    let gewischt = false;
+    stapel.addEventListener('click', (e) => { if (gewischt) { gewischt = false; return; } if (!(e.target as HTMLElement).closest('a')) weiter(); });
+    document.querySelector('[data-weiter]')?.addEventListener('click', weiter);
+    // Wischen am Handy
+    let x0 = 0;
+    stapel.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+    stapel.addEventListener('pointerup', (e) => { if (Math.abs(e.clientX - x0) > 40) { gewischt = true; weiter(); } });
+    zeichne();
   }
 </script>
 
 <style>
-  /* Raster: am Handy untereinander, ab 1024 px Karussell 7 Spalten links, Handy 5 Spalten rechts */
+  /* Die wegfliegende Karte darf kein seitliches Scrollen auslösen */
+  section{overflow-x:clip}
   .agenten-raster{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-6);align-items:center}
-  .karussell{min-width:0;max-width:880px}
+  .stapel-spalte{min-width:0;display:flex;flex-direction:column;align-items:center}
   .handy-spalte{display:flex;justify-content:center;min-width:0}
   @media (min-width:1024px){
     .agenten-raster{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s-7)}
-    .karussell{grid-column:span 7;max-width:none}
+    .stapel-spalte{grid-column:span 7}
     .handy-spalte{grid-column:span 5}
   }
-  .spur{display:flex;margin:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:var(--r-l)}
-  .spur::-webkit-scrollbar{display:none}
-  .spur:focus-visible{outline-offset:3px}
 
-  /* Jede Karte füllt die Spur ganz aus: genau eine sichtbar */
-  .agent{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;gap:var(--s-4);min-height:300px;padding:28px;background:var(--c-papier);border:var(--kontur);border-radius:var(--r-l)}
-  .agent-ico{width:56px;height:56px;flex:none;display:grid;place-items:center;border-radius:16px;background:var(--c-navy);color:var(--c-aqua)}
-  .agent-ico.bald{background:var(--c-petrol);color:var(--c-weiss)}
-  .agent h3{margin-top:10px;font-family:var(--serif);font-weight:400;font-size:clamp(1.875rem,1.5rem + 1.4vw,2.5rem);line-height:1.05;letter-spacing:-.01em;hyphens:auto}
-  .agent-text p{margin-top:10px;color:var(--c-text-2);font-size:var(--fs-gross);max-width:40ch}
+  /* Ohne JavaScript: Karten untereinander */
+  .stapel{display:grid;gap:var(--s-3);width:100%;max-width:520px;margin:0}
+  .karte-a{position:relative;display:flex;flex-direction:column;gap:var(--s-3);min-height:340px;padding:28px;border-radius:var(--r-l);color:var(--c-offwhite);box-shadow:var(--sh-2)}
+  .k-kopf{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s-3)}
+  .k-nr{font-family:var(--serif);font-size:4rem;line-height:.9}
+  .k-pille{padding:6px 12px;border-radius:var(--r-rund);border:1px solid rgba(247,247,245,.4);font-size:.75rem;font-weight:600;white-space:nowrap}
+  .k-ico{width:56px;height:56px;display:grid;place-items:center;border-radius:16px;background:rgba(247,247,245,.14)}
+  .k-fuss{margin-top:auto}
+  .karte-a h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.75rem,1.5rem + 1vw,2.25rem);line-height:1.05;hyphens:auto}
+  .karte-a .k-fuss p{margin-top:8px;font-size:var(--fs-gross);color:rgba(247,247,245,.85)}
 
-  .agent-visa{background:var(--c-navy);color:var(--c-offwhite);border:0}
-  .agent-visa .punkt{color:var(--c-aqua)}
-  .agent-visa .agent-text p{color:rgba(247,247,245,.8)}
-  .chat{display:flex;flex-direction:column;gap:8px}
-  /* Handy: Visa-Karte ohne Beschreibung, der Chat zeigt es schon. So bleiben alle Karten gleich kompakt */
-  @media (max-width:767px){.agent-visa .agent-text p{display:none}.agent{min-height:0}}
-  .agent-visa .bubble{max-width:92%;margin:0;padding:10px 14px;border-radius:16px;font-size:.875rem;line-height:1.45}
-  .agent-visa .bubble.du{align-self:flex-end;background:var(--c-petrol);color:var(--c-weiss);border-bottom-right-radius:6px}
-  .agent-visa .bubble.cp{align-self:flex-start;background:rgba(247,247,245,.1);border:1px solid rgba(247,247,245,.14);color:var(--c-offwhite);border-bottom-left-radius:6px}
-  .agent-visa .bubble.cp small{display:block;margin-top:6px;color:var(--c-aqua);font-size:.75rem}
+  .f-visa,.f-navy{background:var(--c-navy)}
+  .f-navy2{background:var(--c-navy-2)}
+  .f-petrol{background:var(--c-petrol)}
+  .f-aqua{background:var(--c-aqua);color:var(--c-navy)}
+  .f-aqua .k-pille{border-color:rgba(14,47,78,.35)}
+  .f-aqua .k-ico{background:rgba(14,47,78,.1)}
+  .f-aqua .k-fuss p{color:rgba(14,47,78,.85)}
 
-  /* Steuerung unter der Karte */
-  .steuerung{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s-3);margin-top:var(--s-4)}
-  .steuerung .link-pfeil{margin-top:0}
-  .pfeile{display:flex;align-items:center;gap:12px}
-  .pfeil{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--c-linie-2);background:var(--c-weiss);color:var(--c-navy);cursor:pointer;transition:background-color var(--t-schnell) var(--ease),opacity var(--t-schnell)}
-  .pfeil[data-schritt="-1"] :global(svg){rotate:180deg}
-  .pfeil:disabled{opacity:.35;cursor:default}
-  @media (hover:hover){.pfeil:not(:disabled):hover{background:var(--c-f-petrol)}}
-  .pfeil:not(:disabled):active{background:var(--c-f-petrol)}
-  .zaehler{min-width:56px;text-align:center;font-size:.9375rem;color:var(--c-text-2);font-variant-numeric:tabular-nums}
-  .zaehler b{color:var(--c-navy);font-weight:600}
+  .chat{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+  .bubble{max-width:92%;margin:0;padding:10px 14px;border-radius:16px;font-size:.875rem;line-height:1.45}
+  .bubble.du{align-self:flex-end;background:var(--c-petrol);color:var(--c-weiss);border-bottom-right-radius:6px}
+  .bubble.cp{align-self:flex-start;background:rgba(247,247,245,.1);border:1px solid rgba(247,247,245,.14);color:var(--c-offwhite);border-bottom-left-radius:6px}
+  .bubble.cp small{display:block;margin-top:6px;color:var(--c-aqua);font-size:.75rem}
 
-  @media (min-width:768px){
-    .agent{flex-direction:row;align-items:center;gap:var(--s-5);min-height:280px;padding:40px}
-    .agent-visa{display:grid;grid-template-columns:1fr 1fr;align-items:center}
-  }
-  /* Ab 1024 px steht das Handy daneben, die Karte ist schmaler: Visa-Karte als Stapel, Chat unter Titel und Text */
-  @media (min-width:1024px){
-    .agent{padding:36px}
-    .agent-visa{display:flex;flex-direction:column;align-items:stretch;gap:var(--s-4)}
-    .agent-visa .chat{max-width:460px}
-  }
+  /* Mit JavaScript: alle Karten im selben Feld übereinander, hintere Karten schauen oben heraus */
+  .stapel.an{grid-template-areas:"k";gap:0;padding-top:48px;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+  .stapel.an .karte-a{grid-area:k;transform-origin:50% 0;transition:transform 450ms var(--ease),opacity 450ms var(--ease)}
+  .stapel.an .karte-a[data-pos="1"]{transform:translateY(-14px) scale(.95)}
+  .stapel.an .karte-a[data-pos="2"]{transform:translateY(-28px) scale(.9)}
+  .stapel.an .karte-a[data-pos="3"]{transform:translateY(-40px) scale(.85)}
+  .stapel.an .karte-a[data-pos="4"]{transform:translateY(-40px) scale(.85);opacity:0}
+  /* Hintere Karten: Inhalt ausblenden, nur die Farbkante ist zu sehen */
+  .stapel.an .karte-a:not([data-pos="0"]) > *{opacity:0}
+  .stapel.an .karte-a > *{transition:opacity 250ms var(--ease)}
+  .stapel.an .karte-a.weg.weg[data-pos]{transform:translate(-115%,30px) rotate(-14deg);opacity:0;transition:transform 380ms cubic-bezier(.5,0,.75,0),opacity 380ms ease-in}
+  @media (hover:hover){.stapel.an:hover .karte-a[data-pos="0"]{transform:translateY(-4px) rotate(-1deg)}}
+
+  .stapel-tipp{margin-top:var(--s-3);font-size:var(--fs-klein);color:var(--c-text-2);text-align:center}
+  :global(html:not(.js)) .stapel-tipp{display:none}
+  .so-btn{margin-top:var(--s-4)}
+  .nur-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .nur-sr:focus-visible{position:static;width:auto;height:auto;clip:auto;margin-top:var(--s-2);padding:8px 14px;border-radius:var(--r-rund);background:var(--c-weiss);border:1px solid var(--c-linie-2)}
+
+  @media (min-width:1024px){.karte-a{min-height:380px;padding:32px}}
 </style>

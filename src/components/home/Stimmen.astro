@@ -1,23 +1,110 @@
 ---
-// Stimmen (Kurs Tag 4, Fahrplan App: Beweise/Bewertungen). Baustein „Zitat“ (DESIGN.md Punkt 8).
-// PLATZHALTER: Es gibt noch keine echten Stimmen. Erst nach der Testphase echte Zitate einsetzen, nie erfundene.
+// Stimmen (Kurs Tag 4, Fahrplan App: Beweise/Bewertungen). 03.12.2026 nach Vorlage „Video, Ergebnis-Zahlen, Laufband“:
+// Rahmen mit Etikett, links großes Video, rechts Ergebnis-Zahl und Zitat-Karte, unten ein Laufband mit kurzen Stimmen.
+// PLATZHALTER: Es gibt noch keine echten Stimmen, kein Video und keine Zahlen. Erst nach der Testphase echte Inhalte
+// einsetzen, nie erfundene. Graue Balken = Text folgt.
+const laufband = Array.from({ length: 6 });
 ---
 <section class="section" id="stimmen" aria-labelledby="stimmen-titel">
   <div class="inner">
-    <div class="sek-kopf rein">
-      <div><p class="kicker">Stimmen</p><h2 id="stimmen-titel">text, text, text</h2></div>
-      <div><p>Platzhalter: Hier stehen später echte Stimmen aus der Testphase.</p></div>
+    <div class="sek-kopf sek-kopf-stapel rein">
+      <div><p class="kicker">Stimmen</p><h2 id="stimmen-titel">Stimmen aus der <em>Testphase.</em></h2></div>
+      <div><p>Platzhalter: Hier stehen später echte Stimmen, ein Video und Zahlen aus der Testphase.</p></div>
     </div>
-    <div class="raster rein">
-      <figure class="zitat stimme">
-        <blockquote>„Platzhalter: Hier steht später eine echte Stimme aus der Testphase.“</blockquote>
-        <figcaption><span class="bild" aria-hidden="true">?</span><span><b>Name</b>Rolle · Reiseziel</span></figcaption>
-      </figure>
+
+    <div class="rahmen rein">
+      <span class="etikett">Testphase</span>
+      <div class="oben">
+        <figure class="video" aria-label="Platzhalter für ein Video">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+          <figcaption><span class="balken hell b-60" aria-hidden="true"></span><span class="nur-sr">Video folgt</span></figcaption>
+        </figure>
+        <div class="zahl">
+          <p class="zahl-wert" aria-hidden="true">? × <span>mehr</span></p>
+          <span class="balken b-70" aria-hidden="true"></span>
+          <span class="nur-sr">Ergebnis-Zahl folgt</span>
+        </div>
+        <figure class="zitat-k">
+          <span class="balken b-90" aria-hidden="true"></span>
+          <span class="balken b-60" aria-hidden="true"></span>
+          <figcaption><span class="balken dunkel b-30" aria-hidden="true"></span><span class="nur-sr">Zitat folgt</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="band" data-band>
+        <ul role="list" class="band-spur" aria-label="Kurze Stimmen (Platzhalter)">
+          {[...laufband, ...laufband].map((_, i) => (
+            <li class="mini" aria-hidden={i >= laufband.length ? 'true' : undefined}>
+              <span class="balken b-80" aria-hidden="true"></span>
+              <span class="balken b-50" aria-hidden="true"></span>
+              <span class="balken dunkel b-40" aria-hidden="true"></span>
+              {i < laufband.length && <span class="nur-sr">Stimme folgt</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <button type="button" class="band-pause" aria-pressed="false" data-band-pause>Laufband anhalten</button>
     </div>
   </div>
 </section>
 
+<script>
+  // Laufband anhalten/weiterlaufen (WCAG 2.2.2). Bei „weniger Bewegung“ läuft es gar nicht.
+  const knopf = document.querySelector<HTMLButtonElement>('[data-band-pause]');
+  const band = document.querySelector<HTMLElement>('[data-band]');
+  knopf?.addEventListener('click', () => {
+    const an = knopf.getAttribute('aria-pressed') !== 'true';
+    knopf.setAttribute('aria-pressed', String(an));
+    knopf.textContent = an ? 'Laufband starten' : 'Laufband anhalten';
+    band?.classList.toggle('steht', an);
+  });
+</script>
+
 <style>
-  .stimme{grid-column:1 / -1}
-  @media (min-width:1024px){ .stimme{grid-column:3 / span 8} }
+  .rahmen{position:relative;padding:20px;border-radius:var(--r-xl);background:var(--c-papier);border:var(--kontur);box-shadow:var(--sh-1);overflow:hidden}
+  .etikett{display:inline-flex;align-items:center;min-height:32px;padding:0 16px;border-radius:var(--r-rund);background:var(--c-navy);color:var(--c-offwhite);font-size:.8125rem;font-weight:600}
+  .oben{display:grid;gap:var(--s-3);margin-top:var(--s-3)}
+  .balken{display:block;height:10px;border-radius:var(--r-rund);background:rgba(14,47,78,.12)}
+  .balken.hell{background:rgba(247,247,245,.9)}
+  .balken.dunkel{height:8px;background:var(--c-navy)}
+  .b-30{width:30%}.b-40{width:40%}.b-50{width:50%}.b-60{width:60%}.b-70{width:70%}.b-80{width:80%}.b-90{width:90%}
+
+  /* Video: dunkle Fläche mit Play-Knopf und Bildunterschrift */
+  .video{position:relative;display:grid;place-items:center;min-height:260px;margin:0;border-radius:var(--r-l);background:var(--c-navy);border:6px solid var(--c-navy);box-shadow:inset 0 0 0 1000px rgba(247,247,245,.06)}
+  .play{width:72px;height:72px;display:grid;place-items:center;border-radius:50%;background:var(--c-offwhite);color:var(--c-navy);box-shadow:var(--sh-2)}
+  .play svg{margin-left:4px}
+  .video figcaption{position:absolute;left:20px;right:20px;bottom:18px}
+  .zahl{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px;border-radius:var(--r-l);background:var(--c-f-navy)}
+  .zahl-wert{font-family:var(--serif);font-size:clamp(2.5rem,2rem + 2vw,3.5rem);line-height:1;color:var(--c-navy)}
+  .zahl-wert span{font-size:.6em}
+  .zitat-k{display:flex;flex-direction:column;gap:12px;margin:0;padding:24px;border-radius:var(--r-l);background:var(--c-weiss);border:var(--kontur)}
+  .zitat-k figcaption{margin-top:10px}
+
+  /* Laufband: Karten laufen langsam nach links, Kopie sorgt für eine endlose Schleife */
+  .band{margin:var(--s-3) -20px 0;padding:4px 20px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .band-spur{display:flex;gap:12px;width:max-content;margin:0}
+  .mini{display:flex;flex-direction:column;gap:10px;width:150px;padding:18px 16px;border-radius:var(--r-m);background:var(--c-weiss);border:var(--kontur)}
+  .mini .dunkel{margin-top:8px}
+  @media (prefers-reduced-motion:no-preference){
+    .band-spur{animation:laufen 40s linear infinite}
+    .band:hover .band-spur,.band.steht .band-spur{animation-play-state:paused}
+  }
+  @keyframes laufen{to{transform:translateX(calc(-50% - 6px))}}
+  .band-pause{margin-top:var(--s-3);min-height:44px;padding:0 18px;border:1px solid var(--c-linie-2);border-radius:var(--r-rund);background:var(--c-weiss);color:var(--c-navy);font:inherit;font-size:var(--fs-klein);font-weight:600;cursor:pointer}
+  @media (prefers-reduced-motion:reduce){.band-pause{display:none}.band{overflow-x:auto}}
+  .nur-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  @media (min-width:768px){
+    .rahmen{padding:28px}
+    .band{margin-inline:-28px;padding-inline:28px}
+    .oben{grid-template-columns:1.25fr 1fr;grid-template-areas:"video zahl" "video zitat"}
+    .video{grid-area:video;min-height:360px}
+    .zahl{grid-area:zahl}
+    .zitat-k{grid-area:zitat}
+  }
+  @media (min-width:1024px){
+    .rahmen{max-width:960px;margin:0 auto;padding:32px}
+    .band{margin-inline:-32px;padding-inline:32px}
+    .mini{width:170px}
+  }
 </style>

@@ -1,15 +1,19 @@
 ---
 // FAQ (Designkonzept v1, neutral). Aufgabe: Zweifel ausräumen. Akkordeon, 7 Fragen, eine offen (DESIGN.md Punkt 5).
+// 03.12.2026 nach Vorlage: Rahmen mit Titel „FAQ“ links und Suchfeld rechts, Fragen als weiße Zeilen mit Schatten. Suche filtert die Fragen.
 // Fragen aus BRIEF.md Punkt 7. Antworten aus texte/angebot.md (FAQ), texte/beweise.md und BRIEF.md Punkt 2, 3, 6.
 import Icon from '../Icon.astro';
 import { laender } from '../../data/pages.mjs';
 const liste = laender.map((l) => l.name).join(', ');
 ---
 <section class="section" aria-labelledby="faq-titel">
-  <div class="inner rein faq-raster">
-    <div><p class="kicker">FAQ</p><h2 id="faq-titel">Was du vorher <em>wissen willst.</em></h2></div>
-    <div class="faq akkordeon">
-      <details open>
+  <div class="inner"><div class="faq-rahmen rein">
+    <div class="faq-kopf">
+      <h2 id="faq-titel">FAQ</h2>
+      <label class="suche"><span class="nur-sr">Fragen durchsuchen</span><input type="search" placeholder="Suchen …" autocomplete="off" data-faq-suche /><Icon name="search" size={18} /></label>
+    </div>
+    <div class="faq akkordeon" data-faq>
+      <details>
         <summary>Stimmen die Infos?<Icon name="chevron-down" /></summary>
         <p>Wir nehmen sie von offiziellen Stellen und schreiben bei jedem Punkt dazu, wann wir sie geprüft haben. Maßgeblich ist immer die offizielle Stelle.</p>
       </details>
@@ -38,12 +42,43 @@ const liste = laender.map((l) => l.name).join(', ');
         <p>Wir starten mit 15 Ländern: {liste}. Weitere kommen dazu, sobald wir sie genauso sorgfältig geprüft haben.</p>
       </details>
     </div>
-  </div>
+    <p class="leer" hidden data-faq-leer>Keine passende Frage gefunden. Schreib uns gern über <a href="/kontakt">Kontakt</a>.</p>
+  </div></div>
 </section>
 
+<script>
+  // Suche: blendet Fragen aus, in denen das Wort nicht vorkommt. Treffer werden aufgeklappt.
+  const feld = document.querySelector<HTMLInputElement>('[data-faq-suche]');
+  const fragen = [...document.querySelectorAll<HTMLDetailsElement>('[data-faq] details')];
+  const leer = document.querySelector<HTMLElement>('[data-faq-leer]');
+  const anfang = fragen.map((d) => d.open);
+  feld?.addEventListener('input', () => {
+    const wort = feld.value.trim().toLowerCase();
+    let treffer = 0;
+    fragen.forEach((d, i) => {
+      const passt = !wort || d.textContent!.toLowerCase().includes(wort);
+      d.hidden = !passt;
+      if (passt) treffer++;
+      d.open = wort ? passt : anfang[i];
+    });
+    if (leer) leer.hidden = treffer > 0;
+  });
+</script>
+
 <style>
-  /* Akkordeon-Stil steht in global.css (.akkordeon, DESIGN.md Punkt 8) */
-  .faq-raster{display:grid;gap:var(--titel-abstand)}
-  .faq-raster h2{margin-top:14px}
-  @media (min-width:1024px){.faq-raster{grid-template-columns:1fr 1.6fr;align-items:start}}
+  /* Rahmen wie in der Vorlage: helle Fläche, Navy-Kontur, runde Ecken. Akkordeon-Grundstil in global.css. */
+  .faq-rahmen{max-width:920px;margin:0 auto;padding:24px 16px;border:2px solid var(--c-navy);border-radius:var(--r-xl);background:var(--c-papier);box-shadow:var(--sh-2)}
+  .faq-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);margin-bottom:var(--s-4);padding:0 4px}
+  .faq-kopf h2{margin:0;font-size:clamp(2.375rem,1.9rem + 2vw,3.25rem)}
+  .suche{position:relative;flex:1 1 220px;max-width:320px}
+  .suche input{width:100%;min-height:48px;padding:0 46px 0 20px;border:1px solid var(--c-rand-feld);border-radius:var(--r-rund);background:var(--c-weiss);font:inherit;font-size:var(--fs-klein);color:var(--c-navy)}
+  .suche input::placeholder{color:var(--c-text-3)}
+  .suche input:focus-visible{outline:var(--fokus);outline-offset:2px}
+  .suche :global(svg){position:absolute;right:16px;top:50%;translate:0 -50%;color:var(--c-text-2);pointer-events:none}
+  /* Fragen als weiße Zeilen mit Schatten */
+  .faq :global(details){background:var(--c-weiss);border-color:transparent;box-shadow:0 1px 2px rgba(14,47,78,.06),0 6px 16px rgba(14,47,78,.08)}
+  .leer{margin-top:var(--s-3);padding:0 4px;color:var(--c-text-2)}
+  .nur-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (min-width:768px){.faq-rahmen{padding:36px 32px}}
+  @media (min-width:1024px){.faq-rahmen{padding:44px 48px}}
 </style>

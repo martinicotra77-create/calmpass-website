@@ -98,14 +98,34 @@ const istAktiv = (p) => aktuell === p.url || (p.url !== '/' && aktuell?.startsWi
       <slot />
     </main>
 
+    <!-- Footer (03.12.2026 nach Vorlage): Navy-Karte mit drei Spalten. Links Marke und Quellen, Mitte große nummerierte
+         Hauptlinks, rechts Rechtliches in Großbuchstaben, Hinweis und Kontakt. Am Handy untereinander. -->
     <footer class="fuss">
-      <div class="inner fuss-raster">
-        <img src="/logo/calmpass-logo-kombi-hell.svg" alt="calmpass" width="132" height="32" />
-        <ul role="list" class="fuss-links">
-          {menue.map((p) => <li><a href={p.url}>{p.titel}</a></li>)}
-          {footer.map((p) => <li><a href={p.url}>{p.titel}</a></li>)}
-        </ul>
-        <p class="klein leise">Maßgeblich ist immer die offizielle Stelle. Calmpass ist keine Behörde und keine Rechtsberatung.</p>
+      <div class="inner">
+        <div class="fuss-karte">
+          <div class="fuss-marke">
+            <div class="fuss-siegel">
+              <img src="/logo/calmpass-logo-kombi-dunkel.svg" alt="calmpass" width="165" height="40" />
+            </div>
+            <p>Calmpass nimmt dir den Stress rund um deine Fernreise ab. Unsere Agenten prüfen gegen offizielle Stellen, nicht gegen Foren:</p>
+            <p class="fuss-quellen">Auswärtiges Amt · Robert Koch-Institut · STIKO · Botschaften · Offizielle Visa-Portale</p>
+          </div>
+
+          <nav class="fuss-haupt" aria-label="Footer">
+            <ol role="list">
+              {[...menue, cta].map((p, i) => <li><a href={p.url}>{p.titel}<span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span></a></li>)}
+            </ol>
+          </nav>
+
+          <div class="fuss-rest">
+            <ul role="list" class="fuss-recht">
+              {footer.map((p) => <li><a href={p.url}>{p.titel}</a></li>)}
+            </ul>
+            <p class="fuss-hinweis">Maßgeblich ist immer die offizielle Stelle. Calmpass ist keine Behörde und keine Rechtsberatung.</p>
+            <p class="fuss-kontakt"><small>Fragen oder Kooperation</small><a href="/kontakt">Schreib uns</a></p>
+          </div>
+        </div>
+        <p class="fuss-copy">© {new Date().getFullYear()} Calmpass</p>
       </div>
     </footer>
 
@@ -158,9 +178,16 @@ const istAktiv = (p) => aktuell === p.url || (p.url !== '/' && aktuell?.startsWi
 
   /* Ohne JavaScript (Handy): Menü als Zeile unter dem Logo */
   .menue{order:3;flex-basis:100%}
-  .menue ul{display:flex;flex-wrap:wrap;gap:0 var(--s-2);padding:0;margin:0 0 0 calc(-1 * var(--s-1))}
-  .menue a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s-1);color:inherit;font-weight:500;text-decoration:none;opacity:.9}
-  .menue a:hover,.menue a[aria-current="page"]{opacity:1;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.4em}
+  .menue ul{display:flex;flex-wrap:wrap;gap:var(--s-2);padding:0;margin:0}
+  /* Menüpunkte als Pillen (03.12.2026): gut lesbar, 44 px hoch, Lexend 600. Auf hellem Kopf weiß mit Kontur. */
+  .menue a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--c-linie-2);border-radius:var(--r-rund);background:var(--c-weiss);color:var(--c-navy);font-weight:600;font-size:.9375rem;text-decoration:none;transition:background-color var(--t-schnell) var(--ease),border-color var(--t-schnell) var(--ease)}
+  .menue a[aria-current="page"]{background:var(--c-f-petrol);border-color:var(--c-petrol)}
+  @media (hover:hover){.menue a:hover{border-color:var(--c-navy)}}
+  .menue a:active{background:var(--c-f-petrol)}
+  /* Über dem Hero-Foto: Navy-Glas hinter jeder Pille, damit die Schrift auf jedem Bildteil lesbar ist (mind. 4,5 : 1) */
+  .kopf-hero .menue a{background:rgba(14,47,78,.6);border-color:rgba(247,247,245,.35);color:var(--c-offwhite);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  @media (hover:hover){.kopf-hero .menue a:hover{background:rgba(14,47,78,.8);border-color:rgba(247,247,245,.7)}}
+  .kopf-hero .menue a:active{background:var(--c-navy)}
   .kopf-cta{min-height:44px;padding:0 20px}
   .burger{display:none}
 
@@ -178,8 +205,7 @@ const istAktiv = (p) => aktuell === p.url || (p.url !== '/' && aktuell?.startsWi
     .kopf-raster{flex-wrap:nowrap;min-height:88px}
     .menue{order:0;flex:1 1 auto}
     .logo img{height:34px}
-    .menue ul{justify-content:flex-end;gap:0 var(--s-4);margin:0 var(--s-3) 0 0}
-    .menue a{padding:0 var(--s-2);font-size:.9375rem}
+    .menue ul{justify-content:flex-end;gap:10px;margin:0 var(--s-3) 0 0}
   }
 
   /* ---------- Vollbild-Menü (Handy und Tablet) ---------- */
@@ -210,11 +236,35 @@ const istAktiv = (p) => aktuell === p.url || (p.url !== '/' && aktuell?.startsWi
   :global(html.menue-offen){overflow:hidden}
 
   /* ---------- Fuß ---------- */
-  .fuss{padding:var(--s-7) 0 var(--s-8);border-top:var(--kontur);background:var(--c-offwhite)}
-  .fuss-raster{display:grid;gap:var(--s-4)}
-  .fuss-raster img{height:28px;width:auto}
-  .fuss-links{display:flex;flex-wrap:wrap;gap:0 var(--s-4);padding:0;margin:0 0 0 calc(-1 * var(--s-2))}
-  .fuss-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s-2);color:var(--c-text-2);text-decoration:none;font-size:var(--fs-klein)}
-  .fuss-links a:hover{color:var(--c-navy);text-decoration:underline}
-  @media (min-width:1024px){.fuss-raster{grid-template-columns:auto 1fr;align-items:center}.fuss-raster p{grid-column:1/-1}}
+  .fuss{padding:var(--s-4) 0 var(--s-5);background:var(--c-offwhite)}
+  .fuss-karte{display:grid;gap:var(--s-6);padding:32px 24px;border-radius:var(--r-xl);background:var(--c-navy);color:var(--c-offwhite)}
+  .fuss-siegel{display:flex;align-items:center;gap:var(--s-3)}
+  .fuss-siegel img{height:32px;width:auto}
+  .fuss-marke p{margin-top:var(--s-3);max-width:34ch;font-size:var(--fs-klein);line-height:1.6;color:rgba(247,247,245,.8)}
+  .fuss-marke .fuss-quellen{margin-top:var(--s-2);color:var(--c-aqua)}
+  /* Mitte: große Hauptlinks mit Nummer, feine Linien dazwischen */
+  .fuss-haupt ol{margin:0;padding:0}
+  .fuss-haupt li + li{border-top:1px solid rgba(247,247,245,.18)}
+  .fuss-haupt a{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-3);min-height:56px;padding:10px 0;color:var(--c-offwhite);text-decoration:none;font-size:clamp(1.625rem,1.4rem + 1vw,2rem);font-weight:500;line-height:1.15;letter-spacing:-.01em}
+  .fuss-haupt a span{font-size:.75rem;font-weight:500;letter-spacing:.08em;color:rgba(247,247,245,.7)}
+  @media (hover:hover){.fuss-haupt a:hover{color:var(--c-aqua)}}
+  /* Rechts: Rechtliches klein in Großbuchstaben, Hinweis, Kontakt */
+  .fuss-rest{display:grid;gap:var(--s-4);align-content:start;padding-top:var(--s-4);border-top:1px solid rgba(247,247,245,.18)}
+  .fuss-recht{margin:0;padding:0}
+  .fuss-recht a{display:inline-flex;align-items:center;min-height:44px;color:var(--c-offwhite);text-decoration:none;font-size:.8125rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  @media (hover:hover){.fuss-recht a:hover{color:var(--c-aqua)}}
+  .fuss-hinweis{max-width:26ch;font-size:.75rem;line-height:1.5;letter-spacing:.04em;text-transform:uppercase;color:rgba(247,247,245,.72)}
+  .fuss-kontakt small{display:block;font-size:.75rem;color:rgba(247,247,245,.72)}
+  .fuss-kontakt a{display:inline-flex;align-items:center;min-height:44px;color:var(--c-offwhite);font-weight:600;text-underline-offset:.3em}
+  .fuss a:focus-visible{outline-color:var(--c-aqua)}
+  .fuss-copy{margin-top:var(--s-3);text-align:center;font-size:.75rem;color:var(--c-text-2)}
+  @media (min-width:1024px){
+    .fuss{padding:var(--s-5) 0 var(--s-6)}
+    .fuss-karte{grid-template-columns:1.1fr 1.2fr 1fr;gap:0;padding:48px 40px}
+    .fuss-karte > *{padding:0 var(--s-5)}
+    .fuss-marke{padding-left:0}
+    .fuss-haupt,.fuss-rest{border-left:1px solid rgba(247,247,245,.18)}
+    .fuss-rest{border-top:0;padding-top:0;padding-right:0}
+    .fuss-haupt a{min-height:52px}
+  }
 </style>

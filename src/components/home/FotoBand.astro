@@ -1,6 +1,5 @@
 ---
 // Schluss-Band mit Foto (Designkonzept v1): letzter Aufruf zum Länder-Check und drei ehrliche Fakten.
-import Icon from '../Icon.astro';
 import { cta } from '../../data/pages.mjs';
 ---
 <section class="band" aria-labelledby="band-titel">
@@ -9,7 +8,7 @@ import { cta } from '../../data/pages.mjs';
     <div>
       <h2 id="band-titel">Weniger Tabs. <em>Mehr Vorfreude.</em></h2>
       <p>Ein Ort für alles, was deine Fernreise braucht. Den Länder-Check liest du gratis, ohne Konto.</p>
-      <a class="btn btn-hell" href={cta.url}>Länder-Check starten <Icon name="arrow-right" size={16} /></a>
+      <a class="btn btn-hell" href={cta.url}>Länder-Check starten</a>
     </div>
     <ul class="fakten" role="list">
       <li><b>15</b><span>Fernziele, jedes einzeln geprüft</span></li>

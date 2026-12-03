@@ -63,7 +63,10 @@ export const pages = [
 ];
 
 export const nav = pages.filter((p) => p.bereich === 'nav');
-export const cta = pages.find((p) => p.bereich === 'cta');
+// Haupt-CTA. Fehlt er, bricht der Build mit klarer Meldung ab (und TypeScript weiß: cta ist immer da).
+const ctaSeite = pages.find((p) => p.bereich === 'cta');
+if (!ctaSeite) throw new Error('pages.mjs: Es fehlt eine Seite mit bereich "cta".');
+export const cta = ctaSeite;
 export const footer = pages.filter((p) => p.bereich === 'footer');
 export const versteckt = pages.filter((p) => p.bereich === 'versteckt');
 export const byUrl = (url) => pages.find((p) => p.url === url);

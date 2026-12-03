@@ -1,35 +1,54 @@
 ---
-// Reiseziele (03.12.2026): keine Foto-Kacheln mehr. Klick auf „Alle 15 Länder“ klappt die ganze Liste auf,
-// jedes Land führt zu seiner Länderseite. <details> funktioniert auch ohne JavaScript.
+// Reiseziele (03.12.2026): zentriert. Titel, Untertitel, darunter ein Auswahlfeld „Land wählen“ (Vorlage: Dropdown-Menü).
+// Klick öffnet die Liste aller 15 Länder, jedes mit Icon und Link zur Länderseite.
+// <details> funktioniert auch ohne JavaScript. Esc und Klick daneben schließen die Liste.
 import Icon from '../Icon.astro';
 import { laender } from '../../data/pages.mjs';
 ---
 <section class="section" id="ziele" aria-labelledby="ziele-titel">
   <div class="inner">
-    <div class="sek-kopf rein">
+    <div class="sek-kopf sek-kopf-stapel sek-kopf-mitte rein">
       <div><p class="kicker">15 Fernziele zum Start</p><h2 id="ziele-titel">Wohin geht deine <em>nächste Reise?</em></h2></div>
       <div><p>Jedes Land ist einzeln geprüft. Den Länder-Check liest du gratis, bevor du überhaupt ein Konto anlegst.</p></div>
     </div>
-    <details class="alle rein">
-      <summary><span class="link-pfeil">Alle 15 Länder <Icon name="chevron-down" size={16} /></span></summary>
+    <details class="auswahl rein" data-auswahl>
+      <summary><span>Land wählen <small>15 Fernziele</small></span><Icon name="chevron-down" size={22} /></summary>
       <ul role="list" class="laender">
-        {laender.map((l) => <li><a href={`/reiseziele/${l.slug}`}><Icon name="map-pin" size={16} />{l.name}</a></li>)}
+        {laender.map((l) => <li><a href={`/reiseziele/${l.slug}`}><Icon name="map-pin" size={18} />{l.name}</a></li>)}
       </ul>
     </details>
   </div>
 </section>
 
+<script>
+  // Liste schließen mit Esc oder Klick außerhalb
+  const auswahl = document.querySelector<HTMLDetailsElement>('[data-auswahl]');
+  if (auswahl) {
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && auswahl.open) { auswahl.open = false; auswahl.querySelector('summary')?.focus(); } });
+    addEventListener('click', (e) => { if (auswahl.open && !auswahl.contains(e.target as Node)) auswahl.open = false; });
+  }
+</script>
+
 <style>
-  .alle summary{list-style:none;cursor:pointer;display:inline-block}
-  .alle summary::-webkit-details-marker{display:none}
-  .alle summary .link-pfeil{margin-top:0}
-  .alle summary :global(svg){transition:transform var(--t-normal) var(--ease)}
-  .alle[open] summary :global(svg){transform:rotate(180deg)}
-  .laender{display:flex;flex-wrap:wrap;gap:10px;margin:var(--s-4) 0 0}
-  .alle[open] .laender{animation:auf 350ms var(--ease)}
-  .laender a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border-radius:var(--r-rund);background:var(--c-weiss);border:var(--kontur);color:var(--c-navy);text-decoration:none;font-weight:500;transition:border-color var(--t-schnell) var(--ease),background-color var(--t-schnell) var(--ease)}
-  .laender :global(svg){color:var(--c-petrol)}
-  @media (hover:hover){.laender a:hover{border-color:var(--c-petrol)}}
+  .auswahl{width:100%;max-width:440px;margin:0 auto}
+  .auswahl summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);min-height:60px;padding:0 20px 0 24px;border:2px solid var(--c-petrol);border-radius:var(--r-m);background:var(--c-weiss);color:var(--c-navy);font-weight:600;cursor:pointer;box-shadow:var(--sh-1);transition:box-shadow var(--t-schnell) var(--ease)}
+  .auswahl summary::-webkit-details-marker{display:none}
+  .auswahl summary small{margin-left:8px;font-weight:400;font-size:var(--fs-klein);color:var(--c-text-2)}
+  .auswahl summary :global(svg){flex:none;color:var(--c-petrol);transition:transform var(--t-normal) var(--ease)}
+  .auswahl[open] summary :global(svg){transform:rotate(180deg)}
+  @media (hover:hover){.auswahl summary:hover{box-shadow:var(--sh-2)}}
+
+  /* Aufgeklappte Liste: weiße Karte mit Schatten, Zeilen mit Icon (ab 768 px drei Spalten) */
+  .laender{margin:12px 0 0;padding:10px;border-radius:var(--r-m);background:var(--c-weiss);box-shadow:var(--sh-2);border:var(--kontur);display:grid;grid-template-columns:minmax(0,1fr)}
+  .auswahl[open] .laender{animation:auf 300ms var(--ease)}
+  .laender a{display:flex;align-items:center;gap:14px;min-height:48px;padding:0 14px;border-radius:var(--r-s);color:var(--c-navy);text-decoration:none;font-weight:500;transition:background-color var(--t-schnell) var(--ease)}
+  .laender :global(svg){flex:none;color:var(--c-text-2)}
+  @media (hover:hover){.laender a:hover{background:var(--c-f-petrol)} .laender a:hover :global(svg){color:var(--c-petrol)}}
   .laender a:active{background:var(--c-f-petrol)}
-  @keyframes auf{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (min-width:768px){
+    .auswahl[open]{max-width:760px}
+    .auswahl[open] summary{max-width:440px;margin:0 auto}
+    .laender{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @keyframes auf{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 </style>

@@ -38,6 +38,12 @@ a{color:var(--c-petrol);text-decoration:underline;text-underline-offset:.18em;te
 .sek-kopf h2{margin-top:14px}
 .sek-kopf p:not(.kicker){font-size:var(--fs-gross);color:var(--c-text-2);max-width:460px;text-wrap:balance}
 @media (min-width:1024px){.sek-kopf{grid-template-columns:1.1fr 1fr;gap:var(--s-7);align-items:end}}
+/* Variante: Text direkt unter der Überschrift (Homepage, 03.12.2026). Mit .sek-kopf-mitte zentriert. */
+.sek-kopf-stapel{gap:var(--s-3)}
+@media (min-width:1024px){.sek-kopf.sek-kopf-stapel{grid-template-columns:minmax(0,1fr);gap:var(--s-3);align-items:start}}
+.sek-kopf-stapel p:not(.kicker){max-width:560px}
+.sek-kopf-mitte{justify-items:center;text-align:center}
+.sek-kopf-mitte h2{margin-inline:auto}
 .link-pfeil{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:var(--s-2);font-weight:600;color:var(--c-petrol);text-decoration:none;transition:gap var(--t-schnell) var(--ease)}
 .link-pfeil:hover{gap:10px}
 
