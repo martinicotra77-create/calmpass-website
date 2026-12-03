@@ -1,6 +1,6 @@
 # Raster-Detektive · meine Referenzen zerlegt
 
-Breakout 1 (Leitfaden, Schritt 1), 03.12.2026. Gemessen im Browser bei **375 px (Handy)**, **768 px (Tablet)** und **1440 px (Desktop)**. Referenzen: Flighty, Gumroad, Monzo (Headspace habe ich weggelassen).
+Breakout 1 (Leitfaden, Schritt 1), 03.12.2026. Gemessen im Browser bei **375 px (Handy)**, **768 px (Tablet)** und **1440 px (Desktop)**. Referenzen: [flighty.com](https://flighty.com/), [gumroad.com/about](https://gumroad.com/about), [monzo.com](https://monzo.com/) (Headspace habe ich weggelassen).
 
 Pro Referenz drei Schritte: **1. Raster finden** (Spalten, Linien, Rand) · **2. Elemente sammeln** (Header, Sections, Karten, Footer, Hover) · **3. Mobile vergleichen** (was passiert bei 375 px?).
 
@@ -55,7 +55,11 @@ Pro Referenz drei Schritte: **1. Raster finden** (Spalten, Linien, Rand) · **2.
 
 ---
 
-## 2 · Gumroad (gumroad.com)
+## 2 · Gumroad (gumroad.com/about)
+
+Die Seite `/about` ist dieselbe wie die Startseite (ohne Login). Seitenlänge am Desktop: ca. 7.900 px.
+
+**Aufbau von oben nach unten:** Header → Hero „Go from 0 to $1“ mit pinken Münzen, Button + Suche → Bento-Karten (Sell anything · Make your own road · Sell to anyone mit 3 Häkchen · Sell anywhere) → zwei Bild-Karten „Instead of building a company… / …start selling a side project!“ → gelbe Rennbahn „The Gumroad Way → Start Small → Learn Quickly → Get Better Together“ mit Figur → „We want you to try them…“ + Button → **riesige Zahl** $2.492.567 + Satz darunter → 4 Stimmen in 2 Spalten (Karten mit Kontur) → Tag-Laufbänder → „Don’t take risks / Place small bets“ (Bild + Text abwechselnd) → Schluss-CTA „Share your work…“ → Newsletter + Footer.
 
 ### Schritt 1: Raster finden
 
@@ -85,7 +89,8 @@ Pro Referenz drei Schritte: **1. Raster finden** (Spalten, Linien, Rand) · **2.
 - Bento-Raster wird eine Spalte, die Karten gehen fast bis an den Rand (16 px).
 - Hero-Button wird am Handy volle Breite, die Suche rutscht darunter.
 - Münzen bleiben, werden nur angeschnitten.
-- Hinweis: Gumroad scrollt in einem eigenen Container, die Seitenlänge ließ sich nicht messen.
+- Gumroad scrollt in einem eigenen Bereich (nicht die ganze Seite).
+- Schwachstelle: bei ca. 1080 px Breite bricht die riesige Zahl ($2.492.56|7) mitten in der Zahl um. Für Calmpass: große Zahlen immer so groß wählen, dass sie in eine Zeile passen.
 
 ---
 

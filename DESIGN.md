@@ -214,7 +214,7 @@
 | Website | Was ich mir abschaue | Für |
 |---|---|---|
 | [flighty.com](https://flighty.com) (Flug-Tracker-App) | Reise-App, die Stress nimmt: klare Infos auf einen Blick, ruhig, wirkt verlässlich | Design: Vertrauen, Aufbau der Infos |
-| [gumroad.com](https://gumroad.com) | Sticker-Look mit harten Schatten und Linien, mutig; festes Raster (1120 px), Bento-Karten. Bei uns bewusst dezenter umgesetzt | Design: Formen, Karten, Sticker |
+| [gumroad.com/about](https://gumroad.com/about) | Sticker-Look mit harten Schatten und Linien, mutig; festes Raster (1120 px), Bento-Karten. Bei uns bewusst dezenter umgesetzt | Design: Formen, Karten, Sticker |
 | [monzo.com](https://monzo.com) (Banking-App) | spricht junge Leute in einfacher Sprache an und wirkt trotzdem seriös; klares Raster mit 3 Spalten, runde Karten, dunkles Navy, Bilder kippen beim Drüberfahren | Sprache (Brand Voice) und Design: Raster, Karten, Ruhe mit einem spielerischen Detail |
 
 Headspace ist seit 03.12.2026 kein Vorbild mehr fürs Aussehen.
