@@ -2,9 +2,13 @@
 // Leiste unter dem Hero: gegen welche offiziellen Stellen geprüft wird (Namen als Text, keine fremden Logos).
 const stellen = ['Auswärtiges Amt', 'Robert Koch-Institut', 'STIKO', 'Botschaften', 'Offizielle Visa-Portale'];
 ---
-<section class="quellen" aria-label="Quellen">
+<section class="quellen" aria-labelledby="quellen-titel">
   <div class="inner quellen-raster">
-    <p>Unsere Agenten prüfen gegen offizielle Stellen, nicht gegen Foren.</p>
+    <div class="quellen-kopf">
+      <!-- H2 ist Platzhalter (Kurs Tag 4, Schritt 3), Text kommt später -->
+      <h2 id="quellen-titel">text, text, text</h2>
+      <p>Unsere Agenten prüfen gegen offizielle Stellen, nicht gegen Foren.</p>
+    </div>
     <ul role="list">{stellen.map((s) => <li>{s}</li>)}</ul>
   </div>
 </section>
@@ -12,6 +16,8 @@ const stellen = ['Auswärtiges Amt', 'Robert Koch-Institut', 'STIKO', 'Botschaft
 <style>
   .quellen{padding:var(--s-5) 0;border-bottom:var(--kontur)}
   .quellen-raster{display:grid;gap:var(--s-3)}
+  .quellen-kopf{display:grid;gap:6px}
+  .quellen h2{font-size:1.5rem;line-height:1.15;margin:0}
   .quellen p{font-size:var(--fs-klein);color:var(--c-text-2);max-width:240px}
   .quellen ul{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);font-family:var(--serif);font-size:1.25rem;line-height:1.3;color:var(--c-text-2)}
   @media (min-width:1024px){

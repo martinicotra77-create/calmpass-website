@@ -128,7 +128,7 @@ Calmpass ist eine **App mit KI-Agenten** (bestätigt 03.12.2026). Die Homepage z
 6. **FAQ** · Stimmen die Infos? · Googeln ist doch gratis? · Noch eine App? · Ich hab doch meine Excel-Liste. · Was passiert mit meinen Daten? · Ist das ein Abo? (Link zu `/angebot`) · Gibt es mein Reiseziel?
 7. **Foto-Band (Schluss-CTA)** · „Weniger Tabs. Mehr Vorfreude.“ · Button „Länder-Check starten“ → `/reiseziele` · Fakten: 15 Fernziele · Quelle und Prüfdatum · 1× pro Reise, kein Abo
 
-**Überschriften (H2), geschärft am 03.12.2026 (Kurs Tag 4, Schritt 3):** Problem „Kommt dir das *bekannt vor?*“ · Agenten „Ein Team, das *für dich mitdenkt.*“ · Ablauf „In drei Schritten *startklar.*“ · Reiseziele „Wohin geht deine *nächste Reise?*“ · FAQ „Was du vorher *wissen willst.*“ · Schluss „Weniger Tabs. *Mehr Vorfreude.*“ Die Quellen-Leiste hat bewusst keine H2.
+**Überschriften (H2), geschärft am 03.12.2026 (Kurs Tag 4, Schritt 3):** Problem „Kommt dir das *bekannt vor?*“ · Agenten „Ein Team, das *für dich mitdenkt.*“ · Ablauf „In drei Schritten *startklar.*“ · Reiseziele „Wohin geht deine *nächste Reise?*“ · FAQ „Was du vorher *wissen willst.*“ · Schluss „Weniger Tabs. *Mehr Vorfreude.*“ Quellen-Leiste: H2 als Platzhalter „text, text, text“ (seit 03.12.2026, Text kommt später).
 
 Kein Preis auf der Homepage, nur auf `/angebot`.
 
@@ -192,6 +192,7 @@ Hier steht nur, was noch offen ist. Erledigtes ist oben in den Abschnitten mit �
 | --- | --- | --- |
 | Texte und Design in die übrigen Astro-Seiten einbauen (Homepage steht seit 03.12.2026) | offen | nächster Schritt |
 | Seite `/reiseziele` mit Länder-Auswahl bauen (Ziel des Hero-Buttons) | offen | nächster Schritt |
+| H2 der Quellen-Leiste schreiben (jetzt Platzhalter „text, text, text“) | offen | später |
 | Hero-Bild: KI-Bild aus `moodboard/leitbild-prompt.md` nur testen oder für den Hero nehmen (DESIGN.md sagt bisher „keine KI-Bilder“) | offen | Kurs Tag 5 |
 | Echte Fotos auf den Unterseiten | offen | im Lauf des Projekts |
 | Menschen auf Fotos ja/nein | offen | im Lauf des Projekts |
