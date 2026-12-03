@@ -1,0 +1,72 @@
+---
+// Section 1 · Hero (Creme). Aufgabe: sagen, was Calmpass ist. Texte: BRIEF.md Punkt 7.
+---
+<section class="hero bg-creme" aria-labelledby="hero-titel">
+  <div class="inner hero-raster">
+    <div class="hero-text">
+      <h1 id="hero-titel">Du sagst, wohin du fliegst. Calmpass sagt dir, was du brauchst.</h1>
+      <p class="gross hero-sub">Egal ob 9 Monate oder 9 Tage vorher: Calmpass sagt dir aus offiziellen Quellen, was jetzt wichtig ist.</p>
+
+      <div class="wohin">
+        <a class="btn btn-haupt" href="/reiseziele">Länder-Check starten</a>
+        <p class="klein">15 Länder, jedes einzeln geprüft. Der Check ist gratis.</p>
+      </div>
+    </div>
+
+    <div class="collage" aria-label="Bilder: Reisemomente">
+      <figure class="foto foto-a">
+        <figcaption><strong>Foto: Pass in der Hand</strong>am Gate, Handy-Look mit Blitz</figcaption>
+      </figure>
+      <figure class="foto foto-b">
+        <figcaption><strong>Foto: Fensterplatz</strong>Blick auf den Flügel, Abendlicht</figcaption>
+      </figure>
+      <span class="sticker s-maize st-1">Noch 21 Tage</span>
+      <span class="sticker s-aqua st-2">✓ Reisepass geprüft</span>
+      <img class="logo-sticker" src="/logo/calmpass-bildmarke-navy.svg" alt="" width="72" height="72" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero{padding:var(--s-6) 0 var(--section-y)}
+  .hero-raster{display:grid;gap:var(--s-6)}
+  h1{font-size:var(--fs-display);line-height:var(--lh-display);max-width:14ch}
+  .hero-sub{margin-top:var(--s-4);max-width:42ch}
+
+  .wohin{margin-top:var(--s-5);max-width:34rem}
+  /* Nur Handy: luftiger (03.12.2026) */
+  @media (max-width:767px){.hero{padding-top:var(--s-7)}.hero-raster{gap:var(--s-7)}.wohin{margin-top:var(--s-6)}}
+  .wohin .klein{margin-top:var(--s-3)}
+  /* Nur der Button: Land und Datum wählt man danach auf /reiseziele */
+  .wohin .btn{width:100%;min-height:52px}
+  @media (min-width:600px){.wohin .btn{width:auto}}
+
+  /* Collage: 2 schräge Fotos + 2 Sticker + Logo-Sticker (max. 3 Sticker) */
+  /* Höhe wächst mit der Breite, damit die Fotos in jeder Bildschirmgröße hineinpassen */
+  .collage{position:relative;aspect-ratio:1/1;max-width:440px;width:100%;justify-self:center}
+  .foto-a{position:absolute;left:4%;top:16px;width:54%;aspect-ratio:3/4;transform:rotate(-4deg);align-content:start;padding-top:var(--s-5)}
+  .foto-b{position:absolute;right:4%;top:33%;width:50%;aspect-ratio:4/5;transform:rotate(5deg);align-content:start;padding-top:var(--s-5)}
+  .sticker,.logo-sticker{z-index:2}
+  .st-1{position:absolute;right:6%;top:52px}
+  .st-2{position:absolute;left:2%;bottom:24px;transform:rotate(3deg)}
+  .logo-sticker{position:absolute;left:0;top:0;width:64px;height:64px}
+
+  @media (min-width:1024px){
+    .hero{padding-top:var(--s-7)}
+    .hero-raster{grid-template-columns:8fr 4fr;align-items:center;gap:var(--s-5)}
+    h1{max-width:none}
+    .collage{aspect-ratio:auto;height:520px;max-width:none}
+    .foto-a{width:70%}
+    .foto-b{top:200px;width:62%}
+    .st-1{top:8px;right:0}
+    .st-2{bottom:40px}
+    .logo-sticker{width:80px;height:80px;left:auto;right:0;top:auto;bottom:-12px}
+  }
+
+  /* Sticker wackeln beim Laden einmal leicht */
+  @media (prefers-reduced-motion:no-preference){
+    .st-1,.st-2{animation:wackeln 700ms var(--ease) 300ms 1 both}
+    .st-2{animation-delay:450ms}
+  }
+  @keyframes wackeln{0%{opacity:0;rotate:-8deg}50%{opacity:1;rotate:6deg}100%{opacity:1;rotate:0deg}}
+</style>

@@ -1,6 +1,6 @@
 # BRIEF.md · Calmpass Website
 
-**Version 1.2 · 02.12.2026** · Texte der Angebotsseite (Punkt 8) und Über uns (Punkt 9), Beweise (Punkt 10), Kontakt und Danke (Punkt 11) in `texte/`. Enthält auch Punkt 4 „Marke“ (Branding v4, seit Version 1.1). Teil C zeigt nur noch Offenes. Ältere Versionen gelöscht, sie stehen in der Git-Historie.
+**Version 1.3 · 03.12.2026** · Homepage als erstes Grid gebaut (Kurs Schritt 4), Hero-CTA ist nur noch ein Button. 1.2: Texte der Angebotsseite (Punkt 8) und Über uns (Punkt 9), Beweise (Punkt 10), Kontakt und Danke (Punkt 11) in `texte/`. Enthält auch Punkt 4 „Marke“ (Branding v4, seit Version 1.1). Teil C zeigt nur noch Offenes. Ältere Versionen gelöscht, sie stehen in der Git-Historie.
 Abschluss Phase 1 (Briefing), Weg B (eigene Sitemap).
 Gliederung nach „BRIEF.md in 10 Minuten“ (Woche 2). Quellen: Cockpit Part 1 (`notizen/calmpass-cockpit/` im Second Brain), `fundament.md`, `website-job.md`, `sitemap.md`, `src/data/pages.mjs`, Wireframes in `src/pages/`, `../Calmpass_Core_Architecture.html` (Anhang C).
 
@@ -116,7 +116,7 @@ Geprüft gegen das Default-Setup: Home, Angebot (`/angebot`), Über uns, Kontakt
 1. **Hero** · Aufgabe: sagen, was Calmpass ist
    - Headline: **Du sagst, wohin du fliegst. Calmpass sagt dir, was du brauchst.**
    - Subline: Egal ob 9 Monate oder 9 Tage vorher: Calmpass sagt dir aus offiziellen Quellen, was jetzt wichtig ist.
-   - CTA: Länder-Auswahl „Wohin fliegst du?“ mit den 15 Ländern, führt direkt auf die Länderseite
+   - CTA: Button „Länder-Check starten“ → `/reiseziele`, dort Land wählen und alles Weitere (entschieden 03.12.2026: im Hero nur der Button, keine Auswahlliste)
 2. **Problem** · Aufgabe: „Betrifft mich das?“ · 30 Tabs, widersprüchliche Foren, Angst etwas zu vergessen, teure Drittanbieter-Visa-Seiten. Ohne Beleg.
 3. **Lösung** · Aufgabe: „Warum nicht einfach googeln?“ · Vorher/Nachher: links das Chaos (30 Tabs, Forum sagt ja, Forum sagt nein, veraltete Excel-Liste), rechts eine Calmpass-Liste (To-dos nach Frist, Quelle + Stand-Datum).
 4. **So geht's in 3 Schritten** · Aufgabe: „Reicht die Zeit noch?“ · ① Ziel + Datum eingeben ② Deine Liste, nach Frist sortiert ③ Erinnerungen bis zum Abflug.
@@ -183,7 +183,9 @@ Hier steht nur, was noch offen ist. Erledigtes ist oben in den Abschnitten mit �
 
 | Punkt | Status | Wann |
 | --- | --- | --- |
-| Texte und Design in die Astro-Seiten einbauen | offen | nächster Schritt |
+| Texte und Design in die übrigen Astro-Seiten einbauen (Homepage steht seit 03.12.2026) | offen | nächster Schritt |
+| Seite `/reiseziele` mit Länder-Auswahl bauen (Ziel des Hero-Buttons) | offen | nächster Schritt |
+| Echte Fotos statt der beschrifteten Flächen | offen | im Lauf des Projekts |
 | Menschen auf Fotos ja/nein | offen | im Lauf des Projekts |
 | Name „Calmpass“ in TMview/DPMA prüfen (Marke „Calm“) | offen | vor einem echten Start |
 | Angebotsseite: prüfen, ob die 7-Tage-Testphase von allein endet (`texte/angebot.md`) | offen | vor Livegang |

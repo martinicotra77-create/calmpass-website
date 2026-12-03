@@ -1,0 +1,55 @@
+---
+// Section 7 · FAQ (Weiß). Aufgabe: Zweifel ausräumen. Akkordeon, 7 Fragen, eine offen (DESIGN.md Punkt 5).
+// Fragen aus BRIEF.md Punkt 7. Antworten aus texte/angebot.md (FAQ), texte/beweise.md und BRIEF.md Punkt 2, 3, 6.
+import Icon from '../Icon.astro';
+import { laender } from '../../data/pages.mjs';
+const liste = laender.map((l) => l.name).join(', ');
+---
+<section class="section bg-weiss" aria-labelledby="faq-titel">
+  <div class="inner rein">
+    <h2 id="faq-titel" class="section-titel">Noch Fragen?</h2>
+    <div class="faq">
+      <details open>
+        <summary>Stimmen die Infos?<Icon name="chevron-down" /></summary>
+        <p>Wir nehmen sie von offiziellen Stellen und schreiben bei jedem Punkt dazu, wann wir sie geprüft haben. Maßgeblich ist immer die offizielle Stelle.</p>
+      </details>
+      <details>
+        <summary>Googeln ist doch gratis?<Icon name="chevron-down" /></summary>
+        <p>Stimmt, und der Länder-Check bei uns auch. Aber Calmpass sortiert alles nach Frist, prüft die Quellen und sagt dir, wenn sich was ändert.</p>
+      </details>
+      <details>
+        <summary>Noch eine App?<Icon name="chevron-down" /></summary>
+        <p>Eine statt 30 Tabs. Calmpass zeigt dir nur das nächste To-do und meldet sich von selbst, wenn es wichtig wird. Den Rest der Zeit lässt sie dich in Ruhe.</p>
+      </details>
+      <details>
+        <summary>Ich hab doch meine Excel-Liste.<Icon name="chevron-down" /></summary>
+        <p>Deine Liste merkt nicht, wenn sich eine Einreiseregel ändert. Calmpass schon, und sagt dir, was neu ist, mit Quelle und Stand-Datum.</p>
+      </details>
+      <details>
+        <summary>Was passiert mit meinen Daten?<Icon name="chevron-down" /></summary>
+        <p>Deine Dokumente liegen verschlüsselt auf Servern in der EU, und nur du entscheidest, wer sie sieht. Impfdaten speichern wir nur mit deiner ausdrücklichen Einwilligung, die du jederzeit widerrufen kannst.</p>
+      </details>
+      <details>
+        <summary>Ist das ein Abo?<Icon name="chevron-down" /></summary>
+        <p>Nein. Du zahlst einmal pro Reise, danach ist Schluss. Wie es genau läuft, steht unter <a href="/angebot">So funktioniert's</a>.</p>
+      </details>
+      <details>
+        <summary>Gibt es mein Reiseziel?<Icon name="chevron-down" /></summary>
+        <p>Wir starten mit 15 Ländern: {liste}. Weitere kommen dazu, sobald wir sie genauso sorgfältig geprüft haben.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq{display:grid;gap:var(--s-3);max-width:48rem}
+  @media (max-width:767px), (hover:none){summary:active{background:var(--c-aqua)}} /* Nur Handy: Farbe beim Antippen */
+  details{border:var(--kontur);border-radius:var(--r-feld);background:var(--c-creme)}
+  details[open]{background:var(--c-weiss);box-shadow:var(--schatten-btn)}
+  summary{display:flex;justify-content:space-between;align-items:center;gap:var(--s-3);min-height:56px;padding:var(--s-3);font-weight:700;line-height:1.35;cursor:pointer;list-style:none;border-radius:var(--r-feld)}
+  summary::-webkit-details-marker{display:none}
+  summary :global(svg){flex:none;transition:transform var(--t-normal) var(--ease)}
+  details[open] summary :global(svg){transform:rotate(180deg)}
+  details p{padding:0 var(--s-3) var(--s-3)}
+  @media (min-width:768px){summary{padding:var(--s-3) var(--s-4)}details p{padding:0 var(--s-4) var(--s-4)}}
+</style>

@@ -1,14 +1,23 @@
 ---
-import Base from '../layouts/Base.astro';
-const sections = [
-  ['Hero: Du sagst, wohin du fliegst. Calmpass sagt dir, was du brauchst.', 'Was ist das?'],
-  ['Problem: 30 Tabs, widersprüchliche Foren, Angst etwas zu vergessen', 'Betrifft mich das?'],
-  ['Lösung: Was gegenüber Googeln, KI-Chat und Excel anders ist', 'Warum nicht einfach googeln?'],
-  ['So geht\'s in 3 Schritten · egal ob 9 Monate oder 9 Tage vorher', 'Reicht die Zeit noch?'],
-  ['Beweise: nur offizielle Quellen, Quelle und Stand-Datum bei jedem Punkt', 'Stimmen die Infos?'],
-  ['Planen ohne Stress: Die App erinnert dich, meldet Regeländerungen, hält alle Dokumente sicher im Tresor, auch für Gruppenreisen mit einem Konto', 'Wie behalte ich alles im Griff?'],
-  ['FAQ (Kurzfassung)', 'Was ist mit meinen Zweifeln?'],
-  ['Haupt-CTA: Länder-Check für dein Reiseziel', 'Was jetzt?'],
-];
+// Homepage · erstes Grid (Kurs Woche 2, Tag 3, Schritt 4).
+// Reihenfolge = Homepage-Storyline aus BRIEF.md Punkt 7, Look = DESIGN.md 1.4.
+import Site from '../layouts/Site.astro';
+import Hero from '../components/home/Hero.astro';
+import Problem from '../components/home/Problem.astro';
+import Loesung from '../components/home/Loesung.astro';
+import Schritte from '../components/home/Schritte.astro';
+import Quellen from '../components/home/Quellen.astro';
+import PlanenOhneStress from '../components/home/PlanenOhneStress.astro';
+import Faq from '../components/home/Faq.astro';
+import SchlussCta from '../components/home/SchlussCta.astro';
 ---
-<Base url="/" sections={sections} />
+<Site url="/" beschreibung="Calmpass sagt dir aus offiziellen Quellen, was du für deine Fernreise wann brauchst, egal ob du 9 Monate oder 9 Tage vorher anfängst.">
+  <Hero />
+  <Problem />
+  <Loesung />
+  <Schritte />
+  <Quellen />
+  <PlanenOhneStress />
+  <Faq />
+  <SchlussCta />
+</Site>

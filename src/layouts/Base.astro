@@ -1,51 +1,32 @@
 ---
-// Neutrales Grundlayout: nur Struktur, noch kein Design (kommt in Phase 2).
-import { nav, cta, footer, byUrl } from '../data/pages.mjs';
+// Wireframe-Layout für die Unterseiten, die noch kein Design haben.
+// Kopf (mit Hamburger-Menü) und Fuß kommen schon aus dem Calmpass-Layout Site.astro,
+// innen stehen weiter die grauen Platzhalter, bis die Seite ihr Design bekommt.
+import Site from './Site.astro';
+import { byUrl } from '../data/pages.mjs';
 
 const { url, sections = [] } = Astro.props;
 // Länderseiten geben ihre Seite direkt mit, alle anderen werden über die URL gefunden.
 const page = Astro.props.page ?? byUrl(url);
 const noindex = page?.bereich === 'versteckt';
 ---
-<!doctype html>
-<html lang="de">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{page?.titel} · Calmpass</title>
-    {noindex && <meta name="robots" content="noindex" />}
-    <style is:global>
-      body { margin: 0; font-family: system-ui, sans-serif; color: #222; background: #fff; line-height: 1.5; }
-      header, footer, main { max-width: 960px; margin: 0 auto; padding: 1rem; }
-      header { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; border-bottom: 1px solid #ddd; }
-      header nav { display: flex; gap: 1rem; flex: 1; flex-wrap: wrap; }
-      a { color: #222; }
-      .cta { border: 2px solid #222; padding: .4rem .8rem; text-decoration: none; font-weight: 600; }
-      .job { background: #f2f2f2; padding: .75rem 1rem; border-left: 4px solid #888; }
-      .section { border: 1px dashed #aaa; padding: 1.5rem 1rem; margin: 1rem 0; color: #555; }
-      .section strong { color: #222; }
-      .hinweis { font-size: .85rem; color: #777; }
-      footer { border-top: 1px solid #ddd; display: flex; gap: 1rem; flex-wrap: wrap; font-size: .9rem; }
-    </style>
-  </head>
-  <body>
-    <header>
-      <a href="/"><strong>calmpass</strong></a>
-      <nav>{nav.filter((p) => p.url !== '/').map((p) => <a href={p.url}>{p.titel}</a>)}</nav>
-      <a class="cta" href={cta.url}>{cta.titel} starten</a>
-    </header>
-    <main>
-      <p class="hinweis">Wireframe · {page?.url}{noindex && ' · versteckt, noindex'}</p>
-      <h1>{page?.titel}</h1>
-      <p class="job"><strong>Job dieser Seite:</strong> {page?.job}</p>
-      {sections.map((s) => (
-        <div class="section"><strong>{s[0]}</strong>{s[1] && <> · beantwortet: „{s[1]}“</>}</div>
-      ))}
-      <slot />
-    </main>
-    <footer>
-      {footer.map((p) => <a href={p.url}>{p.titel}</a>)}
-      <span>Kontakt: <a href="/kontakt">/kontakt</a></span>
-    </footer>
-  </body>
-</html>
+<Site url={url} page={page}>
+  <div class="inner wireframe">
+    <p class="hinweis">Wireframe · {page?.url}{noindex && ' · versteckt, noindex'}</p>
+    <h1>{page?.titel}</h1>
+    <p class="job"><strong>Job dieser Seite:</strong> {page?.job}</p>
+    {sections.map((s) => (
+      <div class="section-wf"><strong>{s[0]}</strong>{s[1] && <> · beantwortet: „{s[1]}“</>}</div>
+    ))}
+    <slot />
+  </div>
+</Site>
+
+<style>
+  .wireframe{padding-top:var(--s-6);padding-bottom:var(--s-7)}
+  h1{font-size:var(--fs-h1);line-height:1.1;margin:var(--s-2) 0 var(--s-4)}
+  .hinweis{font-size:var(--fs-klein)}
+  .job{background:var(--c-weiss);padding:var(--s-3);border-left:4px solid var(--c-navy);margin-bottom:var(--s-4);max-width:none}
+  .section-wf{border:1.5px dashed var(--c-navy);border-radius:var(--r-klein);padding:var(--s-4) var(--s-3);margin:var(--s-3) 0}
+  .wireframe :global(a){color:var(--c-aqua-tief)}
+</style>

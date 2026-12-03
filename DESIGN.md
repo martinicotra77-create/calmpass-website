@@ -1,6 +1,6 @@
 # DESIGN.md · Calmpass Website
 
-**Version 1.4 · 02.12.2026** · Phase 2 (Design). 1.1: Section 5 mit Beweis-Block, Verweis auf Website-Texte. 1.2: Abstände (Handy luftig, Computer Mischung), Formen dezenter, Button auf Navy in Maize. 1.3: Referenzen gewählt, Animationen entschieden (Vorlage `vorlagen/handy-vorfuehrung.html`), alles gegen die Referenzen geprüft und fertig. 1.4: Punkt 6 „Nicht so“ wird zu „So gestalten wir“ (Regeln positiv formuliert, Abschluss-Check). Gliederung nach Kurs-Leitfaden „Von der Marke zum Website-Design“, Schritt 3.
+**Version 1.5 · 03.12.2026** · Phase 2 (Design). 1.5: erstes Grid gebaut (Kurs Schritt 4), dabei nachgeschärft: Handy luftiger mit kleineren Überschriften, Hero-Überschrift mit Zeilenabstand 1,1 und am Desktop 72 px, am Handy deutliche Farbe beim Antippen und Karten ohne Bewegung, Hamburger-Menü unter 1024 px, im Hero nur der Button. 1.1: Section 5 mit Beweis-Block, Verweis auf Website-Texte. 1.2: Abstände (Handy luftig, Computer Mischung), Formen dezenter, Button auf Navy in Maize. 1.3: Referenzen gewählt, Animationen entschieden (Vorlage `vorlagen/handy-vorfuehrung.html`), alles gegen die Referenzen geprüft und fertig. 1.4: Punkt 6 „Nicht so“ wird zu „So gestalten wir“ (Regeln positiv formuliert, Abschluss-Check). Gliederung nach Kurs-Leitfaden „Von der Marke zum Website-Design“, Schritt 3.
 
 **BRIEF.md** sagt, *was* auf die Website kommt. **DESIGN.md** sagt, *wie es aussieht*. Claude hält sich bei allem, was gebaut wird, an beide Dateien, besonders an Punkt 6 „So gestalten wir“ (nach dem Bauen den Abschluss-Check abhaken). Wenn etwas fehlt oder sich widerspricht: zuerst fragen.
 
@@ -60,9 +60,9 @@
 
 | Stufe | Handy → Desktop | Gewicht | Zeilenhöhe | Einsatz |
 |---|---|---|---|---|
-| Display | 44 → 80 px | 800 | 1,0 | nur Hero-Headline |
-| H1 | 40 → 64 px | 800 | 1,05 | Seitentitel |
-| H2 | 30 → 44 px | 800 | 1,1 | Section-Titel |
+| Display | 38 → 72 px | 800 | 1,1 | nur Hero-Headline (Desktop ab 1024 px fest 72 px) |
+| H1 | 34 → 64 px | 800 | 1,05 | Seitentitel |
+| H2 | 26 → 44 px | 800 | 1,1 | Section-Titel |
 | H3 | 20 → 24 px | 700 | 1,2 | Karten, Zwischentitel |
 | Groß | 18 → 20 px | 400 | 1,6 | Sublines, Einleitungen |
 | Text | 16 → 18 px | 400 | 1,6 | Fließtext |
@@ -85,12 +85,16 @@
 
 | Wo | Handy | Desktop |
 |---|---|---|
-| Zwischen Sections (oben und unten) | 64 px | 80 px |
-| Section-Titel → Inhalt | 24 px | 24 px |
-| Zwischen Karten | 16 px | 24 px |
+| Zwischen Sections (oben und unten) | 80 px | 80 px |
+| Section-Titel → Inhalt | 32 px | 24 px |
+| Zwischen Karten | 24 px | 24 px |
 | Innenabstand Karten | 24 px | 32 px |
 | Innenabstand Buttons | 14 × 24 px | 14 × 28 px |
-| Seitenrand | 20 px | 32 px |
+| Seitenrand | 24 px | 32 px |
+
+**Handy (unter 768 px), nachgeschärft am 03.12.2026 beim ersten Grid:** noch luftiger (Werte oben in der Spalte „Handy“) und Überschriften kleiner (Punkt 3: Display 38, H1 34, H2 26 px). Tablet behält die Desktop-Regeln mit 64 px zwischen den Sections.
+
+**Navigation:** unter 1024 px ein Knopf „Menü“ (Hamburger), der das Menü bildschirmfüllend in Creme öffnet: große Links, darunter der Haupt-Button „Länder-Check starten“, Schließen per Knopf oder Esc. Ab 1024 px Menü als Zeile im Kopf, „Länder-Check“ als weißer Nebenbutton (der Haupt-Button der Ansicht steht im Hero).
 
 **Raster:**
 - Maximale Breite Inhalt **1120 px**, Text-Spalten max. 68 Zeichen.
@@ -131,8 +135,8 @@
 
 **Bewegung: sanft und mit Absicht.**
 - Dauer **200–450 ms**, Kurve weich federnd `cubic-bezier(.32,.94,.6,1)` (Idee Headspace). Nichts länger als 900 ms.
-- **Buttons: nichts bewegt sich, der Schatten bleibt fest.** Nur die Farbe ändert sich: Drüberfahren etwas dunkler (Tiefes Aqua `#185a5e`, Maize `#e6b23c`), Klicken noch dunkler (`#12474a`, `#d9a52f`), 200 ms. (Entschieden 02.12.2026: Bewegen und bunte Lagen wie bei Gumroad waren zu unruhig.)
-- Karten (Idee Gumroad): beim Drüberfahren 2 px nach oben links, Schatten von 3 auf 5 px, der kleine Sticker in der Karte kippt von −6° auf 6°.
+- **Buttons: nichts bewegt sich, der Schatten bleibt fest.** Nur die Farbe ändert sich: Drüberfahren etwas dunkler (Tiefes Aqua `#185a5e`, Maize `#e6b23c`), Klicken noch dunkler (`#12474a`, `#d9a52f`), 200 ms. (Entschieden 02.12.2026: Bewegen und bunte Lagen wie bei Gumroad waren zu unruhig.) **Am Handy und auf Touch-Geräten** (03.12.2026) wechselt die Farbe beim Antippen deutlich: Tiefes Aqua → Navy, Weiß → Aqua Splash, Maize auf Navy → Aqua Splash. Drüberfahren nur mit Maus.
+- Karten (Idee Gumroad): beim Drüberfahren 2 px nach oben links, Schatten von 3 auf 5 px, der kleine Sticker in der Karte kippt von −6° auf 6°. **Nur Tablet/Desktop mit Maus.** Am Handy bleiben die Info-Karten ruhig (03.12.2026).
 - Sections: beim Hineinscrollen einmal sanft einblenden (Deckkraft 0 → 1, 12 px nach oben), nur einmal, nicht bei jedem Scrollen.
 - Logo: Das Flugzeug hebt beim ersten Laden einmal ab (600 ms). Sticker im Hero wackeln beim Laden einmal leicht.
 - Countdown und Fortschritt: Balken füllt sich beim Erscheinen einmal.
@@ -178,11 +182,13 @@
 
 ### Abschluss-Check (nach dem Bauen prüfen)
 
-- [ ] Alle Farben im Code kommen aus Punkt 2.
-- [ ] Die Schrift ist Lexend (statt Inter/Roboto/Arial/System).
-- [ ] Die Texte sind frei von Werbe-Floskeln wie „revolutionär“, „nahtlos“, „all-in-one“, „smarte Lösung“, „Reise deines Lebens“.
-- [ ] Es gibt genau 1 Haupt-Button pro Ansicht.
-- [ ] Die Seite funktioniert bei 375 px.
+- [x] Alle Farben im Code kommen aus Punkt 2.
+- [x] Die Schrift ist Lexend (statt Inter/Roboto/Arial/System).
+- [x] Die Texte sind frei von Werbe-Floskeln wie „revolutionär“, „nahtlos“, „all-in-one“, „smarte Lösung“, „Reise deines Lebens“.
+- [x] Es gibt genau 1 Haupt-Button pro Ansicht.
+- [x] Die Seite funktioniert bei 375 px.
+
+**Geprüft am 03.12.2026** für die Homepage (erstes Grid): bei 375, 768, 1024, 1280 und 1440 px nichts über den Rand, Text auf 200 % vergrößerbar. Die Unterseiten sind innen noch Wireframes.
 
 ---
 
@@ -199,6 +205,7 @@
 | Raster und Formen | ✅ Raster wie vorgeschlagen; Formen dezenter (Ecken 16 px, Linie 1,5 px, Schatten 3/2 px); Button auf Navy in Maize | 02.12.2026 |
 | Bewegung | ✅ weich federnd (Headspace), Buttons nur Farbwechsel, Karten heben sich (Gumroad), Handy-Vorführung zum Anklicken mit Vor der Reise · Während · Danach (Flighty) | 02.12.2026 |
 | Gegenprüfung | ✅ Abstände, Formen und Bewegung gegen die Referenzen geprüft, passt | 02.12.2026 |
+| Erstes Grid | ✅ Homepage gebaut und am Handy nachgeschärft: luftiger, kleinere Überschriften, Hero-Zeilenabstand 1,1 (Desktop 72 px), Farbe beim Antippen, Karten am Handy ruhig, Hamburger-Menü, im Hero nur der Button | 03.12.2026 |
 
 **Referenzen (Kurs Schritt 2) ✅ gewählt am 02.12.2026:**
 
@@ -219,9 +226,11 @@ Gleicher Seitentyp (App für Privatleute), kein direkter Wettbewerber.
 
 ## Anhang · Design-Tokens (CSS)
 
-Zum direkten Einbau in die Astro-Website (`src/styles/tokens.css`):
+So steht es in der Astro-Website (`src/styles/tokens.css`, Stand 1.5):
 
 ```css
+/* Design-Tokens aus DESIGN.md 1.4 (Anhang). Nur hier Farben, Schriftgrößen, Abstände ändern.
+   Grundwerte = Tablet und Desktop wie in DESIGN.md. Handy-Anpassungen vom 03.12.2026 stehen unten im eigenen Block. */
 @font-face{font-family:"Lexend";src:url("/fonts/lexend-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Lexend";src:url("/fonts/lexend-latin-ext.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20C0,U+2C60-2C7F,U+A720-A7FF}
 
@@ -229,6 +238,12 @@ Zum direkten Einbau in die Astro-Website (`src/styles/tokens.css`):
   /* Farbe */
   --c-navy:#0E2F4E; --c-aqua-tief:#1F6B70; --c-aqua:#85CED1; --c-maize:#F2C14E;
   --c-creme:#F4F1E8; --c-weiss:#FFFFFF; --c-dringend:#B54A2A;
+  /* Zustände der Buttons (DESIGN.md Punkt 5): Drüberfahren etwas dunkler, Klicken noch dunkler */
+  --c-aqua-tief-hover:#185a5e; --c-aqua-tief-aktiv:#12474a;
+  --c-maize-hover:#e6b23c; --c-maize-aktiv:#d9a52f;
+  --c-druck-haupt:var(--c-aqua-tief-aktiv);
+  --c-druck-zweit:var(--c-creme);
+  --c-druck-navy:var(--c-maize-aktiv);
   /* Schrift */
   --font:"Lexend",system-ui,sans-serif;
   --fs-display:clamp(2.75rem,1.6rem + 4.9vw,5rem);
@@ -238,19 +253,49 @@ Zum direkten Einbau in die Astro-Website (`src/styles/tokens.css`):
   --fs-gross:clamp(1.125rem,1.07rem + .22vw,1.25rem);
   --fs-text:clamp(1rem,.95rem + .22vw,1.125rem);
   --fs-klein:.875rem; --fs-label:.75rem;
+  --lh-display:1.1; /* Hero-Überschrift: Zeilenabstand 1,1 statt 1,0 (03.12.2026, alle Größen) */
   /* Abstände */
   --s-1:4px; --s-2:8px; --s-3:16px; --s-4:24px; --s-5:32px; --s-6:48px; --s-7:64px; --s-8:80px; --s-9:96px; --s-10:128px;
   --section-y:clamp(64px,7vw,80px); --rand:clamp(20px,4vw,32px); --max:1120px;
+  --titel-abstand:var(--s-4);
+  --karte-innen:var(--s-4); --karten-abstand:var(--s-3);
   /* Form */
   --r-karte:16px; --r-feld:10px; --r-klein:8px; --r-rund:999px;
   --kontur:1.5px solid var(--c-navy);
-  --schatten:3px 3px 0 var(--c-navy); --schatten-btn:2px 2px 0 var(--c-navy);
+  --schatten:3px 3px 0 var(--c-navy); --schatten-hover:5px 5px 0 var(--c-navy);
+  --schatten-btn:2px 2px 0 var(--c-navy);
   --schatten-btn-navy:2px 2px 0 var(--c-creme); /* Maize-Button auf Navy */
   --fokus:3px solid var(--c-navy);
   /* Bewegung */
   --t-schnell:150ms; --t-normal:250ms; --ease:cubic-bezier(.32,.94,.6,1);
 }
+@media (min-width:768px){
+  :root{ --karte-innen:var(--s-5); --karten-abstand:var(--s-4); }
+}
+/* Nur Desktop (ab 1024 px): Hero-Überschrift 72 statt 80 px (03.12.2026) */
+@media (min-width:1024px){
+  :root{ --fs-display:4.5rem; }
+}
+
+/* ---------- Nur Handy (unter 768 px), angepasst am 03.12.2026 ---------- */
+@media (max-width:767px){
+  :root{
+    /* Überschriften etwas kleiner: Display 38, H1 34, H2 26 px */
+    --fs-display:2.375rem; --fs-h1:2.125rem; --fs-h2:1.625rem;
+    /* Luftiger: Sections 80 px, Rand 24 px, Titel → Inhalt 32 px, Karten 24 px auseinander */
+    --section-y:80px; --rand:24px; --titel-abstand:var(--s-5); --karten-abstand:var(--s-4);
+  }
+}
+/* Handy und Touch-Geräte: beim Antippen deutlicher Farbwechsel, nur Farben aus Punkt 2 */
+@media (max-width:767px), (hover:none){
+  :root{
+    --c-druck-haupt:var(--c-navy);   /* Tiefes Aqua → Navy */
+    --c-druck-zweit:var(--c-aqua);   /* Weiß → Aqua Splash */
+    --c-druck-navy:var(--c-aqua);    /* Maize auf Navy → Aqua Splash */
+  }
+}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 ```
 
-Für den Einbau: `lexend-latin.woff2` und `lexend-latin-ext.woff2` aus `../branding/schriften/lexend/` nach `public/fonts/` kopieren, Logos aus `../branding/logo/` nach `public/`.
+Schriften liegen in `public/fonts/`, Logos in `public/logo/` (kopiert aus `../branding/`). Grundstil in `src/styles/global.css`, Kopf/Fuß und Menü in `src/layouts/Site.astro`, Sections in `src/components/home/`.

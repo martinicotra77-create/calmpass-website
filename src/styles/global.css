@@ -1,0 +1,79 @@
+/* Grundstil der Calmpass-Website (DESIGN.md Punkt 3, 4, 6). Mobile first: Basis 375 px. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);font-size:var(--fs-text);line-height:1.6;color:var(--c-navy);background:var(--c-creme)}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,p,ul,ol,figure,blockquote{margin:0}
+ul[role="list"],ol[role="list"]{list-style:none;padding:0}
+
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+/* Text auf 200 % vergrößerbar: lange Wörter dürfen umbrechen, Raster-Spalten dürfen schmaler werden als ihr längstes Wort */
+body{overflow-wrap:anywhere}
+h1,h2,h3,strong,summary{hyphens:auto}
+:where([class*="raster"],.vergleich,.show,.weg,.punkte,.schritt,.todos li,.karte-quelle)>*{min-width:0}
+h2{font-size:var(--fs-h2);line-height:1.1}
+h3{font-size:var(--fs-h3);line-height:1.2;font-weight:700}
+p{max-width:68ch}
+.gross{font-size:var(--fs-gross);line-height:1.6}
+.klein{font-size:var(--fs-klein);line-height:1.5}
+
+a{color:var(--c-aqua-tief);text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1.5px}
+:focus-visible{outline:var(--fokus);outline-offset:3px}
+.navy :focus-visible{outline-color:var(--c-aqua)}
+
+/* Raster */
+.inner{width:100%;max-width:calc(var(--max) + 2 * var(--rand));margin:0 auto;padding:0 var(--rand)}
+.section{padding:var(--section-y) 0}
+.section-titel{margin-bottom:var(--titel-abstand)}
+.bg-creme{background:var(--c-creme)}
+.bg-weiss{background:var(--c-weiss)}
+.navy{background:var(--c-navy);color:var(--c-creme)}
+.navy a{color:var(--c-aqua)}
+
+/* Buttons: nichts bewegt sich, nur die Farbe ändert sich */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:44px;padding:14px 24px;border:var(--kontur);border-radius:var(--r-rund);font:inherit;font-size:1rem;font-weight:700;line-height:1;text-decoration:none;cursor:pointer;box-shadow:var(--schatten-btn);transition:background-color 200ms var(--ease)}
+@media (min-width:768px){.btn{padding:14px 28px}}
+.btn{-webkit-tap-highlight-color:transparent}
+.btn-haupt{background:var(--c-aqua-tief);color:var(--c-weiss)}
+.btn-zweit{background:var(--c-weiss);color:var(--c-navy)}
+.navy .btn-haupt{background:var(--c-maize);color:var(--c-navy);border-color:var(--c-creme);box-shadow:var(--schatten-btn-navy)}
+/* Drüberfahren nur mit Maus (am Handy bleibt sonst die Farbe nach dem Tippen hängen) */
+@media (hover:hover){
+  .btn-haupt:hover{background:var(--c-aqua-tief-hover)}
+  .btn-zweit:hover{background:var(--c-creme)}
+  .navy .btn-haupt:hover{background:var(--c-maize-hover)}
+}
+/* Anklicken / Antippen: deutlicher Farbwechsel, nichts bewegt sich */
+.btn-haupt:active{background:var(--c-druck-haupt);color:var(--c-weiss)}
+.btn-zweit:active{background:var(--c-druck-zweit)}
+.navy .btn-haupt:active{background:var(--c-druck-navy);color:var(--c-navy)}
+
+.karte{position:relative;background:var(--c-weiss);border:var(--kontur);border-radius:var(--r-karte);padding:var(--karte-innen);box-shadow:var(--schatten)}
+/* Karte (Idee Gumroad): hebt sich beim Drüberfahren, kleiner Sticker kippt.
+   Nur Tablet/Desktop mit Maus. Am Handy ruhig, ohne Bewegung (03.12.2026). */
+@media (hover:hover) and (min-width:768px){
+  .karte{transition:transform var(--t-normal) var(--ease),box-shadow var(--t-normal) var(--ease)}
+  .karte:hover{transform:translate(-2px,-2px);box-shadow:var(--schatten-hover)}
+  .karte .sticker{transition:transform 300ms var(--ease)}
+  .karte:hover .sticker{transform:rotate(6deg)}
+}
+
+/* Sticker und Status: nie nur Farbe, immer Symbol + Wort */
+.sticker{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border:var(--kontur);border-radius:var(--r-rund);font-size:var(--fs-klein);font-weight:700;line-height:1.2;transform:rotate(-6deg);color:var(--c-navy)}
+.s-aqua{background:var(--c-aqua)} .s-maize{background:var(--c-maize)} .s-weiss{background:var(--c-weiss)}
+.status{flex:none;display:inline-grid;place-items:center;min-width:2.15em;height:2.15em;padding:0 6px;border:var(--kontur);border-radius:var(--r-rund);font-size:.8125rem;font-weight:800;line-height:1}
+.st-ok{background:var(--c-aqua)} .st-bald{background:var(--c-maize)} .st-offen{background:var(--c-weiss)}
+.st-dringend{background:var(--c-dringend);border-color:var(--c-dringend);color:var(--c-weiss)}
+
+/* Bild-Platzhalter: neutrale Fläche mit Beschriftung, bis echte Fotos da sind */
+.foto{position:relative;display:grid;place-items:center;padding:var(--s-3);background:var(--c-weiss);border:var(--kontur);border-radius:var(--r-karte);box-shadow:0 0 0 6px var(--c-creme),0 0 0 7.5px var(--c-navy);text-align:center}
+.foto{min-width:0}
+.foto figcaption{font-size:var(--fs-klein);line-height:1.5;max-width:min(22ch,100%);hyphens:auto}
+.foto figcaption strong{display:block;font-weight:700}
+
+/* Einblenden beim Scrollen: nur einmal, nur mit JavaScript */
+.js .rein{opacity:0;transform:translateY(12px);transition:opacity 450ms var(--ease),transform 450ms var(--ease)}
+.js .rein.da{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rein{opacity:1;transform:none}}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

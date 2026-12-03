@@ -1,0 +1,31 @@
+---
+// Section 2 · Problem (Weiß). Aufgabe: „Betrifft mich das?“ Texte: BRIEF.md Punkt 2 und 7.
+const chaos = [
+  { text: '30 Tabs offen', dreh: -3 },
+  { text: 'Forum sagt ja', dreh: 2 },
+  { text: 'Forum sagt nein', dreh: -2 },
+  { text: 'Visum über eine Vermittlungsseite, mit Aufpreis', dreh: 1.5 },
+  { text: 'Hab ich an alles gedacht?', dreh: -1.5 },
+];
+---
+<section class="section bg-weiss" aria-labelledby="problem-titel">
+  <div class="inner problem-raster rein">
+    <div>
+      <h2 id="problem-titel" class="section-titel">Visum? Impfungen? Bis wann?</h2>
+      <p class="gross">Du öffnest zehn Websites, liest widersprüchliche Foren und landest auf teuren Visa-Seiten von Drittanbietern. Einen Beleg findest du nirgends. Und die Angst bleibt, etwas zu vergessen.</p>
+    </div>
+    <ul role="list" class="chaos" aria-label="So fühlt sich Reiseplanung heute an">
+      {chaos.map((c) => <li style={`--dreh:${c.dreh}deg`}>{c.text}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .problem-raster{display:grid;gap:var(--s-6)}
+  .chaos{display:flex;flex-wrap:wrap;gap:var(--s-4) var(--s-3);padding:0;align-content:start}
+  .chaos li{padding:10px 16px;border:1.5px dashed var(--c-navy);border-radius:var(--r-klein);background:var(--c-creme);transform:rotate(var(--dreh));line-height:1.4}
+  @media (min-width:768px){
+    .problem-raster{grid-template-columns:1fr 1fr;gap:var(--s-6);align-items:center}
+    .chaos{gap:var(--s-4) var(--s-3)}
+  }
+</style>
