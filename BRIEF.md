@@ -195,7 +195,7 @@ Hier steht nur, was noch offen ist. Erledigtes ist oben in den Abschnitten mit �
 | Texte und Design in die übrigen Astro-Seiten einbauen (Homepage und `/angebot` stehen seit 03.12.2026) | offen | nächster Schritt |
 | Texte Über uns und Beweise um die KI-Agenten ergänzen | offen | Kurs Tag 5 (Texte) |
 | Echte Stimmen statt Platzhalter (Section „Stimmen“) | offen | nach der Testphase |
-| Brand Guidelines in Canva (Version 4.1): Titel auf Instrument Serif, Hintergrund Folie 5, Fotos in Bildsprache, von Hand | offen | bald |
+| Brand Guidelines in Canva (Version 4.1): Titel auf Instrument Serif, von Hand (Konnektor kann keine Schriftart wechseln) | offen | bald |
 | Seite `/reiseziele` mit Länder-Auswahl bauen (Ziel des Hero-Buttons) | offen | nächster Schritt |
 | H2 von Quellen-Leiste und Stimmen schreiben (jetzt Platzhalter „text, text, text“) | offen | später |
 | Hero-Bild: KI-Bild aus `moodboard/leitbild-prompt.md` nur testen oder für den Hero nehmen (DESIGN.md sagt bisher „keine KI-Bilder“) | offen | Kurs Tag 5 |
