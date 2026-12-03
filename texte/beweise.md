@@ -1,6 +1,6 @@
 # Texte · Beweise (Block)
 
-**Version 1.0 · 02.12.2026** · gemeinsam erarbeitet. Nur, was es schon gibt, keine erfundenen Stimmen oder Zahlen. Platz: Startseite Abschnitt 5 „Quellen“, auf der Angebotsseite gekürzt (① ③ ④). Fakten aus den rechtlichen Leitplanken ([[calmpass-mvp-und-recht]] im Second Brain).
+**Version 1.0 · 02.12.2026** · gemeinsam erarbeitet. Nur, was es schon gibt, keine erfundenen Stimmen oder Zahlen. Platz: Startseite Abschnitt 2 „Quellen-Leiste“, auf der Angebotsseite gekürzt (① ③ ④). Fakten aus den rechtlichen Leitplanken ([[calmpass-mvp-und-recht]] im Second Brain).
 
 > **offen** = muss ich noch prüfen.
 

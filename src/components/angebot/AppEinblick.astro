@@ -74,7 +74,7 @@ for (let y = 56; y <= 61; y++) for (let x = 98; x <= 101; x++) kacheln.push(`${x
           <p class="app-meta"><span><Icon name="kalender" size={16} />15.–29. Jan · 14 Tage</span><span>Bangkok → Chiang Mai → Phuket</span></p>
         </div>
         <div class="countdown">
-          <svg class="ring" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" stroke="rgba(247,247,245,.15)" /><circle cx="30" cy="30" r="25" stroke="#85CED1" stroke-linecap="round" pathLength="100" stroke-dasharray={`${Math.round(erledigt / liste.length * 100)} 100`} data-ring /></svg>
+          <svg class="ring" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" stroke="rgba(247,247,245,.15)" /><circle cx="30" cy="30" r="25" style="stroke:var(--c-aqua)" stroke-linecap="round" pathLength="100" stroke-dasharray={`${Math.round(erledigt / liste.length * 100)} 100`} data-ring /></svg>
           <b>43</b><span>Tage bis<br />zum Abflug</span>
         </div>
       </div>
@@ -240,7 +240,7 @@ for (let y = 56; y <= 61; y++) for (let x = 98; x <= 101; x++) kacheln.push(`${x
 
   /* Karte */
   .k-karte{display:flex;flex-direction:column;overflow:hidden}
-  .kartenfeld{position:relative;height:420px;margin:14px;border-radius:var(--r-m);overflow:hidden;background:#d4e8ef}
+  .kartenfeld{position:relative;height:420px;margin:14px;border-radius:var(--r-m);overflow:hidden;background:var(--c-wasser)}
   .leinwand{position:absolute;left:0;top:0;width:1024px;height:1536px;transform-origin:0 0;transform:translate(-20px,-30px) scale(.3)}
   .kacheln{display:grid;grid-template-columns:repeat(4,256px);filter:grayscale(.9) sepia(.12) contrast(.85) brightness(1.07)}
   .kacheln img{width:256px;height:256px;max-width:none}
@@ -291,7 +291,7 @@ for (let y = 56; y <= 61; y++) for (let x = 98; x <= 101; x++) kacheln.push(`${x
   .wetter{padding:16px 20px;display:flex;align-items:center;gap:14px}
   .wetter b{font-family:var(--serif);font-weight:400;font-size:2.5rem;line-height:1}
   .wetter p{font-size:.8125rem;color:var(--c-text-2)}
-  .wetter :global(svg){margin-left:auto;color:#C9970E}
+  .wetter :global(svg){margin-left:auto;color:var(--c-sonne)}
 
   /* Checkliste */
   .k-check{padding-bottom:8px}
@@ -350,7 +350,7 @@ for (let y = 56; y <= 61; y++) for (let x = 98; x <= 101; x++) kacheln.push(`${x
     .frag{flex:1;max-width:520px;display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;background:var(--c-weiss);border:var(--kontur);border-radius:var(--r-rund);color:var(--c-text-2);font-size:.875rem;white-space:nowrap;overflow:hidden}
     .frag :global(svg){flex:none;color:var(--c-petrol)}
     .rund{margin-left:auto;position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--c-weiss);border:var(--kontur)}
-    .rund i{position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:50%;background:var(--c-maize);border:2px solid var(--c-weiss)}
+    .rund i{position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:50%;background:var(--c-petrol);border:2px solid var(--c-weiss)}
     .avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--c-petrol);color:var(--c-weiss);font-weight:600;font-size:.875rem}
     .k-karte{grid-column:span 5}
     .k-plan{grid-column:span 4}

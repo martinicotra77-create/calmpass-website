@@ -1,5 +1,7 @@
 # Raster-Detektive · meine Referenzen zerlegt
 
+> **Vorgeschichte (Stand 03.12.2026):** Mit Look 2.0 gelten als Referenzen nur noch die vier Bilder in `referenzen/` (DESIGN.md Punkt 7). Flighty, Gumroad und Monzo unten sind die Auswertung aus dem Breakout, keine gültigen Referenzen mehr.
+
 Breakout 1 (Leitfaden, Schritt 1), 03.12.2026. Gemessen im Browser bei **375 px (Handy)**, **768 px (Tablet)** und **1440 px (Desktop)**. Referenzen: [flighty.com](https://flighty.com/), [gumroad.com/about](https://gumroad.com/about), [monzo.com](https://monzo.com/) (Headspace habe ich weggelassen).
 
 Pro Referenz drei Schritte: **1. Raster finden** (Spalten, Linien, Rand) · **2. Elemente sammeln** (Header, Sections, Karten, Footer, Hover) · **3. Mobile vergleichen** (was passiert bei 375 px?).

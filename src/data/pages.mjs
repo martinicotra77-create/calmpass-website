@@ -56,6 +56,8 @@ export const pages = [
     job: 'Für Mara aus Ads und Newsletter: jede Woche nur das nächste To-do.' },
   { titel: 'Landingpage Last-Minute', url: '/lp/last-minute', bereich: 'versteckt',
     job: 'Für Tim aus Ads: sofort wissen, was zwingend ist und ob die Zeit reicht.' },
+  { titel: 'Stil-Board', url: '/bausteine', bereich: 'versteckt',
+    job: 'Zeigt alle Bausteine aus DESIGN.md Punkt 8 (Kurs Tag 4), nur zum Arbeiten.' },
   { titel: '404', url: '/404', bereich: 'versteckt',
     job: 'Fängt tote Links ab und führt zurück zu Home und Länder-Check.' },
 ];

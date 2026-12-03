@@ -1,6 +1,6 @@
 # BRIEF.md · Calmpass Website
 
-**Version 1.5 · 03.12.2026** · Angebotsseite (Punkt 8) gebaut, mit App-Einblick und Handy-Vorführung. 1.4: Homepage-Storyline (Punkt 7) auf Look 2.0 mit KI-Agenten umgestellt. 1.3: Homepage als erstes Grid gebaut (Kurs Schritt 4), Hero-CTA ist nur noch ein Button. 1.2: Texte der Angebotsseite (Punkt 8) und Über uns (Punkt 9), Beweise (Punkt 10), Kontakt und Danke (Punkt 11) in `texte/`. Enthält auch Punkt 4 „Marke“ (Branding v4, seit Version 1.1). Teil C zeigt nur noch Offenes. Ältere Versionen gelöscht, sie stehen in der Git-Historie.
+**Version 1.6 · 03.12.2026** · Abgleich mit DESIGN.md 2.2: Punkt 4 „Marke“ auf Look 2.0, Adjektiv „verlässlich“ statt „verspielt“, Section „Stimmen“ als Platzhalter, Sitemap mit `/bausteine`, Technik-Anhang aktualisiert. 1.5: Angebotsseite (Punkt 8) gebaut, mit App-Einblick und Handy-Vorführung. 1.4: Homepage-Storyline (Punkt 7) auf Look 2.0 mit KI-Agenten umgestellt. 1.3: Homepage als erstes Grid gebaut (Kurs Schritt 4), Hero-CTA ist nur noch ein Button. 1.2: Texte der Angebotsseite (Punkt 8) und Über uns (Punkt 9), Beweise (Punkt 10), Kontakt und Danke (Punkt 11) in `texte/`. Enthält auch Punkt 4 „Marke“ (Branding v4, seit Version 1.1). Teil C zeigt nur noch Offenes. Ältere Versionen gelöscht, sie stehen in der Git-Historie.
 Abschluss Phase 1 (Briefing), Weg B (eigene Sitemap).
 Gliederung nach „BRIEF.md in 10 Minuten“ (Woche 2). Quellen: Cockpit Part 1 (`notizen/calmpass-cockpit/` im Second Brain), `fundament.md`, `website-job.md`, `sitemap.md`, `src/data/pages.mjs`, Wireframes in `src/pages/`, `../Calmpass_Core_Architecture.html` (Anhang C).
 
@@ -63,17 +63,17 @@ Bewusst nicht: Pauschalreisende, Geschäftsreisende, Kurztrips in Europa.
 Alles mit Begründung, Barrierefreiheit und Beispielen: `../branding/calmpass-branding-v4.html` · Brand Guidelines (10 Folien, Canva): https://www.canva.com/design/DAHclsjVljQ/edit · Look der Website im Detail: `DESIGN.md`
 
 - **Ansprache:** du
-- **Tonalität in drei Adjektiven:** entspannt, smart, verspielt ✅. Wie eine Nachricht von einer Freundin, höchstens ein Emoji.
-- **Logo:** Wortlogo „.calmpass“ (Punkt vorn, einfarbig: Navy auf hell, Creme auf dunkel) + Bildmarke Koffer-Sticker (runder Navy-Sticker, Aqua-C, Flugzeug). Dateien in `../branding/logo/`. Mindestgröße Wortlogo 80 px, Bildmarke 16 px.
+- **Tonalität in drei Adjektiven:** entspannt, smart, verlässlich ✅ (seit 03.12.2026, vorher „verspielt“; passt zum ruhigen Look 2.0). Wie eine Nachricht von einer Freundin, höchstens ein Emoji.
+- **Logo:** Wortlogo „.calmpass“ (Punkt vorn, einfarbig: Navy auf hell, Off-White auf dunkel). Auf der Website als Kombi-Logo (`public/logo/`), die Bildmarke aus Branding v4 nur noch als App-Icon und Favicon. Dateien in `../branding/logo/`. Mindestgröße Wortlogo 80 px, Bildmarke 16 px.
 - **Farben:**
   - Calm Navy `#0E2F4E`: Hauptfarbe, Text, Konturen
-  - Tiefes Aqua `#1F6B70`: Akzent für den CTA, Buttons, Links
+  - Petrol `#1F6B70` (in Branding v4 „Tiefes Aqua“): einziger Aktions-Akzent, Buttons, Links
   - Aqua Splash `#85CED1`: Fortschritt, „erledigt“ (Pantone 2027)
-  - Maize `#F2C14E`: Sticker, Countdown, Vorfreude
-  - Cloud Creme `#F4F1E8` und Weiß `#FFFFFF`: Neutraltöne
+  - Maize `#F2C14E`: nur als helle Hinweis-Fläche `#FCF1D6` („Bald fällig“)
+  - Off-White `#F7F7F5`, Papier `#FCFCFB` und Weiß `#FFFFFF`: Neutraltöne (seit Look 2.0 statt Cloud Creme)
   - Alle Text- und Button-Kombinationen WCAG 2.2 AA
-- **Schriften:** Lexend (Google Fonts) für alles, Bricolage Grotesque nur im Wortlogo. Lokal in `../branding/schriften/`.
-- **Fotos / Bildsprache:** „Reise-Scrapbook aus der Kamerarolle“: Fotos im Handy-Look, freigestellt mit Creme-Rand und Navy-Kontur, leicht schräg, 1–3 Sticker. Kein Text im Bild. Menschen auf Fotos ja/nein: offen.
+- **Schriften:** Instrument Serif für große Überschriften (H1/H2), Lexend für alles andere, Bricolage Grotesque nur im Wortlogo. Lokal in `public/fonts/`.
+- **Fotos / Bildsprache:** echte Reisefotos (Weite, weiches Licht, ruhiges Wasser), randlos mit 24 px Ecken, Text nur mit Navy-Verlauf, kein Text im Bild. Details und Moodboard: DESIGN.md Punkt 5. Der „Reise-Scrapbook“-Look aus Branding v4 gilt seit Look 2.0 nicht mehr. Menschen auf Fotos: keine im Vordergrund (Moodboard), ob überhaupt Menschen: offen.
 - **Name:** Calmpass bleibt fürs Capstone. Keine gleichnamige Marke gefunden, Restrisiko Marke „Calm“ (Calm.com), vor echtem Start in TMview/DPMA prüfen.
 
 ---
@@ -107,6 +107,7 @@ Geprüft gegen das Default-Setup: Home, Angebot (`/angebot`), Über uns, Kontakt
 | Danke | `/danke` | versteckt, noindex | Bestätigt den Gratis-Check und nennt den nächsten Schritt. |
 | LP Frühplaner | `/lp/fruehplaner` | versteckt, noindex | Für Mara aus Ads und Newsletter (Woche 3). |
 | LP Last-Minute | `/lp/last-minute` | versteckt, noindex | Für Tim aus Ads (Woche 3). |
+| Stil-Board | `/bausteine` | versteckt, noindex | Zeigt alle Bausteine (DESIGN.md Punkt 8), nur zum Arbeiten. |
 | 404 | `/404` | versteckt | Führt zurück zu Home und Länder-Check. |
 
 **Die 15 Länder:** Thailand, Japan, USA, Malediven, Mexiko, Kenia, Dominikanische Republik, Sri Lanka, Vietnam, Indonesien (Bali), Tansania (Sansibar), Südafrika, Australien, Indien, Peru. Einzige Datenquelle im Code: `src/data/pages.mjs`.
@@ -124,11 +125,12 @@ Calmpass ist eine **App mit KI-Agenten** (bestätigt 03.12.2026). Die Homepage z
    - **Problem (neu, Kurs Tag 4)** · Aufgabe: „Versteht ihr mein Problem?“ · H2 „Kommt dir das bekannt vor?“ · 30 Tabs offen · Nachts noch googeln · Angst vor dem Gate
 3. **Agenten-Karussell, eine Karte sichtbar** · Aufgabe: „Was kann die App?“ · Visa-Agent mit Beispiel-Chat, dazu Gesundheit & Impfungen, Dokumenten-Tresor, Route, Tagesplan, Budget, Sicherheit, Wetter & Packliste, „Dein eigener Agent“ (bald). Route und Tagesplan frei anpassbar
 4. **So funktioniert's in 3 Schritten** · Aufgabe: „Reicht die Zeit noch?“ · ① Ziel, Datum und Ticket ② Agenten prüfen alles ③ Entspannt bis zum Abflug
+   - **Stimmen (Platzhalter, Kurs Tag 4)** · Aufgabe: „Hat das schon jemand genutzt?“ · Baustein Zitat, H2 und Zitat sind Platzhalter, echte Stimmen erst nach der Testphase
 5. **Reiseziele** · keine Foto-Kacheln, „Alle 15 Länder“ klappt die Liste auf, jedes Land führt zur Länderseite
 6. **FAQ** · Stimmen die Infos? · Googeln ist doch gratis? · Noch eine App? · Ich hab doch meine Excel-Liste. · Was passiert mit meinen Daten? · Ist das ein Abo? (Link zu `/angebot`) · Gibt es mein Reiseziel?
 7. **Foto-Band (Schluss-CTA)** · „Weniger Tabs. Mehr Vorfreude.“ · Button „Länder-Check starten“ → `/reiseziele` · Fakten: 15 Fernziele · Quelle und Prüfdatum · 1× pro Reise, kein Abo
 
-**Überschriften (H2), geschärft am 03.12.2026 (Kurs Tag 4, Schritt 3):** Problem „Kommt dir das *bekannt vor?*“ · Agenten „Ein Team, das *für dich mitdenkt.*“ · Ablauf „In drei Schritten *startklar.*“ · Reiseziele „Wohin geht deine *nächste Reise?*“ · FAQ „Was du vorher *wissen willst.*“ · Schluss „Weniger Tabs. *Mehr Vorfreude.*“ Quellen-Leiste: H2 als Platzhalter „text, text, text“ (seit 03.12.2026, Text kommt später).
+**Überschriften (H2), geschärft am 03.12.2026 (Kurs Tag 4, Schritt 3):** Problem „Kommt dir das *bekannt vor?*“ · Agenten „Ein Team, das *für dich mitdenkt.*“ · Ablauf „In drei Schritten *startklar.*“ · Reiseziele „Wohin geht deine *nächste Reise?*“ · FAQ „Was du vorher *wissen willst.*“ · Schluss „Weniger Tabs. *Mehr Vorfreude.*“ Quellen-Leiste und Stimmen: H2 als Platzhalter „text, text, text“ (seit 03.12.2026, Text kommt später).
 
 Kein Preis auf der Homepage, nur auf `/angebot`.
 
@@ -164,8 +166,8 @@ Texte ✅ (02.12.2026): `texte/ueber-uns.md`.
 
 ## 10. Beweise
 
-- Text ✅ (02.12.2026): `texte/beweise.md`, Block für Startseite Abschnitt 5 „Quellen“, gekürzt auf der Angebotsseite. Nur, was es schon gibt.
-- Kundenstimmen: erst nach den ersten echten Reisen, keine erfundenen
+- Text ✅ (02.12.2026): `texte/beweise.md`, Block für die Startseite (Abschnitt 2 „Quellen-Leiste“), gekürzt auf der Angebotsseite. Nur, was es schon gibt.
+- Kundenstimmen: erst nach den ersten echten Reisen, keine erfundenen. Bis dahin Section „Stimmen“ auf der Homepage als klar beschrifteter Platzhalter
 - Zahlen zu Calmpass (Nutzer:innen, Länder-Checks): später · offen: Beispielkarte Thailand (6-Monats-Regel) vor Livegang beim Auswärtigen Amt prüfen
 - Was es schon gibt: Quelle und Stand-Datum bei jedem Punkt (Arbeitsweise, kein Beweis von außen)
 
@@ -190,9 +192,12 @@ Hier steht nur, was noch offen ist. Erledigtes ist oben in den Abschnitten mit �
 
 | Punkt | Status | Wann |
 | --- | --- | --- |
-| Texte und Design in die übrigen Astro-Seiten einbauen (Homepage steht seit 03.12.2026) | offen | nächster Schritt |
+| Texte und Design in die übrigen Astro-Seiten einbauen (Homepage und `/angebot` stehen seit 03.12.2026) | offen | nächster Schritt |
+| Texte Über uns und Beweise um die KI-Agenten ergänzen | offen | Kurs Tag 5 (Texte) |
+| Echte Stimmen statt Platzhalter (Section „Stimmen“) | offen | nach der Testphase |
+| Brand Guidelines in Canva auf Look 2.0 bringen | offen | bald |
 | Seite `/reiseziele` mit Länder-Auswahl bauen (Ziel des Hero-Buttons) | offen | nächster Schritt |
-| H2 der Quellen-Leiste schreiben (jetzt Platzhalter „text, text, text“) | offen | später |
+| H2 von Quellen-Leiste und Stimmen schreiben (jetzt Platzhalter „text, text, text“) | offen | später |
 | Hero-Bild: KI-Bild aus `moodboard/leitbild-prompt.md` nur testen oder für den Hero nehmen (DESIGN.md sagt bisher „keine KI-Bilder“) | offen | Kurs Tag 5 |
 | Echte Fotos auf den Unterseiten | offen | im Lauf des Projekts |
 | Menschen auf Fotos ja/nein | offen | im Lauf des Projekts |
@@ -231,9 +236,9 @@ Hier steht nur, was noch offen ist. Erledigtes ist oben in den Abschnitten mit �
 
 ## A2 · Technik
 
-- **Astro 7** + `@astrojs/sitemap`, Gerüst in `src/` (graue Wireframes, `npm run dev` → http://localhost:4321).
+- **Astro 7** + `@astrojs/sitemap`, Code in `src/` (Homepage und `/angebot` im Look 2.0, übrige Unterseiten noch Wireframes; `npm run dev` → http://localhost:4321).
 - Versteckte Seiten: `noindex`, nicht in `sitemap.xml`.
-- Online (nur Übungen): https://martinicotra77-create.github.io/calmpass-website/
+- Online: Website https://martinicotra77-create.github.io/calmpass-website/website/ · Übungen https://martinicotra77-create.github.io/calmpass-website/
 
 ## A3 · Vorlagen für später
 

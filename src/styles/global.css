@@ -1,4 +1,4 @@
-/* Grundstil der Calmpass-Website (DESIGN.md 2.0). Mobile first: Basis 375 px. */
+/* Grundstil der Calmpass-Website (DESIGN.md 2.2). Mobile first: Basis 375 px. */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--font);font-size:var(--fs-text);line-height:1.6;color:var(--c-text);background:var(--c-offwhite);-webkit-font-smoothing:antialiased}
@@ -62,9 +62,9 @@ a{color:var(--c-petrol);text-decoration:underline;text-underline-offset:.18em;te
 /* Status: nie nur Farbe, immer Wort (und Punkt) */
 .punkt{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:600}
 .punkt::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.ok{color:var(--c-petrol)} .warn{color:#8A5F04} .info{color:var(--c-navy-2)}
+.ok{color:var(--c-petrol)} .warn{color:var(--c-warn)} .info{color:var(--c-navy-2)}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r-rund);font-size:.75rem;font-weight:600;line-height:1.4;white-space:nowrap}
-.chip-ok{background:var(--c-f-petrol);color:var(--c-petrol)} .chip-warn{background:var(--c-f-maize);color:#6E4C03} .chip-info{background:var(--c-f-navy);color:var(--c-navy)}
+.chip-ok{background:var(--c-f-petrol);color:var(--c-petrol)} .chip-warn{background:var(--c-f-maize);color:var(--c-warn-dunkel)} .chip-info{background:var(--c-f-navy);color:var(--c-navy)}
 
 /* Einblenden beim Scrollen: nur einmal, nur mit JavaScript */
 .js .rein{opacity:0;transform:translateY(16px);transition:opacity 600ms var(--ease),transform 600ms var(--ease)}

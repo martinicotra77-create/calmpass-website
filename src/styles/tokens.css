@@ -1,4 +1,4 @@
-/* Design-Tokens aus DESIGN.md 2.0 (Designkonzept v1, 03.12.2026). Nur hier Farben, Schriften, Abstände ändern.
+/* Design-Tokens aus DESIGN.md 2.2 (Designkonzept v1, 03.12.2026). Nur hier Farben, Schriften, Abstände ändern.
    Neutral: Off-White statt Creme, neutrale graue Linien. Navy und Petrol als Akzente. */
 @font-face{font-family:"Lexend";src:url("/fonts/lexend-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Lexend";src:url("/fonts/lexend-latin-ext.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20C0,U+2C60-2C7F,U+A720-A7FF}
@@ -14,6 +14,8 @@
   --c-linie:rgba(14,47,78,.10); --c-linie-2:rgba(14,47,78,.18);
   /* Helle Flächen für Status-Etiketten */
   --c-f-petrol:#E4F1F1; --c-f-maize:#FCF1D6; --c-f-navy:#ECEFF2; --c-f-rot:#F6E4DE;
+  /* Dunkle Schrift auf hellen Status-Flächen (Kontrast AA) und Hilfsfarben für App-Einblick */
+  --c-warn:#8A5F04; --c-warn-dunkel:#6E4C03; --c-rot-dunkel:#8E3518; --c-navy-3:#4A6A86; --c-wasser:#D4E8EF; --c-sonne:#C9970E;
   /* Zustände der Buttons: Drüberfahren etwas dunkler, Klicken noch dunkler */
   --c-petrol-hover:#185A5E; --c-petrol-aktiv:#12474A;
 

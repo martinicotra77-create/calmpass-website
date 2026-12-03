@@ -1,0 +1,23 @@
+---
+// Stimmen (Kurs Tag 4, Fahrplan App: Beweise/Bewertungen). Baustein „Zitat“ (DESIGN.md Punkt 8).
+// PLATZHALTER: Es gibt noch keine echten Stimmen. Erst nach der Testphase echte Zitate einsetzen, nie erfundene.
+---
+<section class="section" id="stimmen" aria-labelledby="stimmen-titel">
+  <div class="inner">
+    <div class="sek-kopf rein">
+      <div><p class="kicker">Stimmen</p><h2 id="stimmen-titel">text, text, text</h2></div>
+      <div><p>Platzhalter: Hier stehen später echte Stimmen aus der Testphase.</p></div>
+    </div>
+    <div class="raster rein">
+      <figure class="zitat stimme">
+        <blockquote>„Platzhalter: Hier steht später eine echte Stimme aus der Testphase.“</blockquote>
+        <figcaption><span class="bild" aria-hidden="true">?</span><span><b>Name</b>Rolle · Reiseziel</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .stimme{grid-column:1 / -1}
+  @media (min-width:1024px){ .stimme{grid-column:3 / span 8} }
+</style>
