@@ -8,7 +8,7 @@ const liste = laender.map((l) => l.name).join(', ');
 <section class="section" aria-labelledby="faq-titel">
   <div class="inner rein faq-raster">
     <div><p class="kicker">FAQ</p><h2 id="faq-titel">Noch <em>Fragen?</em></h2></div>
-    <div class="faq">
+    <div class="faq akkordeon">
       <details open>
         <summary>Stimmen die Infos?<Icon name="chevron-down" /></summary>
         <p>Wir nehmen sie von offiziellen Stellen und schreiben bei jedem Punkt dazu, wann wir sie geprüft haben. Maßgeblich ist immer die offizielle Stelle.</p>
@@ -42,16 +42,8 @@ const liste = laender.map((l) => l.name).join(', ');
 </section>
 
 <style>
+  /* Akkordeon-Stil steht in global.css (.akkordeon, DESIGN.md Punkt 8) */
   .faq-raster{display:grid;gap:var(--titel-abstand)}
   .faq-raster h2{margin-top:14px}
-  .faq{display:grid;gap:12px}
-  details{border:var(--kontur);border-radius:var(--r-m);background:var(--c-papier);transition:background-color var(--t-schnell) var(--ease)}
-  details[open]{background:var(--c-weiss);box-shadow:var(--sh-1)}
-  summary{display:flex;justify-content:space-between;align-items:center;gap:var(--s-3);min-height:60px;padding:var(--s-3) 20px;font-weight:600;line-height:1.35;cursor:pointer;list-style:none;border-radius:var(--r-m)}
-  @media (max-width:767px), (hover:none){summary:active{background:var(--c-f-petrol)}}
-  summary::-webkit-details-marker{display:none}
-  summary :global(svg){flex:none;color:var(--c-petrol);transition:transform var(--t-normal) var(--ease)}
-  details[open] summary :global(svg){transform:rotate(180deg)}
-  details p{padding:0 20px 20px;color:var(--c-text-2)}
-  @media (min-width:1024px){.faq-raster{grid-template-columns:1fr 1.6fr;align-items:start}summary{padding:var(--s-3) var(--s-4)}details p{padding:0 var(--s-4) var(--s-4)}}
+  @media (min-width:1024px){.faq-raster{grid-template-columns:1fr 1.6fr;align-items:start}}
 </style>

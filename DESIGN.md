@@ -1,6 +1,6 @@
 # DESIGN.md · Calmpass Website
 
-**Version 2.0 · 03.12.2026** · Phase 2 (Design). **2.0: neuer Look nach Designkonzept v1** (`konzept/designkonzept-v1.html`): hochwertig und ruhig wie ein internationales SaaS-Startup, neutral mit **Off-White statt Creme**, Instrument Serif für große Überschriften, echte Reisefotos, weiche Schatten. Der verspielte Sticker-Look aus 1.x ist abgelöst (zu „Duolingo“). Intro mit Wortlogo bleibt.
+**Version 2.1 · 03.12.2026** · Phase 2 (Design). **2.1: Punkt 8 „Bausteine“ angehängt** (Kurs Tag 4). **2.0: neuer Look nach Designkonzept v1** (`konzept/designkonzept-v1.html`): hochwertig und ruhig wie ein internationales SaaS-Startup, neutral mit **Off-White statt Creme**, Instrument Serif für große Überschriften, echte Reisefotos, weiche Schatten. Der verspielte Sticker-Look aus 1.x ist abgelöst (zu „Duolingo“). Intro mit Wortlogo bleibt.
 Ältere Stände (1.0–1.5, Sticker-Look) stehen in der Git-Historie.
 
 **BRIEF.md** sagt, *was* auf die Website kommt. **DESIGN.md** sagt, *wie es aussieht*. Claude hält sich bei allem, was gebaut wird, an beide Dateien, besonders an Punkt 6 „So gestalten wir“ (nach dem Bauen den Abschluss-Check abhaken). Wenn etwas fehlt oder sich widerspricht: zuerst fragen.
@@ -145,7 +145,7 @@ Helle Status-Flächen: Petrol `#E4F1F1` · Maize `#FCF1D6` · Navy `#ECEFF2` · 
 
 - **Premium und ruhig:** viel Off-White, große Serif-Überschriften mit einem kursiven Wort, wenige starke Fotos. Spannung entsteht durch Größenkontrast (Serif groß, Lexend klein) und durch echte Produkt-Details (Chips, Status, Beispiel-Chat), nicht durch Deko.
 - **Produkt zeigen:** wo möglich kleine echte UI-Stücke (Widget, Demo-Zeilen, Chat) statt Illustrationen. Beispiele sind als „Beispiel“ gekennzeichnet.
-- **Hierarchie:** Hero-Headline und Suche tragen das meiste Gewicht. Pro Section ein Kicker, eine H2, eine Einleitung.
+- **Hierarchie:** Hero-Headline und der Button „Länder-Check starten“ tragen das meiste Gewicht. Pro Section ein Kicker, eine H2, eine Einleitung.
 
 ### Calmpass-Regeln
 
@@ -163,7 +163,7 @@ Helle Status-Flächen: Petrol `#E4F1F1` · Maize `#FCF1D6` · Navy `#ECEFF2` · 
 - Jede Seite funktioniert bei **375 px** Breite, nichts ragt über den Rand.
 - Text ab **16 px**, Formularfelder ab 16 px.
 - Tap-Flächen ab **44 × 44 px**.
-- Hero am Handy: Text unten auf dem Foto, Suchfeld und Button untereinander, Agenten-Chips und Widget ausgeblendet.
+- Hero am Handy: Text unten auf dem Foto, Button in voller Breite.
 
 ### Abschluss-Check (nach dem Bauen prüfen)
 
@@ -194,6 +194,37 @@ Helle Status-Flächen: Petrol `#E4F1F1` · Maize `#FCF1D6` · Navy `#ECEFF2` · 
 **Offen:**
 - Übrige Texte in `texte/` (Über uns, Beweise) erwähnen die KI-Agenten noch nicht.
 - Übrige Unterseiten (Über uns, Kontakt, Länder-Check, Länderseiten) vom Wireframe ins Design 2.0 holen.
+
+---
+
+## 8 · Bausteine
+
+**Neu 03.12.2026** (Kurs Woche 2, Tag 4, Schritt 1). Homepage und alle Unterseiten werden nur aus diesen Bausteinen gebaut. **Stil-Board:** Seite `/bausteine` (versteckt, noindex). Code: Stile in `src/styles/global.css` (Abschnitt „Bausteine“), Kopf und Fuß in `src/layouts/Site.astro`. Elemente aus den Referenzen: `raster-detektive.md` (Flighty, Gumroad, Monzo).
+
+**Raster:** 12 Spalten am Desktop (ab 1024 px, Abstand 24 px), 4 Spalten am Handy (Abstand 16 px), Inhalt max. **1200 px**, Rand 24 → 40 px. Klasse `.raster`, Kinder mit `.sp-4`, `.sp-6` usw. Am Handy liegt jedes Kind über alle 4 Spalten.
+
+| Baustein | Aussehen (Farben, Schriften) | Hover · Mobile |
+|---|---|---|
+| **Header mit Menü und CTA** | Logo links, Links in Lexend 500, rechts **ein** Button „Länder-Check starten“. Startseite durchsichtig über dem Foto (Button hell), sonst Off-White mit Linie unten (Button Petrol). | Links: Unterstrich. **Unter 1024 px:** Knopf „Menü“ (Burger), Menü bildschirmfüllend in Off-White mit großen Serif-Links und dem Button unten. |
+| **Footer** | Off-White, Linie oben, Logo, Links in Lexend 14 px, Hinweis „Maßgeblich ist immer die offizielle Stelle“. | Links werden Petrol. Am Handy umbrechende Zeilen, Tap-Flächen 44 px. |
+| **Button primär** `.btn-haupt` | Pille, Petrol, weiße Schrift Lexend 600 15 px, 48 px hoch, optional Pfeil. Auf Fotos und Navy: `.btn-hell` (Off-White, Navy-Schrift). Genau einer pro Ansicht. | Nur die Farbe wird dunkler (`#185A5E`), nichts bewegt sich. Am Handy im Hero volle Breite. |
+| **Button sekundär** `.btn-zweit` / `.link-pfeil` | Weiß mit Kontur Navy 18 %, Navy-Schrift. Oder Pfeil-Link in Petrol. Auf Navy: `.btn-glas` (durchsichtig, helle Kontur). | Kontur wird Navy, beim Pfeil-Link wächst der Abstand zum Pfeil. Mobile gleich, Klick färbt hell Petrol. |
+| **Karte** `.karte` (+ `.karte-link`) | Weiß, Kontur Navy 10 %, Ecken 24 px, leiser Schatten. Icon auf Navy-Kachel (Aqua), H3 Lexend 600, Text Navy 70 %, „Mehr →“. | Mit Maus 4 px hoch, weicher Schatten. Am Handy untereinander (oder Karussell mit einer Karte, siehe Agenten). |
+| **Akkordeon** `.akkordeon` | `<details>`: Papier-Fläche, Kontur, Ecken 16 px, Frage Lexend 600, Pfeil Petrol. Geöffnet: weiß mit Schatten. Eine Frage offen. | Geschlossene Fläche wird weiß, Pfeil dreht sich. Funktioniert ohne JavaScript, Zeilen 60 px hoch. |
+| **Testimonial** `.zitat` | Weiße Karte, Zitat in Instrument Serif 24 → 32 px, darunter rundes Foto (44 px), Name fett, Rolle in Navy 70 %. **Nur echte Stimmen**, bis dahin Platzhalter. | Kein Hover. Am Handy eine Stimme pro Ansicht. |
+| **Formularfeld** `.feld` | Label oben (14 px, fett), Feld weiß, Kontur Navy 18 %, Ecken 16 px, 52 px hoch, Schrift 16 px. Hilfetext klein darunter. Fehler: rote Kontur + Satz in `#B54A2A`, nie nur Farbe. | Kontur wird Navy, Fokus Petrol mit heller Petrol-Aura. Am Handy volle Breite, 16 px (kein Zoom am iPhone). |
+| **Mini-Pop-up** `.toast` | Navy-Fläche, Off-White-Schrift, Haken in Aqua, Ecken 16 px: „Danke, gesendet!“. `role="status"` für Screenreader. | Gleitet 12 px hoch ein, nach 4 s weg. Am Handy unten volle Breite, Desktop unten mittig. |
+
+**Section-Typen:**
+
+| Typ | Aufbau | Mobile |
+|---|---|---|
+| **Text und Bild** | 6 + 6 Spalten: links Kicker, H2, Text, Pfeil-Link; rechts Foto 24 px Ecken | Foto unter dem Text |
+| **Drei Karten** | 3 × 4 Spalten `.karte`, Section-Kopf darüber | untereinander |
+| **Zitat** | ein `.zitat` über 8 Spalten, mittig | volle Breite |
+| **CTA-Band** `.cta-band` | Navy-Fläche, Ecken 32 px, H2 mit kursivem Wort in Aqua, ein Satz, genau ein heller Button | Button unter dem Text |
+
+Dazu bleiben die bestehenden Calmpass-Teile: Status-Punkt und Chips (Punkt 2), Agenten-Karussell, Demo-Zeilen, Foto-Band, Handy-Vorführung.
 
 ---
 

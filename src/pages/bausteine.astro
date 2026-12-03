@@ -1,0 +1,138 @@
+---
+// Stil-Board (Kurs Woche 2, Tag 4, Schritt 1): alle Bausteine aus DESIGN.md Punkt 8 auf einer Testseite.
+// Versteckt (noindex, nicht im Menü). Aus diesen Bausteinen werden Homepage und alle Unterseiten gebaut.
+import Site from '../layouts/Site.astro';
+import Icon from '../components/Icon.astro';
+const page = { titel: 'Bausteine', url: '/bausteine', bereich: 'versteckt' };
+---
+<Site page={page} beschreibung="Stil-Board mit allen Bausteinen der Calmpass-Website.">
+  <section class="section">
+    <div class="inner">
+      <div class="sek-kopf">
+        <div><p class="kicker">DESIGN.md · Punkt 8</p><h1>Unsere <em>Bausteine</em></h1></div>
+        <div><p>Alle Seiten werden aus diesen Teilen gebaut. Kopf und Fuß siehst du oben und unten auf dieser Seite.</p></div>
+      </div>
+
+      <!-- Raster -->
+      <h2 class="board-titel">Raster</h2>
+      <p class="leise board-text">12 Spalten am Desktop, 4 am Handy, Inhalt max. 1200 px, Rand 24 bis 40 px.</p>
+      <div class="raster demo-raster" aria-hidden="true">
+        {Array.from({ length: 12 }, (_, i) => <span class="sp-1">{i + 1}</span>)}
+      </div>
+
+      <!-- Buttons -->
+      <h2 class="board-titel">Buttons</h2>
+      <div class="board-reihe">
+        <a class="btn btn-haupt" href="#">Länder-Check starten <Icon name="arrow-right" size={16} /></a>
+        <a class="btn btn-zweit" href="#">Beispiel ansehen</a>
+        <a class="link-pfeil" href="#">So funktioniert's <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div class="board-reihe board-navy">
+        <a class="btn btn-hell" href="#">Länder-Check starten <Icon name="arrow-right" size={16} /></a>
+        <a class="btn btn-glas" href="#">Mehr erfahren</a>
+      </div>
+
+      <!-- Karten -->
+      <h2 class="board-titel">Karten · drei Karten</h2>
+      <div class="raster">
+        {[['spritze', 'Impfungen', 'Fristen rückwärts vom Abflug.'], ['tresor', 'Dokumente', 'Pass und Tickets verschlüsselt dabei.'], ['route', 'Route', 'Stopps vorgeschlagen, du änderst sie.']].map(([i, t, x]) => (
+          <a class="karte karte-link sp-4" href="#">
+            <span class="karte-ico"><Icon name={i} size={22} /></span>
+            <h3>{t}</h3><p class="leise">{x}</p>
+            <span class="link-pfeil">Mehr <Icon name="arrow-right" size={16} /></span>
+          </a>
+        ))}
+      </div>
+
+      <!-- Status -->
+      <h2 class="board-titel">Status und Chips</h2>
+      <div class="board-reihe">
+        <span class="punkt ok">Dabei</span><span class="punkt info">Kommt bald</span>
+        <span class="chip chip-ok">Geprüft</span><span class="chip chip-warn">Bald fällig</span><span class="chip chip-info">4 im Tresor</span>
+      </div>
+
+      <!-- Akkordeon + Formular -->
+      <div class="raster board-abstand">
+        <div class="sp-6">
+          <h2 class="board-titel">Akkordeon</h2>
+          <div class="akkordeon">
+            <details open><summary>Stimmen die Infos?<Icon name="chevron-down" /></summary><p>Von offiziellen Stellen, mit Prüfdatum bei jedem Punkt.</p></details>
+            <details><summary>Ist das ein Abo?<Icon name="chevron-down" /></summary><p>Nein. Du zahlst einmal pro Reise.</p></details>
+            <details><summary>Gibt es mein Reiseziel?<Icon name="chevron-down" /></summary><p>Wir starten mit 15 Fernzielen.</p></details>
+          </div>
+        </div>
+        <form class="sp-6 formular" data-formular novalidate>
+          <h2 class="board-titel">Formularfeld</h2>
+          <div class="feld">
+            <label for="b-mail">Deine E-Mail</label>
+            <input id="b-mail" type="email" autocomplete="email" placeholder="name@beispiel.de" required />
+            <span class="hilfe">Nur für deine Liste. Kein Newsletter ohne dein Okay.</span>
+          </div>
+          <div class="feld">
+            <label for="b-land">Reiseziel</label>
+            <select id="b-land"><option>Thailand</option><option>Japan</option><option>Peru</option></select>
+          </div>
+          <div class="feld">
+            <label for="b-fehler">So sieht ein Fehler aus</label>
+            <input id="b-fehler" type="text" value="15.13.2027" aria-invalid="true" aria-describedby="b-fehler-text" />
+            <span class="fehler" id="b-fehler-text">Bitte ein echtes Datum eingeben, z. B. 15.01.2027.</span>
+          </div>
+          <button class="btn btn-haupt" type="submit">Absenden und Pop-up zeigen</button>
+        </form>
+      </div>
+
+      <!-- Testimonial -->
+      <h2 class="board-titel">Testimonial</h2>
+      <figure class="zitat">
+        <blockquote>„Platzhalter: Hier steht später eine echte Stimme aus der Testphase.“</blockquote>
+        <figcaption><span class="bild">?</span><span><b>Name</b>Rolle · Reiseziel</span></figcaption>
+      </figure>
+
+      <!-- Section-Typen -->
+      <h2 class="board-titel">Section-Typen</h2>
+      <div class="raster">
+        <div class="sp-6 typ"><b>Text und Bild</b><span>Links Kicker, H2, Text. Rechts Foto mit 24 px Ecken. Handy: Foto unter dem Text.</span></div>
+        <div class="sp-6 typ"><b>Drei Karten</b><span>3 × 4 Spalten. Handy: untereinander. Mit Maus hebt sich die Karte.</span></div>
+        <div class="sp-6 typ"><b>Zitat</b><span>Ein großes Zitat in Serif, Name und Rolle darunter. Nur echte Stimmen.</span></div>
+        <div class="sp-6 typ"><b>CTA-Band</b><span>Navy-Fläche, H2 und genau ein heller Button. Beispiel unten.</span></div>
+      </div>
+
+      <div class="cta-band board-abstand">
+        <div><h2>Wohin geht's <em>bei dir?</em></h2><p>Der Länder-Check ist gratis.</p></div>
+        <a class="btn btn-hell" href="#">Länder-Check starten <Icon name="arrow-right" size={16} /></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" role="status" aria-live="polite" data-toast><Icon name="check" size={20} />Danke, gesendet! Deine Liste kommt per Mail.</div>
+</Site>
+
+<script>
+  // Mini-Pop-up: nach dem Absenden 4 s sichtbar
+  const form = document.querySelector<HTMLFormElement>('[data-formular]');
+  const toast = document.querySelector<HTMLElement>('[data-toast]');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    toast?.classList.add('da');
+    setTimeout(() => toast?.classList.remove('da'), 4000);
+  });
+</script>
+
+<style>
+  .board-titel{margin:var(--s-8) 0 var(--s-3);font-size:clamp(1.75rem,1.5rem + 1vw,2.25rem)}
+  .board-text{margin-bottom:var(--s-3)}
+  .board-abstand{margin-top:var(--s-6)}
+  .board-reihe{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+  .board-navy{margin-top:var(--s-3);padding:var(--s-4);border-radius:var(--r-l);background:var(--c-navy)}
+  .demo-raster span{display:grid;place-items:center;height:56px;border-radius:var(--r-s);background:var(--c-f-petrol);color:var(--c-petrol);font-size:var(--fs-klein);font-weight:600}
+  .demo-raster span:nth-child(n+5){display:none}
+  @media (min-width:1024px){.demo-raster > .sp-1{grid-column:span 1}.demo-raster span:nth-child(n+5){display:grid}}
+  @media (max-width:1023px){.demo-raster > .sp-1{grid-column:span 1}}
+  .karte-ico{width:48px;height:48px;display:grid;place-items:center;margin-bottom:var(--s-3);border-radius:14px;background:var(--c-navy);color:var(--c-aqua)}
+  .karte-link p{margin-top:6px}
+  .formular{display:grid;gap:var(--s-3);align-content:start}
+  .formular .board-titel{margin-bottom:0}
+  .formular .btn{justify-self:start}
+  .typ{display:grid;gap:6px;padding:var(--s-4);border:1px dashed var(--c-linie-2);border-radius:var(--r-l)}
+  .typ span{color:var(--c-text-2);font-size:var(--fs-klein)}
+</style>
