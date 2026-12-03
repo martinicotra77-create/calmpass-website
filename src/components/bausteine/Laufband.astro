@@ -1,0 +1,45 @@
+---
+// Baustein „Laufband“ (Kurs Tag 4: Testimonials Premium „Zitat-Laufband“). Karten laufen langsam nach links,
+// eine unsichtbare Kopie sorgt für die endlose Schleife. Knopf zum Anhalten (WCAG 2.2.2), mit Maus hält es beim Drüberfahren.
+// Bei „weniger Bewegung“ läuft es nicht, man kann seitlich scrollen. Inhalt: <li>…</li> pro Karte.
+// Seitlicher Rand: --band-rand (so weit läuft das Band über den Rand des umgebenden Rahmens).
+interface Props {
+  label: string;
+  class?: string;
+  style?: string;
+}
+const { label, class: extra, ...rest } = Astro.props as Props;
+const inhalt = await Astro.slots.render('default');
+---
+<div class:list={['band', extra]} data-band {...rest}>
+  <div class="band-spur">
+    <ul role="list" aria-label={label} set:html={inhalt} />
+    <ul role="list" aria-hidden="true" set:html={inhalt.replace(/<span class="nur-sr"[^>]*>.*?<\/span>/g, '')} />
+  </div>
+</div>
+<button type="button" class="band-pause" aria-pressed="false" data-band-pause>Laufband anhalten</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-band-pause]').forEach((knopf) => {
+    const band = knopf.previousElementSibling as HTMLElement | null;
+    knopf.addEventListener('click', () => {
+      const an = knopf.getAttribute('aria-pressed') !== 'true';
+      knopf.setAttribute('aria-pressed', String(an));
+      knopf.textContent = an ? 'Laufband starten' : 'Laufband anhalten';
+      band?.classList.toggle('steht', an);
+    });
+  });
+</script>
+
+<style>
+  .band{margin:var(--s-3) calc(-1 * var(--band-rand, 0px)) 0;padding:4px var(--band-rand, 0px);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .band-spur{display:flex;gap:12px;width:max-content}
+  .band-spur ul{display:flex;gap:12px;margin:0;padding:0}
+  @media (prefers-reduced-motion:no-preference){
+    .band-spur{animation:laufen 40s linear infinite}
+    .band:hover .band-spur,.band.steht .band-spur{animation-play-state:paused}
+  }
+  @keyframes laufen{to{transform:translateX(calc(-50% - 6px))}}
+  .band-pause{margin-top:var(--s-3);min-height:44px;padding:0 18px;border:1px solid var(--c-linie-2);border-radius:var(--r-rund);background:var(--c-weiss);color:var(--c-navy);font:inherit;font-size:var(--fs-klein);font-weight:600;cursor:pointer}
+  @media (prefers-reduced-motion:reduce){.band-pause{display:none}.band{overflow-x:auto}}
+</style>

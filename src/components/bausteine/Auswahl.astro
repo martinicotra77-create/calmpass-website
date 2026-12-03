@@ -1,0 +1,53 @@
+---
+// Baustein „Auswahl“ (Dropdown, Vorlage „Dropdown-Menü“, 03.12.2026). Feld mit Text und Chevron, Klick öffnet eine
+// weiße Liste mit Icons und Links (ab 768 px drei Spalten). <details> funktioniert ohne JavaScript.
+// Esc und Klick daneben schließen die Liste.
+import Icon from '../Icon.astro';
+interface Props {
+  text: string;
+  zusatz?: string;
+  icon?: string;
+  eintraege: { name: string; href: string }[];
+  class?: string;
+  style?: string;
+}
+const { text, zusatz, icon = 'map-pin', eintraege, class: extra, ...rest } = Astro.props as Props;
+---
+<details class:list={['auswahl', 'rein', extra]} data-auswahl {...rest}>
+  <summary><span>{text} {zusatz && <small>{zusatz}</small>}</span><Icon name="chevron-down" size={22} /></summary>
+  <ul role="list" class="eintraege">
+    {eintraege.map((e) => <li><a href={e.href}><Icon name={icon} size={18} />{e.name}</a></li>)}
+  </ul>
+</details>
+
+<script>
+  // Liste schließen mit Esc oder Klick außerhalb
+  document.querySelectorAll<HTMLDetailsElement>('[data-auswahl]').forEach((auswahl) => {
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && auswahl.open) { auswahl.open = false; auswahl.querySelector('summary')?.focus(); } });
+    addEventListener('click', (e) => { if (auswahl.open && !auswahl.contains(e.target as Node)) auswahl.open = false; });
+  });
+</script>
+
+<style>
+  .auswahl{width:100%;max-width:440px;margin:0 auto}
+  .auswahl summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);min-height:60px;padding:0 20px 0 24px;border:2px solid var(--c-petrol);border-radius:var(--r-m);background:var(--c-weiss);color:var(--c-navy);font-weight:600;cursor:pointer;box-shadow:var(--sh-1);transition:box-shadow var(--t-schnell) var(--ease)}
+  .auswahl summary::-webkit-details-marker{display:none}
+  .auswahl summary small{margin-left:8px;font-weight:400;font-size:var(--fs-klein);color:var(--c-text-2)}
+  .auswahl summary :global(svg){flex:none;color:var(--c-petrol);transition:transform var(--t-normal) var(--ease)}
+  .auswahl[open] summary :global(svg){transform:rotate(180deg)}
+  @media (hover:hover){.auswahl summary:hover{box-shadow:var(--sh-2)}}
+
+  /* Aufgeklappte Liste: weiße Karte mit Schatten, Zeilen mit Icon */
+  .eintraege{margin:12px 0 0;padding:10px;border-radius:var(--r-m);background:var(--c-weiss);box-shadow:var(--sh-2);border:var(--kontur);display:grid;grid-template-columns:minmax(0,1fr)}
+  .auswahl[open] .eintraege{animation:auf 300ms var(--ease)}
+  .eintraege a{display:flex;align-items:center;gap:14px;min-height:48px;padding:0 14px;border-radius:var(--r-s);color:var(--c-navy);text-decoration:none;font-weight:500;transition:background-color var(--t-schnell) var(--ease)}
+  .eintraege :global(svg){flex:none;color:var(--c-text-2)}
+  @media (hover:hover){.eintraege a:hover{background:var(--c-f-petrol)} .eintraege a:hover :global(svg){color:var(--c-petrol)}}
+  .eintraege a:active{background:var(--c-f-petrol)}
+  @media (min-width:768px){
+    .auswahl[open]{max-width:760px}
+    .auswahl[open] summary{max-width:440px;margin:0 auto}
+    .eintraege{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @keyframes auf{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+</style>

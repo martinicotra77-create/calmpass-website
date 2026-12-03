@@ -1,12 +1,13 @@
 ---
-// Layout im Calmpass-Design (DESIGN.md 2.2): Kopf mit Hamburger-Menü (unter 1024 px), Fuß, Schriften, Tokens.
+// Layout im Calmpass-Design (DESIGN.md 2.2): Schriften, Tokens, Intro. Kopf und Fuß sind Bausteine (components/bausteine).
 // Startseite: Kopf liegt durchsichtig über dem Hero-Foto. Alle anderen Seiten: heller Kopf.
 // Die Unterseiten sind innen noch Wireframes (Base.astro), Kopf und Fuß kommen von hier.
 import '../styles/tokens.css';
 import '../styles/global.css';
 import '../styles/intro.css'; // Intro mit Wortlogo beim Öffnen der Startseite
-import Icon from '../components/Icon.astro';
-import { nav, cta, footer, byUrl } from '../data/pages.mjs';
+import Kopf from '../components/bausteine/Kopf.astro';
+import Fuss from '../components/bausteine/Fuss.astro';
+import { byUrl } from '../data/pages.mjs';
 
 const { url, beschreibung } = Astro.props;
 // Länderseiten geben ihre Seite direkt mit, alle anderen werden über die URL gefunden.
@@ -14,8 +15,6 @@ const page = Astro.props.page ?? byUrl(url);
 const aktuell = page?.url ?? url;
 const start = aktuell === '/';
 const noindex = page?.bereich === 'versteckt';
-const menue = nav.filter((p) => p.url !== '/');
-const istAktiv = (p) => aktuell === p.url || (p.url !== '/' && aktuell?.startsWith(p.url + '/'));
 ---
 <!doctype html>
 <html lang="de">
@@ -52,82 +51,13 @@ const istAktiv = (p) => aktuell === p.url || (p.url !== '/' && aktuell?.startsWi
       </div>
     )}
     <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-    <header class:list={['kopf', { 'kopf-hero': start }]}>
-      <div class="inner kopf-raster">
-        <a class="logo" href="/">
-          <img src={start ? '/logo/calmpass-logo-kombi-dunkel.svg' : '/logo/calmpass-logo-kombi-hell.svg'} alt="calmpass, zur Startseite" width="165" height="40" />
-        </a>
-
-        <!-- Desktop (ab 1024 px) und Handy ohne JavaScript: Menü direkt im Kopf -->
-        <nav class="menue" aria-label="Hauptnavigation">
-          <ul role="list">
-            {menue.map((p) => <li><a href={p.url} aria-current={istAktiv(p) ? 'page' : undefined}>{p.titel}</a></li>)}
-          </ul>
-        </nav>
-        <a class:list={['btn', 'kopf-cta', start ? 'btn-hell' : 'btn-haupt']} href={cta.url}>{cta.titel} starten</a>
-
-        <!-- Handy und Tablet: Hamburger öffnet das Menü über den ganzen Bildschirm -->
-        <button class="burger" type="button" aria-haspopup="dialog" aria-controls="menue-voll" data-menue-auf>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
-          <span>Menü</span>
-        </button>
-      </div>
-    </header>
-
-    <dialog id="menue-voll" class="menue-voll" aria-label="Menü">
-      <div class="inner voll-kopf">
-        <a class="logo" href="/">
-          <img src="/logo/calmpass-logo-kombi-hell.svg" alt="calmpass, zur Startseite" width="165" height="40" />
-        </a>
-        <button class="burger zu" type="button" data-menue-zu>
-          <Icon name="x" size={22} />
-          <span>Schließen</span>
-        </button>
-      </div>
-      <nav class="inner voll-nav" aria-label="Hauptnavigation">
-        <ul role="list">
-          <li><a href="/" aria-current={start ? 'page' : undefined}>Home</a></li>
-          {menue.map((p) => <li><a href={p.url} aria-current={istAktiv(p) ? 'page' : undefined}>{p.titel}</a></li>)}
-        </ul>
-        <a class="btn btn-haupt voll-cta" href={cta.url}>Länder-Check starten</a>
-        <p class="klein leise">15 Länder, jedes einzeln geprüft. Der Check ist gratis.</p>
-      </nav>
-    </dialog>
+    <Kopf aktuell={aktuell} />
 
     <main id="inhalt">
       <slot />
     </main>
 
-    <!-- Footer (03.12.2026 nach Vorlage): Navy-Karte mit drei Spalten. Links Marke und Quellen, Mitte große nummerierte
-         Hauptlinks, rechts Rechtliches in Großbuchstaben, Hinweis und Kontakt. Am Handy untereinander. -->
-    <footer class="fuss">
-      <div class="inner">
-        <div class="fuss-karte">
-          <div class="fuss-marke">
-            <div class="fuss-siegel">
-              <img src="/logo/calmpass-logo-kombi-dunkel.svg" alt="calmpass" width="165" height="40" />
-            </div>
-            <p>Calmpass nimmt dir den Stress rund um deine Fernreise ab. Unsere Agenten prüfen gegen offizielle Stellen, nicht gegen Foren:</p>
-            <p class="fuss-quellen">Auswärtiges Amt · Robert Koch-Institut · STIKO · Botschaften · Offizielle Visa-Portale</p>
-          </div>
-
-          <nav class="fuss-haupt" aria-label="Footer">
-            <ol role="list">
-              {[...menue, cta].map((p, i) => <li><a href={p.url}>{p.titel}<span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span></a></li>)}
-            </ol>
-          </nav>
-
-          <div class="fuss-rest">
-            <ul role="list" class="fuss-recht">
-              {footer.map((p) => <li><a href={p.url}>{p.titel}</a></li>)}
-            </ul>
-            <p class="fuss-hinweis">Maßgeblich ist immer die offizielle Stelle. Calmpass ist keine Behörde und keine Rechtsberatung.</p>
-            <p class="fuss-kontakt"><small>Fragen oder Kooperation</small><a href="/kontakt">Schreib uns</a></p>
-          </div>
-        </div>
-        <p class="fuss-copy">© {new Date().getFullYear()} Calmpass</p>
-      </div>
-    </footer>
+    <Fuss />
 
     <script>
       // iPhone (Safari) zeigt :active beim Antippen nur, wenn die Seite auf Berührungen hört
@@ -148,19 +78,6 @@ const istAktiv = (p) => aktuell === p.url || (p.url !== '/' && aktuell?.startsWi
         if (e.isIntersecting) { e.target.classList.add('da'); io.unobserve(e.target); }
       }), { threshold: 0.12 });
       document.querySelectorAll('.rein').forEach((el) => io.observe(el));
-
-      // Hamburger-Menü: <dialog> hält den Fokus im Menü, Esc schließt, Seite dahinter scrollt nicht
-      const dialog = document.querySelector<HTMLDialogElement>('#menue-voll');
-      const auf = document.querySelector<HTMLButtonElement>('[data-menue-auf]');
-      const zu = document.querySelector<HTMLButtonElement>('[data-menue-zu]');
-      if (dialog && auf && zu) {
-        // Fokus beim Öffnen auf „Schließen“ (nicht per autofocus, das lässt die Seite beim Laden springen)
-        auf.addEventListener('click', () => { dialog.showModal(); document.documentElement.classList.add('menue-offen'); zu.focus(); });
-        zu.addEventListener('click', () => dialog.close());
-        dialog.addEventListener('close', () => { document.documentElement.classList.remove('menue-offen'); auf.focus(); });
-        // Wird das Fenster breiter als 1024 px, braucht es das Vollbild-Menü nicht mehr
-        matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches && dialog.open) dialog.close(); });
-      }
     </script>
   </body>
 </html>
@@ -169,102 +86,4 @@ const istAktiv = (p) => aktuell === p.url || (p.url !== '/' && aktuell?.startsWi
   .skip{position:absolute;left:var(--s-3);top:0;z-index:20;transform:translateY(-120%);background:var(--c-weiss);padding:var(--s-2) var(--s-3);border:var(--kontur);border-radius:var(--r-s)}
   .skip:focus{transform:translateY(var(--s-3))}
 
-  /* ---------- Kopf ---------- */
-  .kopf{background:var(--c-offwhite);border-bottom:var(--kontur)}
-  .kopf-hero{position:absolute;left:0;right:0;top:0;z-index:5;background:transparent;border-bottom:0;color:var(--c-offwhite)}
-  .kopf-raster{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s-2) var(--s-3);min-height:80px;padding-top:var(--s-3);padding-bottom:var(--s-3)}
-  .logo{flex:none;display:inline-flex;min-height:44px;align-items:center}
-  .logo img{height:30px;width:auto;max-width:none}
-
-  /* Ohne JavaScript (Handy): Menü als Zeile unter dem Logo */
-  .menue{order:3;flex-basis:100%}
-  .menue ul{display:flex;flex-wrap:wrap;gap:var(--s-2);padding:0;margin:0}
-  /* Menüpunkte als Pillen (03.12.2026): gut lesbar, 44 px hoch, Lexend 600. Auf hellem Kopf weiß mit Kontur. */
-  .menue a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--c-linie-2);border-radius:var(--r-rund);background:var(--c-weiss);color:var(--c-navy);font-weight:600;font-size:.9375rem;text-decoration:none;transition:background-color var(--t-schnell) var(--ease),border-color var(--t-schnell) var(--ease)}
-  .menue a[aria-current="page"]{background:var(--c-f-petrol);border-color:var(--c-petrol)}
-  @media (hover:hover){.menue a:hover{border-color:var(--c-navy)}}
-  .menue a:active{background:var(--c-f-petrol)}
-  /* Über dem Hero-Foto: Navy-Glas hinter jeder Pille, damit die Schrift auf jedem Bildteil lesbar ist (mind. 4,5 : 1) */
-  .kopf-hero .menue a{background:rgba(14,47,78,.6);border-color:rgba(247,247,245,.35);color:var(--c-offwhite);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-  @media (hover:hover){.kopf-hero .menue a:hover{background:rgba(14,47,78,.8);border-color:rgba(247,247,245,.7)}}
-  .kopf-hero .menue a:active{background:var(--c-navy)}
-  .kopf-cta{min-height:44px;padding:0 20px}
-  .burger{display:none}
-
-  /* Mit JavaScript unter 1024 px: nur Logo + Hamburger */
-  @media (max-width:1023px){
-    :global(.js) .menue,:global(.js) .kopf-cta{display:none}
-    :global(.js) .burger{display:inline-flex}
-  }
-  .burger{align-items:center;gap:var(--s-2);min-height:44px;padding:0 var(--s-3);font:inherit;font-size:.9375rem;font-weight:600;color:var(--c-navy);background:var(--c-weiss);border:1px solid var(--c-linie-2);border-radius:var(--r-rund);cursor:pointer;transition:background-color var(--t-schnell) var(--ease);-webkit-tap-highlight-color:transparent}
-  .kopf-hero .burger{color:var(--c-offwhite);background:rgba(14,47,78,.25);border-color:rgba(247,247,245,.45);backdrop-filter:blur(6px)}
-  @media (hover:hover){.burger:hover{background:var(--c-offwhite)} .kopf-hero .burger:hover{background:rgba(14,47,78,.45)}}
-  .burger:active{background:var(--c-f-petrol)}
-
-  @media (min-width:1024px){
-    .kopf-raster{flex-wrap:nowrap;min-height:88px}
-    .menue{order:0;flex:1 1 auto}
-    .logo img{height:34px}
-    .menue ul{justify-content:flex-end;gap:10px;margin:0 var(--s-3) 0 0}
-  }
-
-  /* ---------- Vollbild-Menü (Handy und Tablet) ---------- */
-  .menue-voll{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:var(--c-offwhite);color:var(--c-navy);overflow-y:auto}
-  .menue-voll::backdrop{background:var(--c-navy)}
-  .menue-voll[open]{display:flex;flex-direction:column}
-  .voll-kopf{display:flex;justify-content:space-between;align-items:center;min-height:80px;border-bottom:var(--kontur)}
-  .zu{display:inline-flex}
-  .voll-nav{display:flex;flex-direction:column;padding-top:var(--s-5);padding-bottom:var(--s-6);flex:1}
-  .voll-nav ul{padding:0;margin:0 0 var(--s-6)}
-  .voll-nav li{border-bottom:var(--kontur)}
-  .voll-nav li a{display:flex;align-items:center;min-height:72px;font-family:var(--serif);font-size:2.5rem;line-height:1.1;color:var(--c-navy);text-decoration:none}
-  .voll-nav li a:hover,.voll-nav li a[aria-current="page"]{font-style:italic;color:var(--c-petrol)}
-  .voll-cta{width:100%;min-height:52px}
-  .voll-nav .klein{margin-top:var(--s-3)}
-  @media (min-width:600px){.voll-cta{width:auto;align-self:flex-start}}
-
-  /* Sanft öffnen (weiche Kurve), bei reduzierter Bewegung sofort */
-  @media (prefers-reduced-motion:no-preference){
-    .menue-voll[open]{animation:menue-rein 300ms var(--ease)}
-    .menue-voll[open] li{animation:menue-zeile 350ms var(--ease) both}
-    .menue-voll[open] li:nth-child(2){animation-delay:40ms}
-    .menue-voll[open] li:nth-child(3){animation-delay:80ms}
-    .menue-voll[open] li:nth-child(4){animation-delay:120ms}
-  }
-  @keyframes menue-rein{from{opacity:0}to{opacity:1}}
-  @keyframes menue-zeile{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-  :global(html.menue-offen){overflow:hidden}
-
-  /* ---------- Fuß ---------- */
-  .fuss{padding:var(--s-4) 0 var(--s-5);background:var(--c-offwhite)}
-  .fuss-karte{display:grid;gap:var(--s-6);padding:32px 24px;border-radius:var(--r-xl);background:var(--c-navy);color:var(--c-offwhite)}
-  .fuss-siegel{display:flex;align-items:center;gap:var(--s-3)}
-  .fuss-siegel img{height:32px;width:auto}
-  .fuss-marke p{margin-top:var(--s-3);max-width:34ch;font-size:var(--fs-klein);line-height:1.6;color:rgba(247,247,245,.8)}
-  .fuss-marke .fuss-quellen{margin-top:var(--s-2);color:var(--c-aqua)}
-  /* Mitte: große Hauptlinks mit Nummer, feine Linien dazwischen */
-  .fuss-haupt ol{margin:0;padding:0}
-  .fuss-haupt li + li{border-top:1px solid rgba(247,247,245,.18)}
-  .fuss-haupt a{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-3);min-height:56px;padding:10px 0;color:var(--c-offwhite);text-decoration:none;font-size:clamp(1.625rem,1.4rem + 1vw,2rem);font-weight:500;line-height:1.15;letter-spacing:-.01em}
-  .fuss-haupt a span{font-size:.75rem;font-weight:500;letter-spacing:.08em;color:rgba(247,247,245,.7)}
-  @media (hover:hover){.fuss-haupt a:hover{color:var(--c-aqua)}}
-  /* Rechts: Rechtliches klein in Großbuchstaben, Hinweis, Kontakt */
-  .fuss-rest{display:grid;gap:var(--s-4);align-content:start;padding-top:var(--s-4);border-top:1px solid rgba(247,247,245,.18)}
-  .fuss-recht{margin:0;padding:0}
-  .fuss-recht a{display:inline-flex;align-items:center;min-height:44px;color:var(--c-offwhite);text-decoration:none;font-size:.8125rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-  @media (hover:hover){.fuss-recht a:hover{color:var(--c-aqua)}}
-  .fuss-hinweis{max-width:26ch;font-size:.75rem;line-height:1.5;letter-spacing:.04em;text-transform:uppercase;color:rgba(247,247,245,.72)}
-  .fuss-kontakt small{display:block;font-size:.75rem;color:rgba(247,247,245,.72)}
-  .fuss-kontakt a{display:inline-flex;align-items:center;min-height:44px;color:var(--c-offwhite);font-weight:600;text-underline-offset:.3em}
-  .fuss a:focus-visible{outline-color:var(--c-aqua)}
-  .fuss-copy{margin-top:var(--s-3);text-align:center;font-size:.75rem;color:var(--c-text-2)}
-  @media (min-width:1024px){
-    .fuss{padding:var(--s-5) 0 var(--s-6)}
-    .fuss-karte{grid-template-columns:1.1fr 1.2fr 1fr;gap:0;padding:48px 40px}
-    .fuss-karte > *{padding:0 var(--s-5)}
-    .fuss-marke{padding-left:0}
-    .fuss-haupt,.fuss-rest{border-left:1px solid rgba(247,247,245,.18)}
-    .fuss-rest{border-top:0;padding-top:0;padding-right:0}
-    .fuss-haupt a{min-height:52px}
-  }
 </style>

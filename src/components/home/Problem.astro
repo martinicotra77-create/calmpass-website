@@ -1,75 +1,18 @@
 ---
 // Problem (Kurs Tag 4, Fahrplan App, Section 3): „Versteht ihr mein Problem?“
-// Baustein „Drei Karten“ (DESIGN.md Punkt 8). Probleme aus BRIEF.md (Zielgruppe A und B) und fundament.md.
-import Icon from '../Icon.astro';
+// Bausteine: Section-Kopf + Drei Karten (gestapelt am Handy, oberste Karte hervorgehoben). Probleme aus BRIEF.md (Zielgruppe A und B) und fundament.md.
+import SektionKopf from '../bausteine/SektionKopf.astro';
+import DreiKarten from '../bausteine/DreiKarten.astro';
 
 const probleme = [
-  ['globe', '30 Tabs offen', 'Visum, Impfungen, Einreise: zehn Websites, und jede sagt etwas anderes.'],
-  ['uhr', 'Nachts noch googeln', 'Foren widersprechen sich. Und welche Info ist überhaupt noch aktuell?'],
-  ['plane', 'Angst vor dem Gate', 'Eine Frist verpasst oder eine neue Regel übersehen, und die Reise endet am Schalter.'],
+  { icon: 'globe', titel: '30 Tabs offen', text: 'Visum, Impfungen, Einreise: zehn Websites, und jede sagt etwas anderes.' },
+  { icon: 'uhr', titel: 'Nachts noch googeln', text: 'Foren widersprechen sich. Und welche Info ist überhaupt noch aktuell?' },
+  { icon: 'plane', titel: 'Angst vor dem Gate', text: 'Eine Frist verpasst oder eine neue Regel übersehen, und die Reise endet am Schalter.' },
 ];
 ---
 <section class="section" id="problem" aria-labelledby="problem-titel">
   <div class="inner">
-    <div class="sek-kopf sek-kopf-stapel rein">
-      <div><p class="kicker">Das Problem</p><h2 id="problem-titel">Kommt dir das <em>bekannt vor?</em></h2></div>
-      <div><p>Ob du neun Monate oder neun Tage vorher anfängst: Eine Fernreise zu planen kostet Nerven.</p></div>
-    </div>
-    <ul role="list" class="raster rein stapel-karten" data-problem>
-      {probleme.map(([icon, titel, text], i) => (
-        <li class="karte problem sp-4" style={`--i:${i}`}>
-          <span class="problem-ico"><Icon name={icon} size={22} /></span>
-          <h3>{titel}</h3>
-          <p>{text}</p>
-        </li>
-      ))}
-    </ul>
+    <SektionKopf kicker="Das Problem" titel="Kommt dir das" betont="bekannt vor?" id="problem-titel">Ob du neun Monate oder neun Tage vorher anfängst: Eine Fernreise zu planen kostet Nerven.</SektionKopf>
+    <DreiKarten karten={probleme} stapeln />
   </div>
 </section>
-
-<script>
-  // Unter 1024 px: Karten bleiben beim Scrollen oben stehen und stapeln sich. Die Karte, die oben steht, wird hervorgehoben.
-  const liste = document.querySelector<HTMLElement>('[data-problem]');
-  if (liste) {
-    const karten = [...liste.querySelectorAll<HTMLElement>('li')];
-    const schmal = matchMedia('(max-width: 1023px)');
-
-    const pruefe = () => {
-      karten.forEach((k) => {
-        const oben = parseFloat(getComputedStyle(k).top) || 0;
-        k.classList.toggle('oben', schmal.matches && k.getBoundingClientRect().top <= oben + 1);
-      });
-    };
-    // Nur drei Karten: direkt bei jedem Scrollen prüfen, dazu am Ende des Scrollens
-    addEventListener('scroll', pruefe, { passive: true });
-    addEventListener('scrollend', pruefe);
-    // Die Liste blendet mit kleiner Bewegung ein (.rein), danach noch einmal prüfen
-    liste.addEventListener('transitionend', pruefe);
-    schmal.addEventListener('change', pruefe);
-    pruefe();
-  }
-</script>
-
-<style>
-  .problem{padding:var(--s-5) var(--s-4);transition:background-color var(--t-normal) var(--ease),color var(--t-normal) var(--ease),box-shadow var(--t-normal) var(--ease),transform var(--t-normal) var(--ease)}
-  .problem-ico{width:48px;height:48px;display:grid;place-items:center;margin-bottom:var(--s-3);border-radius:14px;background:var(--c-f-navy);color:var(--c-navy);transition:inherit}
-  .problem p{margin-top:6px;color:var(--c-text-2);transition:color var(--t-normal) var(--ease)}
-
-  /* Hervorgehoben: Navy-Fläche, helle Schrift, stärkerer Schatten (Kontrast 12,75 : 1) */
-  .problem.oben{background:var(--c-navy);color:var(--c-offwhite);box-shadow:var(--sh-2);border-color:transparent}
-  .problem.oben p{color:rgba(247,247,245,.85)}
-  .problem.oben .problem-ico{background:rgba(247,247,245,.12);color:var(--c-aqua)}
-
-  /* Handy und Tablet: Stapel beim Scrollen */
-  @media (max-width:1023px){
-    .stapel-karten{gap:var(--s-4)}
-    .problem{position:sticky;top:calc(24px + var(--i) * 16px)}
-  }
-  /* Desktop: Hervorhebung beim Drüberfahren (reine Deko, Inhalt bleibt gleich) */
-  @media (min-width:1024px){
-    .problem:hover{background:var(--c-navy);color:var(--c-offwhite);box-shadow:var(--sh-2);border-color:transparent;transform:translateY(-6px)}
-    .problem:hover p{color:rgba(247,247,245,.85)}
-    .problem:hover .problem-ico{background:rgba(247,247,245,.12);color:var(--c-aqua)}
-  }
-  @media (prefers-reduced-motion:reduce){.problem:hover{transform:none}}
-</style>

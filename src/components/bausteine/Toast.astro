@@ -1,0 +1,20 @@
+---
+// Baustein „Mini-Pop-up“ (DESIGN.md Punkt 8): „Danke, gesendet!“. Navy, Haken in Aqua, role="status".
+// Erscheint, wenn ein Formular mit data-toast-form abgeschickt wird, und verschwindet nach 4 s.
+// (Solange es kein echtes Ziel für Formulare gibt, wird nur das Pop-up gezeigt, nichts verschickt.)
+import Icon from '../Icon.astro';
+interface Props { text?: string }
+const { text = 'Danke, gesendet!' } = Astro.props as Props;
+---
+<div class="toast" role="status" aria-live="polite" data-toast><Icon name="check" size={20} />{text}</div>
+
+<script>
+  const toast = document.querySelector<HTMLElement>('[data-toast]');
+  document.querySelectorAll<HTMLFormElement>('[data-toast-form]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      toast?.classList.add('da');
+      setTimeout(() => toast?.classList.remove('da'), 4000);
+    });
+  });
+</script>

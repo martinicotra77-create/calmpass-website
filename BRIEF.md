@@ -121,16 +121,17 @@ Calmpass ist eine **App mit KI-Agenten** (bestätigt 03.12.2026). Die Homepage z
    - Headline: **Weit weg reisen. *Ganz entspannt* ankommen.**
    - Subline: Spezialisierte KI-Agenten klären Visum, Impfungen und Dokumente für dich, mit Quelle und Prüfdatum. Route und Tagesplan passt du selbst an. (geschärft Kurs Tag 4)
    - Nur ein Button „Länder-Check starten“ → `/reiseziele` (Suchfeld, Foto-Ort, Agenten-Chips und Beispiel-Widget entfernt, 03.12.2026)
-2. **Quellen-Leiste** · Aufgabe: „Stimmen die Infos?“ · Auswärtiges Amt, RKI, STIKO, Botschaften, offizielle Visa-Portale
-   - **Problem (neu, Kurs Tag 4)** · Aufgabe: „Versteht ihr mein Problem?“ · H2 „Kommt dir das bekannt vor?“ · 30 Tabs offen · Nachts noch googeln · Angst vor dem Gate
-3. **Agenten-Karussell, eine Karte sichtbar** · Aufgabe: „Was kann die App?“ · Visa-Agent mit Beispiel-Chat, dazu Gesundheit & Impfungen, Dokumenten-Tresor, Route, Tagesplan, Budget, Sicherheit, Wetter & Packliste, „Dein eigener Agent“ (bald). Route und Tagesplan frei anpassbar
+2. **Problem (Kurs Tag 4)** · Aufgabe: „Versteht ihr mein Problem?“ · H2 „Kommt dir das bekannt vor?“ · 30 Tabs offen · Nachts noch googeln · Angst vor dem Gate
+3. **Agenten als Kartenstapel** · Aufgabe: „Was kann die App?“ · Visa-Agent mit Beispiel-Chat, dazu Gesundheit & Impfungen, Dokumenten-Tresor, Route, Tagesplan, Budget, Sicherheit, Wetter & Packliste, „Dein eigener Agent“ (bald). Route und Tagesplan frei anpassbar
 4. **So funktioniert's in 3 Schritten** · Aufgabe: „Reicht die Zeit noch?“ · ① Ziel, Datum und Ticket ② Agenten prüfen alles ③ Entspannt bis zum Abflug
-   - **Stimmen (Platzhalter, Kurs Tag 4)** · Aufgabe: „Hat das schon jemand genutzt?“ · Baustein Zitat, H2 und Zitat sind Platzhalter, echte Stimmen erst nach der Testphase
-5. **Reiseziele** · keine Foto-Kacheln, „Alle 15 Länder“ klappt die Liste auf, jedes Land führt zur Länderseite
-6. **FAQ** · Stimmen die Infos? · Googeln ist doch gratis? · Noch eine App? · Ich hab doch meine Excel-Liste. · Was passiert mit meinen Daten? · Ist das ein Abo? (Link zu `/angebot`) · Gibt es mein Reiseziel?
-7. **Foto-Band (Schluss-CTA)** · „Weniger Tabs. Mehr Vorfreude.“ · Button „Länder-Check starten“ → `/reiseziele` · Fakten: 15 Fernziele · Quelle und Prüfdatum · 1× pro Reise, kein Abo
+   - **Stimmen (Platzhalter, Kurs Tag 4)** · Aufgabe: „Hat das schon jemand genutzt?“ · Video, Ergebnis-Zahl, Zitat und Laufband als Platzhalter, echte Stimmen erst nach der Testphase
+5. **Reiseziele** · keine Foto-Kacheln, Auswahl „Land wählen“ klappt die Liste auf, jedes Land führt zur Länderseite
+6. **Foto-Band (Schluss-CTA)** · „Weniger Tabs. Mehr Vorfreude.“ · Button „Länder-Check starten“ → `/reiseziele` · Fakten: 15 Fernziele · Quelle und Prüfdatum · 1× pro Reise, kein Abo
+7. **FAQ** (mit Suchfeld, alle Fragen zu) · Stimmen die Infos? · Googeln ist doch gratis? · Noch eine App? · Ich hab doch meine Excel-Liste. · Was passiert mit meinen Daten? · Ist das ein Abo? (Link zu `/angebot`) · Gibt es mein Reiseziel?
 
-**Überschriften (H2), geschärft am 03.12.2026 (Kurs Tag 4, Schritt 3):** Problem „Kommt dir das *bekannt vor?*“ · Agenten „Ein Team, das *für dich mitdenkt.*“ · Ablauf „In drei Schritten *startklar.*“ · Reiseziele „Wohin geht deine *nächste Reise?*“ · FAQ „Was du vorher *wissen willst.*“ · Schluss „Weniger Tabs. *Mehr Vorfreude.*“ Quellen-Leiste und Stimmen: H2 als Platzhalter „text, text, text“ (seit 03.12.2026, Text kommt später).
+Die Quellen (Auswärtiges Amt, RKI, STIKO, Botschaften, Visa-Portale) stehen seit 03.12.2026 im Footer statt in einer eigenen Leiste.
+
+**Überschriften (H2), geschärft am 03.12.2026 (Kurs Tag 4, Schritt 3):** Problem „Kommt dir das *bekannt vor?*“ · Agenten „Ein Team, das *für dich mitdenkt.*“ · Ablauf „In drei Schritten *startklar.*“ · Reiseziele „Wohin geht deine *nächste Reise?*“ · FAQ „Was du vorher *wissen willst.*“ · Schluss „Weniger Tabs. *Mehr Vorfreude.*“ Stimmen „Stimmen aus der *Testphase.*“ (Inhalt Platzhalter). FAQ steht seit 03.12.2026 nur als „FAQ“ im Rahmen.
 
 Kein Preis auf der Homepage, nur auf `/angebot`.
 
@@ -197,7 +198,6 @@ Hier steht nur, was noch offen ist. Erledigtes ist oben in den Abschnitten mit �
 | Echte Stimmen statt Platzhalter (Section „Stimmen“) | offen | nach der Testphase |
 | Brand Guidelines in Canva (Version 4.1): Titel auf Instrument Serif, von Hand (Konnektor kann keine Schriftart wechseln) | offen | bald |
 | Seite `/reiseziele` mit Länder-Auswahl bauen (Ziel des Hero-Buttons) | offen | nächster Schritt |
-| H2 von Quellen-Leiste und Stimmen schreiben (jetzt Platzhalter „text, text, text“) | offen | später |
 | Echte Fotos auf den Unterseiten | offen | im Lauf des Projekts |
 | Menschen auf Fotos ja/nein | offen | im Lauf des Projekts |
 | Name „Calmpass“ in TMview/DPMA prüfen (Marke „Calm“) | offen | vor einem echten Start |

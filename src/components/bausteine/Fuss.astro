@@ -1,0 +1,69 @@
+---
+// Baustein „Footer“ (DESIGN.md Punkt 8, 03.12.2026 nach Vorlage): Navy-Karte mit drei Spalten.
+// Links Logo, Satz und Quellen, Mitte große nummerierte Hauptlinks, rechts Rechtliches in Großbuchstaben,
+// Hinweis und Kontakt. Am Handy untereinander.
+import { nav, cta, footer } from '../../data/pages.mjs';
+const menue = nav.filter((p) => p.url !== '/');
+---
+<footer class="fuss">
+  <div class="inner">
+    <div class="fuss-karte">
+      <div class="fuss-marke">
+        <div class="fuss-siegel">
+          <img src="/logo/calmpass-logo-kombi-dunkel.svg" alt="calmpass" width="165" height="40" />
+        </div>
+        <p>Calmpass nimmt dir den Stress rund um deine Fernreise ab. Unsere Agenten prüfen gegen offizielle Stellen, nicht gegen Foren:</p>
+        <p class="fuss-quellen">Auswärtiges Amt · Robert Koch-Institut · STIKO · Botschaften · Offizielle Visa-Portale</p>
+      </div>
+
+      <nav class="fuss-haupt" aria-label="Footer">
+        <ol role="list">
+          {[...menue, cta].map((p, i) => <li><a href={p.url}>{p.titel}<span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span></a></li>)}
+        </ol>
+      </nav>
+
+      <div class="fuss-rest">
+        <ul role="list" class="fuss-recht">
+          {footer.map((p) => <li><a href={p.url}>{p.titel}</a></li>)}
+        </ul>
+        <p class="fuss-hinweis">Maßgeblich ist immer die offizielle Stelle. Calmpass ist keine Behörde und keine Rechtsberatung.</p>
+        <p class="fuss-kontakt"><small>Fragen oder Kooperation</small><a href="/kontakt">Schreib uns</a></p>
+      </div>
+    </div>
+    <p class="fuss-copy">© {new Date().getFullYear()} Calmpass</p>
+  </div>
+</footer>
+
+<style>
+  .fuss{padding:var(--s-4) 0 var(--s-5);background:var(--c-offwhite)}
+  .fuss-karte{display:grid;gap:var(--s-6);padding:32px 24px;border-radius:var(--r-xl);background:var(--c-navy);color:var(--c-offwhite)}
+  .fuss-siegel{display:flex;align-items:center;gap:var(--s-3)}
+  .fuss-siegel img{height:32px;width:auto}
+  .fuss-marke p{margin-top:var(--s-3);max-width:34ch;font-size:var(--fs-klein);line-height:1.6;color:rgba(247,247,245,.8)}
+  .fuss-marke .fuss-quellen{margin-top:var(--s-2);color:var(--c-aqua)}
+  /* Mitte: große Hauptlinks mit Nummer, feine Linien dazwischen */
+  .fuss-haupt ol{margin:0;padding:0}
+  .fuss-haupt li + li{border-top:1px solid rgba(247,247,245,.18)}
+  .fuss-haupt a{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-3);min-height:56px;padding:10px 0;color:var(--c-offwhite);text-decoration:none;font-size:clamp(1.625rem,1.4rem + 1vw,2rem);font-weight:500;line-height:1.15;letter-spacing:-.01em}
+  .fuss-haupt a span{font-size:.75rem;font-weight:500;letter-spacing:.08em;color:rgba(247,247,245,.7)}
+  @media (hover:hover){.fuss-haupt a:hover{color:var(--c-aqua)}}
+  /* Rechts: Rechtliches klein in Großbuchstaben, Hinweis, Kontakt */
+  .fuss-rest{display:grid;gap:var(--s-4);align-content:start;padding-top:var(--s-4);border-top:1px solid rgba(247,247,245,.18)}
+  .fuss-recht{margin:0;padding:0}
+  .fuss-recht a{display:inline-flex;align-items:center;min-height:44px;color:var(--c-offwhite);text-decoration:none;font-size:.8125rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  @media (hover:hover){.fuss-recht a:hover{color:var(--c-aqua)}}
+  .fuss-hinweis{max-width:26ch;font-size:.75rem;line-height:1.5;letter-spacing:.04em;text-transform:uppercase;color:rgba(247,247,245,.72)}
+  .fuss-kontakt small{display:block;font-size:.75rem;color:rgba(247,247,245,.72)}
+  .fuss-kontakt a{display:inline-flex;align-items:center;min-height:44px;color:var(--c-offwhite);font-weight:600;text-underline-offset:.3em}
+  .fuss a:focus-visible{outline-color:var(--c-aqua)}
+  .fuss-copy{max-width:none;margin-top:var(--s-3);text-align:center;font-size:.75rem;color:var(--c-text-2)}
+  @media (min-width:1024px){
+    .fuss{padding:var(--s-5) 0 var(--s-6)}
+    .fuss-karte{grid-template-columns:1.1fr 1.2fr 1fr;gap:0;padding:48px 40px}
+    .fuss-karte > *{padding:0 var(--s-5)}
+    .fuss-marke{padding-left:0}
+    .fuss-haupt,.fuss-rest{border-left:1px solid rgba(247,247,245,.18)}
+    .fuss-rest{border-top:0;padding-top:0;padding-right:0}
+    .fuss-haupt a{min-height:52px}
+  }
+</style>

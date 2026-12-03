@@ -1,6 +1,6 @@
 # Calmpass · Capstone-Website
 
-Woche 2: Übung 1 (Website-Job) und Übung 2 (Sitemap), danach BRIEF.md (v1.6), DESIGN.md (v2.2, Look 2.0) und die Website-Texte in `texte/`. Seit 03.12.2026 hat die **Homepage den Look 2.0** aus dem Designkonzept (neutral, Off-White, Instrument Serif, Reisefotos, Intro mit Wortlogo). Handy und Desktop. Am 03.12.2026 (Kurs Tag 4) dazu: **Bausteine** (DESIGN.md Punkt 8, Stil-Board `/bausteine`), Hero mit schwebendem Handy, Problem-Section, Stimmen-Section (Platzhalter), geschärfte Überschriften und ein **Moodboard** mit Leitbild-Prompt in `moodboard/`. Auch **So funktioniert's** (`/angebot`) ist fertig: Einblick in die App (Dashboard) und Handy-Vorführung Vor · Während · Danach. Die übrigen Unterseiten sind innen noch graue Wireframes, Kopf und Fuß haben schon das Design.
+Woche 2: Übung 1 (Website-Job) und Übung 2 (Sitemap), danach BRIEF.md (v1.6), DESIGN.md (v2.3, Look 2.0) und die Website-Texte in `texte/`. Seit 03.12.2026 hat die **Homepage den Look 2.0** aus dem Designkonzept (neutral, Off-White, Instrument Serif, Reisefotos, Intro mit Wortlogo). Handy und Desktop. Am 03.12.2026 (Kurs Tag 4) dazu: **Bausteine** als Komponenten in `src/components/bausteine/` (DESIGN.md Punkt 8, Stil-Board `/bausteine`), Menü als Pillen, Kartenstapel für die Agenten, Länder-Auswahl, FAQ mit Suche, Footer als Navy-Karte, Problem-Section, Stimmen-Section (Platzhalter), geschärfte Überschriften und ein **Moodboard** mit Leitbild-Prompt in `moodboard/`. Auch **So funktioniert's** (`/angebot`) ist fertig: Einblick in die App (Dashboard) und Handy-Vorführung Vor · Während · Danach. Die übrigen Unterseiten sind innen noch graue Wireframes, Kopf und Fuß haben schon das Design.
 
 ## Ansehen und ändern
 
@@ -13,7 +13,7 @@ Woche 2: Übung 1 (Website-Job) und Übung 2 (Sitemap), danach BRIEF.md (v1.6), 
 | `sitemap.md` | Übung 2 als Text: 10 Fragen, Variante A und B, Empfehlung, Mermaid-Diagramm, Checkliste |
 | `fundament.md` | Kurzfassung des Strategischen Fundaments für die Website |
 | `BRIEF.md` | Briefing für die Website, Version 1.6 |
-| `DESIGN.md` | Look der Website, Version 2.2: Farben, Schrift, Abstände, Formen, Bilder, Bewegung, Gestaltungsregeln mit Abschluss-Check, Punkt 8 Bausteine |
+| `DESIGN.md` | Look der Website, Version 2.3: Farben, Schrift, Abstände, Formen, Bilder, Bewegung, Gestaltungsregeln mit Abschluss-Check, Punkt 8 Bausteine |
 | **`moodboard/moodboard.html`** | Doppelklick: Bildwelt „Weite, Licht und Ruhe“ (5 Fotos, So ja / So nicht, Farben). `moodboard/leitbild-prompt.md`: Prompt fürs Hero-Bild (Nano Banana oder Canva, 16:9) |
 | **`konzept/designkonzept-v1.html`** | Doppelklick: Designkonzept Startseite + KI-Reiseplaner-Dashboard (Umschalter unten). Bilder in `konzept/bilder/`, Schrift in `konzept/schriften/` |
 | `referenzen/` | Die vier gültigen Referenzbilder für den Look 2.0 (DESIGN.md Punkt 7) |
@@ -26,12 +26,13 @@ Woche 2: Übung 1 (Website-Job) und Übung 2 (Sitemap), danach BRIEF.md (v1.6), 
 
 | Datei | Inhalt |
 | --- | --- |
-| `src/styles/tokens.css` | Farben, Schriften (Lexend, Instrument Serif), Größen, Abstände, Radien, Schatten (DESIGN.md 2.2) |
+| `src/styles/tokens.css` | Farben, Schriften (Lexend, Instrument Serif), Größen, Abstände, Radien, Schatten (DESIGN.md 2.3) |
 | `src/styles/global.css` | Grundstil und Bausteine: Überschriften, Section-Kopf, Raster, Buttons, Karten, Akkordeon, Zitat, Formularfeld, Mini-Pop-up, CTA-Band, Status-Punkte und Chips |
 | `src/styles/intro.css` | Intro mit Wortlogo beim Öffnen der Startseite (einmal pro Besuch, `?intro` zum Testen) |
-| `src/layouts/Site.astro` | Kopf (auf der Startseite durchsichtig über dem Foto), Hamburger-Menü unter 1024 px, Fuß, Intro. Gilt für alle Seiten |
+| `src/layouts/Site.astro` | Rahmen für alle Seiten: Schriften, Tokens, Intro, dazu die Bausteine Kopf und Fuß |
+| `src/components/bausteine/` | Die Bausteine aus DESIGN.md Punkt 8 als Komponenten: Kopf, Fuss, SektionKopf, Knopf, Karte, DreiKarten, Kartenstapel, Schritte, Auswahl, Akkordeon, Zitat, Laufband, Feld, Toast, TextBild, CtaBand. Alle Seiten nur daraus bauen |
 | `src/layouts/Base.astro` | Wireframe-Inhalt der Unterseiten (innerhalb von `Site`) |
-| `src/components/home/` | Die 9 Sections der Homepage: Hero (Foto Wat Arun mit Navy-Verlauf), QuellenLeiste, Problem, Agenten (Karussell + HandyBeispiel daneben), Ablauf, Stimmen (Platzhalter), Reiseziele, Faq, FotoBand |
+| `src/components/home/` | Die 8 Sections der Homepage, gebaut aus den Bausteinen: Hero (Foto Wat Arun mit Navy-Verlauf), Problem, Agenten (Kartenstapel + HandyBeispiel daneben), Ablauf, Stimmen (Platzhalter mit Laufband), Reiseziele (Länder-Auswahl), FotoBand, Faq (mit Suche) |
 | `src/components/angebot/` | AppEinblick (Dashboard mit Karte, Tagesplan, Checkliste) und ReiseVorfuehrung (Handy Vor · Während · Danach) für `/angebot` |
 | `public/fonts/`, `public/logo/`, `public/bilder/` | Schriften, Logos, Reisefotos (Unsplash, freie Lizenz) |
 

@@ -1,16 +1,15 @@
 ---
-// Stimmen (Kurs Tag 4, Fahrplan App: Beweise/Bewertungen). 03.12.2026 nach Vorlage „Video, Ergebnis-Zahlen, Laufband“:
-// Rahmen mit Etikett, links großes Video, rechts Ergebnis-Zahl und Zitat-Karte, unten ein Laufband mit kurzen Stimmen.
+// Stimmen (Kurs Tag 4, Element-Galerie „Testimonials“, Stufe Premium: Video, Ergebnis-Zahl und Zitat-Laufband gemischt).
+// Bausteine: Section-Kopf + Laufband. Rahmen mit Etikett, links großes Video, rechts Ergebnis-Zahl und Zitat-Karte.
 // PLATZHALTER: Es gibt noch keine echten Stimmen, kein Video und keine Zahlen. Erst nach der Testphase echte Inhalte
 // einsetzen, nie erfundene. Graue Balken = Text folgt.
+import SektionKopf from '../bausteine/SektionKopf.astro';
+import Laufband from '../bausteine/Laufband.astro';
 const laufband = Array.from({ length: 6 });
 ---
 <section class="section" id="stimmen" aria-labelledby="stimmen-titel">
   <div class="inner">
-    <div class="sek-kopf sek-kopf-stapel rein">
-      <div><p class="kicker">Stimmen</p><h2 id="stimmen-titel">Stimmen aus der <em>Testphase.</em></h2></div>
-      <div><p>Platzhalter: Hier stehen später echte Stimmen, ein Video und Zahlen aus der Testphase.</p></div>
-    </div>
+    <SektionKopf kicker="Stimmen" titel="Stimmen aus der" betont="Testphase." id="stimmen-titel">Platzhalter: Hier stehen später echte Stimmen, ein Video und Zahlen aus der Testphase.</SektionKopf>
 
     <div class="rahmen rein">
       <span class="etikett">Testphase</span>
@@ -31,37 +30,22 @@ const laufband = Array.from({ length: 6 });
         </figure>
       </div>
 
-      <div class="band" data-band>
-        <ul role="list" class="band-spur" aria-label="Kurze Stimmen (Platzhalter)">
-          {[...laufband, ...laufband].map((_, i) => (
-            <li class="mini" aria-hidden={i >= laufband.length ? 'true' : undefined}>
-              <span class="balken b-80" aria-hidden="true"></span>
-              <span class="balken b-50" aria-hidden="true"></span>
-              <span class="balken dunkel b-40" aria-hidden="true"></span>
-              {i < laufband.length && <span class="nur-sr">Stimme folgt</span>}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <button type="button" class="band-pause" aria-pressed="false" data-band-pause>Laufband anhalten</button>
+      <Laufband label="Kurze Stimmen (Platzhalter)">
+        {laufband.map(() => (
+          <li class="mini">
+            <span class="balken b-80" aria-hidden="true"></span>
+            <span class="balken b-50" aria-hidden="true"></span>
+            <span class="balken dunkel b-40" aria-hidden="true"></span>
+            <span class="nur-sr">Stimme folgt</span>
+          </li>
+        ))}
+      </Laufband>
     </div>
   </div>
 </section>
 
-<script>
-  // Laufband anhalten/weiterlaufen (WCAG 2.2.2). Bei „weniger Bewegung“ läuft es gar nicht.
-  const knopf = document.querySelector<HTMLButtonElement>('[data-band-pause]');
-  const band = document.querySelector<HTMLElement>('[data-band]');
-  knopf?.addEventListener('click', () => {
-    const an = knopf.getAttribute('aria-pressed') !== 'true';
-    knopf.setAttribute('aria-pressed', String(an));
-    knopf.textContent = an ? 'Laufband starten' : 'Laufband anhalten';
-    band?.classList.toggle('steht', an);
-  });
-</script>
-
 <style>
-  .rahmen{position:relative;padding:20px;border-radius:var(--r-xl);background:var(--c-papier);border:var(--kontur);box-shadow:var(--sh-1);overflow:hidden}
+  .rahmen{--band-rand:20px;position:relative;padding:20px;border-radius:var(--r-xl);background:var(--c-papier);border:var(--kontur);box-shadow:var(--sh-1);overflow:hidden}
   .etikett{display:inline-flex;align-items:center;min-height:32px;padding:0 16px;border-radius:var(--r-rund);background:var(--c-navy);color:var(--c-offwhite);font-size:.8125rem;font-weight:600}
   .oben{display:grid;gap:var(--s-3);margin-top:var(--s-3)}
   .balken{display:block;height:10px;border-radius:var(--r-rund);background:rgba(14,47,78,.12)}
@@ -80,31 +64,20 @@ const laufband = Array.from({ length: 6 });
   .zitat-k{display:flex;flex-direction:column;gap:12px;margin:0;padding:24px;border-radius:var(--r-l);background:var(--c-weiss);border:var(--kontur)}
   .zitat-k figcaption{margin-top:10px}
 
-  /* Laufband: Karten laufen langsam nach links, Kopie sorgt für eine endlose Schleife */
-  .band{margin:var(--s-3) -20px 0;padding:4px 20px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-  .band-spur{display:flex;gap:12px;width:max-content;margin:0}
+  /* Kurze Stimmen im Laufband */
   .mini{display:flex;flex-direction:column;gap:10px;width:150px;padding:18px 16px;border-radius:var(--r-m);background:var(--c-weiss);border:var(--kontur)}
   .mini .dunkel{margin-top:8px}
-  @media (prefers-reduced-motion:no-preference){
-    .band-spur{animation:laufen 40s linear infinite}
-    .band:hover .band-spur,.band.steht .band-spur{animation-play-state:paused}
-  }
-  @keyframes laufen{to{transform:translateX(calc(-50% - 6px))}}
-  .band-pause{margin-top:var(--s-3);min-height:44px;padding:0 18px;border:1px solid var(--c-linie-2);border-radius:var(--r-rund);background:var(--c-weiss);color:var(--c-navy);font:inherit;font-size:var(--fs-klein);font-weight:600;cursor:pointer}
-  @media (prefers-reduced-motion:reduce){.band-pause{display:none}.band{overflow-x:auto}}
   .nur-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
   @media (min-width:768px){
-    .rahmen{padding:28px}
-    .band{margin-inline:-28px;padding-inline:28px}
+    .rahmen{--band-rand:28px;padding:28px}
     .oben{grid-template-columns:1.25fr 1fr;grid-template-areas:"video zahl" "video zitat"}
     .video{grid-area:video;min-height:360px}
     .zahl{grid-area:zahl}
     .zitat-k{grid-area:zitat}
   }
   @media (min-width:1024px){
-    .rahmen{max-width:960px;margin:0 auto;padding:32px}
-    .band{margin-inline:-32px;padding-inline:32px}
+    .rahmen{--band-rand:32px;max-width:960px;margin:0 auto;padding:32px}
     .mini{width:170px}
   }
 </style>

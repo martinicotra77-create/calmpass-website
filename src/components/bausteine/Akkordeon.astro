@@ -1,0 +1,76 @@
+---
+// Baustein „Akkordeon“ (DESIGN.md Punkt 8, Kurs Tag 4 Element-Galerie). <details>, funktioniert ohne JavaScript.
+// Grundstil in global.css (.akkordeon). Optionen:
+//   rahmen: Navy-Rahmen mit Titel links und (mit suche) Suchfeld rechts, Fragen als weiße Zeilen mit Schatten (FAQ-Vorlage)
+//   suche:  Suchfeld blendet Fragen aus, in denen das Wort nicht vorkommt, und klappt Treffer auf
+// antwort darf einfaches HTML enthalten (z. B. einen Link).
+import Icon from '../Icon.astro';
+interface Props {
+  fragen: { frage: string; antwort: string; offen?: boolean }[];
+  titel?: string;
+  titelId?: string;
+  rahmen?: boolean;
+  suche?: boolean;
+  leer?: string;
+  class?: string;
+  style?: string;
+}
+const { fragen, titel, titelId, rahmen = false, suche = false, leer = 'Keine passende Frage gefunden. Schreib uns gern über <a href="/kontakt">Kontakt</a>.', class: extra, ...rest } = Astro.props as Props;
+---
+<div class:list={['akk', { 'akk-rahmen': rahmen, rein: rahmen }, extra]} data-akk {...rest}>
+  {(titel || suche) && (
+    <div class="akk-kopf">
+      {titel && <h2 id={titelId}>{titel}</h2>}
+      {suche && <label class="suche"><span class="nur-sr">Fragen durchsuchen</span><input type="search" placeholder="Suchen …" autocomplete="off" data-akk-suche /><Icon name="search" size={18} /></label>}
+    </div>
+  )}
+  <div class:list={['akkordeon', { 'akk-zeilen': rahmen }]}>
+    {fragen.map((f) => (
+      <details open={f.offen}>
+        <summary>{f.frage}<Icon name="chevron-down" /></summary>
+        <p set:html={f.antwort} />
+      </details>
+    ))}
+  </div>
+  {suche && <p class="leer" hidden data-akk-leer set:html={leer} />}
+</div>
+
+<script>
+  // Suche: blendet Fragen aus, in denen das Wort nicht vorkommt. Treffer werden aufgeklappt.
+  document.querySelectorAll<HTMLElement>('[data-akk]').forEach((akk) => {
+    const feld = akk.querySelector<HTMLInputElement>('[data-akk-suche]');
+    if (!feld) return;
+    const fragen = [...akk.querySelectorAll<HTMLDetailsElement>('details')];
+    const leer = akk.querySelector<HTMLElement>('[data-akk-leer]');
+    const anfang = fragen.map((d) => d.open);
+    feld.addEventListener('input', () => {
+      const wort = feld.value.trim().toLowerCase();
+      let treffer = 0;
+      fragen.forEach((d, i) => {
+        const passt = !wort || d.textContent!.toLowerCase().includes(wort);
+        d.hidden = !passt;
+        if (passt) treffer++;
+        d.open = wort ? passt : anfang[i];
+      });
+      if (leer) leer.hidden = treffer > 0;
+    });
+  });
+</script>
+
+<style>
+  /* Rahmen wie in der FAQ-Vorlage: helle Fläche, Navy-Kontur 2 px, runde Ecken */
+  .akk-rahmen{max-width:920px;margin:0 auto;padding:24px 16px;border:var(--rand-stark);border-radius:var(--r-xl);background:var(--c-papier);box-shadow:var(--sh-2)}
+  .akk-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);margin-bottom:var(--s-4);padding:0 4px}
+  .akk-kopf h2{margin:0;font-size:clamp(2.375rem,1.9rem + 2vw,3.25rem)}
+  .suche{position:relative;flex:1 1 220px;max-width:320px}
+  .suche input{width:100%;min-height:48px;padding:0 46px 0 20px;border:1px solid var(--c-rand-feld);border-radius:var(--r-rund);background:var(--c-weiss);font:inherit;font-size:var(--fs-klein);color:var(--c-navy)}
+  .suche input::placeholder{color:var(--c-text-3)}
+  .suche input:focus-visible{outline:var(--fokus);outline-offset:2px}
+  .suche :global(svg){position:absolute;right:16px;top:50%;translate:0 -50%;color:var(--c-text-2);pointer-events:none}
+  /* Fragen als weiße Zeilen mit Schatten */
+  .akk-zeilen details{background:var(--c-weiss);border-color:transparent;box-shadow:var(--sh-zeile)}
+  .leer{margin-top:var(--s-3);padding:0 4px;color:var(--c-text-2)}
+  .nur-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (min-width:768px){.akk-rahmen{padding:36px 32px}}
+  @media (min-width:1024px){.akk-rahmen{padding:44px 48px}}
+</style>

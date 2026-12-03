@@ -1,6 +1,6 @@
 # DESIGN.md · Calmpass Website
 
-**Version 2.2 · 03.12.2026** · Phase 2 (Design). **2.2: Abgleich mit Code und BRIEF.md** (veraltete Stellen aus Look 1.x und vom Hero-Suchfeld korrigiert, Referenzen = die vier Bilder in `referenzen/`, Section „Stimmen“ als Platzhalter, alle Farben als Tokens). **2.1: Punkt 8 „Bausteine“ angehängt** (Kurs Tag 4). **2.0: neuer Look nach Designkonzept v1** (`konzept/designkonzept-v1.html`): hochwertig und ruhig wie ein internationales SaaS-Startup, neutral mit **Off-White statt Creme**, Instrument Serif für große Überschriften, echte Reisefotos, weiche Schatten. Der verspielte Sticker-Look aus 1.x ist abgelöst (zu „Duolingo“). Intro mit Wortlogo bleibt.
+**Version 2.3 · 03.12.2026** · Phase 2 (Design). **2.3: Bausteine als Komponenten** (Kurs Tag 4, Leitfaden Schritt 1, Stufe Pro): aus der fertigen Homepage gewonnen, liegen in `src/components/bausteine/`, Punkt 8 neu, Homepage-Tabelle in Punkt 5 auf den Stand gebracht. **2.2: Abgleich mit Code und BRIEF.md** (veraltete Stellen aus Look 1.x und vom Hero-Suchfeld korrigiert, Referenzen = die vier Bilder in `referenzen/`, Section „Stimmen“ als Platzhalter, alle Farben als Tokens). **2.1: Punkt 8 „Bausteine“ angehängt** (Kurs Tag 4). **2.0: neuer Look nach Designkonzept v1** (`konzept/designkonzept-v1.html`): hochwertig und ruhig wie ein internationales SaaS-Startup, neutral mit **Off-White statt Creme**, Instrument Serif für große Überschriften, echte Reisefotos, weiche Schatten. Der verspielte Sticker-Look aus 1.x ist abgelöst (zu „Duolingo“). Intro mit Wortlogo bleibt.
 Ältere Stände (1.0–1.5, Sticker-Look) stehen in der Git-Historie.
 
 **BRIEF.md** sagt, *was* auf die Website kommt. **DESIGN.md** sagt, *wie es aussieht*. Claude hält sich bei allem, was gebaut wird, an beide Dateien, besonders an Punkt 6 „So gestalten wir“ (nach dem Bauen den Abschluss-Check abhaken). Wenn etwas fehlt oder sich widerspricht: zuerst fragen.
@@ -108,7 +108,7 @@ Helle Status-Flächen: Petrol `#E4F1F1` · Maize `#FCF1D6` · Navy `#ECEFF2` · 
 
 **Icons:** Lucide-Linien, **1,75 px** Strich, runde Enden, 16–24 px, Farbe = Textfarbe. In Agenten-Karten auf Navy-Kachel (56 px, Radius 16 px) in Aqua. Keine Emojis als Icons.
 
-**Kopf:** Startseite: durchsichtig über dem Hero-Foto, Logo `calmpass-logo-kombi-dunkel.svg`, Links hell, Button „Länder-Check starten“ hell. Alle anderen Seiten: Off-White mit Linie unten, Logo `…-hell.svg`, Button Petrol. Unter 1024 px Knopf „Menü“, das Menü öffnet bildschirmfüllend in Off-White mit großen Serif-Links. **Fuß:** Off-White, Logo, Links, Hinweis „Maßgeblich ist immer die offizielle Stelle“.
+**Kopf** (Baustein `Kopf.astro`): Menüpunkte als **Pillen** (44 px, Lexend 600). Startseite: durchsichtig über dem Hero-Foto, Logo `calmpass-logo-kombi-dunkel.svg`, Pillen auf Navy-Glas (`--c-navy-glas`), Button „Länder-Check starten“ hell. Alle anderen Seiten: Off-White mit Linie unten, Logo `…-hell.svg`, Pillen weiß mit Kontur, Button Petrol. Unter 1024 px Knopf „Menü“, das Menü öffnet bildschirmfüllend in Off-White mit großen Serif-Links. **Fuß** (Baustein `Fuss.astro`): Navy-Karte mit drei Spalten: Logo, Satz und Quellen (Auswärtiges Amt · RKI · STIKO · Botschaften · Visa-Portale) · große nummerierte Hauptlinks 01–04 · Rechtliches in Großbuchstaben, Hinweis „Maßgeblich ist immer die offizielle Stelle“, „Schreib uns“. Darunter „© Jahr Calmpass“.
 
 ---
 
@@ -116,17 +116,18 @@ Helle Status-Flächen: Petrol `#E4F1F1` · Maize `#FCF1D6` · Navy `#ECEFF2` · 
 
 **Homepage** (Reihenfolge wie im Designkonzept):
 
-| # | Section | Hintergrund | Form |
+| # | Section | Hintergrund | Form (Bausteine aus Punkt 8) |
 |---|---|---|---|
-| 1 | Hero | Foto Wat Arun + Navy-Verlauf | Kicker, Serif-Headline, Subline (Agenten + „Route und Tagesplan passt du selbst an“), **ein Button** „Länder-Check starten“. Kein Suchfeld, kein Foto-Ort, keine Agenten-Chips. Ab 1024 px Text links, Verlauf von links, rechts zeigt sich das Foto. Seit 03.12.2026 ohne Handy-Bild (das steht jetzt bei den Agenten). Kurs Tag 5: Hero ohne Foto getestet, entschieden: echtes Foto bleibt |
-| 2 | Quellen | Off-White, Linie unten | „Unsere Agenten prüfen gegen offizielle Stellen“ + Namen in Serif (Auswärtiges Amt, RKI, STIKO, Botschaften, Visa-Portale), keine fremden Logos. H2 noch Platzhalter „text, text, text“ |
-| 2b | Problem | Off-White | Kicker „Das Problem“, H2 „Kommt dir das *bekannt vor?*“, **drei Karten**: 30 Tabs offen · Nachts noch googeln · Angst vor dem Gate (aus BRIEF Zielgruppe A/B) |
-| 3 | Agenten | Off-White | **Karussell mit genau einer Karte**: Visa-Agent (Navy, Beispiel-Chat) + 8 Agenten, Pfeile mit Zähler „1 / 9“ unter der Karte (Handy und Desktop), wischen, Pfeiltasten. **Ab 1024 px daneben das Handy mit Beispiel-App** (Raster 7 + 5 Spalten, `HandyBeispiel.astro`, leicht gedreht, Hinweis vom Gesundheits-Agent mit feiner Kontur), Visa-Karte dann als Stapel (Chat unter dem Text). Unter 1024 px untereinander |
-| 4 | So funktioniert's | Papier, Linien oben/unten | 3 Schritte 01 Ziel, Datum und Ticket · 02 Agenten prüfen alles · 03 Entspannt bis zum Abflug, je Beispielzeilen mit Chip |
-| 4b | Stimmen | Off-White | Baustein „Zitat“ über 8 Spalten, **Platzhalter** (H2 „text, text, text“, Zitat „Platzhalter …“). Nur echte Stimmen einsetzen, erst nach der Testphase |
-| 5 | Reiseziele | Off-White | Section-Kopf + „Alle 15 Länder“ klappt die Länderliste auf (Pillen mit Link zur Länderseite). Keine Foto-Kacheln |
-| 6 | FAQ | Off-White | links Titel, rechts Akkordeon, 7 Fragen, eine offen |
-| 7 | Foto-Band | Foto Strand + Navy-Verlauf, gerundet | „Weniger Tabs. *Mehr Vorfreude.*“ + heller Button „Länder-Check starten“ + 3 Fakten (15 Fernziele · Quelle und Prüfdatum · 1× pro Reise, kein Abo) |
+| 1 | Hero | Foto Wat Arun + Navy-Verlauf | Kicker, Serif-Headline, Subline (Agenten + „Route und Tagesplan passt du selbst an“), **ein Button** „Länder-Check starten“ ohne Pfeil. Kein Suchfeld, kein Foto-Ort, keine Agenten-Chips, kein Handy. Ab 1024 px Text links, Verlauf von links, rechts zeigt sich das Foto. Kurs Tag 5: Hero ohne Foto getestet, entschieden: echtes Foto bleibt |
+| 2 | Problem | Off-White | Section-Kopf + **Drei Karten** (gestapelt): 30 Tabs offen · Nachts noch googeln · Angst vor dem Gate (aus BRIEF Zielgruppe A/B). Am Handy stapeln sich die Karten beim Scrollen, die oberste wird Navy. Am Desktop wird die Karte beim Drüberfahren Navy |
+| 3 | Agenten | Off-White | Section-Kopf + **Kartenstapel**: Visa-Agent (Navy, Beispiel-Chat) + 8 Agenten in wechselnden Farben. Tippen, Klicken oder Wischen, keine Pfeile, kein Zähler. Darunter immer sichtbar „So funktioniert's“ (Button sekundär, ohne Pfeil). Ab 1024 px daneben das Handy mit Beispiel-App (Raster 7 + 5, `HandyBeispiel.astro`) |
+| 4 | So funktioniert's | Papier, Linien oben/unten | Section-Kopf + **Nummerierte Schritte** 01 Ziel, Datum und Ticket · 02 Agenten prüfen alles · 03 Entspannt bis zum Abflug, je Beispielzeilen mit Chip |
+| 5 | Stimmen | Off-White | Testimonial Stufe Premium nach Vorlage: Rahmen mit Etikett „Testphase“, Video, Ergebnis-Zahl, Zitat-Karte und **Laufband** mit kurzen Stimmen. Alles **Platzhalter** (graue Balken), nur echte Stimmen einsetzen, erst nach der Testphase |
+| 6 | Reiseziele | Off-White | Section-Kopf zentriert + **Auswahl** „Land wählen · 15 Fernziele“, klappt die Liste aller Länder auf (Icon + Link zur Länderseite, ab 768 px drei Spalten) |
+| 7 | Foto-Band | Foto Strand + Navy-Verlauf, gerundet | **CTA-Band mit Foto**: „Weniger Tabs. *Mehr Vorfreude.*“ + heller Button + 3 Fakten (15 Fernziele · Quelle und Prüfdatum · 1× pro Reise, kein Abo) |
+| 8 | FAQ | Off-White | **Akkordeon mit Rahmen und Suche**: Navy-Rahmen, Titel „FAQ“ und Suchfeld, 7 Fragen als weiße Zeilen, alle zu |
+
+Die Quellen-Leiste nach dem Hero ist seit 03.12.2026 weg, die Quellen stehen im Fuß.
 
 **Bildsprache:** hochwertige, echte Reisefotografie (Orte, Licht, Weite), keine gestellten Stockfoto-Menschen, keine KI-Bilder. Fotos randlos mit 24 px Ecken. Text auf Fotos nur mit Navy-Verlauf (Punkt 2). Jedes inhaltliche Foto mit Alt-Text, Hintergrundfotos mit `alt=""`. Quelle aktuell: **Unsplash** (freie Lizenz), Dateien in `public/bilder/`. Vor dem Launch die Fotografen im Impressum oder unter den Bildern nennen (freiwillig, aber fair). **Moodboard** (Kurs Tag 4): `moodboard/moodboard.html` mit 5 eigenen Fotos in `moodboard/bilder/`, nicht auf der Website (Fuji im Morgenlicht, Teefelder im Nebel in Sri Lanka, Halong-Bucht, Machu Picchu in Wolken, Steg auf den Malediven): Weite, goldene Stunde, ruhiges Wasser, keine Menschen im Vordergrund. Leitbild-Prompt fürs Hero-Bild: `moodboard/leitbild-prompt.md`.
 
@@ -134,10 +135,10 @@ Helle Status-Flächen: Petrol `#E4F1F1` · Maize `#FCF1D6` · Navy `#ECEFF2` · 
 - **Intro** (nur Startseite, einmal pro Besuch): Navy-Fläche, Wortlogo, Off-White-Karte zieht auf und wird zur Seite, ca. 2,1 s. Klick oder Taste überspringt. `?intro` erzwingt es zum Testen.
 - Dauer 200–300 ms, Kurve `cubic-bezier(.32,.94,.6,1)`.
 - Buttons: nur die Farbe ändert sich. Drüberfahren nur mit Maus.
-- Agenten-Karussell: kein Hover, Wechsel per Pfeil, Wischen oder Pfeiltasten. Karten mit Link (`.karte-link`) heben sich beim Drüberfahren 4 px (nur mit Maus).
+- Kartenstapel: oberste Karte fliegt nach links weg (380 ms), die anderen rücken mit Tiefe nach. Karten mit Link (`.karte-link`) heben sich beim Drüberfahren 4 px (nur mit Maus).
 - Sections blenden beim Hineinscrollen einmal ein (16 px, 600 ms).
 - **`prefers-reduced-motion`:** alles aus, auch das Intro.
-- Keine Endlos-Animationen, kein Parallax.
+- Kein Parallax. Einzige Endlos-Animation: das Laufband bei den Stimmen, langsam (40 s), mit Knopf „Laufband anhalten“ (WCAG 2.2.2) und Halt beim Drüberfahren.
 
 ---
 
@@ -175,7 +176,7 @@ Helle Status-Flächen: Petrol `#E4F1F1` · Maize `#FCF1D6` · Navy `#ECEFF2` · 
 - [x] Genau 1 Haupt-Button pro Ansicht.
 - [x] Die Seite funktioniert bei 375 px.
 
-**Geprüft am 03.12.2026** für die Homepage 2.0: bei 375 und 1440 px nichts über den Rand, Intro, Karussell mit Tastatur, Menü. Die Unterseiten sind innen noch Wireframes (Kopf und Fuß im neuen Look). `/angebot` am selben Tag bei 375 und 1440 px geprüft (Tagesplan, Checkliste, Vorführung per Klick).
+**Geprüft am 03.12.2026** für die Homepage 2.0: bei 375 und 1440 px nichts über den Rand, Intro, Kartenstapel (auch per Tastatur), Länder-Auswahl, FAQ-Suche, Laufband anhalten, Menü. Nach dem Umbau auf die Bausteine (2.3) pixelgleich zur Homepage davor. Die Unterseiten sind innen noch Wireframes (Kopf und Fuß im neuen Look). `/angebot` am selben Tag bei 375 und 1440 px geprüft (Tagesplan, Checkliste, Vorführung per Klick).
 
 ---
 
@@ -195,40 +196,45 @@ Helle Status-Flächen: Petrol `#E4F1F1` · Maize `#FCF1D6` · Navy `#ECEFF2` · 
 
 **Offen:**
 - Brand Guidelines in Canva (seit 03.12.2026 Version 4.1, Texte und Farben auf Look 2.0): Logos (PNG Off-White), Hintergrund Folie 5 und Fotos (Folien 4, 8, 9) am 03.12.2026 erledigt; noch von Hand: Titel auf Instrument Serif.
-- Echte Stimmen statt Platzhalter in der Section „Stimmen“, H2 von Stimmen und Quellen-Leiste schreiben.
+- Echte Stimmen, Video und Ergebnis-Zahl statt Platzhalter in der Section „Stimmen“ (nach der Testphase).
 - Übrige Texte in `texte/` (Über uns, Beweise) erwähnen die KI-Agenten noch nicht.
-- Übrige Unterseiten (Über uns, Kontakt, Länder-Check, Länderseiten) vom Wireframe ins Design 2.0 holen.
+- Übrige Unterseiten (Über uns, Kontakt, Länder-Check, Länderseiten) vom Wireframe ins Design 2.0 holen, nur aus den Bausteinen in Punkt 8.
 
 ---
 
 ## 8 · Bausteine
 
-**Neu 03.12.2026** (Kurs Woche 2, Tag 4, Schritt 1). Homepage und alle Unterseiten werden nur aus diesen Bausteinen gebaut. **Stil-Board:** Seite `/bausteine` (versteckt, noindex). Code: Stile in `src/styles/global.css` (Abschnitt „Bausteine“), Kopf und Fuß in `src/layouts/Site.astro`. Elemente aus den vier Referenzbildern in `referenzen/` (Punkt 7).
+**Neu 03.12.2026** (Kurs Woche 2, Tag 4, Leitfaden Schritt 1, Stufe Pro; Element-Galerie aus „Homepage-Fahrplan und Element-Galerie“). Homepage und alle Unterseiten werden **nur aus diesen Bausteinen** gebaut. Seit Version 2.3 sind es echte Komponenten, gewonnen aus der fertigen Homepage: **`src/components/bausteine/`**. Grundstile (Buttons, Karte, Akkordeon, Feld, Zitat, Pop-up, CTA-Band, Raster) in `src/styles/global.css`, Tokens in `src/styles/tokens.css`. **Stil-Board:** Seite `/bausteine` (versteckt, noindex) zeigt alle Bausteine.
 
 **Raster:** 12 Spalten am Desktop (ab 1024 px, Abstand 24 px), 4 Spalten am Handy (Abstand 16 px), Inhalt max. **1200 px**, Rand 24 → 40 px. Klasse `.raster`, Kinder mit `.sp-4`, `.sp-6` usw. Am Handy liegt jedes Kind über alle 4 Spalten.
 
-| Baustein | Aussehen (Farben, Schriften) | Hover · Mobile |
+| Baustein · Datei | Aussehen (Farben, Schriften) | Hover · Mobile |
 |---|---|---|
-| **Header mit Menü und CTA** | Logo links, Links in Lexend 500, rechts **ein** Button „Länder-Check starten“. Startseite durchsichtig über dem Foto (Button hell), sonst Off-White mit Linie unten (Button Petrol). | Links: Unterstrich. **Unter 1024 px:** Knopf „Menü“ (Burger), Menü bildschirmfüllend in Off-White mit großen Serif-Links und dem Button unten. |
-| **Footer** | Off-White, Linie oben, Logo, Links in Lexend 14 px, Hinweis „Maßgeblich ist immer die offizielle Stelle“. | Links werden Petrol. Am Handy umbrechende Zeilen, Tap-Flächen 44 px. |
-| **Button primär** `.btn-haupt` | Pille, Petrol, weiße Schrift Lexend 600 15 px, 48 px hoch, optional Pfeil. Auf Fotos und Navy: `.btn-hell` (Off-White, Navy-Schrift). Genau einer pro Ansicht. | Nur die Farbe wird dunkler (`#185A5E`), nichts bewegt sich. Am Handy im Hero volle Breite. |
-| **Button sekundär** `.btn-zweit` / `.link-pfeil` | Weiß mit Kontur Navy 18 %, Navy-Schrift. Oder Pfeil-Link in Petrol. Auf Navy: `.btn-glas` (durchsichtig, helle Kontur). | Kontur wird Navy, beim Pfeil-Link wächst der Abstand zum Pfeil. Mobile gleich, Klick färbt hell Petrol. |
-| **Karte** `.karte` (+ `.karte-link`) | Weiß, Kontur Navy 10 %, Ecken 24 px, leiser Schatten. Icon auf Navy-Kachel (Aqua), H3 Lexend 600, Text Navy 70 %, „Mehr →“. | Mit Maus 4 px hoch, weicher Schatten. Am Handy untereinander (oder Karussell mit einer Karte, siehe Agenten). |
-| **Akkordeon** `.akkordeon` | `<details>`: Papier-Fläche, Kontur, Ecken 16 px, Frage Lexend 600, Pfeil Petrol. Geöffnet: weiß mit Schatten. Eine Frage offen. | Geschlossene Fläche wird weiß, Pfeil dreht sich. Funktioniert ohne JavaScript, Zeilen 60 px hoch. |
-| **Testimonial** `.zitat` | Weiße Karte, Zitat in Instrument Serif 24 → 32 px, darunter rundes Foto (44 px), Name fett, Rolle in Navy 70 %. **Nur echte Stimmen**, bis dahin Platzhalter. | Kein Hover. Am Handy eine Stimme pro Ansicht. |
-| **Formularfeld** `.feld` | Label oben (14 px, fett), Feld weiß, Kontur Navy 55 % (`--c-rand-feld`, 3,43 : 1, WCAG 1.4.11), Ecken 16 px, 52 px hoch, Schrift 16 px. Hilfetext klein darunter. Fehler: rote Kontur + Satz in `#B54A2A`, nie nur Farbe. | Kontur wird Navy, Fokus Petrol mit heller Petrol-Aura. Am Handy volle Breite, 16 px (kein Zoom am iPhone). |
-| **Mini-Pop-up** `.toast` | Navy-Fläche, Off-White-Schrift, Haken in Aqua, Ecken 16 px: „Danke, gesendet!“. `role="status"` für Screenreader. | Gleitet 12 px hoch ein, nach 4 s weg. Am Handy unten volle Breite, Desktop unten mittig. |
+| **Header mit Menü und CTA** · `Kopf.astro` | Logo links, Menü als Pillen (Lexend 600, 44 px), rechts **ein** Button „Länder-Check starten“. Startseite: Pillen auf Navy-Glas über dem Foto, Button hell. Sonst Off-White, Pillen weiß mit Kontur, Button Petrol. | Kontur der Pille wird Navy, aktuelle Seite hell Petrol. **Unter 1024 px:** Knopf „Menü“, Menü bildschirmfüllend mit großen Serif-Links und Button unten. |
+| **Footer** · `Fuss.astro` | Navy-Karte, Ecken 32 px, drei Spalten: Logo + Quellen in Aqua · nummerierte Hauptlinks groß · Rechtliches in Großbuchstaben, Hinweis, „Schreib uns“. | Links werden Aqua. Am Handy untereinander, Tap-Flächen 44 px. |
+| **Section-Kopf** · `SektionKopf.astro` | Kicker in Petrol, H2 Instrument Serif mit kursivem Wort (`betont`), Einleitung Lexend 17–19 px. `art`: stapel (Text unter der H2, Standard) · mitte (zentriert) · seite (Text rechts). | Kein Hover. Blendet einmal ein. Am Handy immer untereinander. |
+| **Button** · `Knopf.astro` | Pille 48 px, Lexend 600 15 px. `haupt` Petrol (genau einer pro Ansicht) · `zweit` weiß mit Kontur · `hell` auf Foto/Navy · `glas` durchsichtig auf Navy · `pfeil` Text-Link mit Pfeil. CTA „Länder-Check starten“ ohne Pfeil. | Nur die Farbe ändert sich (Petrol dunkler, Kontur Navy). Am Handy im Hero volle Breite. |
+| **Karte** · `Karte.astro` | Weiß, Kontur Navy 10 %, Ecken 24 px, leiser Schatten, Icon-Kachel 48 px, H3 Lexend 600, Text Navy 70 %. Mit `href`: ganze Karte ist Link mit „Mehr →“. `hervor`: wird Navy mit heller Schrift. | Link-Karte hebt sich 4 px, `hervor` am Desktop 6 px und Navy. Am Handy untereinander. |
+| **Drei Karten** · `DreiKarten.astro` | Section-Typ: 3 × 4 Spalten `Karte`. `stapeln`: Problem-Look. | Am Handy untereinander, mit `stapeln` bleiben sie beim Scrollen oben stehen, die oberste wird Navy. |
+| **Kartenstapel** · `Kartenstapel.astro` | Karten übereinander, hintere schauen oben heraus (kleiner, nur Farbkante). Aussehen der Karten legt die Section fest (Agenten: Nummer in Serif, Pille, Farbwechsel Navy/Petrol/Aqua/Navy-2). Keine Pfeile, kein Zähler. | Mit Maus kippt die oberste leicht. Tippen/Wischen: Karte fliegt weg. Tastatur: Knopf „Nächster …“, Ansage für Screenreader. Ohne JS untereinander. |
+| **Nummerierte Schritte** · `Schritte.astro` | Weiße Karten, Nummer 01–03 in Serif Petrol, H3, ein Satz, Beispielzeilen mit Status-Chip auf Off-White. | Kein Hover. Am Handy untereinander. |
+| **Auswahl (Dropdown)** · `Auswahl.astro` | Feld 60 px, Kontur Petrol 2 px, Text + kleiner Zusatz, Chevron. Offen: weiße Liste mit Schatten, Zeilen mit Icon. | Schatten wird stärker, Zeile hell Petrol. Esc und Klick daneben schließen. Ab 768 px drei Spalten, am Handy eine. |
+| **Akkordeon** · `Akkordeon.astro` | `<details>`: Papier-Fläche, Kontur, Ecken 16 px, Frage Lexend 600, Chevron Petrol. Mit `rahmen`: Navy-Rahmen 2 px, Titel, Fragen als weiße Zeilen mit Schatten. Mit `suche`: Suchfeld als Pille. Alle Fragen zu. | Geschlossene Zeile wird weiß, Chevron dreht sich. Suche filtert und klappt Treffer auf, sonst Hinweis auf Kontakt. Zeilen 60 px. |
+| **Testimonial** · `Zitat.astro` | Weiße Karte, Zitat Instrument Serif 24 → 32 px, Foto/Initiale 44 px, Name fett, Rolle Navy 70 %. **Nur echte Stimmen**, ohne Zitat ein gekennzeichneter Platzhalter. | Kein Hover. Am Handy volle Breite. |
+| **Laufband** · `Laufband.astro` | Kurze Karten laufen langsam nach links (40 s), Ränder blenden weich aus. Stufe Premium der Element-Galerie „Testimonials“. | Hält beim Drüberfahren und per Knopf „Laufband anhalten“. Bei „weniger Bewegung“ steht es und lässt sich seitlich scrollen. |
+| **Formularfeld** · `Feld.astro` | Label oben (14 px, fett), Feld weiß 52 px, Kontur Navy 55 % (3,43 : 1), Ecken 16 px, Schrift 16 px. Hilfetext darunter. Fehler: rote Kontur + Satz in `#B54A2A`, `aria-invalid`, nie nur Farbe. Auch als Auswahl- oder Textfeld. | Kontur wird Navy, Fokus Petrol mit heller Aura. Am Handy volle Breite, kein Zoom am iPhone. |
+| **Mini-Pop-up** · `Toast.astro` | Navy, Off-White-Schrift, Haken in Aqua, Ecken 16 px: „Danke, gesendet!“, `role="status"`. Erscheint nach dem Absenden eines Formulars mit `data-toast-form`. | Gleitet 12 px hoch, nach 4 s weg. Am Handy unten volle Breite, Desktop unten mittig. |
 
 **Section-Typen:**
 
-| Typ | Aufbau | Mobile |
+| Typ · Datei | Aufbau | Mobile |
 |---|---|---|
-| **Text und Bild** | 6 + 6 Spalten: links Kicker, H2, Text, Pfeil-Link; rechts Foto 24 px Ecken | Foto unter dem Text |
-| **Drei Karten** | 3 × 4 Spalten `.karte`, Section-Kopf darüber | untereinander |
-| **Zitat** | ein `.zitat` über 8 Spalten, mittig | volle Breite |
-| **CTA-Band** `.cta-band` | Navy-Fläche, Ecken 32 px, H2 mit kursivem Wort in Aqua, ein Satz, genau ein heller Button | Button unter dem Text |
+| **Text und Bild** · `TextBild.astro` | 6 + 6 Spalten: links Kicker, H2, Text, Pfeil-Link; rechts Foto 24 px Ecken (`umgedreht`: Foto links) | Foto unter dem Text |
+| **Drei Karten** · `DreiKarten.astro` | 3 × 4 Spalten, Section-Kopf darüber | untereinander, optional gestapelt |
+| **Zitat** · `Zitat.astro` | ein Zitat über 8 Spalten, mittig | volle Breite |
+| **CTA-Band** · `CtaBand.astro` | Navy-Fläche, Ecken 32 px, H2 mit kursivem Wort in Aqua, ein Satz, genau ein heller Button. Mit `bild`: Foto-Band mit Navy-Verlauf und bis zu drei Fakten | Button und Fakten unter dem Text |
 
-Dazu bleiben die bestehenden Calmpass-Teile: Status-Punkt und Chips (Punkt 2), Agenten-Karussell, Demo-Zeilen, Foto-Band, Handy-Vorführung.
+Dazu bleiben die Calmpass-Teile: Status-Punkt und Chips (Punkt 2), Handy mit Beispiel-App (`home/HandyBeispiel.astro`), Handy-Vorführung und App-Einblick auf `/angebot`. **Noch nicht gebaut** (Element-Galerie, bei Bedarf für Unterseiten): Tabs, Bento-Karten.
 
 ---
 

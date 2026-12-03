@@ -1,0 +1,36 @@
+---
+// Baustein „Nummerierte Schritte“ (Kurs Tag 4 Fahrplan, Section „Ablauf“): große Serif-Nummer, H3, ein Satz,
+// darunter optional Beispielzeilen mit Status-Chip. Am Desktop drei nebeneinander, am Handy untereinander.
+import Icon from '../Icon.astro';
+interface Zeile { icon: string; text: string; chip: string; art?: 'ok' | 'warn' | 'info' }
+interface Props {
+  schritte: { titel: string; text: string; beispiel?: Zeile[] }[];
+  class?: string;
+  style?: string;
+}
+const { schritte, class: extra, ...rest } = Astro.props as Props;
+---
+<ol class:list={['schritte', 'rein', extra]} role="list" {...rest}>
+  {schritte.map((s, i) => (
+    <li class="schritt">
+      <p class="schritt-nr" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p><h3>{s.titel}</h3>
+      <p>{s.text}</p>
+      {s.beispiel && (
+        <div class="schritt-demo">{s.beispiel.map((z) => <div><Icon name={z.icon} size={16} />{z.text}<span class={`chip chip-${z.art ?? 'info'}`}>{z.chip}</span></div>)}</div>
+      )}
+    </li>
+  ))}
+</ol>
+
+<style>
+  .schritte{display:grid;gap:var(--s-3);margin:0}
+  .schritt{padding:28px;border-radius:var(--r-l);background:var(--c-weiss);border:var(--kontur);box-shadow:var(--sh-1)}
+  .schritt-nr{font-family:var(--serif);font-size:3.5rem;line-height:1;color:var(--c-petrol)}
+  .schritt h3{margin-top:18px}
+  .schritt > p:not(.schritt-nr){color:var(--c-text-2);font-size:.9375rem;margin-top:8px}
+  .schritt-demo{margin-top:24px;padding:14px;border-radius:var(--r-m);background:var(--c-offwhite);font-size:.84375rem;display:grid;gap:8px}
+  .schritt-demo div{display:flex;align-items:center;gap:10px}
+  .schritt-demo :global(svg){flex:none;color:var(--c-petrol)}
+  .schritt-demo .chip{margin-left:auto}
+  @media (min-width:1024px){.schritte{grid-template-columns:repeat(3,1fr);gap:var(--s-4)}.schritt{padding:32px}}
+</style>

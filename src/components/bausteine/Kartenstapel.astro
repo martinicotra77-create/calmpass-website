@@ -1,0 +1,91 @@
+---
+// Baustein „Kartenstapel“ („Card shuffle“, Figma-Referenz, 03.12.2026). Die oberste Karte fliegt weg,
+// die anderen rücken mit Tiefe nach vorn. Tippen, Klicken, Wischen oder per Tastatur der Knopf „Nächste Karte“.
+// Keine Pfeile, kein Zähler. Ohne JavaScript stehen alle Karten untereinander. Bei „weniger Bewegung“ ohne Flug.
+// Inhalt: <li data-karte>…</li> pro Karte, Aussehen der Karten legt die Section fest.
+interface Props {
+  label: string;
+  tipp?: string;
+  weiter?: string;
+  class?: string;
+  style?: string;
+}
+const { label, tipp = 'Tippe auf die Karte oder wische für die nächste.', weiter = 'Nächste Karte', class: extra, ...rest } = Astro.props as Props;
+---
+<div class="stapel-box" data-stapel-box>
+  <ul class:list={['stapel', extra]} role="list" aria-label={label} data-stapel {...rest}><slot /></ul>
+  <p class="stapel-tipp" aria-hidden="true">{tipp}</p>
+  <button type="button" class="nur-sr" data-weiter>{weiter}</button>
+  <p class="nur-sr" aria-live="polite" data-ansage></p>
+</div>
+
+<script>
+  // Reihenfolge als Liste. Position 0 = oben. Die oberste Karte fliegt weg und kommt nach hinten.
+  document.querySelectorAll<HTMLElement>('[data-stapel-box]').forEach((box) => {
+    const stapel = box.querySelector<HTMLElement>('[data-stapel]');
+    if (!stapel) return;
+    const karten = [...stapel.querySelectorAll<HTMLElement>('[data-karte]')];
+    const ansage = box.querySelector<HTMLElement>('[data-ansage]');
+    const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
+    let reihe = karten.map((_, i) => i);
+    let laeuft = false;
+    stapel.classList.add('an');
+
+    const zeichne = () => reihe.forEach((k, pos) => {
+      const el = karten[k];
+      el.dataset.pos = String(Math.min(pos, 4));
+      el.style.zIndex = String(karten.length - pos);
+      // Nur die oberste Karte ist für Screenreader und Tastatur da
+      el.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
+      el.inert = pos !== 0;
+    });
+
+    const weiter = () => {
+      if (laeuft) return;
+      const oben = karten[reihe[0]];
+      const fertig = () => {
+        oben.classList.remove('weg');
+        reihe = [...reihe.slice(1), reihe[0]];
+        zeichne();
+        laeuft = false;
+        if (ansage) ansage.textContent = karten[reihe[0]].querySelector('h3')?.textContent ?? '';
+      };
+      laeuft = true;
+      if (ruhig.matches) return fertig();
+      oben.classList.add('weg');
+      setTimeout(fertig, 380);
+    };
+
+    let gewischt = false;
+    stapel.addEventListener('click', (e) => { if (gewischt) { gewischt = false; return; } if (!(e.target as HTMLElement).closest('a')) weiter(); });
+    box.querySelector('[data-weiter]')?.addEventListener('click', weiter);
+    // Wischen am Handy
+    let x0 = 0;
+    stapel.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+    stapel.addEventListener('pointerup', (e) => { if (Math.abs(e.clientX - x0) > 40) { gewischt = true; weiter(); } });
+    zeichne();
+  });
+</script>
+
+<style>
+  .stapel-box{display:contents}
+  /* Ohne JavaScript: Karten untereinander */
+  .stapel{display:grid;gap:var(--s-3);width:100%;max-width:520px;margin:0}
+  /* Mit JavaScript: alle Karten im selben Feld übereinander, hintere Karten schauen oben heraus */
+  .stapel.an{grid-template-areas:"k";gap:0;padding-top:48px;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+  .stapel.an > :global([data-karte]){grid-area:k;transform-origin:50% 0;transition:transform 450ms var(--ease),opacity 450ms var(--ease)}
+  .stapel.an > :global([data-pos="1"]){transform:translateY(-14px) scale(.95)}
+  .stapel.an > :global([data-pos="2"]){transform:translateY(-28px) scale(.9)}
+  .stapel.an > :global([data-pos="3"]){transform:translateY(-40px) scale(.85)}
+  .stapel.an > :global([data-pos="4"]){transform:translateY(-40px) scale(.85);opacity:0}
+  /* Hintere Karten: Inhalt ausblenden, nur die Farbkante ist zu sehen */
+  .stapel.an > :global([data-karte]:not([data-pos="0"]) > *){opacity:0}
+  .stapel.an > :global([data-karte] > *){transition:opacity 250ms var(--ease)}
+  .stapel.an > :global(.weg.weg[data-pos]){transform:translate(-115%,30px) rotate(-14deg);opacity:0;transition:transform 380ms cubic-bezier(.5,0,.75,0),opacity 380ms ease-in}
+  @media (hover:hover){.stapel.an:hover > :global([data-pos="0"]){transform:translateY(-4px) rotate(-1deg)}}
+
+  .stapel-tipp{margin-top:var(--s-3);font-size:var(--fs-klein);color:var(--c-text-2);text-align:center}
+  :global(html:not(.js)) .stapel-tipp{display:none}
+  .nur-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .nur-sr:focus-visible{position:static;width:auto;height:auto;clip:auto;margin-top:var(--s-2);padding:8px 14px;border-radius:var(--r-rund);background:var(--c-weiss);border:1px solid var(--c-linie-2)}
+</style>

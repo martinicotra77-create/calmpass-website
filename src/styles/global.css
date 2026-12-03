@@ -135,5 +135,5 @@ a{color:var(--c-petrol);text-decoration:underline;text-underline-offset:.18em;te
 /* CTA-Band: Navy-Fläche mit H2 und genau einem hellen Button */
 .cta-band{display:grid;gap:var(--s-4);padding:var(--s-6) var(--s-4);border-radius:var(--r-xl);background:var(--c-navy);color:var(--c-offwhite)}
 .cta-band h2 em{color:var(--c-aqua)}
-.cta-band p{color:rgba(247,247,245,.85)}
+.cta-band p{margin-top:var(--s-2);color:rgba(247,247,245,.85)}
 @media (min-width:1024px){.cta-band{grid-template-columns:1fr auto;align-items:center;padding:var(--s-7) var(--s-6)}}

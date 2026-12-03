@@ -1,0 +1,21 @@
+---
+// Baustein „Testimonial“ (DESIGN.md Punkt 8, Stufe Standard/Besser): Zitat in Instrument Serif, darunter
+// rundes Foto oder Initiale, Name und Rolle. NUR ECHTE STIMMEN. Ohne zitat steht dort ein gekennzeichneter Platzhalter.
+interface Props {
+  zitat?: string;
+  name?: string;
+  rolle?: string;
+  foto?: string;
+  class?: string;
+  style?: string;
+}
+const { zitat, name = 'Name', rolle = 'Rolle · Reiseziel', foto, class: extra, ...rest } = Astro.props as Props;
+const text = zitat ?? 'Platzhalter: Hier steht später eine echte Stimme aus der Testphase.';
+---
+<figure class:list={['zitat', extra]} {...rest}>
+  <blockquote>„{text}“</blockquote>
+  <figcaption>
+    {foto ? <img class="bild" src={foto} alt="" width="44" height="44" loading="lazy" /> : <span class="bild" aria-hidden="true">{zitat ? name.charAt(0) : '?'}</span>}
+    <span><b>{name}</b>{rolle}</span>
+  </figcaption>
+</figure>

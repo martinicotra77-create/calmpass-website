@@ -1,9 +1,10 @@
 ---
-// Hero (Designkonzept v1): Reisefoto mit Navy-Verlauf, Serif-Titel, ein Button.
+// Hero (Designkonzept v1, Kurs Tag 4 Fahrplan „Was ist das, für wen?“): Reisefoto mit Navy-Verlauf, Serif-Titel, ein Button (Baustein Knopf).
 // 03.12.2026: Pfeil auf dem Button entfernt (Änderung aus dem Browser übernommen).
 // 03.12.2026: Suchfeld, Foto-Ort, Agenten-Reihe und Beispiel-Widget entfernt, im Hero nur der Button „Länder-Check starten“.
 // 03.12.2026: Handy mit Beispiel-App in die Section „Agenten“ verschoben (HandyBeispiel.astro). Rechts zeigt sich jetzt das Foto.
 // Kurs Tag 5 (03.12.2026) getestet: Hero ohne Foto. Entscheidung: echtes Foto bleibt.
+import Knopf from '../bausteine/Knopf.astro';
 import { cta } from '../../data/pages.mjs';
 ---
 <section class="hero" aria-labelledby="hero-titel">
@@ -15,7 +16,7 @@ import { cta } from '../../data/pages.mjs';
       <h1 id="hero-titel">Weit weg reisen. <em>Ganz entspannt</em> ankommen.</h1>
       <p class="hero-sub">Spezialisierte KI-Agenten klären Visum, Impfungen und Dokumente für dich, mit Quelle und Prüfdatum. Route und Tagesplan passt du selbst an.</p>
 
-      <a class="btn btn-haupt hero-cta" href={cta.url}>Länder-Check starten</a>
+      <Knopf href={cta.url} class="hero-cta">Länder-Check starten</Knopf>
       <p class="hinweis">15 Fernziele, jedes einzeln geprüft. Der Check ist gratis.</p>
     </div>
   </div>

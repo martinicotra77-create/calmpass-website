@@ -1,138 +1,171 @@
 ---
-// Stil-Board (Kurs Woche 2, Tag 4, Schritt 1): alle Bausteine aus DESIGN.md Punkt 8 auf einer Testseite.
+// Stil-Board (Kurs Woche 2, Tag 4, Schritt 1, Stufe Pro): alle Bausteine aus DESIGN.md Punkt 8 auf einer Testseite.
+// Seit 03.12.2026 als Komponenten unter components/bausteine/, gewonnen aus der fertigen Homepage.
 // Versteckt (noindex, nicht im Menü). Aus diesen Bausteinen werden Homepage und alle Unterseiten gebaut.
 import Site from '../layouts/Site.astro';
-import Icon from '../components/Icon.astro';
+import SektionKopf from '../components/bausteine/SektionKopf.astro';
+import Knopf from '../components/bausteine/Knopf.astro';
+import DreiKarten from '../components/bausteine/DreiKarten.astro';
+import Kartenstapel from '../components/bausteine/Kartenstapel.astro';
+import Schritte from '../components/bausteine/Schritte.astro';
+import Auswahl from '../components/bausteine/Auswahl.astro';
+import Akkordeon from '../components/bausteine/Akkordeon.astro';
+import Feld from '../components/bausteine/Feld.astro';
+import Toast from '../components/bausteine/Toast.astro';
+import Zitat from '../components/bausteine/Zitat.astro';
+import Laufband from '../components/bausteine/Laufband.astro';
+import TextBild from '../components/bausteine/TextBild.astro';
+import CtaBand from '../components/bausteine/CtaBand.astro';
+import { laender } from '../data/pages.mjs';
 const page = { titel: 'Bausteine', url: '/bausteine', bereich: 'versteckt' };
+
+const fragen = [
+  { frage: 'Stimmen die Infos?', antwort: 'Von offiziellen Stellen, mit Prüfdatum bei jedem Punkt.' },
+  { frage: 'Ist das ein Abo?', antwort: 'Nein. Du zahlst einmal pro Reise.' },
+  { frage: 'Gibt es mein Reiseziel?', antwort: 'Wir starten mit 15 Fernzielen.' },
+];
 ---
 <Site page={page} beschreibung="Stil-Board mit allen Bausteinen der Calmpass-Website.">
   <section class="section">
     <div class="inner">
-      <div class="sek-kopf">
-        <div><p class="kicker">DESIGN.md · Punkt 8</p><h1>Unsere <em>Bausteine</em></h1></div>
-        <div><p>Alle Seiten werden aus diesen Teilen gebaut. Kopf und Fuß siehst du oben und unten auf dieser Seite.</p></div>
-      </div>
+      <SektionKopf ebene="h1" kicker="DESIGN.md · Punkt 8" titel="Unsere" betont="Bausteine" rein={false}>Alle Seiten werden aus diesen Teilen gebaut, Code in src/components/bausteine/. Kopf und Fuß siehst du oben und unten auf dieser Seite.</SektionKopf>
 
-      <!-- Raster -->
       <h2 class="board-titel">Raster</h2>
       <p class="leise board-text">12 Spalten am Desktop, 4 am Handy, Inhalt max. 1200 px, Rand 24 bis 40 px.</p>
       <div class="raster demo-raster" aria-hidden="true">
         {Array.from({ length: 12 }, (_, i) => <span class="sp-1">{i + 1}</span>)}
       </div>
 
-      <!-- Buttons -->
-      <h2 class="board-titel">Buttons</h2>
+      <h2 class="board-titel">Header <small>Kopf.astro</small></h2>
+      <p class="leise board-text">Menü als Pillen (44 px, Lexend 600), rechts ein Button. Auf dem Hero-Foto Pillen auf Navy-Glas. Unter 1024 px Knopf „Menü“ mit Vollbild-Menü. Siehe ganz oben.</p>
+
+      <h2 class="board-titel">Buttons <small>Knopf.astro</small></h2>
       <div class="board-reihe">
-        <a class="btn btn-haupt" href="#">Länder-Check starten <Icon name="arrow-right" size={16} /></a>
-        <a class="btn btn-zweit" href="#">Beispiel ansehen</a>
-        <a class="link-pfeil" href="#">So funktioniert's <Icon name="arrow-right" size={16} /></a>
+        <Knopf href="#">Länder-Check starten</Knopf>
+        <Knopf art="zweit" href="#">So funktioniert's</Knopf>
+        <Knopf art="pfeil" href="#">Mehr erfahren</Knopf>
       </div>
       <div class="board-reihe board-navy">
-        <a class="btn btn-hell" href="#">Länder-Check starten <Icon name="arrow-right" size={16} /></a>
-        <a class="btn btn-glas" href="#">Mehr erfahren</a>
+        <Knopf art="hell" href="#">Länder-Check starten</Knopf>
+        <Knopf art="glas" href="#">Mehr erfahren</Knopf>
       </div>
 
-      <!-- Karten -->
-      <h2 class="board-titel">Karten · drei Karten</h2>
-      <div class="raster">
-        {[['spritze', 'Impfungen', 'Fristen rückwärts vom Abflug.'], ['tresor', 'Dokumente', 'Pass und Tickets verschlüsselt dabei.'], ['route', 'Route', 'Stopps vorgeschlagen, du änderst sie.']].map(([i, t, x]) => (
-          <a class="karte karte-link sp-4" href="#">
-            <span class="karte-ico"><Icon name={i} size={22} /></span>
-            <h3>{t}</h3><p class="leise">{x}</p>
-            <span class="link-pfeil">Mehr <Icon name="arrow-right" size={16} /></span>
-          </a>
-        ))}
+      <h2 class="board-titel">Section-Kopf <small>SektionKopf.astro</small></h2>
+      <div class="board-feld">
+        <SektionKopf kicker="art = stapel" titel="Text direkt" betont="unter der H2." rein={false}>So stehen die Sections der Homepage seit 03.12.2026.</SektionKopf>
+      </div>
+      <div class="board-feld">
+        <SektionKopf kicker="art = mitte" titel="Zentriert für" betont="eine Auswahl." art="mitte" rein={false}>Für Sections mit einem Element in der Mitte, z. B. Reiseziele.</SektionKopf>
       </div>
 
-      <!-- Status -->
+      <h2 class="board-titel">Karten <small>Karte.astro · DreiKarten.astro</small></h2>
+      <p class="leise board-text">Mit Link hebt sich die Karte mit Maus 4 px. „hervor“ (zweite Reihe): Navy beim Drüberfahren am Desktop, am Handy stapeln sich die Karten beim Scrollen und die oberste wird Navy.</p>
+      <DreiKarten karten={[
+        { icon: 'spritze', titel: 'Impfungen', text: 'Fristen rückwärts vom Abflug.', href: '#' },
+        { icon: 'tresor', titel: 'Dokumente', text: 'Pass und Tickets verschlüsselt dabei.', href: '#' },
+        { icon: 'route', titel: 'Route', text: 'Stopps vorgeschlagen, du änderst sie.', href: '#' },
+      ]} />
+      <div class="board-abstand">
+        <DreiKarten stapeln karten={[
+          { icon: 'globe', titel: '30 Tabs offen', text: 'Zehn Websites, jede sagt etwas anderes.' },
+          { icon: 'uhr', titel: 'Nachts noch googeln', text: 'Welche Info ist noch aktuell?' },
+          { icon: 'plane', titel: 'Angst vor dem Gate', text: 'Eine Frist verpasst, Reise vorbei.' },
+        ]} />
+      </div>
+
+      <div class="raster board-abstand">
+        <div class="sp-6 board-spalte">
+          <h2 class="board-titel">Kartenstapel <small>Kartenstapel.astro</small></h2>
+          <p class="leise board-text">Antippen oder wischen: Die oberste Karte fliegt weg. Keine Pfeile, kein Zähler.</p>
+          <Kartenstapel label="Beispiel-Stapel">
+            {[['f1', 'Visa'], ['f2', 'Gesundheit'], ['f3', 'Dokumente'], ['f4', 'Route']].map(([f, t], i) => (
+              <li class:list={['demo-karte', f]} data-karte><span>{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3></li>
+            ))}
+          </Kartenstapel>
+        </div>
+        <div class="sp-6">
+          <h2 class="board-titel">Auswahl <small>Auswahl.astro</small></h2>
+          <p class="leise board-text">Dropdown mit Icon-Zeilen, schließt mit Esc und Klick daneben.</p>
+          <Auswahl text="Land wählen" zusatz="15 Fernziele" eintraege={laender.slice(0, 6).map((l) => ({ name: l.name, href: '#' }))} />
+        </div>
+      </div>
+
+      <h2 class="board-titel">Nummerierte Schritte <small>Schritte.astro</small></h2>
+      <Schritte schritte={[
+        { titel: 'Ziel wählen', text: 'Eins von 15 Fernzielen.', beispiel: [{ icon: 'map-pin', text: 'Thailand', chip: '15. Jan' }] },
+        { titel: 'Agenten prüfen', text: 'Mit Quelle und Prüfdatum.', beispiel: [{ icon: 'pass', text: 'Einreise', chip: 'Geprüft', art: 'ok' }] },
+        { titel: 'Entspannt fliegen', text: 'Erinnerungen, wenn etwas fällig wird.', beispiel: [{ icon: 'glocke', text: 'Formular', chip: 'Bald fällig', art: 'warn' }] },
+      ]} />
+
       <h2 class="board-titel">Status und Chips</h2>
       <div class="board-reihe">
         <span class="punkt ok">Dabei</span><span class="punkt info">Kommt bald</span>
         <span class="chip chip-ok">Geprüft</span><span class="chip chip-warn">Bald fällig</span><span class="chip chip-info">4 im Tresor</span>
       </div>
 
-      <!-- Akkordeon + Formular -->
       <div class="raster board-abstand">
         <div class="sp-6">
-          <h2 class="board-titel">Akkordeon</h2>
-          <div class="akkordeon">
-            <details open><summary>Stimmen die Infos?<Icon name="chevron-down" /></summary><p>Von offiziellen Stellen, mit Prüfdatum bei jedem Punkt.</p></details>
-            <details><summary>Ist das ein Abo?<Icon name="chevron-down" /></summary><p>Nein. Du zahlst einmal pro Reise.</p></details>
-            <details><summary>Gibt es mein Reiseziel?<Icon name="chevron-down" /></summary><p>Wir starten mit 15 Fernzielen.</p></details>
-          </div>
+          <h2 class="board-titel">Akkordeon <small>Akkordeon.astro</small></h2>
+          <Akkordeon fragen={fragen} />
         </div>
-        <form class="sp-6 formular" data-formular novalidate>
-          <h2 class="board-titel">Formularfeld</h2>
-          <div class="feld">
-            <label for="b-mail">Deine E-Mail</label>
-            <input id="b-mail" type="email" autocomplete="email" placeholder="name@beispiel.de" required />
-            <span class="hilfe">Nur für deine Liste. Kein Newsletter ohne dein Okay.</span>
-          </div>
-          <div class="feld">
-            <label for="b-land">Reiseziel</label>
-            <select id="b-land"><option>Thailand</option><option>Japan</option><option>Peru</option></select>
-          </div>
-          <div class="feld">
-            <label for="b-fehler">So sieht ein Fehler aus</label>
-            <input id="b-fehler" type="text" value="15.13.2027" aria-invalid="true" aria-describedby="b-fehler-text" />
-            <span class="fehler" id="b-fehler-text">Bitte ein echtes Datum eingeben, z. B. 15.01.2027.</span>
-          </div>
-          <button class="btn btn-haupt" type="submit">Absenden und Pop-up zeigen</button>
+        <form class="sp-6 formular" data-toast-form novalidate>
+          <h2 class="board-titel">Formularfeld <small>Feld.astro</small></h2>
+          <Feld id="b-mail" label="Deine E-Mail" type="email" autocomplete="email" placeholder="name@beispiel.de" hilfe="Nur für deine Liste. Kein Newsletter ohne dein Okay." />
+          <Feld id="b-land" label="Reiseziel" optionen={['Thailand', 'Japan', 'Peru']} />
+          <Feld id="b-fehler" label="So sieht ein Fehler aus" value="15.13.2027" fehler="Bitte ein echtes Datum eingeben, z. B. 15.01.2027." />
+          <Knopf type="submit">Absenden und Pop-up zeigen</Knopf>
         </form>
       </div>
 
-      <!-- Testimonial -->
-      <h2 class="board-titel">Testimonial</h2>
-      <figure class="zitat">
-        <blockquote>„Platzhalter: Hier steht später eine echte Stimme aus der Testphase.“</blockquote>
-        <figcaption><span class="bild">?</span><span><b>Name</b>Rolle · Reiseziel</span></figcaption>
-      </figure>
+      <h2 class="board-titel">Akkordeon mit Rahmen und Suche</h2>
+      <Akkordeon fragen={fragen} titel="FAQ" titelId="board-faq" rahmen suche />
 
-      <!-- Section-Typen -->
-      <h2 class="board-titel">Section-Typen</h2>
-      <div class="raster">
-        <div class="sp-6 typ"><b>Text und Bild</b><span>Links Kicker, H2, Text. Rechts Foto mit 24 px Ecken. Handy: Foto unter dem Text.</span></div>
-        <div class="sp-6 typ"><b>Drei Karten</b><span>3 × 4 Spalten. Handy: untereinander. Mit Maus hebt sich die Karte.</span></div>
-        <div class="sp-6 typ"><b>Zitat</b><span>Ein großes Zitat in Serif, Name und Rolle darunter. Nur echte Stimmen.</span></div>
-        <div class="sp-6 typ"><b>CTA-Band</b><span>Navy-Fläche, H2 und genau ein heller Button. Beispiel unten.</span></div>
+      <h2 class="board-titel">Testimonial <small>Zitat.astro · Laufband.astro</small></h2>
+      <p class="leise board-text">Nur echte Stimmen. Bis dahin steht ein gekennzeichneter Platzhalter da.</p>
+      <Zitat />
+      <div class="board-laufband">
+        <Laufband label="Beispiel-Laufband">
+          {Array.from({ length: 5 }, (_, i) => <li class="demo-mini">Kurze Stimme {i + 1}<span class="leise klein">Platzhalter</span></li>)}
+        </Laufband>
       </div>
 
-      <div class="cta-band board-abstand">
-        <div><h2>Wohin geht's <em>bei dir?</em></h2><p>Der Länder-Check ist gratis.</p></div>
-        <a class="btn btn-hell" href="#">Länder-Check starten <Icon name="arrow-right" size={16} /></a>
+      <h2 class="board-titel">Section-Typen</h2>
+      <TextBild kicker="Text und Bild" titel="Sechs plus" betont="sechs Spalten." bild="/bilder/kyoto.jpg" alt="Tempel in Kyoto" link={{ text: 'Mehr erfahren', href: '#' }}>
+        <p>Links Kicker, H2, Text und Pfeil-Link, rechts ein Foto mit 24 px Ecken. Am Handy steht das Foto unter dem Text.</p>
+      </TextBild>
+
+      <div class="board-abstand">
+        <CtaBand titel="Wohin geht's" betont="bei dir?" text="CTA-Band ohne Foto: Navy-Fläche, genau ein heller Button." knopf="Länder-Check starten" href="#" />
       </div>
     </div>
   </section>
 
-  <div class="toast" role="status" aria-live="polite" data-toast><Icon name="check" size={20} />Danke, gesendet! Deine Liste kommt per Mail.</div>
-</Site>
+  <CtaBand bild="/bilder/strand.jpg" id="board-band" titel="CTA-Band" betont="mit Foto." text="Wie das Foto-Band der Homepage, mit bis zu drei ehrlichen Fakten." knopf="Länder-Check starten" href="#" fakten={[{ wert: '15', text: 'Fernziele' }, { wert: '1×', text: 'pro Reise zahlen' }]} />
 
-<script>
-  // Mini-Pop-up: nach dem Absenden 4 s sichtbar
-  const form = document.querySelector<HTMLFormElement>('[data-formular]');
-  const toast = document.querySelector<HTMLElement>('[data-toast]');
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    toast?.classList.add('da');
-    setTimeout(() => toast?.classList.remove('da'), 4000);
-  });
-</script>
+  <Toast text="Danke, gesendet! Deine Liste kommt per Mail." />
+</Site>
 
 <style>
   .board-titel{margin:var(--s-8) 0 var(--s-3);font-size:clamp(1.75rem,1.5rem + 1vw,2.25rem)}
-  .board-text{margin-bottom:var(--s-3)}
+  .board-titel small{font-family:var(--font);font-size:var(--fs-klein);color:var(--c-text-2);letter-spacing:0;margin-left:8px;white-space:nowrap}
+  .board-text{margin-bottom:var(--s-4)}
   .board-abstand{margin-top:var(--s-6)}
   .board-reihe{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
   .board-navy{margin-top:var(--s-3);padding:var(--s-4);border-radius:var(--r-l);background:var(--c-navy)}
+  .board-feld{margin-top:var(--s-3);padding:var(--s-5) var(--s-4) 0;border:1px dashed var(--c-linie-2);border-radius:var(--r-l)}
+  .board-spalte{display:flex;flex-direction:column;align-items:center;overflow-x:clip}
+  .board-spalte .board-titel,.board-spalte .board-text{align-self:stretch}
   .demo-raster span{display:grid;place-items:center;height:56px;border-radius:var(--r-s);background:var(--c-f-petrol);color:var(--c-petrol);font-size:var(--fs-klein);font-weight:600}
   .demo-raster span:nth-child(n+5){display:none}
   @media (min-width:1024px){.demo-raster > .sp-1{grid-column:span 1}.demo-raster span:nth-child(n+5){display:grid}}
   @media (max-width:1023px){.demo-raster > .sp-1{grid-column:span 1}}
-  .karte-ico{width:48px;height:48px;display:grid;place-items:center;margin-bottom:var(--s-3);border-radius:14px;background:var(--c-navy);color:var(--c-aqua)}
-  .karte-link p{margin-top:6px}
+  .demo-karte{display:flex;flex-direction:column;justify-content:space-between;min-height:220px;padding:24px;border-radius:var(--r-l);color:var(--c-offwhite);box-shadow:var(--sh-2)}
+  .demo-karte span{font-family:var(--serif);font-size:3rem;line-height:1}
+  .demo-karte h3{font-family:var(--serif);font-weight:400;font-size:2rem}
+  .f1{background:var(--c-navy)} .f2{background:var(--c-petrol)} .f3{background:var(--c-aqua);color:var(--c-navy)} .f4{background:var(--c-navy-2)}
   .formular{display:grid;gap:var(--s-3);align-content:start}
   .formular .board-titel{margin-bottom:0}
-  .formular .btn{justify-self:start}
-  .typ{display:grid;gap:6px;padding:var(--s-4);border:1px dashed var(--c-linie-2);border-radius:var(--r-l)}
-  .typ span{color:var(--c-text-2);font-size:var(--fs-klein)}
+  .formular :global(.btn){justify-self:start}
+  .board-laufband{margin-top:var(--s-4)}
+  .demo-mini{display:grid;gap:4px;width:170px;padding:18px 16px;border-radius:var(--r-m);background:var(--c-weiss);border:var(--kontur);font-weight:600}
 </style>

@@ -1,0 +1,44 @@
+---
+// Section-Typ „Drei Karten“ (DESIGN.md Punkt 8): 3 × 4 Spalten am Desktop, am Handy untereinander.
+// stapeln: unter 1024 px bleiben die Karten beim Scrollen oben stehen und stapeln sich, die oberste wird hervorgehoben.
+import Karte from './Karte.astro';
+interface Props {
+  karten: { titel: string; text?: string; icon?: string; href?: string }[];
+  stapeln?: boolean;
+  hervor?: boolean;
+  class?: string;
+  style?: string;
+}
+const { karten, stapeln = false, hervor = stapeln, class: extra, ...rest } = Astro.props as Props;
+---
+<ul role="list" class:list={['raster', 'rein', 'drei', { 'drei-stapel': stapeln }, extra]} data-drei-stapel={stapeln ? '' : undefined} {...rest}>
+  {karten.map((k, i) => (
+    <li class="sp-4 drei-platz" style={`--i:${i}`}><Karte {...k} hervor={hervor} /></li>
+  ))}
+</ul>
+
+<script>
+  // Stapel: Die Karte, die oben steht, bekommt .oben. Nur drei Karten, darum direkt bei jedem Scrollen prüfen.
+  document.querySelectorAll<HTMLElement>('[data-drei-stapel]').forEach((liste) => {
+    const plaetze = [...liste.querySelectorAll<HTMLElement>(':scope > li')];
+    const schmal = matchMedia('(max-width: 1023px)');
+    const pruefe = () => plaetze.forEach((p) => {
+      const oben = parseFloat(getComputedStyle(p).top) || 0;
+      p.classList.toggle('oben', schmal.matches && p.getBoundingClientRect().top <= oben + 1);
+    });
+    addEventListener('scroll', pruefe, { passive: true });
+    addEventListener('scrollend', pruefe);
+    // Die Liste blendet mit kleiner Bewegung ein (.rein), danach noch einmal prüfen
+    liste.addEventListener('transitionend', pruefe);
+    schmal.addEventListener('change', pruefe);
+    pruefe();
+  });
+</script>
+
+<style>
+  .drei-platz{display:grid}
+  @media (max-width:1023px){
+    .drei-stapel{gap:var(--s-4)}
+    .drei-stapel .drei-platz{position:sticky;top:calc(24px + var(--i) * 16px)}
+  }
+</style>

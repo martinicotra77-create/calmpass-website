@@ -1,0 +1,29 @@
+---
+// Baustein „Formularfeld“ (DESIGN.md Punkt 8): Label oben, Feld 52 px, Schrift 16 px (kein Zoom am iPhone),
+// Hilfetext darunter. Fehler: rote Kontur und ein Satz, nie nur Farbe. optionen macht daraus ein Auswahlfeld,
+// art="textarea" ein mehrzeiliges Feld. Weitere Angaben (required, autocomplete …) gehen direkt ans Feld.
+import type { HTMLAttributes } from 'astro/types';
+interface Props extends Omit<HTMLAttributes<'input'>, 'id' | 'type' | 'class'> {
+  id: string;
+  label: string;
+  art?: 'input' | 'textarea' | 'select';
+  type?: HTMLAttributes<'input'>['type'];
+  hilfe?: string;
+  fehler?: string;
+  optionen?: string[];
+  class?: string;
+  style?: string;
+}
+const { id, label, type = 'text', hilfe, fehler, optionen, art: artWahl, class: extra, ...rest } = Astro.props as Props;
+const art = optionen ? 'select' : (artWahl ?? 'input');
+const beschreibung = [hilfe && `${id}-hilfe`, fehler && `${id}-fehler`].filter(Boolean).join(' ') || undefined;
+const fehlt = fehler ? 'true' : undefined;
+---
+<div class:list={['feld', extra]}>
+  <label for={id}>{label}</label>
+  {art === 'select' && <select id={id} aria-describedby={beschreibung} aria-invalid={fehlt} {...rest}>{optionen!.map((o) => <option>{o}</option>)}</select>}
+  {art === 'textarea' && <textarea id={id} aria-describedby={beschreibung} aria-invalid={fehlt} {...rest} />}
+  {art === 'input' && <input id={id} type={type} aria-describedby={beschreibung} aria-invalid={fehlt} {...rest} />}
+  {hilfe && <span class="hilfe" id={`${id}-hilfe`}>{hilfe}</span>}
+  {fehler && <span class="fehler" id={`${id}-fehler`}>{fehler}</span>}
+</div>
