@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Leitbild-Prompt · Calmpass</title>
+<link rel="icon" href="../public/logo/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Lexend";src:url("../public/fonts/lexend-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("../public/fonts/InstrumentSerif-Regular.ttf");font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("../public/fonts/InstrumentSerif-Italic.ttf");font-style:italic;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#F7F7F5;color:#0E2F4E;font-family:"Lexend",system-ui,sans-serif;font-size:16px;line-height:1.65}
+main{max-width:860px;margin:0 auto;padding:40px 24px 80px}
+.oben{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:32px;font-size:14px}
+.oben img{height:30px}
+a{color:#1F6B70;text-underline-offset:.18em;overflow-wrap:anywhere}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em}
+h1{font-size:clamp(2.5rem,2rem + 2.5vw,3.75rem);margin:0 0 16px}
+h2{font-size:clamp(1.75rem,1.5rem + 1vw,2.4rem);margin:48px 0 12px;padding-top:24px;border-top:1px solid rgba(14,47,78,.12)}
+h3{font-size:1.1rem;margin:28px 0 8px}
+h4,h5,h6{font-size:1rem;margin:20px 0 6px}
+h1 em,h2 em{color:#1F6B70}
+code{font-family:Consolas,monospace;font-size:.88em;background:#ECEFF2;padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre{background:#0E2F4E;color:#F7F7F5;padding:16px;border-radius:12px;overflow-x:auto}
+pre code{background:none;color:inherit}
+.tab{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{border:1px solid rgba(14,47,78,.14);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#E4F1F1}
+blockquote{margin:16px 0;padding:4px 18px;border-left:3px solid #85CED1;background:#fff;border-radius:0 12px 12px 0}
+hr{border:0;border-top:1px solid rgba(14,47,78,.12);margin:32px 0}
+img{max-width:100%}
+.knopf{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(14,47,78,.2);background:#fff;color:#0E2F4E;font-weight:600;text-decoration:none}
+.karten{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin:16px 0}
+.karte{display:flex;flex-direction:column;gap:6px;padding:18px 20px;background:#fff;border:1px solid rgba(14,47,78,.1);border-radius:18px}
+.karte b{font-size:1.05rem}
+.karte span{font-size:14px;color:rgba(14,47,78,.72)}
+.karte .links{display:flex;gap:14px;margin-top:auto;padding-top:6px;font-size:14px;font-weight:600}
+.leise{color:rgba(14,47,78,.72)}
+</style></head>
+<body><main>
+<div class="oben"><img src="../public/logo/calmpass-logo-kombi-hell.svg" alt="calmpass"><a class="knopf" href="./">Alle Dokumente</a></div>
+<h1>Leitbild-Prompt · Hero-Bild Calmpass</h1>
+<p>Kurs Woche 2, Tag 4, Schritt 4 (03.12.2026). Generiert wird an Tag 5. Moodboard: <code>moodboard/moodboard.html</code> (Doppelklick).</p>
+<p><strong>Werkzeug:</strong> Nano Banana (Gemini) oder Canva „Magic Media“. Prompt auf Englisch, weil die Bild-Tools damit genauer arbeiten. Format <strong>16:9</strong> für den Hero.</p>
+<p><strong>Wichtig, vorher entscheiden:</strong> DESIGN.md Punkt 5 sagt bisher „echte Reisefotografie, <strong>keine KI-Bilder</strong>“. Der Kurs will morgen ein Hero-Bild generieren. Möglichkeiten:</p>
+<ol><li>Echte Fotos bleiben (Hero jetzt <code>hero-b.jpg</code>, Unsplash), KI nur zum Testen oder für Social Media.</li><li>KI-Hero-Bild nutzen, dann Regel in DESIGN.md ändern und das Bild als KI-generiert kennzeichnen.</li></ol>
+<h2>Prompt</h2>
+<pre><code>Wide cinematic travel photograph, 16:9. A calm river at golden hour in Bangkok,
+the silhouette of a temple spire (Wat Arun style) on the far bank, small and
+off-center on the right third. Soft warm sunset light, gentle orange and rosé
+sky fading into deep blue and teal at the top. Still water with soft reflections,
+one empty traditional long-tail boat drifting in the foreground.
+Lots of open sky and calm water on the left half, so white text can sit there.
+Eye-level perspective from the riverbank, slightly low, 35 mm lens, shallow haze
+in the air, natural colors, fine film grain, quiet and spacious mood:
+the feeling of having arrived, relaxed, not rushed.
+Color palette: navy #0E2F4E, petrol #1F6B70, aqua #85CED1, warm orange accent.</code></pre>
+<h2>Negativ-Prompt</h2>
+<pre><code>no stock photo look, no posed business handshakes, no text, no letters,
+no logos, no watermarks, no real or recognizable people, no crowds,
+no tourists, no selfies, no foreign brands, no oversaturated HDR,
+no fantasy elements, no distorted architecture</code></pre>
+<h2>Warum so (Bezug zu DESIGN.md)</h2>
+<div class="tab"><table><thead><tr><th>Element</th><th>Entscheidung</th><th>Grund</th></tr></thead><tbody><tr><td>Motiv</td><td>Fluss und Tempel in Bangkok, Boot leer</td><td>Thailand ist das Beispiel-Land der ganzen Website, keine Menschen nötig</td></tr><tr><td>Licht</td><td>goldene Stunde, leichter Dunst</td><td>wie Moodboard: Abendlicht, Ruhe</td></tr><tr><td>Stimmung</td><td>angekommen, nicht gehetzt</td><td>Leitsatz „Ganz entspannt ankommen“, Adjektive entspannt · smart · verlässlich</td></tr><tr><td>Perspektive</td><td>Augenhöhe, Motiv rechts</td><td>links liegt der Text auf dem Navy-Verlauf (DESIGN.md Punkt 2)</td></tr><tr><td>Farbwelt</td><td>Blau, Petrol, warmer Himmel</td><td>verbindet sich mit Navy-Verlauf und Petrol-Button</td></tr></tbody></table></div>
+</main></body></html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Text: Angebot · Calmpass</title>
+<link rel="icon" href="../public/logo/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Lexend";src:url("../public/fonts/lexend-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("../public/fonts/InstrumentSerif-Regular.ttf");font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("../public/fonts/InstrumentSerif-Italic.ttf");font-style:italic;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#F7F7F5;color:#0E2F4E;font-family:"Lexend",system-ui,sans-serif;font-size:16px;line-height:1.65}
+main{max-width:860px;margin:0 auto;padding:40px 24px 80px}
+.oben{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:32px;font-size:14px}
+.oben img{height:30px}
+a{color:#1F6B70;text-underline-offset:.18em;overflow-wrap:anywhere}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em}
+h1{font-size:clamp(2.5rem,2rem + 2.5vw,3.75rem);margin:0 0 16px}
+h2{font-size:clamp(1.75rem,1.5rem + 1vw,2.4rem);margin:48px 0 12px;padding-top:24px;border-top:1px solid rgba(14,47,78,.12)}
+h3{font-size:1.1rem;margin:28px 0 8px}
+h4,h5,h6{font-size:1rem;margin:20px 0 6px}
+h1 em,h2 em{color:#1F6B70}
+code{font-family:Consolas,monospace;font-size:.88em;background:#ECEFF2;padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre{background:#0E2F4E;color:#F7F7F5;padding:16px;border-radius:12px;overflow-x:auto}
+pre code{background:none;color:inherit}
+.tab{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{border:1px solid rgba(14,47,78,.14);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#E4F1F1}
+blockquote{margin:16px 0;padding:4px 18px;border-left:3px solid #85CED1;background:#fff;border-radius:0 12px 12px 0}
+hr{border:0;border-top:1px solid rgba(14,47,78,.12);margin:32px 0}
+img{max-width:100%}
+.knopf{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(14,47,78,.2);background:#fff;color:#0E2F4E;font-weight:600;text-decoration:none}
+.karten{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin:16px 0}
+.karte{display:flex;flex-direction:column;gap:6px;padding:18px 20px;background:#fff;border:1px solid rgba(14,47,78,.1);border-radius:18px}
+.karte b{font-size:1.05rem}
+.karte span{font-size:14px;color:rgba(14,47,78,.72)}
+.karte .links{display:flex;gap:14px;margin-top:auto;padding-top:6px;font-size:14px;font-weight:600}
+.leise{color:rgba(14,47,78,.72)}
+</style></head>
+<body><main>
+<div class="oben"><img src="../public/logo/calmpass-logo-kombi-hell.svg" alt="calmpass"><a class="knopf" href="./">Alle Dokumente</a></div>
+<h1>Texte · Angebotsseite (<code>/angebot</code>, „So funktioniert's“)</h1>
+<p><strong>Version 1.1 · 03.12.2026</strong> · auf der Website gebaut (<code>src/pages/angebot.astro</code>, Look 2.0). Dazu neu: Abschnitt „Ein Blick in die App“ mit Satz zu den Agenten („Acht KI-Agenten arbeiten für dich …“) und die Handy-Vorführung Vor · Während · Danach. Emojis in den Überschriften weggelassen (passt nicht zur Serif-Schrift). <strong>Version 1.0 · 02.12.2026</strong> · gemeinsam erarbeitet, Abschnitt für Abschnitt von mir geprüft. Aufbau aus dem Wireframe <code>src/pages/angebot.astro</code>, Inhalte aus Cockpit 1.2/1.3, Ton nach Brand Voice (immer Du, höchstens ein Emoji pro Abschnitt, junge Leute ansprechen).</p>
+<blockquote><p><strong>offen</strong> = muss ich noch prüfen oder entscheiden.</p></blockquote>
+<hr>
+<h2>Kopf</h2>
+<p><strong>Headline:</strong> So bringt dich Calmpass entspannt zum Gate.</p>
+<p><strong>Subline:</strong> Du sagst uns Reiseziel und Abflugdatum. Wir machen daraus deine Liste: was du brauchst, bis wann, und woher wir das wissen.</p>
+<hr>
+<h2>1 · Für wen?</h2>
+<p><em>Frage: „Ist das was für mich?“</em></p>
+<p><strong>Überschrift:</strong> Egal, wann du anfängst</p>
+<p><strong>Karte 1 · Abflug in mehr als 6 Wochen</strong> Du planst gern früh und willst nichts verpassen. → Jede Woche ein To-do, nicht mehr. → Ändert sich eine Einreiseregel, sagen wir dir Bescheid. <strong>Dein Plus:</strong> Monate Vorfreude statt Stress in der letzten Woche.</p>
+<p><strong>Karte 2 · Abflug in 6 Wochen oder weniger</strong> Spontan gebucht, und jetzt wird's knapp? → Sofort sehen, was Pflicht ist. → Sortiert nach Frist, mit dem Hinweis, ob die Zeit noch reicht. <strong>Dein Plus:</strong> Alles Nötige erledigt, entspannt am Gate.</p>
+<hr>
+<h2>2 · Was es bringt</h2>
+<p><em>Frage: „Bekomme ich Bescheid, wenn sich Regeln ändern?“</em></p>
+<p><strong>Überschrift:</strong> Drei Dinge, die dir Googeln nicht abnimmt</p>
+<p><strong>Deine Timeline 🗓️</strong> Alles, was du für deine Reise brauchst, in der richtigen Reihenfolge, von Visum über Impfungen bis Reisepass. Bei jedem Punkt steht die Frist, der Link zur offiziellen Stelle und das Datum, an dem wir es geprüft haben.</p>
+<p><strong>Änderungs-Alarm</strong> Ändert sich eine offizielle Quelle, kriegst du eine Nachricht. Du siehst darin genau, was neu ist und was du jetzt tun musst.</p>
+<p><strong>Express-Modus</strong> Wenig Zeit? Dann zeigt dir Calmpass nur das, was wirklich zählt. Das Wichtigste steht oben, und du siehst sofort, wo es eng wird.</p>
+<p><em>Kleingedruckt:</em> Maßgeblich ist immer die offizielle Stelle. Wir verlinken sie bei jedem Punkt.</p>
+<hr>
+<h2>3 · Dokumenten-Tresor</h2>
+<p><em>Frage: „Wo habe ich unterwegs alle Dokumente?“</em></p>
+<p><strong>Überschrift:</strong> Alle Dokumente an einem Ort 🔒</p>
+<p>Reisepass, Visum, Impfpass, Flugtickets, Hotelbuchung: Alles liegt in deinem Tresor in der App, nicht mehr verteilt auf Mails, Screenshots und Papierstapel.</p>
+<p>→ <strong>Verschlüsselt</strong> gespeichert, auf Servern in der EU → <strong>Offline</strong> dabei, auch am Gate ohne WLAN → <strong>Nur du</strong> entscheidest, was rein kommt und wer es sieht</p>
+<p><em>Kleingedruckt:</em> Für deinen Impfpass fragen wir dich vorher extra, ob du einverstanden bist. Das sind Gesundheitsdaten, und die schützen wir besonders.</p>
+<hr>
+<h2>4 · Gruppenreisen</h2>
+<p><em>Frage: „Kann ich das für meine Reisegruppe nutzen?“</em></p>
+<p><strong>Überschrift:</strong> Ihr reist zu viert? Easy.</p>
+<p>Eine Person legt die Reise an, die anderen kommen per Link dazu. Jede:r bekommt eine eigene Liste, weil nicht alle dasselbe brauchen, zum Beispiel bei verschiedenen Pässen.</p>
+<p>→ Du siehst auf einen Blick, wer schon fertig ist ✓ und wo noch was fehlt ! → Keine WhatsApp-Gruppe mit 200 Nachrichten zum Thema Visum</p>
+<hr>
+<h2>5 · Die 15 Startländer</h2>
+<p><em>Frage: „Gibt es das für mein Reiseziel?“</em></p>
+<p><strong>Überschrift:</strong> Hier geht's los</p>
+<p>Wir starten mit 15 Fernreisezielen und prüfen jedes davon genau:</p>
+<p>Thailand · Japan · USA · Malediven · Mexiko · Kenia · Dominikanische Republik · Sri Lanka · Vietnam · Bali · Sansibar · Südafrika · Australien · Indien · Peru</p>
+<p>Dein Ziel ist nicht dabei? Sag uns, wohin du willst, dann wissen wir, welches Land als Nächstes kommt.</p>
+<p><strong>Button:</strong> Länder-Check starten</p>
+<hr>
+<h2>6 · Was es kostet</h2>
+<p><em>Frage: „Was kostet das, ist das ein Abo?“</em></p>
+<p><strong>Überschrift:</strong> Fair, und ohne Abo</p>
+<div class="tab"><table><thead><tr><th>Gratis-Check</th><th>7 Tage testen</th><th>Reise-Pass</th></tr></thead><tbody><tr><td><strong>0 €</strong></td><td><strong>0 €</strong></td><td><strong>ca. 10 €</strong> pro Reise</td></tr><tr><td>Deine wichtigsten To-dos per Mail</td><td>Alles freigeschaltet</td><td>Alles bis zur Rückkehr</td></tr><tr><td>Ohne Konto</td><td>Endet von allein, du musst nichts kündigen (<strong>offen</strong>)</td><td>Einmal zahlen, kein Abo</td></tr></tbody></table></div>
+<p><strong>Gruppen-Pass:</strong> ca. 20 € für die ganze Gruppe.</p>
+<p><em>Kleingedruckt:</em> Die Testphase endet spätestens 14 Tage vor deinem Abflug, damit du rechtzeitig weißt, ob du den Pass willst. Manche Links führen zu Partnern, zum Beispiel für Versicherungen. Die markieren wir immer als „Werbung“.</p>
+<hr>
+<h2>7 · FAQ + Schluss</h2>
+<p><em>Frage: „Was ist mit meinen Zweifeln?“</em></p>
+<ul><li><strong>Ist das ein Abo?</strong> Nein. Du zahlst einmal pro Reise, danach ist Schluss.</li><li><strong>Was passiert nach den 7 Tagen?</strong> Nichts, außer du willst weitermachen. Es verlängert sich nichts automatisch. (<strong>offen</strong>, siehe unten)</li><li><strong>Warum nicht einfach googeln?</strong> Kannst du! Aber Calmpass sortiert alles nach Frist, prüft die Quellen und sagt dir, wenn sich was ändert.</li><li><strong>Stimmen die Infos?</strong> Wir nehmen sie von offiziellen Stellen und schreiben bei jedem Punkt dazu, wann wir sie geprüft haben. Maßgeblich ist immer die offizielle Stelle.</li></ul>
+<p><strong>Schluss:</strong> Wohin geht's bei dir? 🌍 <strong>Button:</strong> Länder-Check starten</p>
+<hr>
+<h2>Offen</h2>
+<ul><li><strong>Preise:</strong> „ca. 10 €“ und „ca. 20 €“ bleiben, bis ich die Preise in Woche 3 festlege. Dann „ca.“ streichen.</li><li><strong>Testphase:</strong> Prüfen, ob die 7 Tage wirklich von allein enden, ohne automatische Umwandlung in einen bezahlten Pass. Davon hängen „Endet von allein, du musst nichts kündigen“ (Abschnitt 6) und die FAQ „Was passiert nach den 7 Tagen?“ ab.</li></ul>
+</main></body></html>

@@ -1,0 +1,245 @@
+# BRIEF.md · Calmpass Website
+
+**Version 1.6 · 03.12.2026** · Abgleich mit DESIGN.md 2.2: Punkt 4 „Marke“ auf Look 2.0, Adjektiv „verlässlich“ statt „verspielt“, Section „Stimmen“ als Platzhalter, Sitemap mit `/bausteine`, Technik-Anhang aktualisiert. 1.5: Angebotsseite (Punkt 8) gebaut, mit App-Einblick und Handy-Vorführung. 1.4: Homepage-Storyline (Punkt 7) auf Look 2.0 mit KI-Agenten umgestellt. 1.3: Homepage als erstes Grid gebaut (Kurs Schritt 4), Hero-CTA ist nur noch ein Button. 1.2: Texte der Angebotsseite (Punkt 8) und Über uns (Punkt 9), Beweise (Punkt 10), Kontakt und Danke (Punkt 11) in `texte/`. Enthält auch Punkt 4 „Marke“ (Branding v4, seit Version 1.1). Teil C zeigt nur noch Offenes. Ältere Versionen gelöscht, sie stehen in der Git-Historie.
+Abschluss Phase 1 (Briefing), Weg B (eigene Sitemap).
+Gliederung nach „BRIEF.md in 10 Minuten“ (Woche 2). Quellen: Cockpit Part 1 (`notizen/calmpass-cockpit/` im Second Brain), `fundament.md`, `website-job.md`, `sitemap.md`, `src/data/pages.mjs`, Wireframes in `src/pages/`, `../Calmpass_Core_Architecture.html` (Anhang C).
+
+> **offen** = fehlt noch. **Vorschlag** = Idee, die ich noch bestätigen muss. ✅ = von mir geprüft und entschieden.
+
+---
+
+# TEIL 0 · BASISDATEN
+
+## 0. Basisdaten
+
+- **Name:** Calmpass (Wortmarke „calmpass.“)
+- **Angebot:** persönlicher Reisebegleiter für stressfreie Fernreisen, als App und Website, mit eigenen KI-Agenten
+- **Sprache der Website:** Deutsch
+- **Ansprache:** du
+- **Domain:** offen (Platzhalter `calmpass.de`)
+
+---
+
+# TEIL A · AUS DEM STRATEGISCHEN FUNDAMENT
+
+## 1. Markt und Kategorie
+
+- **Kategorie:** Persönlicher Reisebegleiter für stressfreie Fernreisen, mit eigenen KI-Agenten.
+- **Marktrolle:** Kategorie-Gestalter mit Nischen-Fokus: „stressfrei reisen, egal wann du anfängst“.
+- **Markt:** rund 5,8 Mio. Fernreisen der Deutschen pro Jahr, Anteil steigt (6,9 % → 8,6 %, Reiseanalyse 2026). TAM ≈ 104 Mio. €, SAM ≈ 10 Mio. €, SOM Jahr 3 ≈ 0,31 Mio. €.
+- **Fernreise =** alles außerhalb Europas und der Mittelmeer-Länder (wie Reiseanalyse).
+- **Alternativen:** Status quo (selbst googeln, Foren, KI-Chats, Excel-Liste) · Auswärtiges Amt „Sicher Reisen“ · iVisa · TripIt · Wanderlog · Polarsteps · gedruckte Reiseführer · Reiseversicherer/ADAC.
+- **Abgrenzung (White Spot):** Behörden sind korrekt, aber unpersönlich. Planer sind persönlich, aber ohne Pflichtteil. Calmpass verbindet beides: persönliche To-dos mit Fristen aus offiziellen Quellen, vor, während und nach der Reise.
+- **Partner statt Gegner:** Buchungsplattformen, eSIM, Reiseversicherung werden verlinkt, nicht nachgebaut.
+
+## 2. Zielgruppe und Bedarf
+
+Junge Berufstätige (25–35), die ihre Fernreise selbst organisieren. Unterschieden wird nach **Zeit bis Abflug beim Start**.
+
+| | A · Frühplaner:innen | B · Last-Minute |
+| --- | --- | --- |
+| Persona | Mara, 31, Produktmanagerin, München, Japan in 9 Monaten | Tim, 30, Vertriebler, Berlin, Kenia in 3 Wochen |
+| Start | mehr als 6 Wochen vor Abflug | 6 Wochen oder weniger |
+| Problem | 30 Tabs, veraltete Excel-Liste, Angst, eine Regeländerung zu verpassen | googelt nachts panisch, widersprüchliche Foren, Angst, am Gate abgewiesen zu werden |
+| Ziel | jede Woche nur das nächste To-do, Bescheid bei Regeländerungen, Vorfreude | sofort wissen, was zwingend ist und ob die Zeit reicht, ohne Panik am Gate |
+| Einwände | „Hab doch Excel.“ · „Stimmen die Infos?“ · „Noch eine App?“ | „Googeln ist gratis.“ · „Keine Zeit, mich einzuarbeiten.“ |
+| Typischer Satz | „Ich will mich ein Jahr lang darauf freuen, nicht ein Jahr lang Sorgen machen.“ | „Sag mir einfach, was ich heute tun muss.“ |
+| Informiert sich | Instagram/TikTok, Reddit, Reiseblogs | Google, KI-Chats, Kolleg:innen |
+
+Zusatz (nur kurz): C Erst-Fernreisende (Lisa, 28, Thailand), D Organisator:innen (Jonas, 34, Mexiko mit Freund:innen).
+Bewusst nicht: Pauschalreisende, Geschäftsreisende, Kurztrips in Europa.
+
+## 3. Wert und Botschaft
+
+- **Nutzenversprechen:** Calmpass sagt jungen Berufstätigen aus offiziellen Quellen, was sie für ihre Fernreise wann tun müssen, egal ob sie 9 Monate oder 9 Tage vorher anfangen, damit sie ohne Stress und Angst reisen.
+- **Positionierung A:** Für junge Berufstätige, die ihre Fernreise Monate im Voraus planen und keine Regeländerung verpassen wollen, ist Calmpass der persönliche Reisebegleiter für Fernreisen, der dir jede Woche nur das nächste To-do zeigt. Anders als Excel-Listen und Reiseplaner wie TripIt meldet sich Calmpass von selbst, wenn sich eine Einreiseregel ändert, mit Quelle und Stand-Datum bei jedem Punkt.
+- **Positionierung B:** Für junge Berufstätige, die spontan eine Fernreise gebucht haben und in wenigen Wochen abfliegen, ist Calmpass der persönliche Reisebegleiter für Fernreisen, der dir sofort sagt, was zwingend ist und was die Zeit noch zulässt. Anders als Googeln und KI-Chats ordnet Calmpass alles nach Frist, mit Link zur offiziellen Quelle bei jedem Punkt.
+- **Kernbotschaft / Claim:** Du sagst, wohin du fliegst. Calmpass sagt dir, was du brauchst.
+- **Kurz:** Andere helfen dir zu planen, wohin du reist. Calmpass sorgt dafür, dass du entspannt ankommst.
+- **Elevator Pitch:** Deutsche machen rund 5,8 Millionen Fernreisen im Jahr, und fast jede:r kennt den Stress: Visum? Impfungen? Bis wann? Zehn Websites, und trotzdem die Angst, etwas zu vergessen. Calmpass löst das. Reiseziel und Datum eingeben, und unsere KI-Agenten sagen dir aus offiziellen Quellen, was du wann brauchst, egal ob du 9 Monate oder 9 Tage vorher anfängst. Der Check ist gratis, 7 Tage kannst du alles testen, danach kostet ein Pass ca. 10 € pro Reise, ohne Abo.
+
+## 4. Marke ✅ (Branding v4, von mir Schritt für Schritt geprüft am 02.12.2026)
+
+Alles mit Begründung, Barrierefreiheit und Beispielen: `../branding/calmpass-branding-v4-1.html` (Look 2.0, Logos als SVG/PNG zum Herunterladen) · Brand Guidelines (10 Folien, Canva): https://www.canva.com/design/DAHclsjVljQ/edit · Look der Website im Detail: `DESIGN.md`
+
+- **Ansprache:** du
+- **Tonalität in drei Adjektiven:** entspannt, smart, verlässlich ✅ (seit 03.12.2026, vorher „verspielt“; passt zum ruhigen Look 2.0). Wie eine Nachricht von einer Freundin, höchstens ein Emoji.
+- **Logo:** Wortlogo „.calmpass“ (Punkt vorn, einfarbig: Navy auf hell, Off-White auf dunkel). Auf der Website als Kombi-Logo (`public/logo/`), die Bildmarke aus Branding v4 nur noch als App-Icon und Favicon. Dateien in `../branding/logo/`. Mindestgröße Wortlogo 80 px, Bildmarke 16 px.
+- **Farben:**
+  - Calm Navy `#0E2F4E`: Hauptfarbe, Text, Konturen
+  - Petrol `#1F6B70` (in Branding v4 „Tiefes Aqua“): einziger Aktions-Akzent, Buttons, Links
+  - Aqua Splash `#85CED1`: Fortschritt, „erledigt“ (Pantone 2027)
+  - Maize `#F2C14E`: nur als helle Hinweis-Fläche `#FCF1D6` („Bald fällig“)
+  - Off-White `#F7F7F5`, Papier `#FCFCFB` und Weiß `#FFFFFF`: Neutraltöne (seit Look 2.0 statt Cloud Creme)
+  - Alle Text- und Button-Kombinationen WCAG 2.2 AA
+- **Schriften:** Instrument Serif für große Überschriften (H1/H2), Lexend für alles andere, Bricolage Grotesque nur im Wortlogo. Lokal in `public/fonts/`.
+- **Fotos / Bildsprache:** echte Reisefotos (Weite, weiches Licht, ruhiges Wasser), randlos mit 24 px Ecken, Text nur mit Navy-Verlauf, kein Text im Bild. Details und Moodboard: DESIGN.md Punkt 5. Der „Reise-Scrapbook“-Look aus Branding v4 gilt seit Look 2.0 nicht mehr. Menschen auf Fotos: keine im Vordergrund (Moodboard), ob überhaupt Menschen: offen.
+- **Name:** Calmpass bleibt fürs Capstone. Keine gleichnamige Marke gefunden, Restrisiko Marke „Calm“ (Calm.com), vor echtem Start in TMview/DPMA prüfen.
+
+---
+
+# TEIL B · DIE WEBSITE
+
+## 5. Website-Job ✅
+
+> Meine Website bringt junge Berufstätige, die vor einer Fernreise stehen, dazu, Calmpass als verlässliche Quelle zu sehen und den Länder-Check für ihr Ziel zu lesen, damit sie ihre Reise ohne Stress planen und alles unter Kontrolle haben.
+
+- **Hauptaktion:** Länder-Check für das eigene Ziel lesen (`/reiseziele/[land]`), offene Seite, kein Formular.
+- **Nächster Schritt:** Gratis-Check (`/gratis-check`), persönliche Liste per Mail.
+- **Ausgeschlossen:** Blog-Startseite, Shop, App-Store-Buttons als Haupt-CTA.
+
+## 6. Sitemap ✅ (Weg B, eigene Sitemap aus Übung 2)
+
+Geprüft gegen das Default-Setup: Home, Angebot (`/angebot`), Über uns, Kontakt sind da, Impressum und Datenschutz im Footer. Keine Pflichtseite fehlt.
+
+| Seite | URL | Platz | Aufgabe |
+| --- | --- | --- | --- |
+| Home | `/` | Hauptnavigation | Erklärt in Sekunden, was Calmpass ist, und führt zum Länder-Check. |
+| So funktioniert's | `/angebot` | Hauptnavigation | Zeigt, wie die App beim Planen hilft, und was es kostet. |
+| Über uns | `/ueber-uns` | Hauptnavigation | Schafft Vertrauen: wer dahintersteht und woher die Infos kommen. |
+| Kontakt | `/kontakt` | Hauptnavigation | Macht Fragen leicht: Formular, Mail, Antwortzeit. |
+| **Länder-Check** | `/reiseziele` | **Button oben rechts (Haupt-CTA)** | Reiseziel wählen und sehen, was du wann brauchst. |
+| Länder-Check [Land] | `/reiseziele/[land]` | Unterseite, 15×, bei Google | Visum, Impfungen, Dokumente auf einer Zeitachse, mit Quelle und Stand-Datum. |
+| Gratis-Check | `/gratis-check` | Unterseite | Persönliche Liste für dein Reisedatum per Mail. |
+| Impressum | `/impressum` | Footer | Pflichtangaben nach § 5 DDG. |
+| Datenschutz | `/datenschutz` | Footer | Datenschutzerklärung nach DSGVO, auch für die Formulare. |
+| AGB | `/agb` | Footer | Regeln für Testwoche und Reise-Pass. |
+| Danke | `/danke` | versteckt, noindex | Bestätigt den Gratis-Check und nennt den nächsten Schritt. |
+| LP Frühplaner | `/lp/fruehplaner` | versteckt, noindex | Für Mara aus Ads und Newsletter (Woche 3). |
+| LP Last-Minute | `/lp/last-minute` | versteckt, noindex | Für Tim aus Ads (Woche 3). |
+| Stil-Board | `/bausteine` | versteckt, noindex | Zeigt alle Bausteine (DESIGN.md Punkt 8), nur zum Arbeiten. |
+| 404 | `/404` | versteckt | Führt zurück zu Home und Länder-Check. |
+
+**Die 15 Länder:** Thailand, Japan, USA, Malediven, Mexiko, Kenia, Dominikanische Republik, Sri Lanka, Vietnam, Indonesien (Bali), Tansania (Sansibar), Südafrika, Australien, Indien, Peru. Einzige Datenquelle im Code: `src/data/pages.mjs`.
+
+## 7. Homepage-Storyline ✅ (Look 2.0, umgebaut am 03.12.2026 nach Designkonzept v1)
+
+Calmpass ist eine **App mit KI-Agenten** (bestätigt 03.12.2026). Die Homepage zeigt die Agenten, Einstieg bleibt der gratis Länder-Check.
+
+1. **Hero** · Aufgabe: sagen, was Calmpass ist
+   - Kicker: Dein KI-Reisebegleiter für Fernreisen
+   - Headline: **Weit weg reisen. *Ganz entspannt* ankommen.**
+   - Subline: Spezialisierte KI-Agenten klären Visum, Impfungen und Dokumente für dich, mit Quelle und Prüfdatum. Route und Tagesplan passt du selbst an. (geschärft Kurs Tag 4)
+   - Nur ein Button „Länder-Check starten“ → `/reiseziele` (Suchfeld, Foto-Ort, Agenten-Chips und Beispiel-Widget entfernt, 03.12.2026)
+2. **Problem (Kurs Tag 4)** · Aufgabe: „Versteht ihr mein Problem?“ · H2 „Kommt dir das bekannt vor?“ · 30 Tabs offen · Nachts noch googeln · Angst vor dem Gate
+3. **Agenten als Kartenstapel** · Aufgabe: „Was kann die App?“ · Visa-Agent mit Beispiel-Chat, dazu Gesundheit & Impfungen, Dokumenten-Tresor, Route, Tagesplan, Budget, Sicherheit, Wetter & Packliste, „Dein eigener Agent“ (bald). Route und Tagesplan frei anpassbar
+4. **So funktioniert's in 3 Schritten** · Aufgabe: „Reicht die Zeit noch?“ · ① Ziel, Datum und Ticket ② Agenten prüfen alles ③ Entspannt bis zum Abflug
+   - **Stimmen (Platzhalter, Kurs Tag 4)** · Aufgabe: „Hat das schon jemand genutzt?“ · Video, Ergebnis-Zahl, Zitat und Laufband als Platzhalter, echte Stimmen erst nach der Testphase
+5. **Reiseziele** · keine Foto-Kacheln, Auswahl „Land wählen“ klappt die Liste auf, jedes Land führt zur Länderseite
+6. **Foto-Band (Schluss-CTA)** · „Weniger Tabs. Mehr Vorfreude.“ · Button „Länder-Check starten“ → `/reiseziele` · Fakten: 15 Fernziele · Quelle und Prüfdatum · 1× pro Reise, kein Abo
+7. **FAQ** (mit Suchfeld, alle Fragen zu) · Stimmen die Infos? · Googeln ist doch gratis? · Noch eine App? · Ich hab doch meine Excel-Liste. · Was passiert mit meinen Daten? · Ist das ein Abo? (Link zu `/angebot`) · Gibt es mein Reiseziel?
+
+Die Quellen (Auswärtiges Amt, RKI, STIKO, Botschaften, Visa-Portale) stehen seit 03.12.2026 im Footer statt in einer eigenen Leiste.
+
+**Überschriften (H2), geschärft am 03.12.2026 (Kurs Tag 4, Schritt 3):** Problem „Kommt dir das *bekannt vor?*“ · Agenten „Ein Team, das *für dich mitdenkt.*“ · Ablauf „In drei Schritten *startklar.*“ · Reiseziele „Wohin geht deine *nächste Reise?*“ · FAQ „Was du vorher *wissen willst.*“ · Schluss „Weniger Tabs. *Mehr Vorfreude.*“ Stimmen „Stimmen aus der *Testphase.*“ (Inhalt Platzhalter). FAQ steht seit 03.12.2026 nur als „FAQ“ im Rahmen.
+
+Kein Preis auf der Homepage, nur auf `/angebot`.
+
+## 8. Angebotsseite (`/angebot`, „So funktioniert's“)
+
+Gebaut am 03.12.2026 im Look 2.0 (`src/pages/angebot.astro`, Texte aus `texte/angebot.md`):
+
+0. Kopf + **Einblick in die App** (Dashboard aus dem Designkonzept: Agenten-Status, Route auf der Karte, Tagesplan, Checkliste, Tresor, als Beispiel gekennzeichnet)
+1. Für wen und welches Problem: Frühplaner:innen und Last-Minute
+1b. **Handy-Vorführung Vor der Reise · Während · Danach** (zum Anklicken)
+2. Was es bringt: Timeline, Änderungs-Alarm, Express-Modus
+3. Dokumenten-Tresor: Pass, Visum, Impfpass, Buchungen an einem Ort (verschlüsselt, EU-Server)
+4. Gruppenreisen: ein Konto für die ganze Gruppe, Status pro Person
+5. Die 15 Startländer, Link zum Länder-Check
+6. Wie es läuft und was es kostet
+7. FAQ und CTA Länder-Check
+
+**Preise (stehen im Fundament):** Gratis-Check immer gratis · 7 Tage alles testen (endet spätestens 14 Tage vor Abflug) · Reise-Pass ca. 10 € pro Reise, kein Abo · Gruppen-Pass ca. 20 €. Feinschliff der Preise: Woche 3.
+**Partner-Links:** immer als „Werbung“ gekennzeichnet.
+
+Texte ✅ (02.12.2026): `texte/angebot.md`. Noch offen: Preise ohne „ca.“ (Woche 3) und prüfen, ob die Testphase von allein endet (kein automatischer Pass).
+
+## 9. Über uns
+
+Aus meinem Wireframe `src/pages/ueber-uns.astro`:
+
+- Mission: weniger Reisestress, mehr Vorfreude
+- Woher die Infos kommen: Auswärtiges Amt, offizielle Antragsseiten, Prüfdatum
+- Wer dahintersteht ✅: Martina, Geschichte von der Mauritius-Reise mit der besten Freundin (sie plant alles früh, Martina findet Organisieren stressig)
+- CTA Länder-Check
+
+Texte ✅ (02.12.2026): `texte/ueber-uns.md`.
+
+## 10. Beweise
+
+- Text ✅ (02.12.2026): `texte/beweise.md`, Block für die Startseite (Abschnitt 2 „Quellen-Leiste“), gekürzt auf der Angebotsseite. Nur, was es schon gibt.
+- Kundenstimmen: erst nach den ersten echten Reisen, keine erfundenen. Bis dahin Section „Stimmen“ auf der Homepage als klar beschrifteter Platzhalter
+- Zahlen zu Calmpass (Nutzer:innen, Länder-Checks): später · offen: Beispielkarte Thailand (6-Monats-Regel) vor Livegang beim Auswärtigen Amt prüfen
+- Was es schon gibt: Quelle und Stand-Datum bei jedem Punkt (Arbeitsweise, kein Beweis von außen)
+
+## 11. CTA und Kontakt
+
+- **Haupt-CTA:** Länder-Check (`/reiseziele`), Button oben rechts in der Navigation ✅
+- **Gratis-Check-Formular** ✅: Reiseziel (Auswahl 15), Abflugdatum, E-Mail, Einwilligung · Button „Meine Liste anfordern“ → `/danke`, Liste per Mail. Kein Konto, keine Gesundheitsdaten.
+  - Aus dem Abflugdatum: > 6 Wochen = A (jede Woche ein To-do per Mail), ≤ 6 Wochen = B (sofort die dringendsten Punkte) ✅
+  - Double-Opt-in ✅
+- **Kontaktformular:** Name, E-Mail, Nachricht, Datenschutz-Einwilligung. Antwortzeit 2 Werktage, Mail hallo@calmpass.de (ausgedacht fürs Capstone) ✅ · Text: `texte/kontakt.md`
+- **Terminbuchung:** offen
+- **Danke-Seite:** `/danke`, bestätigt den Gratis-Check und nennt den nächsten Schritt. Text ✅: `texte/danke.md` (Button „Testwoche starten“ führt im Capstone auf `/angebot`)
+- **CRM/Mail-Tool:** offen (Woche 3). Muss können: Double-Opt-in, zwei Mail-Strecken A und B, Felder E-Mail, Reiseziel, Abflugdatum, Cluster A/B, Quelle (Seite/LP).
+
+---
+
+# TEIL C · OFFENE PUNKTE
+
+## 12. Offene Punkte
+
+Hier steht nur, was noch offen ist. Erledigtes ist oben in den Abschnitten mit ✅ markiert.
+
+| Punkt | Status | Wann |
+| --- | --- | --- |
+| Texte und Design in die übrigen Astro-Seiten einbauen (Homepage und `/angebot` stehen seit 03.12.2026) | offen | nächster Schritt |
+| Texte Über uns und Beweise um die KI-Agenten ergänzen | offen | Kurs Tag 5 (Texte) |
+| Echte Stimmen statt Platzhalter (Section „Stimmen“) | offen | nach der Testphase |
+| Brand Guidelines in Canva (Version 4.1): Titel auf Instrument Serif, von Hand (Konnektor kann keine Schriftart wechseln) | offen | bald |
+| Seite `/reiseziele` mit Länder-Auswahl bauen (Ziel des Hero-Buttons) | offen | nächster Schritt |
+| Echte Fotos auf den Unterseiten | offen | im Lauf des Projekts |
+| Menschen auf Fotos ja/nein | offen | im Lauf des Projekts |
+| Name „Calmpass“ in TMview/DPMA prüfen (Marke „Calm“) | offen | vor einem echten Start |
+| Angebotsseite: prüfen, ob die 7-Tage-Testphase von allein endet (`texte/angebot.md`) | offen | vor Livegang |
+| Beweise: Thailand-Beispiel (6-Monats-Regel) beim Auswärtigen Amt prüfen; Stimmen und Zahlen (`texte/beweise.md`) | offen | vor Livegang, Stimmen später |
+| Inhalte der 15 Länderseiten (Auswärtiges Amt, Prüfdatum) | offen | eigene Sitzung (Recherche mit Quelle und Prüfdatum) |
+| Terminbuchung ja/nein | offen | Woche 3 |
+| CRM/Mail-Tool | offen | Woche 3 |
+| Preise final | offen | Woche 3 |
+| Landingpages Frühplaner und Last-Minute | offen | Woche 3 |
+| Domain | offen | vor dem Livegang |
+| Impressum, Datenschutz, AGB per Generator, Einwilligung Gesundheitsdaten (Impfpass im Tresor) | offen | vor dem Livegang |
+
+---
+
+# ANHANG
+
+## A1 · Rechtliche Pflichten auf der Website (keine Rechtsberatung)
+
+- Bei jeder Regel: **Quelle, Link, Stand-Datum**, „maßgeblich ist die offizielle Stelle“.
+- Impf-Infos nur nach Ziel, Datum, Reiseart, **nie** nach Gesundheitsdaten.
+- Versicherung nur neutral verlinken (kein Vergleich, kein „empfohlen“).
+- Jeder Partner-Link mit „Werbung“. Kein behördenähnlicher Auftritt bei Visa, immer offizielle Antragsseite.
+- KI-Inhalte als KI kennzeichnen.
+- Tresor mit Impfpass = Gesundheitsdaten: eigene ausdrückliche Einwilligung (widerrufbar).
+
+**Fertige Hinweistexte** (aus Anhang C des Gesamtdokuments):
+
+- **Allgemein:** „Calmpass fasst offizielle Quellen für dich zusammen. Jede Info zeigt Quelle und Prüfdatum. Regeln können sich kurzfristig ändern, maßgeblich ist immer die zuständige Stelle. Prüf deshalb kurz vor der Reise den verlinkten Originaltext.“
+- **Impfungen:** „Das sind die allgemeinen Empfehlungen von STIKO, DTG und Auswärtigem Amt für dein Reiseziel, keine persönliche medizinische Beratung. Welche Impfungen du wirklich brauchst, klärst du in der reisemedizinischen Beratung. Plan dafür 6–8 Wochen vor Abreise ein.“
+- **Visum:** „Calmpass ist keine Behörde und keine Rechtsberatung. Einreisegenehmigungen beantragst du nur auf der offiziellen Seite, die wir verlinken, mit der dort genannten Gebühr. Bei Sonderfällen, etwa einem früher abgelehnten Antrag oder einer zweiten Staatsangehörigkeit, frag direkt bei der Botschaft nach.“
+- **KI:** „Diese Zusammenfassung hat eine KI erstellt und unser Team hat sie geprüft. KI kann Fehler machen. Die Originalquelle ist verlinkt und hat Vorrang.“
+- **Werbung:** „Werbung: Wenn du über diesen Link buchst, bekommen wir eine Provision. Für dich ändert sich der Preis nicht, und unsere To-dos hängen nicht davon ab.“
+- **Datenschutz:** „Deine Dokumente liegen verschlüsselt auf Servern in der EU, und nur du entscheidest, wer sie sieht. Impfdaten speichern wir nur mit deiner ausdrücklichen Einwilligung, die du jederzeit widerrufen kannst. An Werbepartner oder die KI geben wir sie nie weiter.“
+
+## A2 · Technik
+
+- **Astro 7** + `@astrojs/sitemap`, Code in `src/` (Homepage und `/angebot` im Look 2.0, übrige Unterseiten noch Wireframes; `npm run dev` → http://localhost:4321).
+- Versteckte Seiten: `noindex`, nicht in `sitemap.xml`.
+- Online: Website https://martinicotra77-create.github.io/calmpass-website/website/ · Übungen https://martinicotra77-create.github.io/calmpass-website/
+
+## A3 · Vorlagen für später
+
+- **Länderseite (für alle 15):** Kurz: Was du für [Land] brauchst → Zeitachse (Visum, Einreiseformular, Impfungen, Dokumente) → Quelle + Stand-Datum bei jedem Punkt → So hilft dir die App → CTA Gratis-Check.
+- **Landingpages (Woche 3):** `/lp/fruehplaner` Hero „Freu dich auf Japan, nicht auf die To-do-Liste“ (Positionierung A) · `/lp/last-minute` Hero „Abflug in 3 Wochen? Das musst du heute erledigen“ (Positionierung B). Beide Hero-Texte stehen so in meinen Wireframes.

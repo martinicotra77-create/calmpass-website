@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calmpass · 1.4 Branding · v4.1 · Look 2.0 · Brand Board</title>
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<style>
+/* Schriften lokal aus branding/schriften (kein Abruf bei Google) */
+@font-face{font-family:"Lexend";src:url("schriften/lexend/lexend-latin.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Lexend";src:url("schriften/lexend/lexend-latin-ext.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Instrument Serif";src:url("schriften/instrument-serif/InstrumentSerif-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("schriften/instrument-serif/InstrumentSerif-Italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+:root{
+  /* Look 2.0, gleiche Werte wie capstone-website/src/styles/tokens.css (DESIGN.md 2.2) */
+  --navy:#0E2F4E;--navy-2:#173D60;--petrol:#1F6B70;--aqua:#85CED1;--maize:#F2C14E;--maize-hell:#FCF1D6;
+  --offwhite:#F7F7F5;--papier:#FCFCFB;--weiss:#FFFFFF;--dringend:#B54A2A;--warn:#8A5F04;
+  --linie:rgba(14,47,78,.12);
+  --r:24px;--r-klein:16px;
+  --schatten:0 1px 2px rgba(14,47,78,.06),0 12px 32px -12px rgba(14,47,78,.18);
+  --serif:"Instrument Serif",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--offwhite);color:var(--navy);font:400 17px/1.6 "Lexend",system-ui,sans-serif}
+a{color:var(--petrol);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--petrol);outline-offset:3px;border-radius:8px}
+.hero-band :focus-visible,.site .nav :focus-visible,.site .herobox :focus-visible{outline-color:var(--aqua)}
+.geprueft{font-size:13px;line-height:1.5;color:rgba(14,47,78,.75);margin:14px 0 0;padding-top:10px;border-top:1px dashed var(--linie)}
+.geprueft b{font-weight:600;color:var(--petrol);margin-right:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0}
+h3{font-size:1.2rem;font-weight:600;margin:0 0 8px;line-height:1.25}
+h1{font-size:clamp(2.8rem,8vw,5.4rem)}
+h2{font-size:clamp(2.2rem,5vw,3.4rem);margin:6px 0 14px}
+h1 em,h2 em{font-style:italic;color:var(--petrol)}
+p{margin:0 0 12px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--petrol)}
+.lead{font-size:1.15rem;max-width:68ch}
+section.part{padding:88px 0 8px}
+.num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--offwhite);font:600 16px "Lexend",sans-serif;margin-right:12px;vertical-align:middle}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.card{background:var(--papier);border:1px solid var(--linie);border-radius:var(--r);box-shadow:var(--schatten);padding:24px}
+.card.flat{box-shadow:none}
+.card.navy{background:var(--navy);color:var(--offwhite);border-color:var(--navy)}
+.why,.a11y{background:var(--papier);border:1px solid var(--linie);border-radius:var(--r-klein);padding:18px 22px;margin:20px 0}
+.why{border-left:6px solid var(--petrol)}
+.a11y{border-left:6px solid var(--navy)}
+.why b:first-child,.a11y b:first-child{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;color:var(--petrol)}
+.a11y b:first-child{color:var(--navy)}
+ul{padding-left:22px;margin:6px 0 10px}
+li{margin:3px 0}
+ul.do li::marker{content:"✓  ";color:var(--petrol);font-weight:700}
+ul.dont li::marker{content:"✕  ";color:var(--dringend);font-weight:700}
+table{width:100%;border-collapse:collapse;background:var(--papier);font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--linie);vertical-align:top}
+th{background:var(--navy);color:var(--offwhite);font-weight:500}
+.tablewrap{overflow-x:auto;margin:14px 0;border:1px solid var(--linie);border-radius:var(--r-klein)}
+code{font-size:.9em;background:rgba(14,47,78,.07);padding:1px 6px;border-radius:6px}
+.pille{display:inline-block;border-radius:99px;padding:5px 14px;font-weight:500;font-size:14px;background:var(--papier);border:1px solid var(--linie);margin:0 6px 8px 0}
+.pille.petrol{background:var(--petrol);color:#fff;border-color:var(--petrol)}
+.pille.aqua{background:var(--aqua);border-color:var(--aqua)}
+.pille.hinweis{background:var(--maize-hell);border-color:#F3DFA6}
+.pille.navy{background:var(--navy);color:var(--offwhite);border-color:var(--navy)}
+.bubble{font-size:1.2rem;line-height:1.4;color:var(--offwhite);background:var(--navy);border-radius:24px 24px 24px 6px;padding:16px 22px;margin:8px 0 0;max-width:540px}
+/* Hero */
+header.hero{padding:40px 0 8px}
+.hero .logos{margin:0 0 40px}
+.hero-band{background:var(--navy);color:var(--offwhite);border-radius:0 0 32px 32px;padding:28px 22px 56px}
+.hero-band .kicker{color:var(--aqua)}
+.hero-band h1{color:var(--offwhite);margin-top:18px}
+.hero-band h1 em{color:var(--aqua)}
+.hero-band .lead{color:rgba(247,247,245,.88)}
+.hero-band a{color:var(--aqua)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.toc a{border:1px solid rgba(247,247,245,.25);border-radius:99px;padding:7px 16px;text-decoration:none;color:var(--offwhite);font-weight:500;font-size:14px}
+.toc a:hover{background:rgba(247,247,245,.1)}
+/* Farben */
+.sw{border-radius:var(--r);padding:20px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;border:1px solid var(--linie)}
+.sw b{font-size:1.15rem;font-weight:600}
+.sw small{font-size:14px}
+.ratio{display:flex;height:30px;border-radius:99px;overflow:hidden;margin:18px 0 6px;border:1px solid var(--linie)}
+.pair{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--linie)}
+.pair .demo{min-width:120px;text-align:center;border-radius:99px;padding:6px 12px;font-weight:500;border:1px solid var(--linie)}
+.status{display:flex;gap:8px;flex-wrap:wrap;font-weight:500;font-size:15px}
+.status span{border-radius:99px;padding:5px 14px;border:1px solid var(--linie)}
+/* Schrift */
+.glyphs{font-size:clamp(2.5rem,8vw,4.5rem);line-height:1.1;letter-spacing:.04em;font-weight:500}
+.scale div{display:flex;align-items:baseline;gap:18px;padding:10px 0;border-bottom:1px solid var(--linie);flex-wrap:wrap}
+.scale code{min-width:240px;font-size:13px}
+/* Logo */
+.logobox{border-radius:var(--r);padding:36px 24px;display:flex;align-items:center;justify-content:center;min-height:180px;border:1px solid var(--linie)}
+.logobox.dark{background:var(--navy);border-color:var(--navy)}
+.logobox.light{background:var(--offwhite)}
+.logobox.white{background:var(--weiss)}
+.cap{font-size:14px;margin-top:8px}
+.schutz{position:relative;display:inline-block;padding:28px;border:2px dashed var(--petrol);border-radius:12px}
+/* Bildsprache */
+.fotos{display:grid;gap:14px;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px}
+.fotos figure{margin:0;border-radius:var(--r);overflow:hidden;position:relative;box-shadow:var(--schatten)}
+.fotos figure.gross{grid-column:span 2;grid-row:span 2}
+.fotos img{width:100%;height:100%;object-fit:cover;display:block}
+.fotos figcaption{position:absolute;left:10px;bottom:10px;background:rgba(14,47,78,.82);color:var(--offwhite);font-size:12px;padding:4px 10px;border-radius:99px}
+@media (max-width:700px){.fotos{grid-template-columns:repeat(2,1fr)}}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;padding:12px 0 12px 54px;position:relative;border-bottom:1px solid var(--linie)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:36px;height:36px;border-radius:50%;background:var(--aqua);display:grid;place-items:center;font-weight:600}
+/* Stil / Komponenten */
+.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--petrol);color:#fff;font-weight:500;border-radius:99px;padding:12px 26px;text-decoration:none;font-size:16px;box-shadow:0 8px 20px -10px rgba(31,107,112,.7)}
+.btn.sec{background:transparent;color:var(--navy);border:1px solid rgba(14,47,78,.3);box-shadow:none}
+.field{display:block;width:100%;border:1px solid rgba(14,47,78,.55);border-radius:var(--r-klein);padding:13px 16px;font:inherit;background:var(--weiss);color:var(--navy)}
+label{font-weight:500;font-size:15px}
+.icon{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:16px;background:rgba(133,206,209,.35);font-size:24px;margin-bottom:12px}
+.phone{max-width:340px;background:var(--offwhite);border:10px solid var(--navy);border-radius:42px;padding:22px 16px;margin:auto;font-size:16px;box-shadow:var(--schatten)}
+.phone .count{font-family:var(--serif);font-size:2.6rem;line-height:1;margin:12px 0 4px}
+.bar{height:10px;border-radius:99px;overflow:hidden;margin:10px 0 14px;background:rgba(14,47,78,.1)}
+.bar i{display:block;height:100%;width:70%;background:var(--petrol);border-radius:99px}
+.task{background:var(--papier);border:1px solid var(--linie);border-radius:var(--r-klein);padding:10px 14px;margin-bottom:10px}
+.task small{display:block;font-size:13px;opacity:.85}
+.task.hinweis{background:var(--maize-hell);border-color:#F3DFA6}
+.task.done{background:rgba(133,206,209,.35)}
+.site{border-radius:var(--r);overflow:hidden;background:var(--offwhite);border:1px solid var(--linie);box-shadow:var(--schatten)}
+.site .nav{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--navy);color:var(--offwhite);gap:10px;flex-wrap:wrap;font-size:14px}
+.site .herobox{padding:30px 22px;background:var(--navy);color:var(--offwhite);border-radius:0 0 24px 24px}
+.site h4{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,2.6rem);line-height:1.05;margin:10px 0 10px}
+.site h4 em{color:var(--aqua)}
+.site .unten{padding:18px 22px}
+.changes td:first-child{white-space:nowrap;font-weight:600}
+.small{font-size:14px}
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.dl a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid rgba(14,47,78,.3);background:var(--papier);color:var(--navy);text-decoration:none;font-size:14px;font-weight:500}
+.dl a:hover{border-color:var(--navy)}
+.dl a.haupt{background:var(--petrol);border-color:var(--petrol);color:#fff}
+footer{margin-top:96px;padding:28px 0 60px;border-top:1px solid var(--linie);font-size:14px}
+.open{font-size:14px;background:var(--maize-hell);border-radius:var(--r-klein);padding:14px 18px;margin-top:20px}
+@media print{section.part{break-before:page}.card,.site,.phone,.fotos figure{box-shadow:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-band">
+    <div class="wrap">
+      <div class="logos"><img src="logo/calmpass-logo-kombi-dunkel.svg" alt="calmpass Logo: runder Sticker mit Aqua-C und Flugzeug, daneben der Schriftzug .calmpass" height="64"></div>
+      <div class="kicker">Calmpass · Part 1 · Bucket 1.4 Branding · Version 4.1 · Look 2.0 · Stand 03.12.2026</div>
+      <h1>Reisen ohne <em>Kopfkino.</em></h1>
+      <p class="lead" style="margin-top:18px">Das komplette Branding von Calmpass: wofür die Marke steht, wie sie spricht und wie sie aussieht. Jede Entscheidung mit dem <b>Warum</b>, wie sie <b>funktioniert</b>, ob sie <b>barrierefrei</b> ist und mit <b>Beispielen</b>.</p>
+      <p class="small">Grundlage: Core Architecture 1.1–1.3, BRIEF.md 1.6, DESIGN.md 2.2, WCAG 2.2. Version 4.1 bringt das Branding auf den Look 2.0 der Website: ruhiger, heller, erwachsener.</p>
+      <nav class="toc" aria-label="Inhalt">
+        <a href="#kern">1 Markenkern</a><a href="#voice">2 Brand Voice</a><a href="#farben">3 Farben</a><a href="#schrift">4 Schrift</a><a href="#logo">5 Logo</a><a href="#bild">6 Bildsprache</a><a href="#stil">7 Stil</a><a href="#weg">So sind wir hingekommen</a><a href="#dateien">Dateien</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ============ 1 MARKENKERN ============ -->
+<section class="part" id="kern">
+  <div class="kicker">Wofür steht Calmpass, und was nie?</div>
+  <h2><span class="num">1</span>Markenkern</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Mission</h3><p>Calmpass nimmt dir den ganzen Stress rund um deine Fernreise ab, damit du dich nur noch freuen musst, egal ob du 9 Monate oder 9 Tage vorher anfängst.</p></div>
+    <div class="card"><h3>Persönlichkeit</h3><p><span class="pille aqua">entspannt</span><span class="pille petrol">smart</span><span class="pille navy">verlässlich</span></p><p>Wie die beste Freundin, die schon überall war und dir um 23 Uhr schreibt: „Chill, ich hab den Plan.“ Locker im Ton, aber auf sie ist Verlass.</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card flat"><h3>Echt verlässlich</h3><p>Nur offizielle Quellen, immer mit Stand-Datum.</p><p class="small"><b>Beispiel:</b> „Kommt direkt vom Auswärtigen Amt, Stand 28.11.“</p></div>
+    <div class="card flat"><h3>Easy</h3><p>Immer nur das, was jetzt dran ist.</p><p class="small"><b>Beispiel:</b> „Heute nur eins: Gelbfieber-Impfung buchen.“</p></div>
+    <div class="card flat"><h3>Vorfreude</h3><p>Organisieren darf sich gut anfühlen: Countdown, Fortschritt, schöne Reisefotos.</p><p class="small"><b>Beispiel:</b> „Noch 21 Tage bis Kenia. Du bist zu 70 % startklar.“</p></div>
+  </div>
+  <div class="card flat" style="margin-top:18px"><h3>Was Calmpass nie ist</h3>
+    <ul class="dont"><li>hektisch, belehrend, Panikmache („Sonst wirst du am Gate abgewiesen!“)</li><li>Behördendeutsch</li><li>bemühte Jugendsprache</li><li>Hochglanz-Influencer-Fernweh</li></ul></div>
+  <div class="why"><b>Warum</b>Junge Berufstätige (25–35) planen Fernreisen selbst und haben Angst, etwas Wichtiges zu vergessen: Visum, Impfung, Dokumente. Calmpass löst genau diesen Stress. Deshalb steht Ruhe im Kern und Vorfreude als Belohnung. <b>Verlässlich</b> ersetzt in v4.1 „verspielt“: Es geht um Einreise und Gesundheit, da zählt Vertrauen mehr als Spaß-Optik.</div>
+</section>
+
+<!-- ============ 2 BRAND VOICE ============ -->
+<section class="part" id="voice">
+  <div class="kicker">Wie spricht Calmpass?</div>
+  <h2><span class="num">2</span>Brand Voice</h2>
+  <p class="lead">Locker, klar und ruhig, wie eine Nachricht von einer Freundin, die sich auskennt. Kurze Sätze. Immer <b>Du</b>. Höchstens ein Emoji pro Nachricht.</p>
+  <div class="bubble">Noch 21 Tage bis Kenia 🌍 Heute nur eins: Gelbfieber-Impfung buchen. Der Rest? Haben wir im Blick.</div>
+  <div class="grid g2" style="margin-top:22px">
+    <div class="card flat"><h3>Do's</h3><ul class="do"><li>Eine Sache nach der anderen: „Heute nur eins: …“</li><li>Quelle locker dazu: „Kommt direkt vom Auswärtigen Amt, Stand 28.11.“</li><li>Fortschritt zeigen: „Du bist zu 70 % startklar.“</li></ul></div>
+    <div class="card flat"><h3>Don'ts</h3><ul class="dont"><li>Keine Panik-Ausrufezeichen, keine Angstmache</li><li>Kein Amtsdeutsch, keine bemühte Jugendsprache („lit“, „slay“)</li><li>Nicht belehren („Du hättest früher …“), Last-Minute ist okay</li></ul></div>
+  </div>
+  <div class="tablewrap"><table>
+    <tr><th>Situation</th><th>So nicht</th><th>So schon</th></tr>
+    <tr><td>Frist naht</td><td>„ACHTUNG!!! Visum sofort beantragen!“</td><td>„Bis 08.12. das eVisa beantragen. Dauert 10 Minuten, hier ist der offizielle Link.“</td></tr>
+    <tr><td>Last-Minute (Tim)</td><td>„Das ist sehr knapp. Sie hätten früher planen sollen.“</td><td>„9 Tage? Passt. Wir machen den Express-Plan.“</td></tr>
+    <tr><td>Erledigt</td><td>„Aufgabe abgeschlossen.“</td><td>„Pass check ✓ Du bist zu 70 % startklar. Läuft.“</td></tr>
+  </table></div>
+  <div class="a11y"><b>Barrierefrei</b>Kurze Sätze und Alltagswörter sind leichter zu verstehen, auch für Menschen mit Leseschwäche oder Deutsch als Zweitsprache. Höchstens ein Emoji, weil Screenreader jedes Emoji vorlesen („Globus mit Europa und Afrika“). Wichtiges steht nie nur im Emoji. Fristen immer mit Datum, nicht nur „bald“.</div>
+</section>
+
+<!-- ============ 3 FARBEN ============ -->
+<section class="part" id="farben">
+  <div class="kicker">Viel Ruhe, ein Akzent</div>
+  <h2><span class="num">3</span>Farben</h2>
+  <p class="lead">Navy gibt Halt, Off-White gibt Ruhe, Petrol führt zur Aktion, Aqua zeigt Fortschritt. Maize gibt es nur noch als helle Hinweis-Fläche.</p>
+  <div class="grid g3">
+    <div class="sw" style="background:var(--navy);color:var(--offwhite);border-color:var(--navy)"><b>Calm Navy</b><code style="background:rgba(255,255,255,.15)">#0E2F4E</code><small>Hauptfarbe: Text, Überschriften, Hero, Footer, Logo. Dazu Navy-2 <code style="background:rgba(255,255,255,.15)">#173D60</code> für Flächen auf Navy</small></div>
+    <div class="sw" style="background:var(--petrol);color:#fff;border-color:var(--petrol)"><b>Petrol</b><code style="background:rgba(255,255,255,.15)">#1F6B70</code><small>Der einzige Akzent: Buttons, Links, Kicker, Fokus</small></div>
+    <div class="sw" style="background:var(--aqua);border-color:var(--aqua)"><b>Aqua Splash</b><code>#85CED1</code><small>Pantone 2027: Fortschritt, „erledigt“, Logo-C, Akzent auf Navy</small></div>
+    <div class="sw" style="background:var(--offwhite)"><b>Off-White</b><code>#F7F7F5</code><small>Hintergrund der ganzen Seite, statt Creme</small></div>
+    <div class="sw" style="background:var(--papier)"><b>Papier</b><code>#FCFCFB</code><small>Karten, Aufgaben, Akkordeon. Weiß <code>#FFFFFF</code> nur für Formularfelder</small></div>
+    <div class="sw" style="background:var(--maize-hell)"><b>Maize hell</b><code>#FCF1D6</code><small>Nur als Hinweis-Fläche („bald fällig“). Maize <code>#F2C14E</code> selbst nur noch im Foto, nie als Fläche</small></div>
+  </div>
+  <div class="ratio" aria-hidden="true"><span style="flex:55;background:var(--offwhite)"></span><span style="flex:18;background:var(--papier)"></span><span style="flex:17;background:var(--navy)"></span><span style="flex:5;background:var(--aqua)"></span><span style="flex:3;background:var(--petrol)"></span><span style="flex:2;background:var(--maize-hell)"></span></div>
+  <p class="small"><b>So viel von jeder Farbe:</b> 55 % Off-White · 18 % Papier · 17 % Navy · 5 % Aqua Splash · 3 % Petrol · 2 % Maize hell. Der Look kommt aus Weißraum, großer Serif-Schrift und echten Fotos, nicht aus mehr Farbe.</p>
+
+  <div class="why"><b>Warum diese Farben</b>
+    <b style="display:inline;text-transform:none;letter-spacing:0;font-size:inherit;color:inherit">Navy</b> steht für Vertrauen, Nachthimmel und Flug. Das passt zu „verlässlich“.
+    <b style="display:inline;text-transform:none;letter-spacing:0;font-size:inherit;color:inherit">Petrol</b> als einziger Akzent macht sofort klar, wo man klicken kann. Ein Akzent wirkt ruhiger als drei.
+    <b style="display:inline;text-transform:none;letter-spacing:0;font-size:inherit;color:inherit">Aqua Splash</b> ist die Pantone-Farbe des Jahres 2027 (seit 01.12.2026), ein Türkis zwischen Wasser und Grün für Ruhe und Wohlbefinden.
+    <b style="display:inline;text-transform:none;letter-spacing:0;font-size:inherit;color:inherit">Off-White</b> ist kühler und klarer als das alte Creme und lässt die Reisefotos leuchten. Maize ist zu laut für eine ruhige Marke, deshalb nur noch als zarte Hinweis-Fläche.</div>
+
+  <h3 style="margin-top:28px">So funktioniert es: welche Farbe worauf</h3>
+  <div class="card flat">
+    <div class="pair"><span class="demo" style="background:var(--offwhite)">Text</span><span>Navy auf Off-White: <b>12,75 : 1</b> ✓ AAA, für allen Fließtext (auf Papier 13,32 : 1)</span></div>
+    <div class="pair"><span class="demo" style="background:var(--petrol);color:#fff;border-color:var(--petrol)">Button</span><span>Weiß auf Petrol: <b>6,19 : 1</b> ✓ AA</span></div>
+    <div class="pair"><span class="demo" style="background:var(--offwhite);color:var(--petrol);text-decoration:underline">Link</span><span>Petrol auf Off-White: <b>5,77 : 1</b> ✓ AA, Links im Text immer unterstrichen</span></div>
+    <div class="pair"><span class="demo" style="background:var(--aqua);border-color:var(--aqua)">Erledigt</span><span>Navy auf Aqua Splash: <b>7,65 : 1</b> ✓ AAA</span></div>
+    <div class="pair"><span class="demo" style="background:var(--maize-hell)">Hinweis</span><span>Navy auf Maize hell: <b>12,18 : 1</b> ✓ AAA · Warn-Text <code>#8A5F04</code> darauf: <b>5,03 : 1</b> ✓ AA</span></div>
+    <div class="pair"><span class="demo" style="background:var(--navy);color:var(--offwhite);border-color:var(--navy)">Dunkel</span><span>Off-White auf Navy: <b>12,75 : 1</b> ✓ · Aqua Splash auf Navy: <b>7,65 : 1</b> ✓</span></div>
+    <div class="pair" style="border:none"><span class="demo" style="background:var(--offwhite);color:var(--aqua)">Nie</span><span><b>Aqua Splash und Maize nie als Schrift</b> auf hellem Grund (nur 1,67 und 1,56 : 1)</span></div>
+  </div>
+
+  <h3 style="margin-top:28px">Status-Farben</h3>
+  <div class="status"><span style="background:var(--aqua);border-color:var(--aqua)">✓ Erledigt</span><span style="background:var(--maize-hell)">! Bald fällig</span><span style="background:var(--dringend);color:#fff;border-color:var(--dringend)">!! Dringend</span><span style="background:var(--papier)">○ Offen</span></div>
+  <p class="small" style="margin-top:10px">„Dringend“ in dunkler Koralle <code>#B54A2A</code> (Weiß darauf 5,28 : 1) ist nur eine Signalfarbe, keine Markenfarbe. Sparsam einsetzen, keine Panik-Optik.</p>
+
+  <div class="a11y"><b>Barrierefrei</b>Alle Text- und Bedienfarben bestehen <b>WCAG 2.2 AA</b> (Text ab 4,5 : 1, Bedienelemente ab 3 : 1), die meisten sogar AAA. Status wird <b>nie nur über Farbe</b> gezeigt, sondern immer mit Symbol und Wort (✓, !, !!). So funktioniert es auch bei Farbsehschwäche und in Graustufen. Flächen trennen sich über eine feine Linie und weichen Schatten, nicht nur über Farbe.</div>
+  <div class="grid g2">
+    <div class="card flat"><h3>Do's</h3><ul class="do"><li>Fließtext immer Navy auf Off-White oder Papier</li><li>Ein Hauptbutton pro Ansicht in Petrol</li><li>Maize nur als helle Hinweis-Fläche</li></ul></div>
+    <div class="card flat"><h3>Don'ts</h3><ul class="dont"><li>Keine neuen Farben dazu erfinden, keine festen Hex-Werte im Code (immer Tokens)</li><li>Kein Text in Aqua Splash oder Maize auf hellem Grund</li><li>Kein Rot für normale Hinweise</li></ul></div>
+  </div>
+  <p class="geprueft"><b>Geprüft 03.12.2026</b> · <b>Barrierefrei:</b> alle Text-Paare nach WCAG-Formel nachgerechnet, alle AA, die meisten AAA (dazu Petrol auf Papier 6,02 : 1, Off-White 85 % auf Navy 9,61 : 1, Navy auf heller Aqua-Fläche 11,04 : 1, Grau-Text der Website 70 % Navy 5,16 : 1). Zwei Lücken gefunden und behoben: Fokus-Rahmen auf Navy jetzt Aqua (Petrol hatte dort nur 2,21 : 1), Ränder von Eingabefeldern und Häkchen-Kästchen jetzt 55 % Navy = 3,43 : 1 (vorher 1,41 : 1, unter den nötigen 3 : 1; auch auf der Website korrigiert). · <b>Responsive:</b> Farben bleiben bei jeder Breite gleich, getestet bei 360 px (Handy) und 1440 px (Desktop). · <b>Display:</b> sRGB-Werte, sehen auf jedem Bildschirm gleich aus. Off-White blendet weniger als Reinweiß, Navy statt Schwarz wirkt auf OLED-Handys weicher. Aqua und Maize nie als Schrift.</p>
+</section>
+
+<!-- ============ 4 SCHRIFT ============ -->
+<section class="part" id="schrift">
+  <div class="kicker">Große Serif für Gefühl, Lexend für Klarheit</div>
+  <h2><span class="num">4</span>Schrift</h2>
+  <div class="grid g3">
+    <div class="card"><div class="kicker">Überschriften H1, H2</div><p style="font-family:var(--serif);font-size:3rem;line-height:1;margin:10px 0">Instrument <em>Serif</em></p><p>Große Überschriften, Countdown-Zahlen. Ein Wort darf kursiv in Petrol (auf Navy: Aqua) stehen.</p><p class="small">Google Fonts · SIL Open Font License · kostenlos, auch kommerziell</p></div>
+    <div class="card"><div class="kicker">Alles andere</div><p style="font-size:2.6rem;font-weight:600;line-height:1;margin:10px 0">Lexend</p><p>H3, Text, Buttons, Felder, Zahlen in Tabellen. Stärken 300 bis 600.</p><p class="small">Google Fonts · SIL Open Font License · kostenlos, auch kommerziell</p></div>
+    <div class="card"><div class="kicker">Nur im Wortlogo</div><p style="margin:10px 0"><img src="logo/calmpass-wortlogo-hell.svg" alt=".calmpass" height="46"></p><p>Bricolage Grotesque, extra fett. Kommt nur im Logo vor, nie im Text.</p><p class="small">im Logo als Form gespeichert</p></div>
+  </div>
+  <h3 style="margin-top:28px">Eindeutige Zeichen (Lexend)</h3>
+  <div class="card flat"><div class="glyphs">Il1 O0 rn m ä ß</div><p class="small">Großes I, kleines l und die 1 klar verschieden, die 0 schmaler als das O. Wichtig bei Passnummern, Visa-Codes und Daten. Deshalb stehen solche Angaben immer in Lexend, nie in der Serif.</p></div>
+
+  <h3 style="margin-top:28px">Größen (passt sich der Bildschirmbreite an)</h3>
+  <div class="card flat scale">
+    <div><code>H1 · Instrument Serif · 44 → 86 px</code><span style="font-family:var(--serif);font-size:clamp(2.75rem,6vw,4.5rem);line-height:1">Wohin fliegst <em style="color:var(--petrol)">du?</em></span></div>
+    <div><code>H2 · Instrument Serif · 35 → 54 px</code><span style="font-family:var(--serif);font-size:clamp(2.2rem,4.5vw,3.2rem);line-height:1.05">Noch 21 Tage</span></div>
+    <div><code>H3 · Lexend · 19 px · 600</code><span style="font-size:1.2rem;font-weight:600">Heute nur eins</span></div>
+    <div><code>Text · Lexend · 16 → 18 px · 400</code><span style="font-size:clamp(1rem,1.2vw,1.125rem)">Calmpass sagt dir, was du brauchst. Aus offiziellen Quellen, mit Stand-Datum.</span></div>
+    <div><code>Kicker · Lexend · 12 px · 600 · Petrol</code><span class="kicker">So funktioniert's</span></div>
+    <div style="border:none"><code>Button · Lexend · 16 px · 500</code><span style="font-size:16px;font-weight:500">Länder-Check starten</span></div>
+  </div>
+  <p class="small" style="margin-top:10px"><b>So funktioniert es:</b> Die Größen wachsen mit dem Bildschirm (CSS <code>clamp()</code>), ohne harte Sprünge. Zeilenabstand Text 1,6, Überschriften 1,05.</p>
+
+  <div class="why"><b>Warum zwei Schriften</b>Instrument Serif gibt den Überschriften Ruhe und etwas Redaktionelles, wie ein gutes Reisemagazin. Das macht die Marke erwachsener und <b>verlässlicher</b> als vorher (Look 2.0, Vorbild: Referenzbild „Reise-Website“). Lexend bleibt für alles, was man genau lesen muss, weil sie für leichtes Lesen entwickelt wurde und I, l, 1 und O, 0 klar trennt. Instrument Serif hat nur eine Stärke, darum ist sie klein und lädt schnell.</div>
+  <div class="a11y"><b>Barrierefrei</b>Fließtext nie unter 16 px, damit iPhones beim Tippen in Formulare nicht heranzoomen. Die Serif nur ab 32 px, darunter wird sie zu dünn. Kursiv höchstens für ein Wort. Zeilen höchstens ca. 70 Zeichen breit. Text lässt sich bis 200 % vergrößern. Alle Schriften liegen lokal im Projekt: kein Abruf bei Google, das ist auch für den Datenschutz (DSGVO) besser.</div>
+  <p class="geprueft"><b>Geprüft 03.12.2026</b> · <b>Barrierefrei:</b> Fließtext 16–18 px, nichts unter 12 px. Serif nur ab 32 px (Überschrift der Mini-Website von 29 auf 32 px angehoben). Passnummern und Daten nur in Lexend. Textzeilen höchstens ca. 68 Zeichen (vorher über 80). · <b>Responsive:</b> H1 wächst von 45 px (Handy) bis 86 px (Desktop), H2 von 35 bis 54 px, kein Text läuft über den Rand. · <b>Display:</b> beide Schriften laden lokal und sofort (Text erscheint gleich, Schrift kommt nach). Lexend als WOFF2 (klein), Instrument Serif als TTF (70 KB, als WOFF2 wäre sie kleiner). Die feinen Serif-Striche sind nur groß gestochen scharf, auch auf normalen Bildschirmen.</p>
+</section>
+
+<!-- ============ 5 LOGO ============ -->
+<section class="part" id="logo">
+  <div class="kicker">Wortlogo, Bildmarke, Kombination</div>
+  <h2><span class="num">5</span>Logo</h2>
+
+  <h3>Wortlogo „.calmpass“</h3>
+  <div class="grid g2">
+    <div><div class="logobox dark"><img src="logo/calmpass-wortlogo-dunkel.svg" alt=".calmpass, heller Schriftzug" style="width:min(100%,360px)"></div><p class="cap"><b>Hauptversion im Look 2.0:</b> hell auf Navy, im Website-Kopf und Footer</p></div>
+    <div><div class="logobox light"><img src="logo/calmpass-wortlogo-hell.svg" alt=".calmpass, Schriftzug in Navy" style="width:min(100%,360px)"></div><p class="cap"><b>Navy auf hell</b> für Dokumente, Präsentationen, Druck</p></div>
+  </div>
+  <div class="why"><b>Warum so</b>Klein geschrieben, extra fett und eng gesetzt: Das wirkt jung und entspannt, nicht förmlich. Der <b>Punkt vorn</b> ist der Startpunkt einer Flugroute: „Hier startet deine Reise.“ Das Wortlogo ist <b>einfarbig</b>, damit es ruhig bleibt und überall funktioniert. Weil Hero und Kopf der Website jetzt Navy sind, ist die helle Version auf dunkel die Hauptversion.</div>
+
+  <h3 style="margin-top:28px">Bildmarke: der runde Reise-Sticker</h3>
+  <div class="grid g4">
+    <div><div class="logobox light"><img src="logo/calmpass-bildmarke.svg" alt="Bildmarke: runder Navy-Kreis, Aqua-C, helles Flugzeug" width="130" height="130"></div><p class="cap"><b>Farbig</b> (Hauptversion)</p></div>
+    <div><div class="logobox white"><img src="logo/calmpass-bildmarke-navy.svg" alt="Bildmarke einfarbig in Navy" width="130" height="130"></div><p class="cap"><b>Einfarbig Navy</b> für Druck in einer Farbe</p></div>
+    <div><div class="logobox dark"><img src="logo/calmpass-bildmarke-offwhite.svg" alt="Bildmarke einfarbig hell" width="130" height="130"></div><p class="cap"><b>Einfarbig hell</b> auf dunklem Grund</p></div>
+    <div><div class="logobox light" style="gap:22px;align-items:flex-end"><img src="logo/calmpass-app-icon.svg" alt="App-Icon" width="72" height="72" style="border-radius:16px;border:1px solid var(--linie)"><img src="logo/favicon.svg" alt="Favicon" width="32" height="32"><img src="logo/favicon.svg" alt="" width="16" height="16"></div><p class="cap"><b>App-Icon, Favicon</b> 32 und 16 px</p></div>
+  </div>
+  <div class="why"><b>Warum so</b>Ein runder Kreis wie ein Reise-Stempel sagt sofort <b>Reisen</b>. Das dicke C steht für Calmpass, das Flugzeug startet aus dem C heraus. Navy und Aqua kommen direkt aus der Palette. Kein Gelb, kein Quadrat: so bleibt die Marke ruhig und auch in 16 px erkennbar. Die Bildmarke bleibt aus v4 unverändert, sie passt auch zum ruhigeren Look 2.0.</div>
+
+  <h3 style="margin-top:28px">Kombination</h3>
+  <div class="grid g2">
+    <div><div class="logobox dark"><img src="logo/calmpass-logo-kombi-dunkel.svg" alt="Logo-Kombination dunkel" style="width:min(100%,380px)"></div><p class="cap">Dunkel: Website-Kopf, Footer, Social Media, auf Fotos</p></div>
+    <div><div class="logobox light"><img src="logo/calmpass-logo-kombi-hell.svg" alt="Logo-Kombination hell" style="width:min(100%,380px)"></div><p class="cap">Hell: Dokumente, Präsentationen</p></div>
+  </div>
+
+  <h3 style="margin-top:28px">Regeln</h3>
+  <div class="grid g3">
+    <div class="card flat"><h3>Schutzraum</h3><div class="schutz"><img src="logo/calmpass-wortlogo-hell.svg" alt="" height="34"></div><p class="small" style="margin-top:10px">Rundherum mindestens so viel Platz wie die Höhe des „c“. Nichts ragt hinein.</p></div>
+    <div class="card flat"><h3>Mindestgröße</h3><p>Wortlogo: 80 px breit (Bildschirm), 20 mm (Druck).<br>Bildmarke: 16 px, darunter nicht.</p></div>
+    <div class="card flat"><h3>Nicht machen</h3><ul class="dont small"><li>Farben ändern oder Verlauf drauf</li><li>verzerren, drehen, Schatten dazu</li><li>auf unruhiges Foto ohne Fläche</li><li>Punkt nach hinten setzen</li><li>Wortlogo mit einer anderen Schrift nachbauen</li></ul></div>
+  </div>
+  <div class="a11y"><b>Barrierefrei</b>Wortlogo: Navy auf Off-White 12,75 : 1, hell auf Navy über 12 : 1. Bildmarke: Aqua-C auf Navy 7,65 : 1, deutlich über den 3 : 1 für Grafiken. Auf der Website bekommt das Logo den Alt-Text „calmpass, zur Startseite“. Die einfarbigen Versionen funktionieren auch ganz ohne Farbe.</div>
+  <p class="geprueft"><b>Geprüft 03.12.2026</b> · <b>Barrierefrei:</b> Logo hell/dunkel über 12 : 1, Bildmarke 7,65 : 1, alle Logos mit Alt-Text. · <b>Responsive:</b> Logos werden am Handy mit der Breite kleiner, nie größer als ihr Kasten. · <b>Display:</b> SVG, gestochen scharf auf jedem Bildschirm und in jeder Größe, Favicon auch in 16 px lesbar.</p>
+</section>
+
+<!-- ============ 6 BILDSPRACHE ============ -->
+<section class="part" id="bild">
+  <div class="kicker">Echte Orte, weites Licht, Ruhe</div>
+  <h2><span class="num">6</span>Bildsprache: echte Reisefotos, <em>ruhig</em> und hell</h2>
+  <p class="lead">Echte Fotos von Fernreisezielen, mit viel Himmel, Wasser und Weite. Sie zeigen, worauf man sich freut, ohne Hochglanz und ohne Kitsch.</p>
+  <div class="fotos" role="list" aria-label="Beispiele aus dem Moodboard">
+    <figure class="gross" role="listitem"><img src="../../moodboard/bilder/mood-japan.jpg" alt="Japan: der Fuji im Abendlicht, davor ein stiller See" loading="lazy"><figcaption>Japan</figcaption></figure>
+    <figure role="listitem"><img src="../../moodboard/bilder/mood-srilanka.jpg" alt="Sri Lanka: Teefelder im Nebel" loading="lazy"><figcaption>Sri Lanka</figcaption></figure>
+    <figure role="listitem"><img src="../../moodboard/bilder/mood-vietnam.jpg" alt="Vietnam: Kalkfelsen in einer Bucht" loading="lazy"><figcaption>Vietnam</figcaption></figure>
+    <figure role="listitem"><img src="../../moodboard/bilder/mood-peru.jpg" alt="Peru: Berge unter weitem Himmel" loading="lazy"><figcaption>Peru</figcaption></figure>
+    <figure role="listitem"><img src="../../moodboard/bilder/mood-malediven.jpg" alt="Malediven: türkises Wasser" loading="lazy"><figcaption>Malediven</figcaption></figure>
+  </div>
+  <p class="small" style="margin-top:10px">Fotos aus dem Moodboard (<code>capstone-website/moodboard/</code>), Unsplash: Atul Vinayak, Yasasi Rajapakse, digitalarbyter, Pedro Lastra, Shai Pal.</p>
+
+  <div class="grid g2" style="margin-top:22px">
+    <div>
+      <h3>So funktioniert es</h3>
+      <ol class="steps">
+        <li><b>Echtes Foto</b> von einem Reiseziel, gern mit Weite: Himmel, Wasser, Landschaft, Straße</li>
+        <li><b>Natürliche Farben</b>, eher kühl und hell, passend zu Navy, Petrol und Aqua. Kein starker Filter</li>
+        <li><b>Gerade und groß</b> setzen, mit <b>24 px runden Ecken</b> und weichem Schatten</li>
+        <li><b>Kein Text im Foto.</b> Ein Ortsname höchstens als kleine Navy-Pille unten links</li>
+        <li><b>Menschen nicht im Vordergrund</b>, höchstens klein in der Landschaft</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Wo welches Bild</h3>
+      <div class="tablewrap" style="margin-top:0"><table>
+        <tr><th>Wo</th><th>Wie</th></tr>
+        <tr><td>Website-Hero</td><td>ein großes echtes Reisefoto mit Navy-Verlauf (Kurs Tag 5 entschieden: ohne Foto getestet, Foto bleibt). Das Handy mit Beispiel-App steht bei den Agenten.</td></tr>
+        <tr><td>Reiseziele, Foto-Band</td><td>mehrere Fotos im Raster, je mit Ortsname</td></tr>
+        <tr><td>App-Karten</td><td>ein kleines Foto pro Reise</td></tr>
+        <tr><td>Formulare, Rechtliches, Warnhinweise</td><td>keine Fotos, ruhig und sachlich</td></tr>
+      </table></div>
+    </div>
+  </div>
+  <div class="why"><b>Warum</b>Die Fotos zeigen das Ziel, auf das man sich freut, und nicht den Stress davor. Echte, ruhige Bilder wirken ehrlich und damit <b>verlässlich</b>. Weite und Licht geben das Gefühl, das Calmpass verspricht: Kopf frei. Das alte Scrapbook aus v4 (schräge Fotos, Sticker) war zu unruhig für den Look 2.0.</div>
+  <div class="grid g2">
+    <div class="card flat"><h3>Do's</h3><ul class="do"><li>Echte Orte, natürliches Licht, viel Raum</li><li>Fotos mit Quelle und Lizenz (z. B. Unsplash)</li><li>Ein Bildstil auf der ganzen Seite</li></ul></div>
+    <div class="card flat"><h3>Don'ts</h3><ul class="dont"><li>Postkarten-Strände, Hochglanz-Influencer-Look</li><li>KI-Bilder mit Fehlern, Panik-Stockfotos (Leute vor Absperrung)</li><li>Schräge Collagen, Sticker, Text im Bild</li></ul></div>
+  </div>
+  <div class="a11y"><b>Barrierefrei</b>Kein Text im Foto selbst, sondern immer als echter Text daneben, so kann ihn der Screenreader lesen und man kann ihn vergrößern. Text auf Fotos nur mit einer Navy-Fläche dahinter. Jedes Bild bekommt einen Alt-Text, der sagt, was zu sehen ist. Reine Deko-Bilder bekommen einen leeren Alt-Text.</div>
+  <p class="geprueft"><b>Geprüft 03.12.2026</b> · <b>Barrierefrei:</b> jedes Foto mit Alt-Text, Ortsname-Pille 7,34 : 1. · <b>Responsive:</b> Foto-Raster 4 Spalten am Desktop, 2 am Handy, Fotos werden zugeschnitten statt verzerrt. · <b>Display:</b> Fotos 1600 px breit, scharf auch auf Retina. Für die Website später zusätzlich kleinere Größen (srcset), damit das Handy weniger laden muss.</p>
+</section>
+
+<!-- ============ 7 STIL ============ -->
+<section class="part" id="stil">
+  <div class="kicker">Ruhig, hell, weich</div>
+  <h2><span class="num">7</span>Stil</h2>
+  <div class="grid g3">
+    <div class="card"><div class="icon" aria-hidden="true">◐</div><h3>Weiche Schatten</h3><p>Leichte, unscharfe Schatten statt Konturen. Karten heben sich sanft vom Off-White ab.</p></div>
+    <div class="card"><div class="icon" aria-hidden="true">◯</div><h3>Runde Ecken</h3><p>Karten und Fotos 24 px, Felder und Icon-Kacheln 16 px, Buttons und Pillen ganz rund.</p></div>
+    <div class="card"><div class="icon" aria-hidden="true">▭</div><h3>Viel Weißraum</h3><p>Große Abstände zwischen den Abschnitten, ein Raster mit 12 Spalten (Handy 4).</p></div>
+  </div>
+  <h3 style="margin-top:28px">Bausteine</h3>
+  <div class="grid g2">
+    <div class="card flat">
+      <p><a class="btn" href="#stil">Länder-Check starten</a> &nbsp; <a class="btn sec" href="#stil">Mehr erfahren</a></p>
+      <p style="margin-top:16px"><label for="demo-ziel">Wohin fliegst du?</label><input id="demo-ziel" class="field" value="Kenia" style="margin-top:6px"></p>
+      <div class="status" style="margin-top:14px"><span style="background:var(--aqua);border-color:var(--aqua)">✓ Erledigt</span><span style="background:var(--maize-hell)">! Bald fällig</span><span style="background:var(--papier)">○ Offen</span></div>
+      <p class="small" style="margin-top:12px">Tipp: Mit der Tab-Taste durch Button und Feld gehen. Der Fokus-Rahmen ist 2 px Petrol (auf Navy: Aqua), wie auf der Website.</p>
+    </div>
+    <div class="site">
+      <div class="nav"><img src="logo/calmpass-logo-kombi-dunkel.svg" alt="calmpass" height="28"><span>So funktioniert's · Angebot · Über uns</span></div>
+      <div class="herobox"><span class="kicker" style="color:var(--aqua)">Nur offizielle Quellen</span><h4>Du sagst, wohin du fliegst. Calmpass sagt dir, was du <em>brauchst.</em></h4><p style="color:rgba(247,247,245,.85)">Egal ob 9 Monate oder 9 Tage vorher.</p><a class="btn" href="#stil">Länder-Check starten</a></div>
+      <div class="unten"><span class="pille">Thailand</span><span class="pille">Japan</span><span class="pille">Kenia</span><span class="pille">Peru</span></div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px">So sieht es in der App aus</h3>
+  <div class="grid g2" style="align-items:center">
+    <div class="phone" role="img" aria-label="App-Beispiel Express-Modus für Tim, Kenia in 21 Tagen">
+      <div style="display:flex;justify-content:space-between;align-items:center"><img src="logo/calmpass-wortlogo-hell.svg" alt="" height="20"><img src="logo/calmpass-bildmarke.svg" alt="" width="34" height="34"></div>
+      <span class="pille" style="margin-top:14px">Kenia 🌍 · Abflug 21.12.</span>
+      <div class="count">Noch 21 Tage</div>
+      <div>Du bist zu 70 % startklar. Läuft.</div>
+      <div class="bar"><i></i></div>
+      <div class="task"><small>Heute nur eins</small><b>Gelbfieber-Impfung buchen</b><small>Kommt vom Auswärtigen Amt · Stand 28.11.</small></div>
+      <div class="task hinweis"><small>! Bis 08.12.</small><b>eVisa beantragen</b><small>offizielle Seite</small></div>
+      <div class="task done"><b>✓ Reisepass gültig bis 2031</b></div>
+      <span class="btn" style="display:flex;justify-content:center;margin-top:12px">Erledigt ✓</span>
+    </div>
+    <div>
+      <div class="why" style="margin-top:0"><b>Warum dieser Stil</b>Look 2.0 orientiert sich am Referenzbild „Reise-Website“ (<code>referenzen/ref-4-reise-website.png</code>): dunkler Hero, große Serif, helle Karten, weiche Schatten. Das wirkt ruhig und vertrauenswürdig, genau das Gefühl, das jemand vor einer Fernreise braucht. Die dicken Konturen und harten Schatten aus v4 waren lustig, aber zu laut.</div>
+      <div class="a11y"><b>Barrierefrei</b>Buttons und Felder mindestens 44 × 44 px groß (gut mit dem Daumen zu treffen). Der Fokus-Rahmen ist immer sichtbar. Flächen trennen sich über Linie und Schatten, nicht nur über Farbe. Animationen sind kurz und werden abgeschaltet, wenn jemand „Bewegung reduzieren“ eingestellt hat.</div>
+    </div>
+  </div>
+
+  <p class="geprueft"><b>Geprüft 03.12.2026</b> · <b>Barrierefrei:</b> Buttons 48 px hoch (mindestens 44 px nötig), Fokus-Rahmen 2 px immer sichtbar, auf Navy in Aqua. „Bewegung reduzieren“ wird beachtet. · <b>Responsive:</b> alle Raster stapeln sich am Handy einspaltig, kein seitliches Scrollen (getestet 360 und 1440 px). · <b>Display:</b> weiche Schatten sind nur Deko, Flächen trennt zusätzlich eine feine Linie, so bleibt alles auch auf blassen Bildschirmen und im Sonnenlicht erkennbar.</p>
+</section>
+
+<!-- ============ ENTSCHEIDUNGSWEG ============ -->
+<section class="part" id="weg">
+  <div class="kicker">Für die Präsentation</div>
+  <h2>So sind wir <em>hingekommen</em></h2>
+  <div class="tablewrap"><table class="changes">
+    <tr><th>Teil</th><th>Vorher (v2 / v3 / v4)</th><th>Jetzt (v4.1 · Look 2.0)</th><th>Warum geändert</th></tr>
+    <tr><td>Persönlichkeit</td><td>entspannt, smart, verspielt</td><td>entspannt, smart, verlässlich</td><td>Einreise und Gesundheit brauchen Vertrauen</td></tr>
+    <tr><td>Farben</td><td>v2: 7 Farben · v3: 4 · v4: 6 mit Creme und Maize als Sticker</td><td>Navy, Petrol (einziger Akzent), Aqua, Off-White, Papier, Maize nur hell</td><td>ruhiger, ein Akzent, Fotos leuchten mehr</td></tr>
+    <tr><td>Schrift</td><td>v2: Bricolage + DM Sans · v4: Lexend für alles</td><td>Instrument Serif für H1/H2, Lexend für den Rest</td><td>erwachsener, redaktionell; Lexend bleibt für gute Lesbarkeit</td></tr>
+    <tr><td>Wortlogo</td><td>v2: „calmpass.“ · v4: „.calmpass“</td><td>bleibt, helle Version auf Navy als Hauptversion</td><td>Kopf und Hero sind jetzt Navy</td></tr>
+    <tr><td>Bildmarke</td><td>3 Skizzen (v2), 4 Bubble-Skizzen (v3), Sticker E1 (v4)</td><td>bleibt</td><td>ruhig genug, auch in 16 px klar</td></tr>
+    <tr><td>Bildsprache</td><td>v4: Reise-Scrapbook mit schrägen Fotos und Stickern</td><td>echte Reisefotos, gerade, hell, runde Ecken</td><td>Scrapbook zu unruhig für Look 2.0</td></tr>
+    <tr><td>Stil</td><td>v4: 2 px Konturen, harte Navy-Schatten</td><td>feine Linien, weiche Schatten, Pillen-Buttons, 24 px Ecken</td><td>Vorbild Referenzbild „Reise-Website“</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ DATEIEN ============ -->
+<section class="part" id="dateien">
+  <h2>Dateien</h2>
+  <div class="card" style="margin-bottom:18px"><h3>Logos herunterladen</h3>
+    <p class="small" style="margin:0">Wortlogo und Bildmarke im neuen Look 2.0, als PNG (durchsichtig) oder SVG.</p>
+    <div class="dl">
+      <a class="haupt" href="calmpass-logos.zip" download>Alle Logos (ZIP, 0,6 MB)</a>
+      <a href="logo/png/calmpass-wortlogo-hell.png" download>Wortlogo Navy · PNG</a>
+      <a href="logo/png/calmpass-wortlogo-dunkel.png" download>Wortlogo hell · PNG</a>
+      <a href="logo/png/calmpass-bildmarke.png" download>Bildmarke farbig · PNG</a>
+      <a href="logo/png/calmpass-bildmarke-navy.png" download>Bildmarke Navy · PNG</a>
+      <a href="logo/png/calmpass-bildmarke-offwhite.png" download>Bildmarke hell · PNG</a>
+      <a href="logo/png/calmpass-logo-kombi-hell.png" download>Kombi hell · PNG</a>
+      <a href="logo/png/calmpass-logo-kombi-dunkel.png" download>Kombi dunkel · PNG</a>
+      <a href="logo/png/calmpass-app-icon.png" download>App-Icon · PNG</a>
+      <a href="logo/calmpass-wortlogo-hell.svg" download>Wortlogo Navy · SVG</a>
+      <a href="logo/calmpass-bildmarke.svg" download>Bildmarke · SVG</a>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card flat"><h3>branding/logo/</h3><ul class="small">
+      <li><code>calmpass-wortlogo-hell.svg</code> · <code>calmpass-wortlogo-dunkel.svg</code></li>
+      <li><code>calmpass-bildmarke.svg</code> · <code>-navy.svg</code> · <code>-offwhite.svg</code></li>
+      <li><code>calmpass-logo-kombi-hell.svg</code> · <code>calmpass-logo-kombi-dunkel.svg</code></li>
+      <li><code>favicon.svg</code> · <code>calmpass-app-icon.svg</code></li>
+      <li><code>png/</code> dieselben Logos als PNG mit durchsichtigem Hintergrund (Wortlogo 2000 px, Kombi 2400 px, Bildmarke und App-Icon 1024 px)</li></ul>
+      <p class="small">SVG für Website und Druck (gestochen scharf in jeder Größe), PNG für Canva, Word, Social Media. Seit v4.1 sind die hellen Teile Off-White <code>#F7F7F5</code> statt Creme.</p></div>
+    <div class="card flat"><h3>branding/schriften/</h3><ul class="small">
+      <li><code>instrument-serif/InstrumentSerif-Regular.ttf</code> + <code>-Italic.ttf</code> (neu in v4.1)</li>
+      <li><code>lexend/Lexend[wght].ttf</code> zum Installieren (Canva, Figma, Word)</li>
+      <li><code>lexend/lexend-latin.woff2</code> + <code>-latin-ext.woff2</code> für die Website</li>
+      <li><code>bricolage-grotesque/…ttf</code> nur fürs Logo</li>
+      <li><code>OFL.txt</code> Lizenzen (frei nutzbar, auch kommerziell)</li></ul></div>
+  </div>
+  <p class="small">Dazu: Website-Tokens <code>capstone-website/src/styles/tokens.css</code>, Regeln in <code>DESIGN.md</code> 2.2, Stil-Board online unter <a href="https://martinicotra77-create.github.io/calmpass-website/website/bausteine/">/bausteine</a>, Canva „calmpass Brand Guidelines“ Version 4.1.</p>
+</section>
+
+<footer>
+  <p><b>Quellen:</b>
+  <a href="https://www.pantone.com/na/en-us/articles/press-releases/pantone-announces-color-of-the-year-2027-aqua-splash">Pantone 2027 Aqua Splash</a> ·
+  <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> ·
+  <a href="https://fonts.google.com/specimen/Instrument+Serif">Instrument Serif</a> ·
+  <a href="https://fonts.google.com/specimen/Lexend">Lexend</a> ·
+  <a href="https://fonts.google.com/specimen/Bricolage+Grotesque">Bricolage Grotesque</a> ·
+  <a href="https://unsplash.com/license">Unsplash-Lizenz</a></p>
+  <p>Kontraste selbst nachgerechnet nach WCAG-Formel. Hex-Wert von Aqua Splash angenähert (Pantone veröffentlicht für Bildschirme keinen offiziellen Hex-Code).</p>
+  <div class="open"><b>Offen:</b> In Canva von Hand: Titel auf Instrument Serif (geht nicht über den Konnektor).</div>
+</footer>
+
+</div>
+</body>
+</html>

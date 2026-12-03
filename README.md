@@ -17,9 +17,9 @@ Woche 2: Übung 1 (Website-Job) und Übung 2 (Sitemap), danach BRIEF.md (v1.6), 
 | **`moodboard/moodboard.html`** | Doppelklick: Bildwelt „Weite, Licht und Ruhe“ (5 Fotos, So ja / So nicht, Farben). `moodboard/leitbild-prompt.md`: Prompt fürs Hero-Bild (Nano Banana oder Canva, 16:9) |
 | **`konzept/designkonzept-v1.html`** | Doppelklick: Designkonzept Startseite + KI-Reiseplaner-Dashboard (Umschalter unten). Bilder in `konzept/bilder/`, Schrift in `konzept/schriften/` |
 | `referenzen/` | Die vier gültigen Referenzbilder für den Look 2.0 (DESIGN.md Punkt 7) |
+| `miro/` | Alle Dokumente zum Teilen und für Miro: jede MD-Datei als lesbares HTML und als MD, Core Architecture, Brand Board, Übersicht `miro/index.html`. Online: https://martinicotra77-create.github.io/calmpass-website/miro/ · erzeugt von `miro-erzeugen.mjs` (läuft bei `veroeffentlichen.mjs` mit) |
 | `texte/` | Website-Texte: `angebot.md`, `ueber-uns.md`, `beweise.md`, `kontakt.md`, `danke.md`. Länderseiten folgen. |
-| `vorlagen/handy-vorfuehrung.html` | Alte Vorlage (Look 1.x) für die Handy-Vorführung. Eingebaut ist sie jetzt im Look 2.0 in `src/components/angebot/ReiseVorfuehrung.astro` |
-| Online | https://martinicotra77-create.github.io/calmpass-website/website/ (Website) · https://martinicotra77-create.github.io/calmpass-website/website/bausteine/ (Stil-Board) |
+| Online | https://martinicotra77-create.github.io/calmpass-website/website/ (Website) · https://martinicotra77-create.github.io/calmpass-website/miro/ (alle Dokumente, für Miro) · https://martinicotra77-create.github.io/calmpass-website/website/bausteine/ (Stil-Board) |
 | Website | Im Ordner im Terminal: `npm run dev`, dann http://localhost:4321 öffnen. Homepage und `/angebot` im Look 2.0, übrige Unterseiten noch Wireframes. |
 
 ## Aufbau des Codes

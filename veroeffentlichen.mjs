@@ -34,4 +34,8 @@ for (const datei of dateien(ziel)) {
   writeFileSync(datei, text);
   anzahl++;
 }
-console.log(`Fertig: ${anzahl} Dateien in ${ziel}/ angepasst. Jetzt committen und pushen.`);
+console.log(`Fertig: ${anzahl} Dateien in ${ziel}/ angepasst.`);
+
+// Dokumente für Miro (miro/) gleich mit erneuern
+execSync('node miro-erzeugen.mjs', { stdio: 'inherit' });
+console.log('Jetzt committen und pushen.');

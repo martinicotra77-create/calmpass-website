@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Website-Job (Übung 1) · Calmpass</title>
+<link rel="icon" href="../public/logo/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Lexend";src:url("../public/fonts/lexend-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("../public/fonts/InstrumentSerif-Regular.ttf");font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("../public/fonts/InstrumentSerif-Italic.ttf");font-style:italic;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#F7F7F5;color:#0E2F4E;font-family:"Lexend",system-ui,sans-serif;font-size:16px;line-height:1.65}
+main{max-width:860px;margin:0 auto;padding:40px 24px 80px}
+.oben{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:32px;font-size:14px}
+.oben img{height:30px}
+a{color:#1F6B70;text-underline-offset:.18em;overflow-wrap:anywhere}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em}
+h1{font-size:clamp(2.5rem,2rem + 2.5vw,3.75rem);margin:0 0 16px}
+h2{font-size:clamp(1.75rem,1.5rem + 1vw,2.4rem);margin:48px 0 12px;padding-top:24px;border-top:1px solid rgba(14,47,78,.12)}
+h3{font-size:1.1rem;margin:28px 0 8px}
+h4,h5,h6{font-size:1rem;margin:20px 0 6px}
+h1 em,h2 em{color:#1F6B70}
+code{font-family:Consolas,monospace;font-size:.88em;background:#ECEFF2;padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre{background:#0E2F4E;color:#F7F7F5;padding:16px;border-radius:12px;overflow-x:auto}
+pre code{background:none;color:inherit}
+.tab{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{border:1px solid rgba(14,47,78,.14);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#E4F1F1}
+blockquote{margin:16px 0;padding:4px 18px;border-left:3px solid #85CED1;background:#fff;border-radius:0 12px 12px 0}
+hr{border:0;border-top:1px solid rgba(14,47,78,.12);margin:32px 0}
+img{max-width:100%}
+.knopf{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(14,47,78,.2);background:#fff;color:#0E2F4E;font-weight:600;text-decoration:none}
+.karten{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin:16px 0}
+.karte{display:flex;flex-direction:column;gap:6px;padding:18px 20px;background:#fff;border:1px solid rgba(14,47,78,.1);border-radius:18px}
+.karte b{font-size:1.05rem}
+.karte span{font-size:14px;color:rgba(14,47,78,.72)}
+.karte .links{display:flex;gap:14px;margin-top:auto;padding-top:6px;font-size:14px;font-weight:600}
+.leise{color:rgba(14,47,78,.72)}
+</style></head>
+<body><main>
+<div class="oben"><img src="../public/logo/calmpass-logo-kombi-hell.svg" alt="calmpass"><a class="knopf" href="./">Alle Dokumente</a></div>
+<h1>Übung 1 · Der eine Job der Website</h1>
+<blockquote><p><strong>Meine Website bringt junge Berufstätige, die vor einer Fernreise stehen, dazu, Calmpass als verlässliche Quelle zu sehen und den Länder-Check für ihr Ziel zu lesen, damit sie ihre Reise ohne Stress planen und alles unter Kontrolle haben.</strong></p></blockquote>
+<ul><li><strong>Job:</strong> Vertrauen aufbauen (entschieden am 01.12.2026)</li><li><strong>Aktion:</strong> den Länder-Check für das eigene Reiseziel lesen (<code>/reiseziele/[land]</code>)</li><li><strong>Warum:</strong> Der größte Einwand ist „Stimmen die Infos?“. Wer sieht, dass die Infos stimmen und die App das Planen abnimmt (Erinnerungen, Dokumenten-Tresor, ein Konto auch für Gruppenreisen), startet danach den Gratis-Check. Länderseiten zahlen auf SEO in Woche 3 ein.</li><li><strong>Länder-Check vs. Gratis-Check:</strong> Der Länder-Check ist eine offene Seite pro Land, ohne Formular. Der Gratis-Check ist der nächste Schritt: eine persönliche Liste für dein Reisedatum per Mail.</li><li><strong>Was das ausschließt:</strong> keine Blog-Startseite, kein Shop, keine App-Store-Buttons als Haupt-CTA. Alles auf der Website führt zum Länder-Check.</li></ul>
+<p>_Grundlage: <a href="fundament.md">fundament.md</a>. Ändern: Satz hier eintragen und in <code>src/data/pages.mjs</code> (<code>websiteJob</code>) übernehmen._</p>
+<hr>
+<p>&lt;details&gt; &lt;summary&gt;&lt;small&gt;Verworfene Vorschläge&lt;/small&gt;&lt;/summary&gt;</p>
+<p>&lt;small&gt;</p>
+<ul><li><strong>Leads sammeln:</strong> Meine Website bringt junge Berufstätige, die eine Fernreise planen, dazu, den Gratis-Check für ihr Reiseziel zu starten.</li><li><strong>Warteliste füllen:</strong> Meine Website bringt junge Berufstätige, die in den nächsten 12 Monaten eine Fernreise planen, dazu, sich auf die Warteliste für den Start von Calmpass einzutragen.</li></ul>
+<p>&lt;/small&gt; &lt;/details&gt;</p>
+</main></body></html>
