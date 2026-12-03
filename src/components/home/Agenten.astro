@@ -1,0 +1,126 @@
+---
+// Agenten-Karussell (03.12.2026): immer genau eine Karte sichtbar, die nächste per Pfeil (am Handy auch wischen).
+// Erste Karte: Visa-Agent mit Beispiel-Chat. Ohne JavaScript bleibt die Reihe wischbar.
+import Icon from '../Icon.astro';
+
+const agenten = [
+  { icon: 'spritze', titel: 'Gesundheit & Impfungen', text: 'Plant Impfberatung und Fristen rückwärts vom Abflug.' },
+  { icon: 'tresor', titel: 'Dokumenten-Tresor', text: 'Pass, Impfpass und Tickets verschlüsselt, auch offline dabei.' },
+  { icon: 'route', titel: 'Route', text: 'Schlägt Stopps und Fahrzeiten vor. Du änderst sie oder planst selbst.' },
+  { icon: 'kalender', titel: 'Tagesplan', text: 'Tage mit Öffnungszeiten und Kleiderregeln, frei anpassbar.' },
+  { icon: 'budget', titel: 'Budget', text: 'Behält deine Kosten im Blick, in Euro und Landeswährung.' },
+  { icon: 'shield-check', titel: 'Sicherheit', text: 'Meldet sich, sobald sich Reisehinweise ändern.' },
+  { icon: 'sonne', titel: 'Wetter & Packliste', text: 'Reisezeit, Klima und was in den Koffer gehört.' },
+  { icon: 'funken', titel: 'Dein eigener Agent', text: 'Sag, was dir wichtig ist. Calmpass lernt mit.', bald: true },
+];
+const gesamt = agenten.length + 1;
+---
+<section class="section" id="agenten" aria-labelledby="agenten-titel">
+  <div class="inner">
+    <div class="sek-kopf rein">
+      <div><p class="kicker">Ein Team für deine Reise</p><h2 id="agenten-titel">Spezialisierte Agenten, die <em>mitdenken.</em></h2></div>
+      <div><p>Jeder Agent kennt sein Thema genau. Zusammen behalten sie deine Reise im Blick, und du kannst alles selbst ändern.</p></div>
+    </div>
+
+    <div class="karussell rein" role="region" aria-roledescription="Karussell" aria-label="Agenten">
+      <ul class="spur" role="list" tabindex="0" data-spur>
+        <li class="agent agent-visa" aria-label={`1 von ${gesamt}`}>
+          <div class="agent-text">
+            <span class="punkt">Visa-Agent</span>
+            <h3>Frag einfach. Mit Quelle zurück.</h3>
+            <p>Liest die offiziellen Einreiseregeln für dein Ziel und sagt dir, was für deinen Pass gilt.</p>
+          </div>
+          <div class="chat" aria-label="Beispiel-Unterhaltung">
+            <p class="bubble du">Brauche ich für 14 Tage Thailand ein Visum?</p>
+            <p class="bubble cp">Ich prüfe die Einreiseregeln für deutsche Staatsangehörige.<small>Quelle: Auswärtiges Amt · mit Prüfdatum</small></p>
+          </div>
+        </li>
+        {agenten.map((a, i) => (
+          <li class="agent" aria-label={`${i + 2} von ${gesamt}`}>
+            <span class:list={['agent-ico', { bald: a.bald }]}><Icon name={a.icon} size={26} /></span>
+            <div class="agent-text">
+              <span class:list={['punkt', a.bald ? 'info' : 'ok']}>{a.bald ? 'Kommt bald' : 'Dabei'}</span>
+              <h3>{a.titel}</h3>
+              <p>{a.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div class="steuerung">
+        <div class="pfeile">
+          <button type="button" class="pfeil" data-schritt="-1" aria-label="Vorheriger Agent"><Icon name="arrow-right" size={20} /></button>
+          <span class="zaehler" aria-live="polite"><b data-nr>1</b> / {gesamt}</span>
+          <button type="button" class="pfeil" data-schritt="1" aria-label="Nächster Agent"><Icon name="arrow-right" size={20} /></button>
+        </div>
+        <a class="link-pfeil" href="/angebot">So funktioniert's <Icon name="arrow-right" size={16} /></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Eine Karte = volle Breite der Spur. Pfeile blättern um eine Karte, Zähler zeigt die aktuelle.
+  const spur = document.querySelector<HTMLElement>('[data-spur]');
+  const pfeile = document.querySelectorAll<HTMLButtonElement>('[data-schritt]');
+  const nr = document.querySelector<HTMLElement>('[data-nr]');
+  if (spur && nr) {
+    const anzahl = spur.children.length;
+    const aktuell = () => Math.round(spur.scrollLeft / spur.clientWidth);
+    const gehe = (i: number) => spur.scrollTo({ left: Math.max(0, Math.min(anzahl - 1, i)) * spur.clientWidth, behavior: 'smooth' });
+    const status = () => {
+      const i = aktuell();
+      nr.textContent = String(i + 1);
+      pfeile[0].disabled = i <= 0;
+      pfeile[1].disabled = i >= anzahl - 1;
+    };
+    pfeile.forEach((p) => p.addEventListener('click', () => gehe(aktuell() + +p.dataset.schritt!)));
+    spur.addEventListener('scroll', status, { passive: true });
+    spur.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); gehe(aktuell() + (e.key === 'ArrowRight' ? 1 : -1)); }
+    });
+    status();
+  }
+</script>
+
+<style>
+  .karussell{max-width:880px}
+  .spur{display:flex;margin:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:var(--r-l)}
+  .spur::-webkit-scrollbar{display:none}
+  .spur:focus-visible{outline-offset:3px}
+
+  /* Jede Karte füllt die Spur ganz aus: genau eine sichtbar */
+  .agent{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;gap:var(--s-4);min-height:300px;padding:28px;background:var(--c-papier);border:var(--kontur);border-radius:var(--r-l)}
+  .agent-ico{width:56px;height:56px;flex:none;display:grid;place-items:center;border-radius:16px;background:var(--c-navy);color:var(--c-aqua)}
+  .agent-ico.bald{background:var(--c-petrol);color:var(--c-weiss)}
+  .agent h3{margin-top:10px;font-family:var(--serif);font-weight:400;font-size:clamp(1.875rem,1.5rem + 1.4vw,2.5rem);line-height:1.05;letter-spacing:-.01em;hyphens:auto}
+  .agent-text p{margin-top:10px;color:var(--c-text-2);font-size:var(--fs-gross);max-width:40ch}
+
+  .agent-visa{background:var(--c-navy);color:var(--c-offwhite);border:0}
+  .agent-visa .punkt{color:var(--c-aqua)}
+  .agent-visa .agent-text p{color:rgba(247,247,245,.8)}
+  .chat{display:flex;flex-direction:column;gap:8px}
+  /* Handy: Visa-Karte ohne Beschreibung, der Chat zeigt es schon. So bleiben alle Karten gleich kompakt */
+  @media (max-width:767px){.agent-visa .agent-text p{display:none}.agent{min-height:0}}
+  .agent-visa .bubble{max-width:92%;margin:0;padding:10px 14px;border-radius:16px;font-size:.875rem;line-height:1.45}
+  .agent-visa .bubble.du{align-self:flex-end;background:var(--c-petrol);color:var(--c-weiss);border-bottom-right-radius:6px}
+  .agent-visa .bubble.cp{align-self:flex-start;background:rgba(247,247,245,.1);border:1px solid rgba(247,247,245,.14);color:var(--c-offwhite);border-bottom-left-radius:6px}
+  .agent-visa .bubble.cp small{display:block;margin-top:6px;color:var(--c-aqua);font-size:.75rem}
+
+  /* Steuerung unter der Karte */
+  .steuerung{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s-3);margin-top:var(--s-4)}
+  .steuerung .link-pfeil{margin-top:0}
+  .pfeile{display:flex;align-items:center;gap:12px}
+  .pfeil{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--c-linie-2);background:var(--c-weiss);color:var(--c-navy);cursor:pointer;transition:background-color var(--t-schnell) var(--ease),opacity var(--t-schnell)}
+  .pfeil[data-schritt="-1"] :global(svg){rotate:180deg}
+  .pfeil:disabled{opacity:.35;cursor:default}
+  @media (hover:hover){.pfeil:not(:disabled):hover{background:var(--c-f-petrol)}}
+  .pfeil:not(:disabled):active{background:var(--c-f-petrol)}
+  .zaehler{min-width:56px;text-align:center;font-size:.9375rem;color:var(--c-text-2);font-variant-numeric:tabular-nums}
+  .zaehler b{color:var(--c-navy);font-weight:600}
+
+  @media (min-width:768px){
+    .agent{flex-direction:row;align-items:center;gap:var(--s-5);min-height:280px;padding:40px}
+    .agent-visa{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  }
+</style>

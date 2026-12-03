@@ -1,78 +1,73 @@
-/* Grundstil der Calmpass-Website (DESIGN.md Punkt 3, 4, 6). Mobile first: Basis 375 px. */
+/* Grundstil der Calmpass-Website (DESIGN.md 2.0). Mobile first: Basis 375 px. */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--font);font-size:var(--fs-text);line-height:1.6;color:var(--c-navy);background:var(--c-creme)}
+body{margin:0;font-family:var(--font);font-size:var(--fs-text);line-height:1.6;color:var(--c-text);background:var(--c-offwhite);-webkit-font-smoothing:antialiased}
 img,svg{display:block;max-width:100%}
 h1,h2,h3,p,ul,ol,figure,blockquote{margin:0}
 ul[role="list"],ol[role="list"]{list-style:none;padding:0}
-
-h1,h2,h3{font-weight:800;letter-spacing:-.02em;text-wrap:balance}
-/* Text auf 200 % vergrößerbar: lange Wörter dürfen umbrechen, Raster-Spalten dürfen schmaler werden als ihr längstes Wort */
 body{overflow-wrap:anywhere}
-h1,h2,h3,strong,summary{hyphens:auto}
-:where([class*="raster"],.vergleich,.show,.weg,.punkte,.schritt,.todos li,.karte-quelle)>*{min-width:0}
-h2{font-size:var(--fs-h2);line-height:1.1}
-h3{font-size:var(--fs-h3);line-height:1.2;font-weight:700}
-p{max-width:68ch}
+
+/* Überschriften: H1 und H2 in Instrument Serif, H3 in Lexend */
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:var(--fs-h1);line-height:1}
+h2{font-size:var(--fs-h2);line-height:1.02}
+h1 em,h2 em{font-style:italic;color:var(--c-petrol)}
+h3{font-size:var(--fs-h3);line-height:1.3;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+h1,h2,h3,strong,summary{hyphens:manual}
+p{max-width:68ch;text-wrap:pretty} /* kein einzelnes Wort allein in der letzten Zeile */
 .gross{font-size:var(--fs-gross);line-height:1.6}
 .klein{font-size:var(--fs-klein);line-height:1.5}
+.leise{color:var(--c-text-2)}
+.kicker{font-size:var(--fs-label);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--c-petrol)}
 
-a{color:var(--c-aqua-tief);text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1.5px}
+a{color:var(--c-petrol);text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
 :focus-visible{outline:var(--fokus);outline-offset:3px}
-.navy :focus-visible{outline-color:var(--c-aqua)}
+.navy :focus-visible,.dunkel :focus-visible{outline-color:var(--c-aqua)}
 
 /* Raster */
 .inner{width:100%;max-width:calc(var(--max) + 2 * var(--rand));margin:0 auto;padding:0 var(--rand)}
 .section{padding:var(--section-y) 0}
-.section-titel{margin-bottom:var(--titel-abstand)}
-.bg-creme{background:var(--c-creme)}
+.bg-offwhite{background:var(--c-offwhite)}
+.bg-papier{background:var(--c-papier)}
 .bg-weiss{background:var(--c-weiss)}
-.navy{background:var(--c-navy);color:var(--c-creme)}
+.navy{background:var(--c-navy);color:var(--c-offwhite)}
 .navy a{color:var(--c-aqua)}
 
-/* Buttons: nichts bewegt sich, nur die Farbe ändert sich */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:44px;padding:14px 24px;border:var(--kontur);border-radius:var(--r-rund);font:inherit;font-size:1rem;font-weight:700;line-height:1;text-decoration:none;cursor:pointer;box-shadow:var(--schatten-btn);transition:background-color 200ms var(--ease)}
-@media (min-width:768px){.btn{padding:14px 28px}}
-.btn{-webkit-tap-highlight-color:transparent}
-.btn-haupt{background:var(--c-aqua-tief);color:var(--c-weiss)}
-.btn-zweit{background:var(--c-weiss);color:var(--c-navy)}
-.navy .btn-haupt{background:var(--c-maize);color:var(--c-navy);border-color:var(--c-creme);box-shadow:var(--schatten-btn-navy)}
-/* Drüberfahren nur mit Maus (am Handy bleibt sonst die Farbe nach dem Tippen hängen) */
+/* Section-Kopf: links Titel, rechts Einleitung (Desktop), am Handy untereinander */
+.sek-kopf{display:grid;gap:var(--s-4);margin-bottom:var(--titel-abstand)}
+.sek-kopf h2{margin-top:14px}
+.sek-kopf p:not(.kicker){font-size:var(--fs-gross);color:var(--c-text-2);max-width:460px;text-wrap:balance}
+@media (min-width:1024px){.sek-kopf{grid-template-columns:1.1fr 1fr;gap:var(--s-7);align-items:end}}
+.link-pfeil{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:var(--s-2);font-weight:600;color:var(--c-petrol);text-decoration:none;transition:gap var(--t-schnell) var(--ease)}
+.link-pfeil:hover{gap:10px}
+
+/* Buttons: Pille, nur die Farbe ändert sich */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:48px;padding:0 24px;border:1px solid transparent;border-radius:var(--r-rund);font:inherit;font-size:.9375rem;font-weight:600;line-height:1;text-decoration:none;cursor:pointer;transition:background-color var(--t-schnell) var(--ease),border-color var(--t-schnell) var(--ease);-webkit-tap-highlight-color:transparent}
+.btn-haupt{background:var(--c-petrol);color:var(--c-weiss)}
+.btn-zweit{background:var(--c-weiss);color:var(--c-navy);border-color:var(--c-linie-2)}
+.btn-hell{background:var(--c-offwhite);color:var(--c-navy)}
+.btn-glas{background:rgba(14,47,78,.2);color:var(--c-offwhite);border-color:rgba(247,247,245,.45)}
 @media (hover:hover){
-  .btn-haupt:hover{background:var(--c-aqua-tief-hover)}
-  .btn-zweit:hover{background:var(--c-creme)}
-  .navy .btn-haupt:hover{background:var(--c-maize-hover)}
+  .btn-haupt:hover{background:var(--c-petrol-hover)}
+  .btn-zweit:hover{border-color:var(--c-navy)}
+  .btn-hell:hover{background:var(--c-weiss)}
+  .btn-glas:hover{background:rgba(14,47,78,.4)}
 }
-/* Anklicken / Antippen: deutlicher Farbwechsel, nichts bewegt sich */
-.btn-haupt:active{background:var(--c-druck-haupt);color:var(--c-weiss)}
-.btn-zweit:active{background:var(--c-druck-zweit)}
-.navy .btn-haupt:active{background:var(--c-druck-navy);color:var(--c-navy)}
+.btn-haupt:active{background:var(--c-petrol-aktiv)}
+.btn-zweit:active,.btn-hell:active{background:var(--c-f-petrol)}
 
-.karte{position:relative;background:var(--c-weiss);border:var(--kontur);border-radius:var(--r-karte);padding:var(--karte-innen);box-shadow:var(--schatten)}
-/* Karte: hebt sich beim Drüberfahren, kleiner Sticker kippt.
-   Nur Tablet/Desktop mit Maus. Am Handy ruhig, ohne Bewegung (03.12.2026). */
-@media (hover:hover) and (min-width:768px){
-  .karte{transition:transform var(--t-normal) var(--ease),box-shadow var(--t-normal) var(--ease)}
-  .karte:hover{transform:translate(-2px,-2px);box-shadow:var(--schatten-hover)}
-  .karte .sticker{transition:transform 300ms var(--ease)}
-  .karte:hover .sticker{transform:rotate(6deg)}
-}
+/* Karte */
+.karte{position:relative;background:var(--c-weiss);border:var(--kontur);border-radius:var(--r-l);box-shadow:var(--sh-1)}
 
-/* Sticker und Status: nie nur Farbe, immer Symbol + Wort */
-.sticker{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border:var(--kontur);border-radius:var(--r-rund);font-size:var(--fs-klein);font-weight:700;line-height:1.2;transform:rotate(-6deg);color:var(--c-navy)}
-.s-aqua{background:var(--c-aqua)} .s-maize{background:var(--c-maize)} .s-weiss{background:var(--c-weiss)}
-.status{flex:none;display:inline-grid;place-items:center;min-width:2.15em;height:2.15em;padding:0 6px;border:var(--kontur);border-radius:var(--r-rund);font-size:.8125rem;font-weight:800;line-height:1}
-.st-ok{background:var(--c-aqua)} .st-bald{background:var(--c-maize)} .st-offen{background:var(--c-weiss)}
-.st-dringend{background:var(--c-dringend);border-color:var(--c-dringend);color:var(--c-weiss)}
-
-/* Bild-Platzhalter: neutrale Fläche mit Beschriftung, bis echte Fotos da sind */
-.foto{position:relative;display:grid;place-items:center;padding:var(--s-3);background:var(--c-weiss);border:var(--kontur);border-radius:var(--r-karte);box-shadow:0 0 0 6px var(--c-creme),0 0 0 7.5px var(--c-navy);text-align:center}
-.foto{min-width:0}
-.foto figcaption{font-size:var(--fs-klein);line-height:1.5;max-width:min(22ch,100%);hyphens:auto}
-.foto figcaption strong{display:block;font-weight:700}
+/* Status: nie nur Farbe, immer Wort (und Punkt) */
+.punkt{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:600}
+.punkt::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.ok{color:var(--c-petrol)} .warn{color:#8A5F04} .info{color:var(--c-navy-2)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r-rund);font-size:.75rem;font-weight:600;line-height:1.4;white-space:nowrap}
+.chip-ok{background:var(--c-f-petrol);color:var(--c-petrol)} .chip-warn{background:var(--c-f-maize);color:#6E4C03} .chip-info{background:var(--c-f-navy);color:var(--c-navy)}
 
 /* Einblenden beim Scrollen: nur einmal, nur mit JavaScript */
-.js .rein{opacity:0;transform:translateY(12px);transition:opacity 450ms var(--ease),transform 450ms var(--ease)}
+.js .rein{opacity:0;transform:translateY(16px);transition:opacity 600ms var(--ease),transform 600ms var(--ease)}
 .js .rein.da{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.js .rein{opacity:1;transform:none}}
 

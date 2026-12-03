@@ -1,0 +1,35 @@
+---
+// Reiseziele (03.12.2026): keine Foto-Kacheln mehr. Klick auf „Alle 15 Länder“ klappt die ganze Liste auf,
+// jedes Land führt zu seiner Länderseite. <details> funktioniert auch ohne JavaScript.
+import Icon from '../Icon.astro';
+import { laender } from '../../data/pages.mjs';
+---
+<section class="section" id="ziele" aria-labelledby="ziele-titel">
+  <div class="inner">
+    <div class="sek-kopf rein">
+      <div><p class="kicker">15 Fernziele zum Start</p><h2 id="ziele-titel">Wohin geht deine <em>nächste Reise?</em></h2></div>
+      <div><p>Jedes Land ist einzeln geprüft. Den Länder-Check liest du gratis, bevor du überhaupt ein Konto anlegst.</p></div>
+    </div>
+    <details class="alle rein">
+      <summary><span class="link-pfeil">Alle 15 Länder <Icon name="chevron-down" size={16} /></span></summary>
+      <ul role="list" class="laender">
+        {laender.map((l) => <li><a href={`/reiseziele/${l.slug}`}><Icon name="map-pin" size={16} />{l.name}</a></li>)}
+      </ul>
+    </details>
+  </div>
+</section>
+
+<style>
+  .alle summary{list-style:none;cursor:pointer;display:inline-block}
+  .alle summary::-webkit-details-marker{display:none}
+  .alle summary .link-pfeil{margin-top:0}
+  .alle summary :global(svg){transition:transform var(--t-normal) var(--ease)}
+  .alle[open] summary :global(svg){transform:rotate(180deg)}
+  .laender{display:flex;flex-wrap:wrap;gap:10px;margin:var(--s-4) 0 0}
+  .alle[open] .laender{animation:auf 350ms var(--ease)}
+  .laender a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border-radius:var(--r-rund);background:var(--c-weiss);border:var(--kontur);color:var(--c-navy);text-decoration:none;font-weight:500;transition:border-color var(--t-schnell) var(--ease),background-color var(--t-schnell) var(--ease)}
+  .laender :global(svg){color:var(--c-petrol)}
+  @media (hover:hover){.laender a:hover{border-color:var(--c-petrol)}}
+  .laender a:active{background:var(--c-f-petrol)}
+  @keyframes auf{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>

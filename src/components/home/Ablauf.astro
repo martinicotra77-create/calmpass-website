@@ -1,0 +1,43 @@
+---
+// So funktioniert's in drei Schritten (Designkonzept v1). Jeder Schritt mit kleiner Beispielzeile.
+import Icon from '../Icon.astro';
+---
+<section class="section ablauf" id="ablauf" aria-labelledby="ablauf-titel">
+  <div class="inner">
+    <div class="sek-kopf rein">
+      <div><p class="kicker">So funktioniert's</p><h2 id="ablauf-titel">Von der Idee zum Abflug <em>in drei Schritten.</em></h2></div>
+      <div><p>Egal ob du 9 Monate oder 9 Tage vorher anfängst: Calmpass sortiert alles nach Frist und sagt dir, was jetzt dran ist.</p></div>
+    </div>
+    <ol class="schritte rein" role="list">
+      <li class="schritt">
+        <p class="schritt-nr" aria-hidden="true">01</p><h3>Ziel, Datum und Ticket</h3>
+        <p>Eins von 15 Fernzielen wählen, Abflugdatum dazu und dein Flugticket hochladen. Mehr brauchen die Agenten nicht.</p>
+        <div class="schritt-demo"><div><Icon name="map-pin" size={16} />Thailand<span class="chip chip-info">15. Jan</span></div><div><Icon name="plane" size={16} />Flugticket<span class="chip chip-ok">Im Tresor</span></div></div>
+      </li>
+      <li class="schritt">
+        <p class="schritt-nr" aria-hidden="true">02</p><h3>Agenten prüfen alles</h3>
+        <p>Visum, Gesundheit, Dokumente und Route, jeweils mit Quelle und Prüfdatum.</p>
+        <div class="schritt-demo"><div><Icon name="pass" size={16} />Einreise<span class="chip chip-ok">Geprüft</span></div><div><Icon name="spritze" size={16} />Impfberatung<span class="chip chip-warn">Bald fällig</span></div></div>
+      </li>
+      <li class="schritt">
+        <p class="schritt-nr" aria-hidden="true">03</p><h3>Entspannt bis zum Abflug</h3>
+        <p>Erinnerungen, wenn etwas fällig wird oder sich eine Regel ändert.</p>
+        <div class="schritt-demo"><div><Icon name="glocke" size={16} />Einreiseformular<span class="chip chip-info">in 40 Tagen</span></div></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .ablauf{background:var(--c-papier);border-top:var(--kontur);border-bottom:var(--kontur)}
+  .schritte{display:grid;gap:var(--s-3);margin:0}
+  .schritt{padding:28px;border-radius:var(--r-l);background:var(--c-weiss);border:var(--kontur);box-shadow:var(--sh-1)}
+  .schritt-nr{font-family:var(--serif);font-size:3.5rem;line-height:1;color:var(--c-petrol)}
+  .schritt h3{margin-top:18px}
+  .schritt > p:not(.schritt-nr){color:var(--c-text-2);font-size:.9375rem;margin-top:8px}
+  .schritt-demo{margin-top:24px;padding:14px;border-radius:var(--r-m);background:var(--c-offwhite);font-size:.84375rem;display:grid;gap:8px}
+  .schritt-demo div{display:flex;align-items:center;gap:10px}
+  .schritt-demo :global(svg){flex:none;color:var(--c-petrol)}
+  .schritt-demo .chip{margin-left:auto}
+  @media (min-width:1024px){.schritte{grid-template-columns:repeat(3,1fr);gap:var(--s-4)}.schritt{padding:32px}}
+</style>

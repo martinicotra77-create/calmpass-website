@@ -1,6 +1,6 @@
 # Calmpass · Capstone-Website
 
-Woche 2: Übung 1 (Website-Job) und Übung 2 (Sitemap), danach BRIEF.md (v1.3), DESIGN.md (Look nach Branding v4) und die Website-Texte in `texte/`. Seit 03.12.2026 steht die **Homepage als erstes Grid** im Calmpass-Look (Handy und Desktop, Hamburger-Menü). Die Unterseiten sind innen noch graue Wireframes, Kopf und Fuß haben schon das Design.
+Woche 2: Übung 1 (Website-Job) und Übung 2 (Sitemap), danach BRIEF.md (v1.5), DESIGN.md (Look nach Branding v4) und die Website-Texte in `texte/`. Seit 03.12.2026 hat die **Homepage den Look 2.0** aus dem Designkonzept (neutral, Off-White, Instrument Serif, Reisefotos, Intro mit Wortlogo). Handy und Desktop. Auch **So funktioniert's** (`/angebot`) ist fertig: Einblick in die App (Dashboard) und Handy-Vorführung Vor · Während · Danach. Die übrigen Unterseiten sind innen noch graue Wireframes, Kopf und Fuß haben schon das Design.
 
 ## Ansehen und ändern
 
@@ -8,27 +8,30 @@ Woche 2: Übung 1 (Website-Job) und Übung 2 (Sitemap), danach BRIEF.md (v1.3), 
 | --- | --- |
 | **`vorschau-starten.bat`** | Doppelklick: startet die Website und öffnet `vorschau.html` mit Handy (375 px) und Desktop (1280 px) nebeneinander. Zum Beenden das Fenster „Calmpass Website“ schließen. |
 | `vorschau.html` | Vorschau Handy + Desktop. Zeigt nur etwas, wenn die Website läuft (`npm run dev`). |
-| `raster-detektive.md` | Breakout 1: Flighty, Gumroad /about und Monzo bei 375, 768 und 1440 px zerlegt (Raster, Elemente, Mobile), mit Ideen für Calmpass |
 | **`uebungen.html`** | Doppelklick, öffnet im Browser. Übung 1 und 2 auf einer Seite: Job wählen, Fragen, Seiten und Plätze ändern, Variante A/B umschalten. Diagramm und Checkliste passen sich sofort an. Gespeichert wird im Browser, Export per „Als Markdown herunterladen“. |
 | `website-job.md` | Übung 1 als Text: drei Vorschläge und meine Entscheidung (Vorschlag 3, Vertrauen + Planen ohne Stress) |
 | `sitemap.md` | Übung 2 als Text: 10 Fragen, Variante A und B, Empfehlung, Mermaid-Diagramm, Checkliste |
 | `fundament.md` | Kurzfassung des Strategischen Fundaments für die Website |
-| `BRIEF.md` | Briefing für die Website, Version 1.3 |
-| `DESIGN.md` | Look der Website, Version 1.5: Farben, Schrift, Abstände, Formen, Animationen, Gestaltungsregeln mit Abschluss-Check, Referenzen, CSS-Tokens |
+| `BRIEF.md` | Briefing für die Website, Version 1.5 |
+| `DESIGN.md` | Look der Website, Version 2.0: Farben, Schrift, Abstände, Formen, Bilder, Bewegung, Gestaltungsregeln mit Abschluss-Check |
+| **`konzept/designkonzept-v1.html`** | Doppelklick: Designkonzept Startseite + KI-Reiseplaner-Dashboard (Umschalter unten). Bilder in `konzept/bilder/`, Schrift in `konzept/schriften/` |
+| `referenzen/` | Referenzbilder für den Look 2.0 |
 | `texte/` | Website-Texte: `angebot.md`, `ueber-uns.md`, `beweise.md`, `kontakt.md`, `danke.md`. Länderseiten folgen. |
-| `vorlagen/handy-vorfuehrung.html` | Vorlage für die Animationen (Doppelklick): Handy-Vorführung Vor der Reise · Während · Danach, ruhige Buttons, Karten. Grundlage für den Einbau |
-| Website | Im Ordner im Terminal: `npm run dev`, dann http://localhost:4321 öffnen. Homepage im Calmpass-Design, Unterseiten noch Wireframes. |
+| `vorlagen/handy-vorfuehrung.html` | Alte Vorlage (Look 1.x) für die Handy-Vorführung. Eingebaut ist sie jetzt im Look 2.0 in `src/components/angebot/ReiseVorfuehrung.astro` |
+| Website | Im Ordner im Terminal: `npm run dev`, dann http://localhost:4321 öffnen. Homepage und `/angebot` im Look 2.0, übrige Unterseiten noch Wireframes. |
 
 ## Aufbau des Codes
 
 | Datei | Inhalt |
 | --- | --- |
-| `src/styles/tokens.css` | Farben, Schriftgrößen, Abstände (aus DESIGN.md, Anhang). Handy-Werte im eigenen Block unten |
-| `src/styles/global.css` | Grundstil: Buttons, Karten, Sticker, Status, Bild-Platzhalter |
-| `src/layouts/Site.astro` | Kopf mit Hamburger-Menü (unter 1024 px), Fuß. Gilt für alle Seiten |
+| `src/styles/tokens.css` | Farben, Schriften (Lexend, Instrument Serif), Größen, Abstände, Radien, Schatten (DESIGN.md 2.0) |
+| `src/styles/global.css` | Grundstil: Überschriften, Section-Kopf, Buttons, Karten, Status-Punkte und Chips |
+| `src/styles/intro.css` | Intro mit Wortlogo beim Öffnen der Startseite (einmal pro Besuch, `?intro` zum Testen) |
+| `src/layouts/Site.astro` | Kopf (auf der Startseite durchsichtig über dem Foto), Hamburger-Menü unter 1024 px, Fuß, Intro. Gilt für alle Seiten |
 | `src/layouts/Base.astro` | Wireframe-Inhalt der Unterseiten (innerhalb von `Site`) |
-| `src/components/home/` | Die 8 Sections der Homepage: Hero, Problem, Loesung, Schritte, Quellen, PlanenOhneStress, Faq, SchlussCta |
-| `public/fonts/`, `public/logo/` | Lexend und Logos (aus `../branding/`) |
+| `src/components/home/` | Die 7 Sections der Homepage: Hero (mit Reiseziel-Suche), QuellenLeiste, Agenten, Ablauf, Reiseziele, Faq, FotoBand |
+| `src/components/angebot/` | AppEinblick (Dashboard mit Karte, Tagesplan, Checkliste) und ReiseVorfuehrung (Handy Vor · Während · Danach) für `/angebot` |
+| `public/fonts/`, `public/logo/`, `public/bilder/` | Schriften, Logos, Reisefotos (Unsplash, freie Lizenz) |
 
 ## Seiten ändern im Gerüst
 

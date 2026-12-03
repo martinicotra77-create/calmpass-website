@@ -1,67 +1,47 @@
-/* Design-Tokens aus DESIGN.md 1.5 (Anhang). Nur hier Farben, Schriftgrößen, Abstände ändern.
-   Grundwerte = Tablet und Desktop wie in DESIGN.md. Handy-Anpassungen vom 03.12.2026 stehen unten im eigenen Block. */
+/* Design-Tokens aus DESIGN.md 2.0 (Designkonzept v1, 03.12.2026). Nur hier Farben, Schriften, Abstände ändern.
+   Neutral: Off-White statt Creme, neutrale graue Linien. Navy und Petrol als Akzente. */
 @font-face{font-family:"Lexend";src:url("/fonts/lexend-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Lexend";src:url("/fonts/lexend-latin-ext.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20C0,U+2C60-2C7F,U+A720-A7FF}
+/* Instrument Serif (Google Fonts, OFL), lokal eingebunden, kein Abruf bei Google (DSGVO) */
+@font-face{font-family:"Instrument Serif";src:url("/fonts/InstrumentSerif-Regular.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("/fonts/InstrumentSerif-Italic.ttf") format("truetype");font-style:italic;font-display:swap}
 
 :root{
   /* Farbe */
-  --c-navy:#0E2F4E; --c-aqua-tief:#1F6B70; --c-aqua:#85CED1; --c-maize:#F2C14E;
-  --c-creme:#F4F1E8; --c-weiss:#FFFFFF; --c-dringend:#B54A2A;
-  /* Zustände der Buttons (DESIGN.md Punkt 5): Drüberfahren etwas dunkler, Klicken noch dunkler */
-  --c-aqua-tief-hover:#185a5e; --c-aqua-tief-aktiv:#12474a;
-  --c-maize-hover:#e6b23c; --c-maize-aktiv:#d9a52f;
-  --c-druck-haupt:var(--c-aqua-tief-aktiv);
-  --c-druck-zweit:var(--c-creme);
-  --c-druck-navy:var(--c-maize-aktiv);
+  --c-navy:#0E2F4E; --c-navy-2:#173D60; --c-petrol:#1F6B70; --c-aqua:#85CED1; --c-maize:#F2C14E; --c-dringend:#B54A2A;
+  --c-offwhite:#F7F7F5; --c-papier:#FCFCFB; --c-weiss:#FFFFFF;
+  --c-text:var(--c-navy); --c-text-2:rgba(14,47,78,.70); --c-text-3:rgba(14,47,78,.68);
+  --c-linie:rgba(14,47,78,.10); --c-linie-2:rgba(14,47,78,.18);
+  /* Helle Flächen für Status-Etiketten */
+  --c-f-petrol:#E4F1F1; --c-f-maize:#FCF1D6; --c-f-navy:#ECEFF2; --c-f-rot:#F6E4DE;
+  /* Zustände der Buttons: Drüberfahren etwas dunkler, Klicken noch dunkler */
+  --c-petrol-hover:#185A5E; --c-petrol-aktiv:#12474A;
+
   /* Schrift */
   --font:"Lexend",system-ui,sans-serif;
-  --fs-display:clamp(2.75rem,1.6rem + 4.9vw,5rem);
-  --fs-h1:clamp(2.5rem,1.8rem + 3vw,4rem);
-  --fs-h2:clamp(1.875rem,1.5rem + 1.6vw,2.75rem);
-  --fs-h3:clamp(1.25rem,1.15rem + .45vw,1.5rem);
-  --fs-gross:clamp(1.125rem,1.07rem + .22vw,1.25rem);
-  --fs-text:clamp(1rem,.95rem + .22vw,1.125rem);
+  --serif:"Instrument Serif",Georgia,serif;
+  --fs-display:clamp(3rem,1.6rem + 5.6vw,5.5rem);   /* 48 → 88 px, Hero */
+  --fs-h1:clamp(2.75rem,1.9rem + 3.4vw,4.25rem);     /* 44 → 68 px, Seitentitel */
+  --fs-h2:clamp(2.375rem,1.6rem + 3vw,3.75rem);      /* 38 → 60 px, Section-Titel */
+  --fs-h3:clamp(1.125rem,1.07rem + .22vw,1.25rem);   /* 18 → 20 px */
+  --fs-gross:clamp(1.0625rem,1rem + .3vw,1.1875rem); /* 17 → 19 px */
+  --fs-text:1rem;
   --fs-klein:.875rem; --fs-label:.75rem;
-  --lh-display:1.1; /* Hero-Überschrift: Zeilenabstand 1,1 statt 1,0 (03.12.2026, alle Größen) */
+
   /* Abstände */
   --s-1:4px; --s-2:8px; --s-3:16px; --s-4:24px; --s-5:32px; --s-6:48px; --s-7:64px; --s-8:80px; --s-9:96px; --s-10:128px;
-  --section-y:clamp(64px,7vw,80px); --rand:clamp(20px,4vw,32px); --max:1120px;
-  --titel-abstand:var(--s-4);
-  --karte-innen:var(--s-4); --karten-abstand:var(--s-3);
+  --section-y:clamp(80px,9vw,120px); --rand:clamp(24px,4vw,40px); --max:1200px;
+  --titel-abstand:clamp(32px,4vw,56px);
+
   /* Form */
-  --r-karte:16px; --r-feld:10px; --r-klein:8px; --r-rund:999px;
-  --kontur:1.5px solid var(--c-navy);
-  --schatten:3px 3px 0 var(--c-navy); --schatten-hover:5px 5px 0 var(--c-navy);
-  --schatten-btn:2px 2px 0 var(--c-navy);
-  --schatten-btn-navy:2px 2px 0 var(--c-creme); /* Maize-Button auf Navy */
-  --fokus:3px solid var(--c-navy);
+  --r-s:10px; --r-m:16px; --r-l:24px; --r-xl:32px; --r-rund:999px;
+  --kontur:1px solid var(--c-linie);
+  --sh-1:0 1px 2px rgba(14,47,78,.05),0 4px 16px rgba(14,47,78,.05);
+  --sh-2:0 2px 6px rgba(14,47,78,.06),0 18px 48px rgba(14,47,78,.12);
+  --fokus:2px solid var(--c-petrol);
+
   /* Bewegung */
-  --t-schnell:150ms; --t-normal:250ms; --ease:cubic-bezier(.32,.94,.6,1);
-}
-@media (min-width:768px){
-  :root{ --karte-innen:var(--s-5); --karten-abstand:var(--s-4); }
-}
-/* Nur Desktop (ab 1024 px): Hero-Überschrift 72 statt 80 px (03.12.2026) */
-@media (min-width:1024px){
-  :root{ --fs-display:4.5rem; }
+  --t-schnell:200ms; --t-normal:300ms; --ease:cubic-bezier(.32,.94,.6,1);
 }
 
-/* ---------- Nur Handy (unter 768 px), angepasst am 03.12.2026 ---------- */
-@media (max-width:767px){
-  :root{
-    /* Überschriften etwas kleiner: Display 38, H1 34, H2 26 px */
-    --fs-display:2.375rem; --fs-h1:2.125rem; --fs-h2:1.625rem;
-    /* Luftiger: Sections 80 px, Rand 24 px, Titel → Inhalt 32 px, Karten 24 px auseinander */
-    --section-y:80px; --rand:24px; --titel-abstand:var(--s-5); --karten-abstand:var(--s-4);
-  }
-}
-/* Handy und Touch-Geräte: beim Antippen deutlicher Farbwechsel, nur Farben aus Punkt 2 */
-@media (max-width:767px), (hover:none){
-  :root{
-    --c-druck-haupt:var(--c-navy);   /* Tiefes Aqua → Navy */
-    --c-druck-zweit:var(--c-aqua);   /* Weiß → Aqua Splash */
-    --c-druck-navy:var(--c-aqua);    /* Maize auf Navy → Aqua Splash */
-  }
-}
-
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

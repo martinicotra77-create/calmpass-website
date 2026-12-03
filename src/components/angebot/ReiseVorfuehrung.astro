@@ -1,0 +1,173 @@
+---
+// Handy-Vorführung „Vor der Reise · Während · Danach“ (aus Look 1.x übernommen, im Look 2.0 neu gestaltet).
+// Wechselt nur per Klick, nicht beim Scrollen. Die zwei Hinweise kommen nacheinander wie Nachrichten.
+import Icon from '../Icon.astro';
+
+// Status: ok = erledigt, dringend, bald, offen. Immer mit Wort, nie nur Farbe.
+const status = { ok: ['chip-ok', 'Erledigt'], dringend: ['chip-rot', 'Dringend'], bald: ['chip-warn', 'Bald'], offen: ['chip-info', 'Offen'] };
+const phasen = [
+  {
+    knopf: 'Vor der Reise', icon: 'kalender',
+    kopf: 'Kenia · noch 21 Tage', titel: 'Heute nur eins: Impfung buchen', balken: 64,
+    todos: [
+      ['ok', 'Reisepass geprüft', 'Quelle: Auswärtiges Amt'],
+      ['dringend', 'Impftermin buchen', 'reicht noch, wenn diese Woche'],
+      ['bald', 'Einreisegenehmigung beantragen', 'offizielle Seite verlinkt'],
+    ],
+    hinweise: [
+      ['Gesundheits-Agent', 'Noch 21 Tage bis Kenia. Heute nur eins. Den Rest haben wir im Blick.'],
+      ['Änderungs-Alarm', 'Neue Regel für dein Ziel. Was neu ist, siehst du hier.'],
+    ],
+    h3: 'Vor der Reise: ganz entspannt',
+    text: 'Du gibst Ziel und Datum ein. Die Agenten sagen dir, was du wann brauchst, mit Quelle und Prüfdatum. Ändert sich eine offizielle Regel, sagt dir der Änderungs-Alarm, was neu ist. Reist ihr zu mehreren? Ein Konto reicht für die ganze Gruppe.',
+  },
+  {
+    knopf: 'Während', icon: 'plane',
+    kopf: 'Unterwegs · Kenia', titel: 'Alles dabei, auch offline', balken: 100,
+    todos: [
+      ['ok', 'Reisepass', 'Kopie im Tresor, offline'],
+      ['ok', 'Einreisegenehmigung', 'offline verfügbar'],
+      ['offen', 'Rückflug morgen', 'Check-in ist offen, wir erinnern dich'],
+    ],
+    hinweise: [
+      ['Tresor', 'Alle Dokumente offline dabei, auch ohne WLAN.'],
+      ['Route-Agent', 'Rückflug morgen. Check-in ist schon offen.'],
+    ],
+    h3: 'Während der Reise: alles dabei',
+    text: 'Pass, Visum, Impfnachweis und Buchungen liegen in deinem Dokumenten-Tresor, offline und verschlüsselt auf Servern in der EU. Und Calmpass erinnert dich an den Rückflug.',
+  },
+  {
+    knopf: 'Danach', icon: 'haus',
+    kopf: 'Wieder zu Hause', titel: 'Willkommen zurück', balken: 100,
+    todos: [
+      ['ok', 'Deine Reise im Rückblick', '12 To-dos, alle rechtzeitig erledigt'],
+      ['offen', 'Dokumente löschen oder behalten?', 'Du entscheidest, ein Klick'],
+      ['offen', 'Calmpass weiterempfehlen', 'Gratis-Check mit Freund:innen teilen'],
+    ],
+    hinweise: [
+      ['Calmpass', 'Schön, dass du wieder da bist. Wie war es?'],
+      ['Calmpass', 'Nächste Reise schon im Kopf? Ziel und Datum reichen.'],
+    ],
+    h3: 'Nach der Reise: entspannt ankommen',
+    text: 'Ein kurzer Rückblick auf alles, was du geschafft hast. Deine Dokumente löschst du mit einem Klick oder behältst sie. Und wenn deine Freund:innen als Nächstes reisen, schickst du ihnen den Gratis-Check.',
+  },
+];
+---
+<div class="show" data-vorfuehrung>
+  <div class="buehne">
+    <div class="handy" aria-hidden="true">
+      <div class="notch"></div>
+      {phasen.map((p, i) => (
+        <div class:list={['screen', { an: i === 0 }]} data-phase={i}>
+          <p class="h-kopf">{p.kopf}</p>
+          <p class="h-titel">{p.titel}</p>
+          <div class="h-balken"><i style={`--w:${p.balken}%`}></i></div>
+          {p.todos.map(([art, titel, info]) => (
+            <div class="todo"><span><b>{titel}</b><small>{info}</small></span><span class:list={['chip', status[art][0]]}>{status[art][1]}</span></div>
+          ))}
+        </div>
+      ))}
+    </div>
+
+    {phasen.map((p, i) => p.hinweise.map(([kopf, text], j) => (
+      <div class:list={['note', `n${j + 1}`, { an: i === 0 && j === 0 }]} data-phase={i} aria-hidden="true"><b><Icon name="glocke" size={14} />{kopf}</b>{text}</div>
+    )))}
+  </div>
+
+  <div class="seite-text">
+    <div class="phasen" role="group" aria-label="Phase der Reise wählen">
+      {phasen.map((p, i) => (
+        <button type="button" data-ziel={i} aria-pressed={i === 0 ? 'true' : 'false'}><Icon name={p.icon} size={16} />{p.knopf}</button>
+      ))}
+    </div>
+    <div class="steps" aria-live="polite">
+      {phasen.map((p, i) => (
+        <div class:list={['step', { an: i === 0 }]} data-phase={i}>
+          <h3>{p.h3}</h3><p>{p.text}</p>
+          <ul class="mini" role="list">{p.todos.map(([art, titel]) => <li><span class:list={['punkt', art === 'ok' ? 'ok' : art === 'offen' ? 'info' : 'warn']}>{status[art][1]}</span>{titel}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-vorfuehrung]').forEach((box) => {
+    const screens = [...box.querySelectorAll<HTMLElement>('.screen')];
+    const notes = [...box.querySelectorAll<HTMLElement>('.note')];
+    const knoepfe = [...box.querySelectorAll<HTMLButtonElement>('.phasen button')];
+    const steps = [...box.querySelectorAll<HTMLElement>('.step')];
+    let timer: number[] = [];
+    function zeige(p: number) {
+      timer.forEach(clearTimeout); timer = [];
+      screens.forEach((s) => s.classList.toggle('an', +s.dataset.phase! === p));
+      steps.forEach((s) => s.classList.toggle('an', +s.dataset.phase! === p));
+      notes.forEach((n) => n.classList.remove('an'));
+      // Die zwei Hinweise kommen nacheinander, wie Nachrichten (250 ms / 700 ms)
+      notes.filter((n) => +n.dataset.phase! === p).forEach((n, i) => {
+        timer.push(window.setTimeout(() => n.classList.add('an'), ruhig ? 0 : [250, 700][i]));
+      });
+      knoepfe.forEach((k, i) => k.setAttribute('aria-pressed', String(i === p)));
+    }
+    knoepfe.forEach((k) => k.addEventListener('click', () => zeige(+k.dataset.ziel!)));
+    zeige(0);
+  });
+</script>
+
+<style>
+  .show{display:grid;gap:var(--s-6);hyphens:auto}
+  @media (min-width:900px){.show{grid-template-columns:1fr 1fr;align-items:center;gap:var(--s-7)}}
+
+  /* Bühne: Handy in der Mitte, zwei Hinweise schweben daneben */
+  .buehne{position:relative;width:100%;max-width:420px;justify-self:center;height:470px;padding-top:40px;display:grid;justify-items:center;align-content:start}
+  @media (min-width:900px){.buehne{max-width:460px;height:600px;padding-top:0;align-content:center}}
+  .handy{position:relative;width:270px;height:550px;border:7px solid var(--c-navy);border-radius:42px;background:var(--c-offwhite);box-shadow:var(--sh-2);overflow:hidden;zoom:.72}
+  @media (min-width:900px){.handy{zoom:1}}
+  .notch{position:absolute;top:9px;left:50%;width:84px;height:22px;margin-left:-42px;background:var(--c-navy);border-radius:var(--r-rund);z-index:3}
+  .screen{position:absolute;inset:0;padding:48px 16px 16px;opacity:0;transform:translateY(16px) scale(.98);transition:opacity 450ms var(--ease),transform 450ms var(--ease)}
+  .screen.an{opacity:1;transform:none}
+  .h-kopf{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--c-petrol)}
+  .h-titel{font-family:var(--serif);font-size:28px;line-height:1.05;margin:6px 0 12px}
+  .h-balken{height:6px;border-radius:var(--r-rund);background:var(--c-weiss);overflow:hidden;margin:4px 0 14px;border:var(--kontur)}
+  .h-balken i{display:block;height:100%;background:var(--c-petrol);width:0;transition:width 900ms var(--ease)}
+  .screen.an .h-balken i{width:var(--w)}
+  .todo{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;background:var(--c-weiss);border:var(--kontur);border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:13px;line-height:1.35;box-shadow:var(--sh-1)}
+  .todo b{display:block;font-weight:600}
+  .todo small{display:block;font-size:11px;margin-top:2px;color:var(--c-text-2)}
+  .todo .chip{flex:none;font-size:10.5px;padding:3px 8px}
+  .chip-rot{background:var(--c-f-rot);color:#8E3518}
+
+  .note{position:absolute;max-width:200px;background:var(--c-weiss);border:var(--kontur);border-radius:16px;padding:10px 14px;font-size:13px;line-height:1.4;box-shadow:var(--sh-2);opacity:0;transform:translateY(10px) scale(.96);transition:opacity 400ms var(--ease),transform 400ms var(--ease);z-index:4;pointer-events:none}
+  .note b{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--c-petrol);margin-bottom:2px}
+  .note.an{opacity:1;transform:none}
+  .n1{left:0;bottom:30px} .n2{right:0;top:0}
+  @media (max-width:899px){.note{max-width:170px;font-size:12px;padding:8px 11px}}
+  @media (min-width:900px){.n1{left:-24px;top:72%;bottom:auto}.n2{right:-24px;top:40px}}
+
+  /* Umschalter */
+  .phasen{display:flex;gap:4px;padding:5px;background:var(--c-navy);border-radius:var(--r-rund);width:max-content;max-width:100%;margin-bottom:var(--s-5)}
+  .phasen button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;font:inherit;font-size:.875rem;font-weight:600;color:rgba(247,247,245,.82);background:transparent;border:0;border-radius:var(--r-rund);white-space:nowrap;cursor:pointer;transition:background-color var(--t-schnell) var(--ease),color var(--t-schnell) var(--ease);-webkit-tap-highlight-color:transparent}
+  .phasen button :global(svg){color:var(--c-aqua)}
+  @media (hover:hover){.phasen button[aria-pressed="false"]:hover{background:rgba(247,247,245,.1);color:var(--c-offwhite)}}
+  .phasen button[aria-pressed="true"]{background:var(--c-offwhite);color:var(--c-navy)}
+  .phasen button[aria-pressed="true"] :global(svg){color:var(--c-petrol)}
+  .phasen button:focus-visible{outline:2px solid var(--c-aqua);outline-offset:2px}
+  @media (max-width:420px){.phasen{width:100%}.phasen button{flex:1;justify-content:center;padding:0 8px;font-size:.8125rem}.phasen button :global(svg){display:none}}
+
+  /* Handy und Tablet: Umschalter über dem Handy, damit man den Wechsel sofort sieht */
+  @media (max-width:899px){
+    .seite-text{display:contents}
+    .phasen{order:-1;justify-self:center;margin-bottom:calc(-1 * var(--s-4))}
+  }
+
+  .step{display:none}
+  .step.an{display:block;animation:rein 450ms var(--ease)}
+  .step h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.875rem,1.5rem + 1.2vw,2.5rem);line-height:1.05;letter-spacing:-.01em}
+  .step p{margin-top:var(--s-3);color:var(--c-text-2);max-width:46ch}
+  .mini{margin:var(--s-4) 0 0;display:grid;gap:10px}
+  .mini li{display:flex;align-items:center;gap:12px;font-size:.9375rem}
+  .mini .punkt{min-width:84px}
+  @keyframes rein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.screen,.note{transition:none}}
+</style>

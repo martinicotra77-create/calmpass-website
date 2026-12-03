@@ -1,5 +1,6 @@
 # Texte · Angebotsseite (`/angebot`, „So funktioniert's“)
 
+**Version 1.1 · 03.12.2026** · auf der Website gebaut (`src/pages/angebot.astro`, Look 2.0). Dazu neu: Abschnitt „Ein Blick in die App“ mit Satz zu den Agenten („Acht KI-Agenten arbeiten für dich …“) und die Handy-Vorführung Vor · Während · Danach. Emojis in den Überschriften weggelassen (passt nicht zur Serif-Schrift).
 **Version 1.0 · 02.12.2026** · gemeinsam erarbeitet, Abschnitt für Abschnitt von mir geprüft. Aufbau aus dem Wireframe `src/pages/angebot.astro`, Inhalte aus Cockpit 1.2/1.3, Ton nach Brand Voice (immer Du, höchstens ein Emoji pro Abschnitt, junge Leute ansprechen).
 
 > **offen** = muss ich noch prüfen oder entscheiden.

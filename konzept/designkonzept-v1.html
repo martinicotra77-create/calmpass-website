@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calmpass · Designkonzept v1 · Startseite und Dashboard</title>
+<!--
+  Designkonzept v1 (03.12.2026) · Desktop-Startseite + persönliches Reise-Dashboard.
+  Farben: Navy, Off-White (Creme), Petrol (Tiefes Aqua) aus Branding v4, dazu Aqua Splash und Maize sparsam.
+  Schrift: Instrument Serif für große Überschriften (lokal, OFL), Lexend für alles andere (lokal).
+  Fotos: Unsplash (freie Lizenz), lokal in bilder/. Karte: © OpenStreetMap-Mitwirkende (ODbL), Kacheln lokal in bilder/karte/.
+  Alles läuft ohne Internet. Nur ein Konzept, nicht die Astro-Website.
+-->
+<style>
+@font-face{font-family:"Lexend";src:url("../public/fonts/lexend-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("schriften/InstrumentSerif-Regular.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("schriften/InstrumentSerif-Italic.ttf") format("truetype");font-style:italic;font-display:swap}
+
+/* ================= Designsystem ================= */
+:root{
+  --navy:#0E2F4E; --navy-2:#173d60; --petrol:#1F6B70; --petrol-2:#185a5e; --aqua:#85CED1; --maize:#F2C14E; --rot:#B54A2A;
+  --offwhite:#F4F1E8; --papier:#FBFAF6; --weiss:#fff;
+  --text:#0E2F4E; --text-2:rgba(14,47,78,.68); --text-3:rgba(14,47,78,.5);
+  --linie:rgba(14,47,78,.10); --linie-2:rgba(14,47,78,.16);
+  --f-aqua:#E3F3F3; --f-maize:#FCF1D6; --f-rot:#F6E4DE; --f-navy:#EBEEF2;
+  --serif:"Instrument Serif",Georgia,serif; --sans:"Lexend",system-ui,sans-serif;
+  --r-s:10px; --r-m:16px; --r-l:24px; --r-xl:32px;
+  --sh-1:0 1px 2px rgba(14,47,78,.05),0 4px 16px rgba(14,47,78,.05);
+  --sh-2:0 2px 6px rgba(14,47,78,.06),0 18px 48px rgba(14,47,78,.12);
+  --ease:cubic-bezier(.32,.94,.6,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.55;color:var(--text);background:var(--offwhite);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{list-style:none;padding:0}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.ico-s{width:16px;height:16px}
+.ico-l{width:24px;height:24px}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--petrol)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid transparent;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:background-color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+.btn-petrol{background:var(--petrol);color:#fff}.btn-petrol:hover{background:var(--petrol-2)}
+.btn-hell{background:var(--offwhite);color:var(--navy)}.btn-hell:hover{background:#fff}
+.btn-rand{border-color:var(--linie-2);color:var(--navy);background:transparent}.btn-rand:hover{background:var(--weiss)}
+.btn-glas{border-color:rgba(244,241,232,.45);color:var(--offwhite);background:rgba(14,47,78,.18)}.btn-glas:hover{background:rgba(14,47,78,.35)}
+:focus-visible{outline:2px solid var(--petrol);outline-offset:3px}
+.punkt{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600}
+.punkt::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.ok{color:var(--petrol)} .warn{color:#9a6b05} .info{color:var(--navy-2)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.chip-ok{background:var(--f-aqua);color:var(--petrol)} .chip-warn{background:var(--f-maize);color:#7a5504} .chip-info{background:var(--f-navy);color:var(--navy)}
+.karte{background:var(--weiss);border:1px solid var(--linie);border-radius:var(--r-l);box-shadow:var(--sh-1)}
+
+/* ================= Umschalter (nur Konzept) ================= */
+.umschalter{position:fixed;left:50%;bottom:20px;translate:-50% 0;z-index:50;display:flex;gap:4px;padding:5px;background:rgba(14,47,78,.92);backdrop-filter:blur(8px);border-radius:999px;box-shadow:var(--sh-2)}
+.umschalter button{border:0;background:transparent;color:var(--offwhite);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer}
+.umschalter button[aria-pressed="true"]{background:var(--offwhite);color:var(--navy)}
+.umschalter span{align-self:center;padding:0 12px 0 14px;color:var(--aqua);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.ansicht[hidden]{display:none!important}
+
+/* ================= STARTSEITE ================= */
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+
+/* Hero */
+.hero{position:relative;min-height:860px;color:var(--offwhite);background:var(--navy);overflow:hidden;border-radius:0 0 var(--r-xl) var(--r-xl)}
+.hero-bild{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,47,78,.92) 0%,rgba(14,47,78,.72) 38%,rgba(14,47,78,.15) 70%,rgba(14,47,78,0) 100%),linear-gradient(0deg,rgba(14,47,78,.55) 0%,rgba(14,47,78,0) 35%)}
+.hero > *:not(.hero-bild):not(.hero-widget):not(.hero-fuss){position:relative;z-index:1}
+.hero-widget,.hero-fuss{z-index:1}
+.nav{display:flex;align-items:center;gap:40px;height:88px}
+.nav img{height:34px;width:auto}
+.nav-links{display:flex;gap:32px;font-size:15px;font-weight:500}
+.nav-links a{text-decoration:none;opacity:.88}.nav-links a:hover{opacity:1}
+.nav-rechts{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:15px;font-weight:500}
+.nav-rechts > a:first-child{text-decoration:none}
+.nav .btn{min-height:42px;padding:0 20px}
+
+.hero-inhalt{padding-top:96px;max-width:660px}
+.hero .kicker{color:var(--aqua)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:88px;line-height:.98;letter-spacing:-.02em;margin-top:20px}
+.hero h1 em{font-style:italic;color:var(--aqua)}
+.hero-sub{margin-top:24px;font-size:19px;line-height:1.6;max-width:540px;color:rgba(244,241,232,.86)}
+
+.agenten-reihe{display:flex;gap:10px;margin-top:36px;flex-wrap:wrap}
+.agenten-reihe li{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border:1px solid rgba(244,241,232,.22);border-radius:999px;background:rgba(14,47,78,.35);backdrop-filter:blur(6px);font-size:13.5px;font-weight:500}
+.agenten-reihe .ico{width:18px;height:18px;color:var(--aqua)}
+
+/* Suche */
+.suche{position:relative;margin-top:40px;width:720px;max-width:100%}
+.suche-feld{display:flex;align-items:center;gap:8px;padding:8px;background:var(--offwhite);border-radius:999px;box-shadow:0 24px 60px rgba(0,0,0,.25);color:var(--navy)}
+.suche-teil{display:flex;align-items:center;gap:12px;padding:6px 16px;flex:1;min-width:0}
+.suche-teil + .suche-teil{border-left:1px solid var(--linie-2);flex:0 0 190px}
+.suche-teil small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+.suche-teil input{border:0;background:transparent;outline:0;width:100%;font-size:16px;font-weight:500;padding:0}
+.suche-teil input::placeholder{color:var(--text-2);font-weight:400}
+.suche .btn{min-height:52px;padding:0 26px}
+.vorschlaege{position:absolute;left:0;bottom:calc(100% + 10px);width:460px;max-height:320px;overflow:auto;padding:8px;background:var(--weiss);border-radius:var(--r-m);box-shadow:var(--sh-2);color:var(--navy);z-index:5}
+.vorschlaege[hidden]{display:none}
+.vorschlaege li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--r-s);cursor:pointer}
+.vorschlaege li[aria-selected="true"],.vorschlaege li:hover{background:var(--f-aqua)}
+.vorschlaege li img{width:40px;height:40px;border-radius:8px;object-fit:cover}
+.vorschlaege .flagge{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;background:var(--f-navy);font-size:12px;font-weight:700}
+.vorschlaege b{display:block;font-weight:600;font-size:15px}
+.vorschlaege span{font-size:12.5px;color:var(--text-2)}
+.vorschlaege li .ico{margin-left:auto;color:var(--text-3)}
+.treffer{margin-top:16px;display:flex;align-items:center;gap:14px;font-size:14px;color:rgba(244,241,232,.9);min-height:24px}
+.treffer b{color:#fff;font-weight:600}
+
+.hero-fuss{position:absolute;left:0;right:0;bottom:36px}
+.hero-fuss .wrap{display:flex;justify-content:space-between;align-items:flex-end;font-size:13px;color:rgba(244,241,232,.75)}
+.foto-info{display:flex;align-items:center;gap:8px}
+
+/* Hero-Widget rechts unten */
+.hero-widget{position:absolute;right:max(40px,calc((100vw - 1200px)/2 + 40px));bottom:104px;width:320px;padding:20px;color:var(--navy);background:rgba(251,250,246,.94);backdrop-filter:blur(10px);border-radius:var(--r-l);box-shadow:var(--sh-2)}
+.hw-kopf{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--text-2)}
+.hw-titel{font-family:var(--serif);font-size:28px;line-height:1.1;margin:8px 0 14px}
+.hw-zeile{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--linie);font-size:14px}
+.hw-zeile .ico{color:var(--petrol)}
+.hw-zeile .chip{margin-left:auto}
+
+/* Quellen-Leiste */
+.quellen{padding:36px 0;border-bottom:1px solid var(--linie)}
+.quellen .wrap{display:flex;align-items:center;gap:48px;flex-wrap:wrap}
+.quellen p{font-size:13px;color:var(--text-2);max-width:210px}
+.quellen ul{display:flex;gap:40px;flex-wrap:wrap;font-family:var(--serif);font-size:23px;color:var(--text-2)}
+
+/* Section-Kopf */
+.sek{padding:120px 0}
+.sek-kopf{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:end;margin-bottom:56px}
+.sek-kopf h2{font-family:var(--serif);font-weight:400;font-size:60px;line-height:1.02;letter-spacing:-.015em;margin-top:14px}
+.sek-kopf h2 em{color:var(--petrol)}
+.sek-kopf p{font-size:17px;color:var(--text-2);max-width:460px}
+.link-pfeil{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:600;font-size:15px;color:var(--petrol);text-decoration:none}
+.link-pfeil:hover{gap:10px}
+
+/* Agenten-Raster */
+.agenten{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.agent{position:relative;padding:26px;background:var(--papier);border:1px solid var(--linie);border-radius:var(--r-l);transition:transform .3s var(--ease),box-shadow .3s var(--ease),background-color .3s var(--ease)}
+.agent:hover{transform:translateY(-4px);box-shadow:var(--sh-2);background:var(--weiss)}
+.agent-ico{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:var(--navy);color:var(--aqua)}
+.agent h3{font-size:18px;font-weight:600;margin-top:22px;letter-spacing:-.01em}
+.agent p{font-size:14.5px;color:var(--text-2);margin-top:8px;line-height:1.55}
+.agent .punkt{position:absolute;top:28px;right:24px}
+.agent-gross{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;padding:0;overflow:hidden;background:var(--navy);color:var(--offwhite);border:0}
+.agent-gross:hover{background:var(--navy)}
+.agent-gross img{height:250px;width:100%;object-fit:cover}
+.agent-gross .innen{padding:28px;display:flex;flex-direction:column;flex:1}
+.agent-gross h3{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1.05;margin-top:12px}
+.agent-gross p{color:rgba(244,241,232,.78);font-size:15px}
+.agent-gross .punkt{position:static;color:var(--aqua)}
+.mini-chat{margin-top:auto;padding-top:22px;display:grid;gap:8px}
+.bubble{max-width:88%;padding:10px 14px;border-radius:16px;font-size:13.5px;line-height:1.45}
+.bubble.du{justify-self:end;background:var(--petrol);color:#fff;border-bottom-right-radius:6px}
+.bubble.cp{background:rgba(244,241,232,.1);border:1px solid rgba(244,241,232,.14);border-bottom-left-radius:6px}
+.bubble.cp small{display:block;margin-top:6px;color:var(--aqua);font-size:11.5px}
+
+/* So funktioniert's */
+.ablauf{background:var(--papier);border-top:1px solid var(--linie);border-bottom:1px solid var(--linie)}
+.schritte{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
+.schritt{padding:32px;border-radius:var(--r-l);background:var(--weiss);border:1px solid var(--linie);box-shadow:var(--sh-1)}
+.schritt-nr{font-family:var(--serif);font-size:56px;line-height:1;color:var(--petrol)}
+.schritt h3{font-size:20px;font-weight:600;margin-top:18px}
+.schritt p{color:var(--text-2);font-size:15px;margin-top:8px}
+.schritt-demo{margin-top:24px;padding:14px;border-radius:var(--r-m);background:var(--offwhite);font-size:13.5px;display:grid;gap:8px}
+.schritt-demo div{display:flex;align-items:center;gap:10px}
+.schritt-demo .chip{margin-left:auto}
+
+/* Ziele */
+.ziele{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:260px 260px;gap:16px}
+.ziel{position:relative;border-radius:var(--r-l);overflow:hidden;color:#fff;text-decoration:none;isolation:isolate}
+.ziel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s var(--ease)}
+.ziel:hover img{transform:scale(1.05)}
+.ziel::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(14,47,78,.85) 0%,rgba(14,47,78,0) 55%)}
+.ziel:first-child{grid-row:span 2}
+.ziel-innen{position:absolute;left:24px;right:24px;bottom:22px}
+.ziel .ort{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 9px;border-radius:999px;background:rgba(244,241,232,.18);backdrop-filter:blur(8px);font-size:12.5px;font-weight:500;position:absolute;top:20px;left:20px}
+.ziel h3{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05}
+.ziel:first-child h3{font-size:48px}
+.ziel p{font-size:13.5px;opacity:.85;margin-top:6px;display:flex;align-items:center;gap:8px}
+
+/* Foto-Band */
+.band{position:relative;margin:0 24px 24px;border-radius:var(--r-xl);overflow:hidden;color:var(--offwhite);min-height:520px;display:flex;align-items:flex-end}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,47,78,.88) 0%,rgba(14,47,78,.35) 60%,rgba(14,47,78,.2) 100%)}
+.band .wrap{position:relative;z-index:1;width:100%;padding-bottom:64px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.band h2{font-family:var(--serif);font-weight:400;font-size:64px;line-height:1;max-width:560px}
+.band p{margin-top:18px;font-size:17px;max-width:460px;color:rgba(244,241,232,.85)}
+.band .btn{margin-top:28px}
+.fakten{display:flex;gap:0}
+.fakten li{padding:0 28px;border-left:1px solid rgba(244,241,232,.25);max-width:190px}
+.fakten b{display:block;font-family:var(--serif);font-weight:400;font-size:44px;line-height:1}
+.fakten span{font-size:13px;color:rgba(244,241,232,.8)}
+
+.fuss{padding:56px 0 110px;font-size:14px;color:var(--text-2)}
+.fuss .wrap{display:flex;justify-content:space-between;gap:40px;align-items:center}
+.fuss img{height:28px}
+.fuss nav{display:flex;gap:28px}
+.fuss a{text-decoration:none}
+
+/* ================= DASHBOARD ================= */
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh;background:linear-gradient(90deg,var(--navy) 248px,var(--offwhite) 248px)}
+.seite{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:28px 18px 24px;background:var(--navy);color:var(--offwhite)}
+.seite > img{height:30px;width:auto;align-self:flex-start;margin:0 0 36px 10px}
+.menue{display:grid;gap:2px}
+.menue a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;text-decoration:none;font-size:14.5px;font-weight:500;color:rgba(244,241,232,.78)}
+.menue a:hover{background:rgba(244,241,232,.06);color:var(--offwhite)}
+.menue a[aria-current="page"]{background:var(--petrol);color:#fff}
+.menue .zahl{margin-left:auto;font-size:11.5px;padding:2px 8px;border-radius:999px;background:rgba(244,241,232,.12)}
+.menue-titel{margin:26px 12px 8px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,241,232,.45)}
+.offline{margin-top:auto;border-radius:var(--r-m);overflow:hidden;background:var(--navy-2)}
+.offline img{height:118px;width:100%;object-fit:cover}
+.offline div{padding:14px 16px 16px}
+.offline b{display:block;font-size:14.5px}
+.offline p{font-size:12.5px;color:rgba(244,241,232,.7);margin-top:4px}
+.offline .btn{min-height:36px;padding:0 14px;font-size:13px;margin-top:12px}
+
+.haupt{padding:0 40px 120px;min-width:0}
+.leiste{display:flex;align-items:center;gap:16px;height:84px}
+.frag{flex:1;max-width:560px;display:flex;align-items:center;gap:10px;height:46px;padding:0 8px 0 16px;background:var(--weiss);border:1px solid var(--linie);border-radius:999px;color:var(--text-2);font-size:14.5px}
+.frag .ico{color:var(--petrol)}
+.frag kbd{margin-left:auto;font:600 11.5px var(--sans);padding:4px 8px;border-radius:8px;background:var(--offwhite);color:var(--text-3)}
+.leiste-r{margin-left:auto;display:flex;align-items:center;gap:12px}
+.rund{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--weiss);border:1px solid var(--linie);position:relative}
+.rund i{position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:50%;background:var(--maize);border:2px solid #fff}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--petrol);color:#fff;font-weight:600;font-size:14px}
+
+.kopf{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:20px 0 28px}
+.kopf h1{font-family:var(--serif);font-weight:400;font-size:56px;line-height:1;letter-spacing:-.015em}
+.kopf h1 em{color:var(--petrol)}
+.kopf-meta{display:flex;align-items:center;gap:14px;margin-top:12px;font-size:14.5px;color:var(--text-2)}
+.kopf-meta .ico{width:16px;height:16px}
+.countdown{display:flex;align-items:center;gap:18px;padding:14px 22px;background:var(--navy);color:var(--offwhite);border-radius:var(--r-l)}
+.countdown b{font-family:var(--serif);font-weight:400;font-size:48px;line-height:1}
+.countdown span{font-size:13px;line-height:1.35;color:rgba(244,241,232,.78)}
+.countdown .ring{width:54px;height:54px;rotate:-90deg}
+.ring circle{fill:none;stroke-width:6}
+
+.raster{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.ag-karten{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ag-k{padding:18px 18px 16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s}
+.ag-k:hover{transform:translateY(-2px);box-shadow:var(--sh-2)}
+.ag-k[aria-pressed="true"]{border-color:var(--petrol);box-shadow:0 0 0 3px var(--f-aqua),var(--sh-1)}
+.ag-k-kopf{display:flex;align-items:center;gap:10px}
+.ag-k-kopf .agent-ico{width:36px;height:36px;border-radius:11px}
+.ag-k-kopf .ico{width:18px;height:18px}
+.ag-k-kopf b{font-size:14.5px;font-weight:600}
+.ag-k-kopf .punkt{margin-left:auto}
+.ag-k p{margin-top:12px;font-size:13.5px;color:var(--text-2);line-height:1.45}
+.ag-k p strong{color:var(--text);font-weight:600}
+.balken{height:6px;border-radius:99px;background:var(--offwhite);overflow:hidden;margin-top:10px}
+.balken i{display:block;height:100%;border-radius:99px;background:var(--petrol)}
+
+.k-kopf{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px 0}
+.k-kopf h2{font-size:16.5px;font-weight:600;letter-spacing:-.01em}
+.k-kopf a{font-size:13px;font-weight:600;color:var(--petrol);text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+
+/* Karte */
+.k-karte{grid-column:span 5;display:flex;flex-direction:column;overflow:hidden}
+.kartenfeld{position:relative;flex:1;min-height:480px;margin:16px;border-radius:var(--r-m);overflow:hidden;background:#d4e8ef}
+.kartenleinwand{position:absolute;left:0;top:0;width:1024px;height:1536px;transform-origin:0 0}
+.kacheln{display:grid;grid-template-columns:repeat(4,256px);grid-template-rows:repeat(6,256px)}
+.kacheln img{width:256px;height:256px}
+.kacheln{filter:grayscale(.9) sepia(.12) contrast(.85) brightness(1.07)}
+.route{position:absolute;inset:0;width:1024px;height:1536px;overflow:visible}
+.route path{fill:none;stroke:var(--petrol);stroke-width:7;stroke-linecap:round;stroke-dasharray:1 16}
+.route .flug{stroke:var(--navy);stroke-dasharray:22 16;stroke-width:5;opacity:.75}
+.pin{position:absolute;translate:-50% -100%;display:flex;flex-direction:column;align-items:center}
+.pin-schild{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;background:#fff;border-radius:12px;box-shadow:var(--sh-2);white-space:nowrap;font-size:13px}
+.pin-schild b{display:block;font-weight:600;font-size:13.5px}
+.pin-schild span{font-size:11.5px;color:var(--text-2)}
+.pin-nr{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--navy);color:#fff;font:600 13px/1 var(--sans)}
+.pin-schild .pin-nr{color:#fff;font-size:13px}
+.pin-nr.jetzt{background:var(--petrol)}
+.pin-stiel{width:2px;height:14px;background:var(--navy)}
+.pin-dot{width:14px;height:14px;border-radius:50%;background:var(--petrol);border:3px solid #fff;box-shadow:0 0 0 6px rgba(31,107,112,.22)}
+.karte-tools{position:absolute;right:12px;top:12px;display:grid;gap:6px}
+.karte-tools span{width:36px;height:36px;display:grid;place-items:center;background:#fff;border-radius:10px;box-shadow:var(--sh-1);font-weight:600}
+.karte-quelle{position:absolute;left:10px;bottom:8px;font-size:10.5px;color:var(--text-2);background:rgba(255,255,255,.8);padding:2px 6px;border-radius:6px}
+.karte-unten{position:absolute;right:12px;bottom:12px;display:grid;gap:6px;justify-items:end}
+.karte-unten span{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#fff;border-radius:999px;box-shadow:var(--sh-1);font-size:12.5px;font-weight:600}
+
+/* Tagesplan */
+.k-plan{grid-column:span 4;display:flex;flex-direction:column}
+.tage{display:flex;gap:6px;padding:16px 22px 4px}
+.tage button{flex:1;border:1px solid var(--linie);background:var(--weiss);border-radius:12px;padding:8px 0;cursor:pointer;font-size:12px;color:var(--text-2);line-height:1.2}
+.tage button b{display:block;font-size:17px;color:var(--text);font-weight:600}
+.tage button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:rgba(244,241,232,.75)}
+.tage button[aria-pressed="true"] b{color:#fff}
+.plan{padding:10px 22px 20px;display:grid}
+.plan li{display:grid;grid-template-columns:46px 1fr;gap:14px;position:relative;padding:12px 0}
+.plan li:not(:last-child)::before{content:"";position:absolute;left:22px;top:56px;bottom:-12px;width:2px;background:var(--linie-2)}
+.plan time{font-size:12.5px;font-weight:600;color:var(--text-2);padding-top:4px}
+.plan-k{display:flex;gap:12px;align-items:center;padding:8px;border-radius:14px;border:1px solid var(--linie);background:var(--papier)}
+.plan-k img{width:60px;height:60px;border-radius:10px;object-fit:cover}
+.plan-k .sym{width:60px;height:60px;border-radius:10px;display:grid;place-items:center;background:var(--f-navy);color:var(--navy)}
+.plan-k b{display:block;font-size:14px;font-weight:600}
+.plan-k span{font-size:12.5px;color:var(--text-2)}
+.plan-k .chip{margin-top:6px}
+
+/* rechte Spalte */
+.k-rechts{grid-column:span 3;display:grid;gap:16px;align-content:start}
+.halt{position:relative;border-radius:var(--r-l);overflow:hidden;min-height:250px;color:#fff;display:flex;align-items:flex-end}
+.halt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.halt::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,47,78,.9),rgba(14,47,78,0) 65%)}
+.halt div{position:relative;z-index:1;padding:20px}
+.halt small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--aqua);font-weight:600}
+.halt h3{font-family:var(--serif);font-weight:400;font-size:38px;line-height:1;margin-top:6px}
+.halt p{font-size:13px;opacity:.85;margin-top:6px}
+.wetter{padding:18px 20px;display:flex;align-items:center;gap:14px}
+.wetter b{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1}
+.wetter p{font-size:13px;color:var(--text-2)}
+.wetter .ico{width:36px;height:36px;color:var(--maize);margin-left:auto}
+
+/* Checkliste */
+.k-check{grid-column:span 7;padding-bottom:10px}
+.fortschritt{padding:14px 22px 6px;display:flex;align-items:center;gap:14px;font-size:13px;color:var(--text-2)}
+.fortschritt .balken{flex:1;margin:0;height:8px}
+.fortschritt b{color:var(--text)}
+.liste{padding:6px 22px 10px;columns:2;column-gap:28px}
+.liste li{break-inside:avoid}
+.liste label{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--linie);cursor:pointer;font-size:14px}
+.liste input{appearance:none;width:22px;height:22px;flex:none;margin:0;border-radius:7px;border:1.5px solid var(--linie-2);display:grid;place-items:center;cursor:pointer;transition:background-color .2s}
+.liste input:checked{background:var(--petrol);border-color:var(--petrol)}
+.liste input:checked::after{content:"";width:10px;height:6px;border:2px solid #fff;border-top:0;border-right:0;rotate:-45deg;translate:0 -1px}
+.liste input:checked + span{color:var(--text-3);text-decoration:line-through;text-decoration-color:var(--linie-2)}
+.liste .chip{margin-left:auto}
+
+/* Tresor */
+.k-tresor{grid-column:span 5;padding-bottom:16px}
+.doks{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 22px 4px}
+.dok{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:var(--papier);border:1px solid var(--linie);font-size:13.5px}
+.dok .agent-ico{width:34px;height:34px;border-radius:10px;background:var(--f-aqua);color:var(--petrol)}
+.dok b{display:block;font-weight:600;font-size:13.5px}
+.dok span{font-size:12px;color:var(--text-2)}
+.tresor-fuss{display:flex;align-items:center;gap:8px;margin:12px 22px 0;padding:10px 12px;border-radius:12px;background:var(--offwhite);font-size:12.5px;color:var(--text-2)}
+.tresor-fuss .ico{color:var(--petrol);width:16px;height:16px}
+
+.agent-detail{grid-column:1/-1;display:none}
+</style>
+</head>
+<body>
+
+<!-- Icon-Sprite (Lucide-Stil, 24 px, Linien) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pass" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/></symbol>
+  <symbol id="i-spritze" viewBox="0 0 24 24"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></symbol>
+  <symbol id="i-tresor" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><path d="M12 15v3"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+  <symbol id="i-tempel" viewBox="0 0 24 24"><path d="M3 22h18"/><path d="M6 18v-7M10 18v-7M14 18v-7M18 18v-7"/><path d="m12 2 8 5H4z"/></symbol>
+  <symbol id="i-budget" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-schild" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-sonne" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-suche" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-pfeil" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-weiter" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-kalender" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-glocke" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-haus" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+  <symbol id="i-karte" viewBox="0 0 24 24"><path d="M14.1 5.55a2 2 0 0 0 1.8 0l3.65-1.83A1 1 0 0 1 21 4.62v12.76a1 1 0 0 1-.55.9l-4.55 2.27a2 2 0 0 1-1.8 0l-4.2-2.1a2 2 0 0 0-1.8 0l-3.65 1.83A1 1 0 0 1 3 19.38V6.62a1 1 0 0 1 .55-.9L8.1 3.45a2 2 0 0 1 1.8 0z"/><path d="M15 5.76v15M9 3.24v15"/></symbol>
+  <symbol id="i-liste" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/></symbol>
+  <symbol id="i-funken" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></symbol>
+  <symbol id="i-flug" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-datei" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></symbol>
+  <symbol id="i-einst" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-wlan-aus" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><path d="M2 2l20 20"/><path d="M5 12.86a10 10 0 0 1 5.17-2.69"/><path d="M19 12.86a10 10 0 0 0-2-1.43"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+</svg>
+
+<!-- ======================================================= STARTSEITE ======================================================= -->
+<div class="ansicht" id="startseite">
+
+  <header class="hero">
+    <img class="hero-bild" src="bilder/hero-b.jpg" alt="Wat Arun am Chao Phraya in Bangkok bei Sonnenuntergang">
+    <div class="wrap">
+      <nav class="nav" aria-label="Hauptnavigation">
+        <img src="../public/logo/calmpass-logo-kombi-dunkel.svg" alt="calmpass" width="140" height="34">
+        <div class="nav-links">
+          <a href="#agenten">Agenten</a><a href="#ablauf">So funktioniert's</a><a href="#ziele">Reiseziele</a><a href="#">Preise</a>
+        </div>
+        <div class="nav-rechts">
+          <a href="#">Anmelden</a>
+          <a class="btn btn-hell" href="#" data-zu="dashboard">Kostenlos starten</a>
+        </div>
+      </nav>
+
+      <div class="hero-inhalt">
+        <p class="kicker">Dein KI-Reisebegleiter für Fernreisen</p>
+        <h1>Weit weg reisen. <em>Ganz entspannt</em> ankommen.</h1>
+        <p class="hero-sub">Spezialisierte Agenten kümmern sich um Visum, Impfungen, Dokumente, Route und Budget. Jede Antwort mit Quelle von offiziellen Stellen und Prüfdatum.</p>
+
+        <ul class="agenten-reihe" aria-label="Deine Agenten">
+          <li><svg class="ico"><use href="#i-pass"/></svg>Visum</li>
+          <li><svg class="ico"><use href="#i-spritze"/></svg>Impfungen</li>
+          <li><svg class="ico"><use href="#i-tresor"/></svg>Dokumenten-Tresor</li>
+          <li><svg class="ico"><use href="#i-route"/></svg>Route</li>
+          <li><svg class="ico"><use href="#i-tempel"/></svg>Sehenswürdigkeiten</li>
+          <li><svg class="ico"><use href="#i-budget"/></svg>Budget</li>
+          <li><svg class="ico"><use href="#i-schild"/></svg>Sicherheit</li>
+        </ul>
+
+        <form class="suche" role="search" onsubmit="return false">
+          <div class="suche-feld">
+            <label class="suche-teil">
+              <svg class="ico"><use href="#i-pin"/></svg>
+              <span style="flex:1;min-width:0"><small>Wohin</small>
+                <input id="ziel" type="text" placeholder="Wohin fliegst du?" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="vorschlaege" aria-autocomplete="list"></span>
+            </label>
+            <label class="suche-teil">
+              <svg class="ico"><use href="#i-kalender"/></svg>
+              <span><small>Abflug</small><input type="text" value="15. Jan 2027" aria-label="Abflugdatum"></span>
+            </label>
+            <button class="btn btn-petrol" type="submit" id="planen">Reise planen <svg class="ico ico-s"><use href="#i-pfeil"/></svg></button>
+          </div>
+          <ul class="vorschlaege" id="vorschlaege" role="listbox" hidden></ul>
+          <p class="treffer" id="treffer" aria-live="polite">15 Fernziele, jedes einzeln geprüft. Tipp: „Thai“ eingeben.</p>
+        </form>
+      </div>
+    </div>
+
+    <aside class="hero-widget" aria-label="Beispiel aus der App">
+      <div class="hw-kopf"><span class="punkt ok">Reise aktiv</span><span>Noch 43 Tage</span></div>
+      <p class="hw-titel">Thailand, 14 Tage</p>
+      <div class="hw-zeile"><svg class="ico"><use href="#i-pass"/></svg>Einreise<span class="chip chip-ok">Geprüft</span></div>
+      <div class="hw-zeile"><svg class="ico"><use href="#i-spritze"/></svg>Impfberatung<span class="chip chip-warn">In 2 Wochen</span></div>
+      <div class="hw-zeile"><svg class="ico"><use href="#i-tresor"/></svg>Dokumente<span class="chip chip-info">4 im Tresor</span></div>
+    </aside>
+
+    <div class="hero-fuss"><div class="wrap"><span></span><span class="foto-info"><svg class="ico ico-s"><use href="#i-pin"/></svg>Wat Arun, Bangkok</span></div></div>
+  </header>
+
+  <section class="quellen" aria-label="Quellen">
+    <div class="wrap">
+      <p>Unsere Agenten prüfen gegen offizielle Stellen, nicht gegen Foren.</p>
+      <ul><li>Auswärtiges Amt</li><li>Robert Koch-Institut</li><li>STIKO</li><li>Botschaften</li><li>Offizielle Visa-Portale</li></ul>
+    </div>
+  </section>
+
+  <section class="sek" id="agenten">
+    <div class="wrap">
+      <div class="sek-kopf">
+        <div><p class="kicker">Ein Team für deine Reise</p><h2>Spezialisierte Agenten, die <em>mitdenken.</em></h2></div>
+        <div><p>Jeder Agent kennt sein Thema genau. Zusammen behalten sie deine ganze Reise im Blick, von der ersten Idee bis zum Rückflug.</p><a class="link-pfeil" href="#">Alle Agenten ansehen <svg class="ico ico-s"><use href="#i-pfeil"/></svg></a></div>
+      </div>
+
+      <div class="agenten">
+        <article class="agent agent-gross">
+          <img src="bilder/hero-a.jpg" alt="Beleuchteter Tempel in Bangkok bei Abendhimmel" style="object-position:50% 30%">
+          <div class="innen">
+            <span class="punkt">Visa-Agent · bereit</span>
+            <h3>Frag einfach. Mit Quelle zurück.</h3>
+            <p>Der Visa-Agent liest die offiziellen Einreiseregeln für dein Ziel und sagt dir, was für deinen Pass gilt.</p>
+            <div class="mini-chat" aria-label="Beispiel-Unterhaltung">
+              <p class="bubble du">Brauche ich für 14 Tage Thailand ein Visum?</p>
+              <p class="bubble cp">Ich prüfe die Einreiseregeln für deutsche Staatsangehörige und lege dir das Ergebnis in die Liste.<small>Quelle: Auswärtiges Amt · Prüfdatum wird angezeigt</small></p>
+            </div>
+          </div>
+        </article>
+        <article class="agent"><span class="punkt ok">Bereit</span><div class="agent-ico"><svg class="ico ico-l"><use href="#i-spritze"/></svg></div><h3>Gesundheit & Impfungen</h3><p>Plant Impfberatung und Fristen rückwärts vom Abflug.</p></article>
+        <article class="agent"><span class="punkt ok">Bereit</span><div class="agent-ico"><svg class="ico ico-l"><use href="#i-tresor"/></svg></div><h3>Dokumenten-Tresor</h3><p>Pass, Impfpass, Tickets verschlüsselt, auch offline.</p></article>
+        <article class="agent"><span class="punkt ok">Bereit</span><div class="agent-ico"><svg class="ico ico-l"><use href="#i-route"/></svg></div><h3>Route</h3><p>Stopps, Inlandsflüge und Fahrzeiten in einer Linie.</p></article>
+        <article class="agent"><span class="punkt ok">Bereit</span><div class="agent-ico"><svg class="ico ico-l"><use href="#i-tempel"/></svg></div><h3>Sehenswürdigkeiten</h3><p>Tagespläne mit Öffnungszeiten und Kleiderregeln.</p></article>
+        <article class="agent"><span class="punkt ok">Bereit</span><div class="agent-ico"><svg class="ico ico-l"><use href="#i-budget"/></svg></div><h3>Budget</h3><p>Behält Kosten im Blick, in Euro und Landeswährung.</p></article>
+        <article class="agent"><span class="punkt ok">Bereit</span><div class="agent-ico"><svg class="ico ico-l"><use href="#i-schild"/></svg></div><h3>Sicherheit</h3><p>Meldet sich, wenn sich Reisehinweise ändern.</p></article>
+        <article class="agent"><span class="punkt ok">Bereit</span><div class="agent-ico"><svg class="ico ico-l"><use href="#i-sonne"/></svg></div><h3>Wetter & Packliste</h3><p>Reisezeit, Klima und was in den Koffer gehört.</p></article>
+        <article class="agent"><span class="punkt info">Bald</span><div class="agent-ico" style="background:var(--petrol);color:#fff"><svg class="ico ico-l"><use href="#i-funken"/></svg></div><h3>Dein eigener Agent</h3><p>Sag, was dir wichtig ist. Calmpass lernt mit.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sek ablauf" id="ablauf">
+    <div class="wrap">
+      <div class="sek-kopf">
+        <div><p class="kicker">So funktioniert's</p><h2>Von der Idee zum Abflug <em>in drei Schritten.</em></h2></div>
+        <div><p>Egal ob du 9 Monate oder 9 Tage vorher anfängst: Calmpass sortiert alles nach Frist und sagt dir, was jetzt dran ist.</p></div>
+      </div>
+      <div class="schritte">
+        <div class="schritt"><p class="schritt-nr">01</p><h3>Ziel und Datum eingeben</h3><p>Eins von 15 Fernzielen wählen, Abflug dazu. Mehr brauchen die Agenten nicht.</p>
+          <div class="schritt-demo"><div><svg class="ico ico-s"><use href="#i-pin"/></svg>Thailand<span class="chip chip-info">15. Jan 2027</span></div></div></div>
+        <div class="schritt"><p class="schritt-nr">02</p><h3>Agenten prüfen alles</h3><p>Visum, Gesundheit, Dokumente und Route, jeweils mit Quelle und Prüfdatum.</p>
+          <div class="schritt-demo"><div><svg class="ico ico-s"><use href="#i-pass"/></svg>Einreise<span class="chip chip-ok">Geprüft</span></div><div><svg class="ico ico-s"><use href="#i-spritze"/></svg>Impfberatung<span class="chip chip-warn">Bald fällig</span></div></div></div>
+        <div class="schritt"><p class="schritt-nr">03</p><h3>Entspannt bis zum Abflug</h3><p>Erinnerungen, wenn etwas fällig wird oder sich eine Regel ändert.</p>
+          <div class="schritt-demo"><div><svg class="ico ico-s"><use href="#i-glocke"/></svg>Einreiseformular online<span class="chip chip-info">in 40 Tagen</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sek" id="ziele">
+    <div class="wrap">
+      <div class="sek-kopf">
+        <div><p class="kicker">15 Fernziele zum Start</p><h2>Wohin geht deine <em>nächste Reise?</em></h2></div>
+        <div><p>Jedes Land ist einzeln geprüft. Den Länder-Check liest du gratis, bevor du überhaupt ein Konto anlegst.</p><a class="link-pfeil" href="#">Alle 15 Länder <svg class="ico ico-s"><use href="#i-pfeil"/></svg></a></div>
+      </div>
+      <div class="ziele">
+        <a class="ziel" href="#"><img src="bilder/phuket.jpg" alt="Kalksteinfelsen in der Bucht von Phang Nga, Thailand"><span class="ort"><svg class="ico ico-s"><use href="#i-pin"/></svg>Thailand</span><div class="ziel-innen"><h3>Thailand</h3><p>Länder-Check lesen <svg class="ico ico-s"><use href="#i-pfeil"/></svg></p></div></a>
+        <a class="ziel" href="#"><img src="bilder/kyoto.jpg" alt="Roter Tempel am Wasser in Kyoto"><span class="ort"><svg class="ico ico-s"><use href="#i-pin"/></svg>Japan</span><div class="ziel-innen"><h3>Japan</h3><p>Länder-Check lesen</p></div></a>
+        <a class="ziel" href="#"><img src="bilder/bali.jpg" alt="Reisterrassen in Tegallalang, Bali"><span class="ort"><svg class="ico ico-s"><use href="#i-pin"/></svg>Indonesien</span><div class="ziel-innen"><h3>Bali</h3><p>Länder-Check lesen</p></div></a>
+        <a class="ziel" href="#"><img src="bilder/peru.jpg" alt="Machu Picchu zwischen grünen Bergen"><span class="ort"><svg class="ico ico-s"><use href="#i-pin"/></svg>Peru</span><div class="ziel-innen"><h3>Peru</h3><p>Länder-Check lesen</p></div></a>
+        <a class="ziel" href="#"><img src="bilder/kenia.jpg" alt="Einzelner Baum in der Savanne im Abendlicht, Kenia"><span class="ort"><svg class="ico ico-s"><use href="#i-pin"/></svg>Kenia</span><div class="ziel-innen"><h3>Kenia</h3><p>Länder-Check lesen</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <img src="bilder/strand.jpg" alt="Longtail-Boote an einem Strand in Thailand">
+    <div class="wrap">
+      <div><h2>Weniger Tabs. Mehr Vorfreude.</h2><p>Ein Ort für alles, was deine Fernreise braucht. Kostenlos starten, ohne Kreditkarte.</p><a class="btn btn-hell" href="#" data-zu="dashboard">Kostenlos starten <svg class="ico ico-s"><use href="#i-pfeil"/></svg></a></div>
+      <ul class="fakten">
+        <li><b>15</b><span>Fernziele, jedes einzeln geprüft</span></li>
+        <li><b>100 %</b><span>der Punkte mit Quelle und Prüfdatum</span></li>
+        <li><b>EU</b><span>Server, Daten verschlüsselt</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="fuss"><div class="wrap">
+    <img src="../public/logo/calmpass-logo-kombi-hell.svg" alt="calmpass" width="115" height="28">
+    <nav aria-label="Fußnavigation"><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">AGB</a><a href="#">Kontakt</a></nav>
+    <span>Maßgeblich ist immer die offizielle Stelle. Keine Rechtsberatung.</span>
+  </div></footer>
+</div>
+
+<!-- ======================================================= DASHBOARD ======================================================= -->
+<div class="ansicht app" id="dashboard" hidden>
+  <aside class="seite">
+    <img src="../public/logo/calmpass-logo-kombi-dunkel.svg" alt="calmpass" width="124" height="30">
+    <nav class="menue" aria-label="App-Menü">
+      <a href="#" aria-current="page"><svg class="ico"><use href="#i-haus"/></svg>Meine Reise</a>
+      <a href="#"><svg class="ico"><use href="#i-funken"/></svg>Agenten<span class="zahl">8</span></a>
+      <a href="#"><svg class="ico"><use href="#i-karte"/></svg>Karte</a>
+      <a href="#"><svg class="ico"><use href="#i-kalender"/></svg>Tagesplan</a>
+      <a href="#"><svg class="ico"><use href="#i-liste"/></svg>Checkliste<span class="zahl" id="menue-offen">2</span></a>
+      <a href="#"><svg class="ico"><use href="#i-tresor"/></svg>Dokumenten-Tresor</a>
+      <a href="#"><svg class="ico"><use href="#i-budget"/></svg>Budget</a>
+    </nav>
+    <p class="menue-titel">Konto</p>
+    <nav class="menue" aria-label="Konto"><a href="#"><svg class="ico"><use href="#i-einst"/></svg>Einstellungen</a></nav>
+    <div class="offline">
+      <img src="bilder/hero-a.jpg" alt="" style="object-position:50% 40%">
+      <div><b>Tresor offline</b><p>Pass und Tickets auch ohne Netz, z. B. bei der Einreise.</p><a class="btn btn-hell" href="#"><svg class="ico ico-s"><use href="#i-wlan-aus"/></svg>Offline speichern</a></div>
+    </div>
+  </aside>
+
+  <main class="haupt">
+    <div class="leiste">
+      <div class="frag"><svg class="ico"><use href="#i-funken"/></svg><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Frag deine Agenten: „Was ist diese Woche dran?“</span><kbd style="white-space:nowrap">Strg K</kbd></div>
+      <div class="leiste-r">
+        <span class="rund" aria-label="Benachrichtigungen"><svg class="ico"><use href="#i-glocke"/></svg><i></i></span>
+        <span class="avatar" aria-label="Mara">MK</span>
+      </div>
+    </div>
+
+    <div class="kopf">
+      <div>
+        <span class="chip chip-ok">● Reise aktiv</span>
+        <h1 style="margin-top:14px">Deine <em>Thailand</em>-Reise</h1>
+        <p class="kopf-meta"><span><svg class="ico"><use href="#i-kalender"/></svg> 15.–29. Jan 2027 · 14 Tage</span><span>·</span><span>Bangkok → Chiang Mai → Phuket</span></p>
+      </div>
+      <div class="countdown">
+        <svg class="ring" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" stroke="rgba(244,241,232,.15)"/><circle cx="30" cy="30" r="25" stroke="#85CED1" stroke-linecap="round" pathLength="100" stroke-dasharray="75 100" id="ring-wert"/></svg>
+        <b>43</b><span>Tage bis<br>zum Abflug</span>
+      </div>
+    </div>
+
+    <div class="raster">
+      <!-- Agenten-Status -->
+      <div class="ag-karten" role="group" aria-label="Agenten-Status">
+        <button class="karte ag-k" aria-pressed="false"><div class="ag-k-kopf"><span class="agent-ico"><svg class="ico"><use href="#i-pass"/></svg></span><b>Visum</b><span class="punkt ok">Erledigt</span></div><p><strong>Einreiseregeln geprüft.</strong> Quelle Auswärtiges Amt, geprüft am 01.12.</p></button>
+        <button class="karte ag-k" aria-pressed="false"><div class="ag-k-kopf"><span class="agent-ico"><svg class="ico"><use href="#i-spritze"/></svg></span><b>Impfungen</b><span class="punkt warn">1 offen</span></div><p><strong>Impfberatung buchen</strong>, ideal 6–8 Wochen vor Abreise.</p></button>
+        <button class="karte ag-k" aria-pressed="false"><div class="ag-k-kopf"><span class="agent-ico"><svg class="ico"><use href="#i-tresor"/></svg></span><b>Tresor</b><span class="punkt ok">Sicher</span></div><p><strong>4 Dokumente</strong> verschlüsselt, offline verfügbar.</p></button>
+        <button class="karte ag-k" aria-pressed="false"><div class="ag-k-kopf"><span class="agent-ico"><svg class="ico"><use href="#i-route"/></svg></span><b>Route</b><span class="punkt ok">Geplant</span></div><p><strong>3 Stopps</strong>, 1 Inlandsflug, 1 Nachtzug.</p></button>
+        <button class="karte ag-k" aria-pressed="false"><div class="ag-k-kopf"><span class="agent-ico"><svg class="ico"><use href="#i-tempel"/></svg></span><b>Highlights</b><span class="punkt ok">12 Tipps</span></div><p><strong>Grand Palace:</strong> Schultern und Knie bedeckt.</p></button>
+        <button class="karte ag-k" aria-pressed="false"><div class="ag-k-kopf"><span class="agent-ico"><svg class="ico"><use href="#i-budget"/></svg></span><b>Budget</b><span class="punkt ok">Im Rahmen</span></div><p><strong>1.420 €</strong> von 1.800 € verplant</p><div class="balken"><i style="width:79%"></i></div></button>
+        <button class="karte ag-k" aria-pressed="false"><div class="ag-k-kopf"><span class="agent-ico"><svg class="ico"><use href="#i-schild"/></svg></span><b>Sicherheit</b><span class="punkt info">Hinweise</span></div><p><strong>Reisehinweise lesen</strong>, wir melden Änderungen.</p></button>
+        <button class="karte ag-k" aria-pressed="false"><div class="ag-k-kopf"><span class="agent-ico"><svg class="ico"><use href="#i-sonne"/></svg></span><b>Wetter</b><span class="punkt ok">Trockenzeit</span></div><p><strong>Gute Reisezeit.</strong> Packliste für 30 °C+ steht.</p></button>
+      </div>
+
+      <!-- Karte -->
+      <section class="karte k-karte" aria-labelledby="t-karte">
+        <div class="k-kopf"><h2 id="t-karte">Deine Route</h2><a href="#">Große Karte <svg class="ico ico-s"><use href="#i-weiter"/></svg></a></div>
+        <div class="kartenfeld" id="kartenfeld">
+          <div class="kartenleinwand" id="leinwand">
+            <div class="kacheln" id="kacheln"></div>
+            <svg class="route" viewBox="0 0 1024 1536" aria-hidden="true">
+              <path class="flug" d="M444 784 C 380 560, 330 420, 305 306"/>
+              <path d="M305 306 C 360 520, 420 640, 444 784"/>
+              <path class="flug" d="M444 784 C 470 1000, 330 1200, 251 1328"/>
+            </svg>
+            <div class="pin" style="left:444px;top:784px"><div class="pin-schild"><span class="pin-nr jetzt">1</span><div><b>Bangkok</b><span>15.–19. Jan · 4 Nächte</span></div></div><span class="pin-stiel"></span><span class="pin-dot"></span></div>
+            <div class="pin" style="left:305px;top:306px"><div class="pin-schild"><span class="pin-nr">2</span><div><b>Chiang Mai</b><span>19.–23. Jan · Nachtzug</span></div></div><span class="pin-stiel"></span><span class="pin-dot"></span></div>
+            <div class="pin" style="left:251px;top:1328px"><div class="pin-schild"><span class="pin-nr">3</span><div><b>Phuket</b><span>23.–29. Jan · Flug</span></div></div><span class="pin-stiel"></span><span class="pin-dot"></span></div>
+          </div>
+          <div class="karte-tools" aria-hidden="true"><span>+</span><span>−</span></div>
+          <div class="karte-unten"><span><svg class="ico ico-s"><use href="#i-flug"/></svg>2 Flüge</span><span><svg class="ico ico-s"><use href="#i-route"/></svg>1 Nachtzug</span></div>
+          <span class="karte-quelle">© OpenStreetMap-Mitwirkende</span>
+        </div>
+      </section>
+
+      <!-- Tagesplan -->
+      <section class="karte k-plan" aria-labelledby="t-plan">
+        <div class="k-kopf"><h2 id="t-plan">Tagesplan</h2><a href="#">Alle Tage <svg class="ico ico-s"><use href="#i-weiter"/></svg></a></div>
+        <div class="tage" role="group" aria-label="Tag wählen">
+          <button aria-pressed="true" data-tag="0">Do<b>15</b></button><button aria-pressed="false" data-tag="1">Fr<b>16</b></button><button aria-pressed="false" data-tag="2">Sa<b>17</b></button><button aria-pressed="false" data-tag="3">So<b>18</b></button><button aria-pressed="false" data-tag="4">Mo<b>19</b></button>
+        </div>
+        <ol class="plan" id="plan"></ol>
+      </section>
+
+      <!-- rechts -->
+      <div class="k-rechts">
+        <div class="halt"><img src="bilder/phuket.jpg" alt="Phang Nga Bucht bei Phuket"><div><small>Nächster Halt</small><h3>Phuket</h3><p>23.–29. Jan · 6 Nächte am Meer</p></div></div>
+        <div class="karte wetter"><div><b>32°</b><p>Bangkok im Januar<br>trocken, sonnig</p></div><svg class="ico"><use href="#i-sonne"/></svg></div>
+      </div>
+
+      <!-- Checkliste -->
+      <section class="karte k-check" aria-labelledby="t-check">
+        <div class="k-kopf"><h2 id="t-check">Deine Reise-Checkliste</h2><a href="#">Nach Frist sortiert <svg class="ico ico-s"><use href="#i-weiter"/></svg></a></div>
+        <div class="fortschritt"><span><b id="erledigt">6</b> von 8 erledigt</span><div class="balken"><i id="fortschritt" style="width:75%"></i></div></div>
+        <ul class="liste" id="liste">
+          <li><label><input type="checkbox" checked><span>Reisepass noch 6 Monate gültig</span><span class="chip chip-ok">Pflicht</span></label></li>
+          <li><label><input type="checkbox" checked><span>Einreiseregeln geprüft</span><span class="chip chip-ok">Pflicht</span></label></li>
+          <li><label><input type="checkbox" checked><span>Flüge gebucht</span></label></li>
+          <li><label><input type="checkbox" checked><span>Auslandskrankenversicherung</span><span class="chip chip-info">Empfohlen</span></label></li>
+          <li><label><input type="checkbox"><span>Impfberatung buchen</span><span class="chip chip-warn">Bald fällig</span></label></li>
+          <li><label><input type="checkbox" checked><span>Unterkünfte gebucht</span></label></li>
+          <li><label><input type="checkbox" checked><span>Notfallnummern gespeichert</span><span class="chip chip-info">Empfohlen</span></label></li>
+          <li><label><input type="checkbox"><span>Einreiseformular online</span><span class="chip chip-info">kurz vor Abflug</span></label></li>
+        </ul>
+      </section>
+
+      <!-- Tresor -->
+      <section class="karte k-tresor" aria-labelledby="t-tresor">
+        <div class="k-kopf"><h2 id="t-tresor">Dokumenten-Tresor</h2><a href="#">Öffnen <svg class="ico ico-s"><use href="#i-weiter"/></svg></a></div>
+        <div class="doks">
+          <div class="dok"><span class="agent-ico"><svg class="ico"><use href="#i-pass"/></svg></span><div><b>Reisepass</b><span>gültig bis 2031</span></div></div>
+          <div class="dok"><span class="agent-ico"><svg class="ico"><use href="#i-spritze"/></svg></span><div><b>Impfpass</b><span>extra geschützt</span></div></div>
+          <div class="dok"><span class="agent-ico"><svg class="ico"><use href="#i-flug"/></svg></span><div><b>Flugtickets</b><span>2 Dateien</span></div></div>
+          <div class="dok"><span class="agent-ico"><svg class="ico"><use href="#i-datei"/></svg></span><div><b>Versicherung</b><span>Police als PDF</span></div></div>
+        </div>
+        <p class="tresor-fuss"><svg class="ico"><use href="#i-tresor"/></svg>Verschlüsselt auf Servern in der EU. Gesundheitsdaten nur mit deiner Zustimmung.</p>
+      </section>
+    </div>
+  </main>
+</div>
+
+<nav class="umschalter" aria-label="Ansicht wählen">
+  <span>Konzept v1</span>
+  <button type="button" aria-pressed="true" data-zu="startseite">Startseite</button>
+  <button type="button" aria-pressed="false" data-zu="dashboard">Dashboard</button>
+</nav>
+
+<script>
+/* ---------- Ansicht umschalten ---------- */
+const zeige = (id) => {
+  document.querySelectorAll('.ansicht').forEach((a) => (a.hidden = a.id !== id));
+  document.querySelectorAll('.umschalter button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.zu === id));
+  history.replaceState(null, '', '#' + id);
+  scrollTo(0, 0);
+  if (id === 'dashboard') karteEinpassen();
+};
+document.querySelectorAll('[data-zu]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); zeige(el.dataset.zu); }));
+
+/* ---------- Reiseziel-Suche ---------- */
+const laender = [
+  ['Thailand', 'Bangkok, Chiang Mai, Phuket', 'phuket'], ['Japan', 'Tokio, Kyoto, Osaka', 'kyoto'], ['USA', 'New York, Kalifornien, Florida'],
+  ['Malediven', 'Inselresorts'], ['Mexiko', 'Yucatán, Mexiko-Stadt'], ['Kenia', 'Safari, Mombasa', 'kenia'],
+  ['Dominikanische Republik', 'Punta Cana, Samaná'], ['Sri Lanka', 'Kandy, Ella, Südküste'], ['Vietnam', 'Hanoi, Hội An, Saigon'],
+  ['Indonesien (Bali)', 'Ubud, Uluwatu', 'bali'], ['Tansania (Sansibar)', 'Stone Town, Serengeti'], ['Südafrika', 'Kapstadt, Garden Route'],
+  ['Australien', 'Sydney, Outback'], ['Indien', 'Rajasthan, Kerala'], ['Peru', 'Cusco, Machu Picchu', 'peru'],
+];
+const feld = document.getElementById('ziel'), box = document.getElementById('vorschlaege'), treffer = document.getElementById('treffer');
+let aktiv = -1, liste = [];
+const kuerzel = (n) => n.replace(/[^A-ZÄÖÜ]/g, '').slice(0, 2) || n.slice(0, 2).toUpperCase();
+function zeichne() {
+  const q = feld.value.trim().toLowerCase();
+  liste = laender.filter(([n, s]) => !q || n.toLowerCase().includes(q) || s.toLowerCase().includes(q));
+  box.innerHTML = liste.length ? liste.map(([n, s, b], i) => `<li role="option" id="opt-${i}" aria-selected="${i === aktiv}">${b ? `<img src="bilder/${b}.jpg" alt="">` : `<span class="flagge">${kuerzel(n)}</span>`}<div><b>${n}</b><span>${s}</span></div><svg class="ico ico-s"><use href="#i-weiter"/></svg></li>`).join('')
+    : '<li aria-disabled="true"><div><b>Noch nicht dabei</b><span>Wir starten mit 15 Fernzielen. Sag uns, wohin du willst.</span></div></li>';
+  box.hidden = false; feld.setAttribute('aria-expanded', 'true');
+  feld.setAttribute('aria-activedescendant', aktiv >= 0 ? 'opt-' + aktiv : '');
+}
+function waehle(i) {
+  const l = liste[i]; if (!l) return;
+  feld.value = l[0]; box.hidden = true; feld.setAttribute('aria-expanded', 'false'); aktiv = -1;
+  treffer.innerHTML = `<b>${l[0]}</b> · 8 Agenten bereit · Länder-Check gratis lesen`;
+}
+feld.addEventListener('focus', () => { aktiv = -1; zeichne(); });
+feld.addEventListener('input', () => { aktiv = -1; zeichne(); });
+feld.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown') { aktiv = Math.min(aktiv + 1, liste.length - 1); zeichne(); e.preventDefault(); }
+  else if (e.key === 'ArrowUp') { aktiv = Math.max(aktiv - 1, 0); zeichne(); e.preventDefault(); }
+  else if (e.key === 'Enter' && aktiv >= 0) { waehle(aktiv); e.preventDefault(); }
+  else if (e.key === 'Escape') { box.hidden = true; feld.setAttribute('aria-expanded', 'false'); }
+});
+box.addEventListener('mousedown', (e) => { const li = e.target.closest('li[role="option"]'); if (li) { e.preventDefault(); waehle(+li.id.split('-')[1]); } });
+document.addEventListener('click', (e) => { if (!e.target.closest('.suche')) box.hidden = true; });
+document.getElementById('planen').addEventListener('click', () => zeige('dashboard'));
+
+/* ---------- Karte: Kacheln setzen und auf die Route einpassen ---------- */
+const kacheln = document.getElementById('kacheln');
+for (let y = 56; y <= 61; y++) for (let x = 98; x <= 101; x++) kacheln.insertAdjacentHTML('beforeend', `<img src="bilder/karte/${x}-${y}.png" alt="">`);
+function karteEinpassen() {
+  const f = document.getElementById('kartenfeld'), w = f.clientWidth, h = f.clientHeight; if (!w) return;
+  const box = { x0: 60, y0: 110, x1: 760, y1: 1480 };             /* Bereich mit allen drei Stopps, etwas Luft für die Schilder */
+  const s = Math.min(w / (box.x1 - box.x0), h / (box.y1 - box.y0));
+  const tx = (w - (box.x1 - box.x0) * s) / 2 - box.x0 * s, ty = (h - (box.y1 - box.y0) * s) / 2 - box.y0 * s;
+  const l = document.getElementById('leinwand');
+  l.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
+  l.querySelectorAll('.pin').forEach((p) => (p.style.scale = 1 / s));
+}
+addEventListener('resize', karteEinpassen);
+
+/* ---------- Tagesplan ---------- */
+const tage = [
+  [['08:40', 'Ankunft Bangkok', 'Flughafen BKK, Transfer ins Hotel', 'flug', 'chip-ok', 'Ticket im Tresor'], ['15:00', 'Wat Arun', 'Am Fluss, zum Sonnenuntergang', 'hero-b'], ['19:30', 'Garküchen in Chinatown', 'Yaowarat Road', 'markt']],
+  [['09:00', 'Grand Palace', 'Schultern und Knie bedeckt', 'palast', 'chip-warn', 'Kleiderregel'], ['14:00', 'Wat Pho', 'Liegender Buddha', 'hero-a'], ['18:00', 'Bootsfahrt', 'Chao Phraya Express', 'strand']],
+  [['07:30', 'Schwimmender Markt', 'Früh hin, bevor es voll wird', 'markt'], ['16:00', 'Freier Nachmittag', 'Pool und Packen', 'sonne']],
+  [['10:00', 'Lumphini Park', 'Ruhiger Morgen', 'tempel'], ['18:10', 'Nachtzug nach Chiang Mai', 'Bahnhof Krung Thep Aphiwat', 'route', 'chip-info', 'Platz 14 unten']],
+  [['07:15', 'Ankunft Chiang Mai', 'Altstadt, Check-in', 'chiangmai'], ['16:00', 'Wat Phra That Doi Suthep', 'Tempel auf dem Berg', 'chiangmai']],
+];
+const plan = document.getElementById('plan');
+function planZeigen(t) {
+  plan.innerHTML = tage[t].map(([zeit, titel, text, bild, chip, chipText]) => {
+    const vis = ['flug', 'sonne', 'tempel', 'route'].includes(bild) ? `<span class="sym"><svg class="ico ico-l"><use href="#i-${bild}"/></svg></span>` : `<img src="bilder/${bild}.jpg" alt="">`;
+    return `<li><time>${zeit}</time><div class="plan-k">${vis}<div><b>${titel}</b><span>${text}</span>${chip ? `<br><span class="chip ${chip}">${chipText}</span>` : ''}</div></div></li>`;
+  }).join('');
+}
+document.querySelectorAll('.tage button').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('.tage button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  planZeigen(+b.dataset.tag);
+}));
+planZeigen(0);
+
+/* ---------- Checkliste zählt mit ---------- */
+const boxen = [...document.querySelectorAll('#liste input')];
+const zaehlen = () => {
+  const n = boxen.filter((b) => b.checked).length;
+  document.getElementById('erledigt').textContent = n;
+  document.getElementById('fortschritt').style.width = (n / boxen.length * 100) + '%';
+  document.getElementById('menue-offen').textContent = boxen.length - n;
+  document.getElementById('ring-wert').setAttribute('stroke-dasharray', `${Math.round(n / boxen.length * 100)} 100`);
+};
+boxen.forEach((b) => b.addEventListener('change', zaehlen));
+
+/* ---------- Agenten-Karten auswählbar ---------- */
+document.querySelectorAll('.ag-k').forEach((k) => k.addEventListener('click', () => {
+  const an = k.getAttribute('aria-pressed') !== 'true';
+  document.querySelectorAll('.ag-k').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+  k.setAttribute('aria-pressed', an);
+}));
+
+if (location.hash === '#dashboard') zeige('dashboard');
+</script>
+</body>
+</html>

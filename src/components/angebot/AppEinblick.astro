@@ -1,0 +1,359 @@
+---
+// Einblick in die App: Dashboard aus Designkonzept v1 (konzept/designkonzept-v1.html), als Beispiel gekennzeichnet.
+// Echt bedienbar: Tagesplan (Tage umschalten) und Checkliste (zählt mit). Alles andere ist Anschauung, keine toten Links.
+// Ab 1200 px mit Seitenleiste wie in der App, darunter ohne Seitenleiste, Karten untereinander.
+import Icon from '../Icon.astro';
+
+const agenten = [
+  { icon: 'pass', name: 'Visum', status: 'Erledigt', art: 'ok', fett: 'Einreiseregeln geprüft.', text: 'Quelle Auswärtiges Amt, mit Prüfdatum.' },
+  { icon: 'spritze', name: 'Impfungen', status: '1 offen', art: 'warn', fett: 'Impfberatung buchen,', text: 'ideal 6–8 Wochen vor Abreise.' },
+  { icon: 'tresor', name: 'Tresor', status: 'Sicher', art: 'ok', fett: '4 Dokumente', text: 'verschlüsselt, offline verfügbar.' },
+  { icon: 'route', name: 'Route', status: 'Geplant', art: 'ok', fett: '3 Stopps,', text: '1 Inlandsflug, 1 Nachtzug.' },
+  { icon: 'tempel', name: 'Highlights', status: '12 Tipps', art: 'ok', fett: 'Grand Palace:', text: 'Schultern und Knie bedeckt.' },
+  { icon: 'budget', name: 'Budget', status: 'Im Rahmen', art: 'ok', fett: '1.420 €', text: 'von 1.800 € verplant', balken: 79 },
+  { icon: 'shield-check', name: 'Sicherheit', status: 'Hinweise', art: 'info', fett: 'Reisehinweise lesen,', text: 'wir melden Änderungen.' },
+  { icon: 'sonne', name: 'Wetter', status: 'Trockenzeit', art: 'ok', fett: 'Gute Reisezeit.', text: 'Packliste für 30 °C+ steht.' },
+];
+
+// Tagesplan: [Zeit, Titel, Text, Bild oder Icon, Chip-Art, Chip-Text]
+const tage = [
+  { tag: 'Do', nr: 15, plan: [['08:40', 'Ankunft Bangkok', 'Flughafen BKK, Transfer ins Hotel', 'plane', 'chip-ok', 'Ticket im Tresor'], ['15:00', 'Wat Arun', 'Am Fluss, zum Sonnenuntergang', 'hero-b'], ['19:30', 'Garküchen in Chinatown', 'Yaowarat Road', 'markt']] },
+  { tag: 'Fr', nr: 16, plan: [['09:00', 'Grand Palace', 'Schultern und Knie bedeckt', 'palast', 'chip-warn', 'Kleiderregel'], ['14:00', 'Wat Pho', 'Liegender Buddha', 'hero-a'], ['18:00', 'Bootsfahrt', 'Chao Phraya Express', 'strand']] },
+  { tag: 'Sa', nr: 17, plan: [['07:30', 'Schwimmender Markt', 'Früh hin, bevor es voll wird', 'markt'], ['16:00', 'Freier Nachmittag', 'Pool und Packen', 'sonne']] },
+  { tag: 'So', nr: 18, plan: [['10:00', 'Lumphini Park', 'Ruhiger Morgen', 'tempel'], ['18:10', 'Nachtzug nach Chiang Mai', 'Bahnhof Krung Thep Aphiwat', 'route', 'chip-info', 'Platz 14 unten']] },
+  { tag: 'Mo', nr: 19, plan: [['07:15', 'Ankunft Chiang Mai', 'Altstadt, Check-in', 'chiangmai'], ['16:00', 'Wat Phra That Doi Suthep', 'Tempel auf dem Berg', 'chiangmai']] },
+];
+const istIcon = (b) => ['plane', 'sonne', 'tempel', 'route'].includes(b);
+
+const liste = [
+  ['Reisepass noch 6 Monate gültig', true, 'chip-ok', 'Pflicht'],
+  ['Einreiseregeln geprüft', true, 'chip-ok', 'Pflicht'],
+  ['Flüge gebucht', true],
+  ['Auslandskrankenversicherung', true, 'chip-info', 'Empfohlen'],
+  ['Impfberatung buchen', false, 'chip-warn', 'Bald fällig'],
+  ['Unterkünfte gebucht', true],
+  ['Notfallnummern gespeichert', true, 'chip-info', 'Empfohlen'],
+  ['Einreiseformular online', false, 'chip-info', 'kurz vor Abflug'],
+];
+const erledigt = liste.filter((l) => l[1]).length;
+
+// Kartenkacheln (OpenStreetMap, Zoom 8): x 98–101, y 56–61
+const kacheln = [];
+for (let y = 56; y <= 61; y++) for (let x = 98; x <= 101; x++) kacheln.push(`${x}-${y}`);
+---
+<figure class="einblick" aria-label="Beispiel: so sieht eine Thailand-Reise in der Calmpass-App aus">
+  <div class="app">
+    <aside class="seite" aria-hidden="true">
+      <img src="/logo/calmpass-logo-kombi-dunkel.svg" alt="" width="124" height="30" />
+      <ul class="app-menue" role="list">
+        <li class="aktiv"><Icon name="haus" size={20} />Meine Reise</li>
+        <li><Icon name="funken" size={20} />Agenten<span class="zahl">8</span></li>
+        <li><Icon name="karte" size={20} />Karte</li>
+        <li><Icon name="kalender" size={20} />Tagesplan</li>
+        <li><Icon name="liste" size={20} />Checkliste<span class="zahl" data-offen-menue>{liste.length - erledigt}</span></li>
+        <li><Icon name="tresor" size={20} />Dokumenten-Tresor</li>
+        <li><Icon name="budget" size={20} />Budget</li>
+      </ul>
+      <div class="offline">
+        <img src="/bilder/hero-a.jpg" alt="" loading="lazy" />
+        <div><b>Tresor offline</b><p>Pass und Tickets auch ohne Netz, z. B. bei der Einreise.</p></div>
+      </div>
+    </aside>
+
+    <div class="haupt">
+      <div class="leiste" aria-hidden="true">
+        <div class="frag"><Icon name="funken" size={20} /><span>Frag deine Agenten: „Was ist diese Woche dran?“</span></div>
+        <span class="rund"><Icon name="glocke" size={20} /><i></i></span>
+        <span class="avatar">MK</span>
+      </div>
+
+      <div class="app-kopf">
+        <div>
+          <span class="chip chip-ok">Beispielreise</span>
+          <p class="app-titel">Deine <em>Thailand</em>-Reise</p>
+          <p class="app-meta"><span><Icon name="kalender" size={16} />15.–29. Jan · 14 Tage</span><span>Bangkok → Chiang Mai → Phuket</span></p>
+        </div>
+        <div class="countdown">
+          <svg class="ring" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" stroke="rgba(247,247,245,.15)" /><circle cx="30" cy="30" r="25" stroke="#85CED1" stroke-linecap="round" pathLength="100" stroke-dasharray={`${Math.round(erledigt / liste.length * 100)} 100`} data-ring /></svg>
+          <b>43</b><span>Tage bis<br />zum Abflug</span>
+        </div>
+      </div>
+
+      <div class="raster">
+        <ul class="ag-karten" role="list" aria-label="Stand der Agenten">
+          {agenten.map((a) => (
+            <li class="karte ag-k">
+              <div class="ag-k-kopf"><span class="ag-ico"><Icon name={a.icon} size={18} /></span><span class="ag-name"><b>{a.name}</b><span class:list={["punkt", a.art]}>{a.status}</span></span></div>
+              <p><strong>{a.fett}</strong> {a.text}</p>
+              {a.balken && <div class="balken" aria-hidden="true"><i style={`width:${a.balken}%`}></i></div>}
+            </li>
+          ))}
+        </ul>
+
+        <section class="karte k-karte" aria-labelledby="t-karte">
+          <div class="k-kopf"><h3 id="t-karte">Deine Route</h3></div>
+          <div class="kartenfeld" data-kartenfeld>
+            <div class="leinwand" data-leinwand>
+              <div class="kacheln">{kacheln.map((k) => <img src={`/bilder/karte/${k}.png`} alt="" width="256" height="256" loading="lazy" />)}</div>
+              <svg class="route" viewBox="0 0 1024 1536" aria-hidden="true">
+                <path class="flug" d="M444 784 C 380 560, 330 420, 305 306" />
+                <path d="M305 306 C 360 520, 420 640, 444 784" />
+                <path class="flug" d="M444 784 C 470 1000, 330 1200, 251 1328" />
+              </svg>
+              <div class="pin" style="left:444px;top:784px"><div class="pin-schild"><span class="pin-nr jetzt">1</span><span><b>Bangkok</b><span>15.–19. Jan · 4 Nächte</span></span></div><span class="pin-stiel"></span><span class="pin-dot"></span></div>
+              <div class="pin" style="left:305px;top:306px"><div class="pin-schild"><span class="pin-nr">2</span><span><b>Chiang Mai</b><span>19.–23. Jan · Nachtzug</span></span></div><span class="pin-stiel"></span><span class="pin-dot"></span></div>
+              <div class="pin" style="left:251px;top:1328px"><div class="pin-schild"><span class="pin-nr">3</span><span><b>Phuket</b><span>23.–29. Jan · Flug</span></span></div><span class="pin-stiel"></span><span class="pin-dot"></span></div>
+            </div>
+            <div class="karte-unten"><span><Icon name="plane" size={16} />2 Flüge</span><span><Icon name="route" size={16} />1 Nachtzug</span></div>
+            <span class="karte-quelle">© OpenStreetMap-Mitwirkende</span>
+          </div>
+        </section>
+
+        <section class="karte k-plan" aria-labelledby="t-plan">
+          <div class="k-kopf"><h3 id="t-plan">Tagesplan</h3></div>
+          <div class="tage" role="group" aria-label="Tag wählen">
+            {tage.map((t, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-tag={i}>{t.tag}<b>{t.nr}</b><span class="sr-only">. Januar</span></button>)}
+          </div>
+          {tage.map((t, i) => (
+            <ol class="plan" role="list" data-plan={i} hidden={i !== 0}>
+              {t.plan.map(([zeit, titel, text, bild, chip, chipText]) => (
+                <li>
+                  <span class="zeit">{zeit}</span>
+                  <div class="plan-k">
+                    {istIcon(bild) ? <span class="sym"><Icon name={bild} size={24} /></span> : <img src={`/bilder/${bild}.jpg`} alt="" loading="lazy" />}
+                    <span><b>{titel}</b><span class="plan-text">{text}</span>{chip && <span class:list={['chip', chip]}>{chipText}</span>}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          ))}
+        </section>
+
+        <div class="k-rechts">
+          <div class="halt"><img src="/bilder/phuket.jpg" alt="" loading="lazy" /><div><small>Nächster Halt</small><p class="halt-titel">Phuket</p><p>23.–29. Jan · 6 Nächte am Meer</p></div></div>
+          <div class="karte wetter"><div><b>32°</b><p>Bangkok im Januar<br />trocken, sonnig</p></div><Icon name="sonne" size={36} /></div>
+        </div>
+
+        <section class="karte k-check" aria-labelledby="t-check">
+          <div class="k-kopf"><h3 id="t-check">Deine Reise-Checkliste</h3><span class="k-hinweis">nach Frist sortiert</span></div>
+          <div class="fortschritt"><span><b data-erledigt>{erledigt}</b> von {liste.length} erledigt</span><div class="balken" aria-hidden="true"><i data-fortschritt style={`width:${erledigt / liste.length * 100}%`}></i></div></div>
+          <ul class="liste" role="list" data-liste>
+            {liste.map(([text, an, chip, chipText]) => (
+              <li><label><input type="checkbox" checked={an} /><span>{text}</span>{chip && <span class:list={['chip', chip]}>{chipText}</span>}</label></li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="karte k-tresor" aria-labelledby="t-tresor">
+          <div class="k-kopf"><h3 id="t-tresor">Dokumenten-Tresor</h3></div>
+          <ul class="doks" role="list">
+            <li class="dok"><span class="ag-ico hell"><Icon name="pass" size={18} /></span><span><b>Reisepass</b><span>gültig bis 2031</span></span></li>
+            <li class="dok"><span class="ag-ico hell"><Icon name="spritze" size={18} /></span><span><b>Impfpass</b><span>extra geschützt</span></span></li>
+            <li class="dok"><span class="ag-ico hell"><Icon name="plane" size={18} /></span><span><b>Flugtickets</b><span>2 Dateien</span></span></li>
+            <li class="dok"><span class="ag-ico hell"><Icon name="file-check" size={18} /></span><span><b>Versicherung</b><span>Police als PDF</span></span></li>
+          </ul>
+          <p class="tresor-fuss"><Icon name="lock" size={16} />Verschlüsselt gespeichert. Gesundheitsdaten nur mit deiner Zustimmung.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+  <figcaption class="klein leise">Beispiel mit erfundener Reise. Tage und Häkchen kannst du ausprobieren.</figcaption>
+</figure>
+
+<script>
+  // Tagesplan umschalten
+  const knoepfe = document.querySelectorAll<HTMLButtonElement>('[data-tag]');
+  knoepfe.forEach((b) => b.addEventListener('click', () => {
+    knoepfe.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLElement>('[data-plan]').forEach((p) => { p.hidden = p.dataset.plan !== b.dataset.tag; });
+  }));
+
+  // Checkliste zählt mit
+  const boxen = [...document.querySelectorAll<HTMLInputElement>('[data-liste] input')];
+  const zaehlen = () => {
+    const n = boxen.filter((b) => b.checked).length;
+    const anteil = Math.round(n / boxen.length * 100);
+    document.querySelector('[data-erledigt]')!.textContent = String(n);
+    (document.querySelector('[data-fortschritt]') as HTMLElement).style.width = anteil + '%';
+    document.querySelector('[data-offen-menue]')!.textContent = String(boxen.length - n);
+    document.querySelector('[data-ring]')?.setAttribute('stroke-dasharray', `${anteil} 100`);
+  };
+  boxen.forEach((b) => b.addEventListener('change', zaehlen));
+
+  // Karte: Leinwand so skalieren, dass alle drei Stopps ins Feld passen
+  const feld = document.querySelector<HTMLElement>('[data-kartenfeld]');
+  const leinwand = document.querySelector<HTMLElement>('[data-leinwand]');
+  const einpassen = () => {
+    if (!feld || !leinwand) return;
+    const oben = 56; // Platz für das Schild über dem obersten Stopp
+    const w = feld.clientWidth, h = feld.clientHeight - oben; if (!w || h <= 0) return;
+    const box = { x0: 60, y0: 110, x1: 760, y1: 1480 };
+    const s = Math.min(w / (box.x1 - box.x0), h / (box.y1 - box.y0));
+    const tx = (w - (box.x1 - box.x0) * s) / 2 - box.x0 * s, ty = oben + (h - (box.y1 - box.y0) * s) / 2 - box.y0 * s;
+    leinwand.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
+    leinwand.querySelectorAll<HTMLElement>('.pin').forEach((p) => { p.style.scale = String(1 / s); });
+  };
+  einpassen();
+  if (feld) new ResizeObserver(einpassen).observe(feld);
+</script>
+
+<style>
+  .einblick{margin:0;hyphens:auto}
+  .einblick figcaption{margin-top:var(--s-3);text-align:center;max-width:none}
+  .app{border-radius:var(--r-l);overflow:hidden;background:var(--c-offwhite);border:var(--kontur);box-shadow:var(--sh-2)}
+
+  /* Seitenleiste: erst ab 1200 px */
+  .seite{display:none}
+  .haupt{padding:var(--s-3);min-width:0}
+  .leiste{display:none}
+
+  .app-kopf{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s-3);margin:var(--s-2) 0 var(--s-4)}
+  .app-titel{font-family:var(--serif);font-size:2.25rem;line-height:1;letter-spacing:-.015em;margin-top:12px}
+  .app-titel em{color:var(--c-petrol)}
+  .app-meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:.84375rem;color:var(--c-text-2)}
+  .app-meta span{display:inline-flex;align-items:center;gap:6px}
+  .countdown{display:flex;align-items:center;gap:14px;padding:12px 18px;background:var(--c-navy);color:var(--c-offwhite);border-radius:var(--r-l)}
+  .countdown b{font-family:var(--serif);font-weight:400;font-size:2.5rem;line-height:1}
+  .countdown span{font-size:.8125rem;line-height:1.35;color:rgba(247,247,245,.8)}
+  .ring{width:46px;height:46px;rotate:-90deg}
+  .ring circle{fill:none;stroke-width:6;transition:stroke-dasharray var(--t-normal) var(--ease)}
+
+  .raster{display:grid;gap:12px}
+  .ag-karten{display:grid;grid-template-columns:1fr;gap:12px;margin:0}
+  /* Handy: nur die ersten 4 Agenten, sonst wird der Einblick zu lang */
+  @media (max-width:639px){.ag-k:nth-child(n+5){display:none}}
+  .ag-k{padding:16px;border-radius:var(--r-m)}
+  .ag-k-kopf{display:flex;align-items:center;gap:10px}
+  .ag-ico{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--c-navy);color:var(--c-aqua)}
+  .ag-ico.hell{background:var(--c-f-petrol);color:var(--c-petrol)}
+  .ag-name{display:grid;gap:1px;min-width:0}
+  .ag-k-kopf b{font-size:.90625rem;font-weight:600;line-height:1.2}
+  .ag-k-kopf .punkt{font-size:.75rem;white-space:nowrap}
+  .ag-k p{margin-top:10px;font-size:.84375rem;color:var(--c-text-2);line-height:1.45}
+  .ag-k p strong{color:var(--c-text);font-weight:600}
+  .balken{height:6px;border-radius:99px;background:var(--c-offwhite);overflow:hidden;margin-top:10px}
+  .balken i{display:block;height:100%;border-radius:99px;background:var(--c-petrol);transition:width var(--t-normal) var(--ease)}
+
+  .k-kopf{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 18px 0}
+  .k-kopf h3{font-size:1rem;font-weight:600}
+  .k-hinweis{font-size:.8125rem;color:var(--c-text-2)}
+
+  /* Karte */
+  .k-karte{display:flex;flex-direction:column;overflow:hidden}
+  .kartenfeld{position:relative;height:420px;margin:14px;border-radius:var(--r-m);overflow:hidden;background:#d4e8ef}
+  .leinwand{position:absolute;left:0;top:0;width:1024px;height:1536px;transform-origin:0 0;transform:translate(-20px,-30px) scale(.3)}
+  .kacheln{display:grid;grid-template-columns:repeat(4,256px);filter:grayscale(.9) sepia(.12) contrast(.85) brightness(1.07)}
+  .kacheln img{width:256px;height:256px;max-width:none}
+  .route{position:absolute;inset:0;width:1024px;height:1536px;overflow:visible}
+  .route path{fill:none;stroke:var(--c-petrol);stroke-width:7;stroke-linecap:round;stroke-dasharray:1 16}
+  .route .flug{stroke:var(--c-navy);stroke-dasharray:22 16;stroke-width:5;opacity:.75}
+  .pin{position:absolute;translate:-50% -100%;transform-origin:50% 100%;display:flex;flex-direction:column;align-items:center}
+  .pin-schild{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;background:var(--c-weiss);border-radius:12px;box-shadow:var(--sh-2);white-space:nowrap;font-size:.8125rem}
+  .pin-schild b{display:block;font-weight:600}
+  .pin-schild > span:last-child > span{font-size:.71875rem;color:var(--c-text-2)}
+  .pin-nr{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--c-navy);color:var(--c-weiss);font-weight:600}
+  .pin-nr.jetzt{background:var(--c-petrol)}
+  .pin-stiel{width:2px;height:14px;background:var(--c-navy)}
+  .pin-dot{width:14px;height:14px;border-radius:50%;background:var(--c-petrol);border:3px solid var(--c-weiss);box-shadow:0 0 0 6px rgba(31,107,112,.22)}
+  .karte-quelle{position:absolute;left:10px;bottom:8px;font-size:.65625rem;color:var(--c-text-2);background:rgba(255,255,255,.85);padding:2px 6px;border-radius:6px}
+  .karte-unten{position:absolute;right:12px;bottom:12px;display:grid;gap:6px;justify-items:end}
+  .karte-unten span{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--c-weiss);border-radius:var(--r-rund);box-shadow:var(--sh-1);font-size:.78125rem;font-weight:600}
+
+  /* Tagesplan */
+  .k-plan{display:flex;flex-direction:column}
+  .tage{display:flex;gap:6px;padding:14px 18px 4px}
+  .tage button{flex:1;min-height:52px;border:var(--kontur);background:var(--c-weiss);border-radius:12px;padding:6px 0;cursor:pointer;font:inherit;font-size:.75rem;color:var(--c-text-2);line-height:1.2;transition:background-color var(--t-schnell) var(--ease)}
+  .tage button b{display:block;font-size:1.0625rem;color:var(--c-text);font-weight:600}
+  .tage button[aria-pressed="true"]{background:var(--c-navy);border-color:var(--c-navy);color:rgba(247,247,245,.8)}
+  .tage button[aria-pressed="true"] b{color:var(--c-weiss)}
+  @media (hover:hover){.tage button[aria-pressed="false"]:hover{background:var(--c-offwhite)}}
+  .plan{padding:8px 18px 18px;margin:0;display:grid}
+  .plan[hidden]{display:none}
+  .plan li{display:grid;grid-template-columns:42px 1fr;gap:12px;position:relative;padding:10px 0}
+  .plan li:not(:last-child)::before{content:"";position:absolute;left:20px;top:40px;bottom:-10px;width:2px;background:var(--c-linie-2)}
+  .zeit{font-size:.78125rem;font-weight:600;color:var(--c-text-2);padding-top:4px}
+  .plan-k{display:flex;gap:12px;align-items:center;padding:8px;border-radius:14px;border:var(--kontur);background:var(--c-papier)}
+  .plan-k img,.plan-k .sym{flex:none;width:56px;height:56px;border-radius:10px;object-fit:cover}
+  .plan-k .sym{display:grid;place-items:center;background:var(--c-f-navy);color:var(--c-navy)}
+  .plan-k b{display:block;font-size:.875rem;font-weight:600}
+  .plan-text{display:block;font-size:.78125rem;color:var(--c-text-2)}
+  .plan-k .chip{margin-top:6px}
+
+  /* Nächster Halt, Wetter */
+  .k-rechts{display:grid;gap:12px;align-content:start}
+  .halt{position:relative;isolation:isolate;border-radius:var(--r-l);overflow:hidden;min-height:220px;color:var(--c-weiss);display:flex;align-items:flex-end}
+  .halt img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+  .halt::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(14,47,78,.92) 0%,rgba(14,47,78,.6) 55%,rgba(14,47,78,0) 85%)}
+  .halt div{padding:20px}
+  .halt small{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c-aqua);font-weight:600}
+  .halt-titel{font-family:var(--serif);font-size:2.25rem;line-height:1;margin-top:6px}
+  .halt p:not(.halt-titel){font-size:.8125rem;opacity:.88;margin-top:6px}
+  .wetter{padding:16px 20px;display:flex;align-items:center;gap:14px}
+  .wetter b{font-family:var(--serif);font-weight:400;font-size:2.5rem;line-height:1}
+  .wetter p{font-size:.8125rem;color:var(--c-text-2)}
+  .wetter :global(svg){margin-left:auto;color:#C9970E}
+
+  /* Checkliste */
+  .k-check{padding-bottom:8px}
+  .fortschritt{padding:12px 18px 6px;display:flex;align-items:center;gap:14px;font-size:.8125rem;color:var(--c-text-2)}
+  .fortschritt .balken{flex:1;margin:0;height:8px}
+  .fortschritt b{color:var(--c-text)}
+  .liste{padding:4px 18px 8px;margin:0}
+  .liste li{break-inside:avoid}
+  .liste label{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 0;border-bottom:var(--kontur);cursor:pointer;font-size:.875rem}
+  .liste input{appearance:none;width:22px;height:22px;flex:none;margin:0;border-radius:7px;border:1.5px solid var(--c-linie-2);display:grid;place-items:center;cursor:pointer;background:var(--c-weiss);transition:background-color var(--t-schnell)}
+  .liste input:checked{background:var(--c-petrol);border-color:var(--c-petrol)}
+  .liste input:checked::after{content:"";width:10px;height:6px;border:2px solid var(--c-weiss);border-top:0;border-right:0;rotate:-45deg;translate:0 -1px}
+  .liste input:checked + span{color:var(--c-text-2);text-decoration:line-through;text-decoration-color:var(--c-linie-2)}
+  .liste .chip{margin-left:auto}
+
+  /* Tresor */
+  .k-tresor{padding-bottom:16px}
+  .doks{display:grid;grid-template-columns:1fr;gap:10px;padding:14px 18px 4px;margin:0}
+  .dok{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:var(--c-papier);border:var(--kontur);font-size:.84375rem}
+  .dok b{display:block;font-weight:600}
+  .dok span span{font-size:.75rem;color:var(--c-text-2)}
+  .tresor-fuss{display:flex;align-items:center;gap:8px;margin:12px 18px 0;padding:10px 12px;border-radius:12px;background:var(--c-offwhite);font-size:.78125rem;color:var(--c-text-2)}
+  .tresor-fuss :global(svg){flex:none;color:var(--c-petrol)}
+
+  @media (min-width:640px){
+    .haupt{padding:var(--s-4)}
+    .ag-karten{grid-template-columns:repeat(2,1fr)}
+    .doks{grid-template-columns:1fr 1fr}
+    .app-titel{font-size:2.75rem}
+  }
+  @media (min-width:900px){
+    .raster{grid-template-columns:repeat(12,1fr);gap:16px}
+    .ag-karten{grid-column:1/-1;grid-template-columns:repeat(4,1fr)}
+    .k-karte{grid-column:span 6}
+    .k-plan{grid-column:span 6}
+    .k-rechts{grid-column:1/-1;grid-template-columns:1.4fr 1fr}
+    .k-check{grid-column:span 7}
+    .k-tresor{grid-column:span 5}
+    .kartenfeld{height:auto;flex:1;min-height:440px}
+  }
+  @media (min-width:1200px){
+    .app{display:grid;grid-template-columns:220px 1fr}
+    .seite{display:flex;flex-direction:column;padding:24px 14px 20px;background:var(--c-navy);color:var(--c-offwhite)}
+    .seite > img{height:28px;width:auto;align-self:flex-start;margin:0 0 30px 10px}
+    .app-menue{display:grid;gap:2px;margin:0}
+    .app-menue li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;font-size:.875rem;font-weight:500;color:rgba(247,247,245,.78)}
+    .app-menue li.aktiv{background:var(--c-petrol);color:var(--c-weiss)}
+    .zahl{margin-left:auto;font-size:.71875rem;padding:2px 8px;border-radius:var(--r-rund);background:rgba(247,247,245,.12)}
+    .offline{margin-top:auto;border-radius:var(--r-m);overflow:hidden;background:var(--c-navy-2)}
+    .offline img{height:100px;width:100%;object-fit:cover;object-position:50% 40%}
+    .offline div{padding:12px 14px 14px}
+    .offline b{display:block;font-size:.875rem}
+    .offline p{font-size:.75rem;color:rgba(247,247,245,.72);margin-top:4px}
+    .haupt{padding:0 28px 28px}
+    .leiste{display:flex;align-items:center;gap:12px;height:76px}
+    .frag{flex:1;max-width:520px;display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;background:var(--c-weiss);border:var(--kontur);border-radius:var(--r-rund);color:var(--c-text-2);font-size:.875rem;white-space:nowrap;overflow:hidden}
+    .frag :global(svg){flex:none;color:var(--c-petrol)}
+    .rund{margin-left:auto;position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--c-weiss);border:var(--kontur)}
+    .rund i{position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:50%;background:var(--c-maize);border:2px solid var(--c-weiss)}
+    .avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--c-petrol);color:var(--c-weiss);font-weight:600;font-size:.875rem}
+    .k-karte{grid-column:span 5}
+    .k-plan{grid-column:span 4}
+    .k-rechts{grid-column:span 3;grid-template-columns:1fr}
+  }
+</style>

@@ -9,7 +9,7 @@
 :root{
   --navy:#0E2F4E;--teal:#1F6B70;--aqua:#85CED1;--maize:#F2C14E;--creme:#F4F1E8;--weiss:#fff;--dringend:#B54A2A;
   --linie:1.5px;--ecke:16px;
-  --weich:cubic-bezier(.32,.94,.6,1); /* sanft federnd, wie bei Headspace */
+  --weich:cubic-bezier(.32,.94,.6,1); /* sanft federnd */
 }
 *{box-sizing:border-box;margin:0}
 body{font-family:Lexend,system-ui,sans-serif;color:var(--navy);background:var(--creme);line-height:1.55}
@@ -37,7 +37,7 @@ h2{font-size:clamp(26px,3.2vw,38px);line-height:1.2;font-weight:800;margin-botto
 .navyb .btn:active{background:#d9a52f}
 .navyb .btn:focus-visible{outline-color:var(--aqua)}
 
-/* ---------- 2 · Karten: Gumroad + Headspace ----------
+/* ---------- 2 · Karten ----------
    Ruhe: kleiner Schatten. Drüberfahren: Karte hebt sich sanft, Schatten wächst, kleiner Sticker kippt. */
 .cards{display:grid;gap:16px}
 @media(min-width:768px){.cards{grid-template-columns:repeat(3,1fr);gap:24px}}
@@ -49,8 +49,8 @@ h2{font-size:clamp(26px,3.2vw,38px);line-height:1.2;font-weight:800;margin-botto
 .card:hover .sticker{transform:rotate(6deg) scale(1.08)}
 .s-aqua{background:var(--aqua)} .s-maize{background:var(--maize)} .s-creme{background:var(--creme)}
 
-/* ---------- 3 · App-Vorführung: Flighty-Idee, Calmpass-Art ----------
-   Flighty: Handy bleibt beim Scrollen stehen, Bildschirm wechselt, Hinweise schweben drumherum.
+/* ---------- 3 · App-Vorführung ----------
+   Handy bleibt beim Scrollen stehen, Bildschirm wechselt, Hinweise schweben drumherum.
    Calmpass: 3 Phasen der Reise, Hinweise als Sticker, Fortschritt unten in Maize. */
 .show{background:var(--weiss);border-top:var(--linie) solid var(--navy);border-bottom:var(--linie) solid var(--navy)}
 .show-grid{display:grid;gap:32px}
@@ -112,7 +112,7 @@ h2{font-size:clamp(26px,3.2vw,38px);line-height:1.2;font-weight:800;margin-botto
 </head>
 <body>
 
-<p class="hinweis">Testseite Animationen · <b>Flighty</b>: Handy-Vorführung zum Anklicken · <b>Gumroad</b>: Karten beim Drüberfahren · Buttons: nur Farbwechsel · <b>Headspace</b>: weiche, federnde Bewegung. Am Handy und Computer ausprobieren. Vorlage für den Einbau, entschieden am 02.12.2026 (DESIGN.md Punkt 5).</p>
+<p class="hinweis">Testseite Animationen · Handy-Vorführung zum Anklicken · Karten beim Drüberfahren · Buttons: nur Farbwechsel · weiche, federnde Bewegung. Am Handy und Computer ausprobieren. Vorlage für den Einbau, entschieden am 02.12.2026 (DESIGN.md Punkt 5).</p>
 
 <section>
   <div class="inner">

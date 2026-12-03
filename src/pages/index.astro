@@ -1,23 +1,20 @@
 ---
-// Homepage · erstes Grid (Kurs Woche 2, Tag 3, Schritt 4).
-// Reihenfolge = Homepage-Storyline aus BRIEF.md Punkt 7, Look = DESIGN.md 1.4.
+// Homepage im Look von Designkonzept v1 (konzept/designkonzept-v1.html), neutral mit Off-White. DESIGN.md 2.0.
 import Site from '../layouts/Site.astro';
 import Hero from '../components/home/Hero.astro';
-import Problem from '../components/home/Problem.astro';
-import Loesung from '../components/home/Loesung.astro';
-import Schritte from '../components/home/Schritte.astro';
-import Quellen from '../components/home/Quellen.astro';
-import PlanenOhneStress from '../components/home/PlanenOhneStress.astro';
+import QuellenLeiste from '../components/home/QuellenLeiste.astro';
+import Agenten from '../components/home/Agenten.astro';
+import Ablauf from '../components/home/Ablauf.astro';
+import Reiseziele from '../components/home/Reiseziele.astro';
 import Faq from '../components/home/Faq.astro';
-import SchlussCta from '../components/home/SchlussCta.astro';
+import FotoBand from '../components/home/FotoBand.astro';
 ---
 <Site url="/" beschreibung="Calmpass sagt dir aus offiziellen Quellen, was du für deine Fernreise wann brauchst, egal ob du 9 Monate oder 9 Tage vorher anfängst.">
   <Hero />
-  <Problem />
-  <Loesung />
-  <Schritte />
-  <Quellen />
-  <PlanenOhneStress />
+  <QuellenLeiste />
+  <Agenten />
+  <Ablauf />
+  <Reiseziele />
   <Faq />
-  <SchlussCta />
+  <FotoBand />
 </Site>

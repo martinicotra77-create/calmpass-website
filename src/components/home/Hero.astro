@@ -1,72 +1,38 @@
 ---
-// Section 1 · Hero (Creme). Aufgabe: sagen, was Calmpass ist. Texte: BRIEF.md Punkt 7.
+// Hero (Designkonzept v1): Reisefoto mit Navy-Verlauf, Serif-Titel, ein Button.
+// 03.12.2026: Suchfeld, Foto-Ort, Agenten-Reihe und Beispiel-Widget entfernt, im Hero nur der Button „Länder-Check starten“.
+import Icon from '../Icon.astro';
+import { cta } from '../../data/pages.mjs';
 ---
-<section class="hero bg-creme" aria-labelledby="hero-titel">
-  <div class="inner hero-raster">
-    <div class="hero-text">
-      <h1 id="hero-titel">Du sagst, wohin du fliegst. Calmpass sagt dir, was du brauchst.</h1>
-      <p class="gross hero-sub">Egal ob 9 Monate oder 9 Tage vorher: Calmpass sagt dir aus offiziellen Quellen, was jetzt wichtig ist.</p>
+<section class="hero" aria-labelledby="hero-titel">
+  <img class="hero-bild" src="/bilder/hero-b.jpg" alt="" width="2000" height="1333" fetchpriority="high" />
 
-      <div class="wohin">
-        <a class="btn btn-haupt" href="/reiseziele">Länder-Check starten</a>
-        <p class="klein">15 Länder, jedes einzeln geprüft. Der Check ist gratis.</p>
-      </div>
-    </div>
+  <div class="inner hero-text">
+    <p class="kicker">Dein KI-Reisebegleiter für Fernreisen</p>
+    <h1 id="hero-titel">Weit weg reisen. <em>Ganz entspannt</em> ankommen.</h1>
+    <p class="hero-sub">Spezialisierte Agenten kümmern sich um Visum, Impfungen, Dokumente, Route und Budget. Jede Antwort mit Quelle von offiziellen Stellen und Prüfdatum. Und alles bleibt deins: Route und Tagesplan passt du selbst an oder erstellst sie ganz neu.</p>
 
-    <div class="collage" aria-label="Bilder: Reisemomente">
-      <figure class="foto foto-a">
-        <figcaption><strong>Foto: Pass in der Hand</strong>am Gate, Handy-Look mit Blitz</figcaption>
-      </figure>
-      <figure class="foto foto-b">
-        <figcaption><strong>Foto: Fensterplatz</strong>Blick auf den Flügel, Abendlicht</figcaption>
-      </figure>
-      <span class="sticker s-maize st-1">Noch 21 Tage</span>
-      <span class="sticker s-aqua st-2">✓ Reisepass geprüft</span>
-      <img class="logo-sticker" src="/logo/calmpass-bildmarke-navy.svg" alt="" width="72" height="72" />
-    </div>
+    <a class="btn btn-haupt hero-cta" href={cta.url}>Länder-Check starten <Icon name="arrow-right" size={16} /></a>
+    <p class="hinweis">15 Fernziele, jedes einzeln geprüft. Der Check ist gratis.</p>
   </div>
 </section>
 
 <style>
-  .hero{padding:var(--s-6) 0 var(--section-y)}
-  .hero-raster{display:grid;gap:var(--s-6)}
-  h1{font-size:var(--fs-display);line-height:var(--lh-display);max-width:14ch}
-  .hero-sub{margin-top:var(--s-4);max-width:42ch}
+  .hero{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:max(640px,100svh);padding:140px 0 var(--s-7);color:var(--c-offwhite);background:var(--c-navy);overflow:hidden;border-radius:0 0 var(--r-l) var(--r-l)}
+  .hero-bild{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 55%}
+  /* Verlauf: am Handy von unten dunkel, damit der Text immer lesbar bleibt */
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(14,47,78,.94) 0%,rgba(14,47,78,.7) 50%,rgba(14,47,78,.4) 100%)}
+  .hero .kicker{color:var(--c-aqua)}
+  .hero h1{font-size:var(--fs-display);line-height:.98;letter-spacing:-.02em;margin-top:var(--s-3);max-width:12ch}
+  .hero h1 em{color:var(--c-aqua)}
+  .hero-sub{margin-top:var(--s-4);font-size:var(--fs-gross);line-height:1.6;max-width:560px;color:rgba(247,247,245,.88);text-wrap:balance}
 
-  .wohin{margin-top:var(--s-5);max-width:34rem}
-  /* Nur Handy: luftiger (03.12.2026) */
-  @media (max-width:767px){.hero{padding-top:var(--s-7)}.hero-raster{gap:var(--s-7)}.wohin{margin-top:var(--s-6)}}
-  .wohin .klein{margin-top:var(--s-3)}
-  /* Nur der Button: Land und Datum wählt man danach auf /reiseziele */
-  .wohin .btn{width:100%;min-height:52px}
-  @media (min-width:600px){.wohin .btn{width:auto}}
+  .hero-cta{margin-top:var(--s-5);min-height:52px;padding:0 28px;width:100%}
+  .hinweis{margin-top:var(--s-3);font-size:var(--fs-klein);color:rgba(247,247,245,.85)}
 
-  /* Collage: 2 schräge Fotos + 2 Sticker + Logo-Sticker (max. 3 Sticker) */
-  /* Höhe wächst mit der Breite, damit die Fotos in jeder Bildschirmgröße hineinpassen */
-  .collage{position:relative;aspect-ratio:1/1;max-width:440px;width:100%;justify-self:center}
-  .foto-a{position:absolute;left:4%;top:16px;width:54%;aspect-ratio:3/4;transform:rotate(-4deg);align-content:start;padding-top:var(--s-5)}
-  .foto-b{position:absolute;right:4%;top:33%;width:50%;aspect-ratio:4/5;transform:rotate(5deg);align-content:start;padding-top:var(--s-5)}
-  .sticker,.logo-sticker{z-index:2}
-  .st-1{position:absolute;right:6%;top:52px}
-  .st-2{position:absolute;left:2%;bottom:24px;transform:rotate(3deg)}
-  .logo-sticker{position:absolute;left:0;top:0;width:64px;height:64px}
-
+  @media (min-width:640px){.hero-cta{width:auto}}
   @media (min-width:1024px){
-    .hero{padding-top:var(--s-7)}
-    .hero-raster{grid-template-columns:8fr 4fr;align-items:center;gap:var(--s-5)}
-    h1{max-width:none}
-    .collage{aspect-ratio:auto;height:520px;max-width:none}
-    .foto-a{width:70%}
-    .foto-b{top:200px;width:62%}
-    .st-1{top:8px;right:0}
-    .st-2{bottom:40px}
-    .logo-sticker{width:80px;height:80px;left:auto;right:0;top:auto;bottom:-12px}
+    .hero{justify-content:center;min-height:max(720px,min(100svh,860px));padding:150px 0 110px;border-radius:0 0 var(--r-xl) var(--r-xl)}
+    .hero::after{background:linear-gradient(90deg,rgba(14,47,78,.92) 0%,rgba(14,47,78,.72) 38%,rgba(14,47,78,.15) 70%,rgba(14,47,78,0) 100%),linear-gradient(0deg,rgba(14,47,78,.55) 0%,rgba(14,47,78,0) 35%)}
   }
-
-  /* Sticker wackeln beim Laden einmal leicht */
-  @media (prefers-reduced-motion:no-preference){
-    .st-1,.st-2{animation:wackeln 700ms var(--ease) 300ms 1 both}
-    .st-2{animation-delay:450ms}
-  }
-  @keyframes wackeln{0%{opacity:0;rotate:-8deg}50%{opacity:1;rotate:6deg}100%{opacity:1;rotate:0deg}}
 </style>

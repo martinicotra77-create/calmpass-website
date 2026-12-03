@@ -1,13 +1,13 @@
 ---
-// Section 7 · FAQ (Weiß). Aufgabe: Zweifel ausräumen. Akkordeon, 7 Fragen, eine offen (DESIGN.md Punkt 5).
+// FAQ (Designkonzept v1, neutral). Aufgabe: Zweifel ausräumen. Akkordeon, 7 Fragen, eine offen (DESIGN.md Punkt 5).
 // Fragen aus BRIEF.md Punkt 7. Antworten aus texte/angebot.md (FAQ), texte/beweise.md und BRIEF.md Punkt 2, 3, 6.
 import Icon from '../Icon.astro';
 import { laender } from '../../data/pages.mjs';
 const liste = laender.map((l) => l.name).join(', ');
 ---
-<section class="section bg-weiss" aria-labelledby="faq-titel">
-  <div class="inner rein">
-    <h2 id="faq-titel" class="section-titel">Noch Fragen?</h2>
+<section class="section" aria-labelledby="faq-titel">
+  <div class="inner rein faq-raster">
+    <div><p class="kicker">FAQ</p><h2 id="faq-titel">Noch <em>Fragen?</em></h2></div>
     <div class="faq">
       <details open>
         <summary>Stimmen die Infos?<Icon name="chevron-down" /></summary>
@@ -42,14 +42,16 @@ const liste = laender.map((l) => l.name).join(', ');
 </section>
 
 <style>
-  .faq{display:grid;gap:var(--s-3);max-width:48rem}
-  @media (max-width:767px), (hover:none){summary:active{background:var(--c-aqua)}} /* Nur Handy: Farbe beim Antippen */
-  details{border:var(--kontur);border-radius:var(--r-feld);background:var(--c-creme)}
-  details[open]{background:var(--c-weiss);box-shadow:var(--schatten-btn)}
-  summary{display:flex;justify-content:space-between;align-items:center;gap:var(--s-3);min-height:56px;padding:var(--s-3);font-weight:700;line-height:1.35;cursor:pointer;list-style:none;border-radius:var(--r-feld)}
+  .faq-raster{display:grid;gap:var(--titel-abstand)}
+  .faq-raster h2{margin-top:14px}
+  .faq{display:grid;gap:12px}
+  details{border:var(--kontur);border-radius:var(--r-m);background:var(--c-papier);transition:background-color var(--t-schnell) var(--ease)}
+  details[open]{background:var(--c-weiss);box-shadow:var(--sh-1)}
+  summary{display:flex;justify-content:space-between;align-items:center;gap:var(--s-3);min-height:60px;padding:var(--s-3) 20px;font-weight:600;line-height:1.35;cursor:pointer;list-style:none;border-radius:var(--r-m)}
+  @media (max-width:767px), (hover:none){summary:active{background:var(--c-f-petrol)}}
   summary::-webkit-details-marker{display:none}
-  summary :global(svg){flex:none;transition:transform var(--t-normal) var(--ease)}
+  summary :global(svg){flex:none;color:var(--c-petrol);transition:transform var(--t-normal) var(--ease)}
   details[open] summary :global(svg){transform:rotate(180deg)}
-  details p{padding:0 var(--s-3) var(--s-3)}
-  @media (min-width:768px){summary{padding:var(--s-3) var(--s-4)}details p{padding:0 var(--s-4) var(--s-4)}}
+  details p{padding:0 20px 20px;color:var(--c-text-2)}
+  @media (min-width:1024px){.faq-raster{grid-template-columns:1fr 1.6fr;align-items:start}summary{padding:var(--s-3) var(--s-4)}details p{padding:0 var(--s-4) var(--s-4)}}
 </style>

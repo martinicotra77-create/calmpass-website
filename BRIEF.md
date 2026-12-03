@@ -1,6 +1,6 @@
 # BRIEF.md · Calmpass Website
 
-**Version 1.3 · 03.12.2026** · Homepage als erstes Grid gebaut (Kurs Schritt 4), Hero-CTA ist nur noch ein Button. 1.2: Texte der Angebotsseite (Punkt 8) und Über uns (Punkt 9), Beweise (Punkt 10), Kontakt und Danke (Punkt 11) in `texte/`. Enthält auch Punkt 4 „Marke“ (Branding v4, seit Version 1.1). Teil C zeigt nur noch Offenes. Ältere Versionen gelöscht, sie stehen in der Git-Historie.
+**Version 1.5 · 03.12.2026** · Angebotsseite (Punkt 8) gebaut, mit App-Einblick und Handy-Vorführung. 1.4: Homepage-Storyline (Punkt 7) auf Look 2.0 mit KI-Agenten umgestellt. 1.3: Homepage als erstes Grid gebaut (Kurs Schritt 4), Hero-CTA ist nur noch ein Button. 1.2: Texte der Angebotsseite (Punkt 8) und Über uns (Punkt 9), Beweise (Punkt 10), Kontakt und Danke (Punkt 11) in `texte/`. Enthält auch Punkt 4 „Marke“ (Branding v4, seit Version 1.1). Teil C zeigt nur noch Offenes. Ältere Versionen gelöscht, sie stehen in der Git-Historie.
 Abschluss Phase 1 (Briefing), Weg B (eigene Sitemap).
 Gliederung nach „BRIEF.md in 10 Minuten“ (Woche 2). Quellen: Cockpit Part 1 (`notizen/calmpass-cockpit/` im Second Brain), `fundament.md`, `website-job.md`, `sitemap.md`, `src/data/pages.mjs`, Wireframes in `src/pages/`, `../Calmpass_Core_Architecture.html` (Anhang C).
 
@@ -111,27 +111,31 @@ Geprüft gegen das Default-Setup: Home, Angebot (`/angebot`), Über uns, Kontakt
 
 **Die 15 Länder:** Thailand, Japan, USA, Malediven, Mexiko, Kenia, Dominikanische Republik, Sri Lanka, Vietnam, Indonesien (Bali), Tansania (Sansibar), Südafrika, Australien, Indien, Peru. Einzige Datenquelle im Code: `src/data/pages.mjs`.
 
-## 7. Homepage-Storyline ✅ (von mir geprüft am 02.12.2026)
+## 7. Homepage-Storyline ✅ (Look 2.0, umgebaut am 03.12.2026 nach Designkonzept v1)
+
+Calmpass ist eine **App mit KI-Agenten** (bestätigt 03.12.2026). Die Homepage zeigt die Agenten, Einstieg bleibt der gratis Länder-Check.
 
 1. **Hero** · Aufgabe: sagen, was Calmpass ist
-   - Headline: **Du sagst, wohin du fliegst. Calmpass sagt dir, was du brauchst.**
-   - Subline: Egal ob 9 Monate oder 9 Tage vorher: Calmpass sagt dir aus offiziellen Quellen, was jetzt wichtig ist.
-   - CTA: Button „Länder-Check starten“ → `/reiseziele`, dort Land wählen und alles Weitere (entschieden 03.12.2026: im Hero nur der Button, keine Auswahlliste)
-2. **Problem** · Aufgabe: „Betrifft mich das?“ · 30 Tabs, widersprüchliche Foren, Angst etwas zu vergessen, teure Drittanbieter-Visa-Seiten. Ohne Beleg.
-3. **Lösung** · Aufgabe: „Warum nicht einfach googeln?“ · Vorher/Nachher: links das Chaos (30 Tabs, Forum sagt ja, Forum sagt nein, veraltete Excel-Liste), rechts eine Calmpass-Liste (To-dos nach Frist, Quelle + Stand-Datum).
-4. **So geht's in 3 Schritten** · Aufgabe: „Reicht die Zeit noch?“ · ① Ziel + Datum eingeben ② Deine Liste, nach Frist sortiert ③ Erinnerungen bis zum Abflug.
-5. **Quellen** · Aufgabe: „Stimmen die Infos?“ · Link zur offiziellen Stelle bei jedem Punkt, Stand-Datum, „maßgeblich ist die offizielle Stelle“, Änderungs-Alarm: Ändert sich eine offizielle Quelle, sagt Calmpass, was sich geändert hat. Kein Vergleich mit anderen Apps.
-6. **Planen ohne Stress** · Aufgabe: „Wie behalte ich alles im Griff?“ · Erinnerungen, Änderungs-Alarm, Dokumenten-Tresor (verschlüsselt, EU-Server), ein Konto für Gruppenreisen. Gezeigt als Handy-Vorführung zum Anklicken: Vor der Reise · Während · Danach (DESIGN.md Punkt 5).
-7. **FAQ kurz** · Aufgabe: Zweifel ausräumen · Stimmen die Infos? · Googeln ist doch gratis? · Noch eine App? · Ich hab doch meine Excel-Liste. · Was passiert mit meinen Daten? · Ist das ein Abo? (Link zu `/angebot`) · Gibt es mein Reiseziel?
-8. **Schluss-CTA** · Button „Länder-Check starten“ → `/reiseziele`
+   - Kicker: Dein KI-Reisebegleiter für Fernreisen
+   - Headline: **Weit weg reisen. *Ganz entspannt* ankommen.**
+   - Subline: Spezialisierte Agenten kümmern sich um Visum, Impfungen, Dokumente, Route und Budget. Jede Antwort mit Quelle von offiziellen Stellen und Prüfdatum. Und alles bleibt deins: Route und Tagesplan passt du selbst an oder erstellst sie ganz neu.
+   - Nur ein Button „Länder-Check starten“ → `/reiseziele` (Suchfeld, Foto-Ort, Agenten-Chips und Beispiel-Widget entfernt, 03.12.2026)
+2. **Quellen-Leiste** · Aufgabe: „Stimmen die Infos?“ · Auswärtiges Amt, RKI, STIKO, Botschaften, offizielle Visa-Portale
+3. **Agenten-Karussell, eine Karte sichtbar** · Aufgabe: „Was kann die App?“ · Visa-Agent mit Beispiel-Chat, dazu Gesundheit & Impfungen, Dokumenten-Tresor, Route, Tagesplan, Budget, Sicherheit, Wetter & Packliste, „Dein eigener Agent“ (bald). Route und Tagesplan frei anpassbar
+4. **So funktioniert's in 3 Schritten** · Aufgabe: „Reicht die Zeit noch?“ · ① Ziel, Datum und Ticket ② Agenten prüfen alles ③ Entspannt bis zum Abflug
+5. **Reiseziele** · keine Foto-Kacheln, „Alle 15 Länder“ klappt die Liste auf, jedes Land führt zur Länderseite
+6. **FAQ** · Stimmen die Infos? · Googeln ist doch gratis? · Noch eine App? · Ich hab doch meine Excel-Liste. · Was passiert mit meinen Daten? · Ist das ein Abo? (Link zu `/angebot`) · Gibt es mein Reiseziel?
+7. **Foto-Band (Schluss-CTA)** · „Weniger Tabs. Mehr Vorfreude.“ · Button „Länder-Check starten“ → `/reiseziele` · Fakten: 15 Fernziele · Quelle und Prüfdatum · 1× pro Reise, kein Abo
 
 Kein Preis auf der Homepage, nur auf `/angebot`.
 
 ## 8. Angebotsseite (`/angebot`, „So funktioniert's“)
 
-Aufbau aus meinem Wireframe `src/pages/angebot.astro`:
+Gebaut am 03.12.2026 im Look 2.0 (`src/pages/angebot.astro`, Texte aus `texte/angebot.md`):
 
+0. Kopf + **Einblick in die App** (Dashboard aus dem Designkonzept: Agenten-Status, Route auf der Karte, Tagesplan, Checkliste, Tresor, als Beispiel gekennzeichnet)
 1. Für wen und welches Problem: Frühplaner:innen und Last-Minute
+1b. **Handy-Vorführung Vor der Reise · Während · Danach** (zum Anklicken)
 2. Was es bringt: Timeline, Änderungs-Alarm, Express-Modus
 3. Dokumenten-Tresor: Pass, Visum, Impfpass, Buchungen an einem Ort (verschlüsselt, EU-Server)
 4. Gruppenreisen: ein Konto für die ganze Gruppe, Status pro Person

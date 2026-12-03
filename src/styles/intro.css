@@ -1,0 +1,47 @@
+/* Intro beim Öffnen der Startseite (03.12.2026):
+   1. Navy-Fläche, das Wortlogo blendet ein
+   2. dahinter wächst eine runde Off-White-Karte auf, das Logo blendet aus
+   3. die Karte füllt den Bildschirm und wird zur Startseite, Kopf und Hero blenden ein
+   Nur auf der Startseite, nur einmal pro Besuch (sessionStorage), nicht bei „weniger Bewegung“.
+   Ohne JavaScript gibt es kein Intro. Klick oder Taste überspringt es. Gesamt ca. 2,1 s.
+   Zwei gleiche Logos übereinander: hell auf Navy, darüber in der Karte Navy auf Off-White.
+   So bleibt das Logo lesbar, während die Karte darüber aufzieht. */
+
+.intro-layer{display:none}
+html.intro .intro-layer{display:block;position:fixed;inset:0;z-index:100;background:var(--c-navy);cursor:pointer}
+html.intro.intro-skip .intro-layer,html.intro.intro-fertig .intro-layer{display:none}
+
+.intro-karte{position:absolute;inset:0;background:var(--c-offwhite);clip-path:inset(50% 50% round 24px);
+  animation:intro-karte 1.25s cubic-bezier(.65,0,.35,1) .85s forwards}
+.intro-logo{position:absolute;left:50%;top:50%;width:min(300px,62vw);height:auto;translate:-50% -50%;opacity:0;
+  animation:intro-logo 1.9s var(--ease) .1s forwards}
+
+@keyframes intro-logo{
+  0%{opacity:0;scale:.94}
+  25%{opacity:1;scale:1}
+  78%{opacity:1;scale:1.02}
+  100%{opacity:0;scale:1.04}
+}
+@keyframes intro-karte{
+  0%{clip-path:inset(50% 50% round 24px)}
+  45%{clip-path:inset(24% 20% round 24px)}
+  100%{clip-path:inset(0 0 round 0)}
+}
+
+/* Handy: Karte schmaler und höher, wie ein Handy-Bildschirm */
+@media (max-width:767px){
+  @keyframes intro-karte{
+    0%{clip-path:inset(50% 50% round 20px)}
+    45%{clip-path:inset(28% 10% round 20px)}
+    100%{clip-path:inset(0 0 round 0)}
+  }
+}
+
+/* Danach: Kopf und Hero-Text blenden sanft ein */
+html.intro:not(.intro-skip) .kopf,
+html.intro:not(.intro-skip) .hero-text{animation:intro-rein 650ms var(--ease) both}
+html.intro:not(.intro-skip) .kopf{animation-delay:2.1s}
+html.intro:not(.intro-skip) .hero-text{animation-delay:2.15s}
+@keyframes intro-rein{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){html.intro .intro-layer{display:none}}
