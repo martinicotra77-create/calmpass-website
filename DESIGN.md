@@ -150,6 +150,7 @@
 
 ### Eigenständiger Stil
 
+- **Clean, professionell und trotzdem spielerisch** (wie Flighty und Monzo): Raster, Schrift und Farben bleiben ruhig und streng. Spielerisch wird es durch **ein** auffälliges Element pro Ansicht (Sticker, Collage im Hero oder Handy-Vorführung) und durch kleine Momente beim Drüberfahren: Bewegung weich federnd, Karten heben sich leicht, der Sticker in der Karte kippt (Punkt 5).
 - **Flächen:** nur Volltöne aus Punkt 2. Tiefe entsteht durch harte Schatten, Abstände und Schriftgrößen.
 - **Schrift:** nur **Lexend**, für Headlines und für Fließtext. Bricolage Grotesque steckt nur im Wortlogo-SVG.
 - **Hero:** asymmetrisch und linksbündig, die Headline dominiert. Features folgen in unterschiedlicher Gewichtung, z. B. 1 großes + 2 kleine Elemente oder eine Liste.
@@ -215,7 +216,7 @@
 | [flighty.com](https://flighty.com) (Flug-Tracker-App) | Reise-App, die Stress nimmt: klare Infos auf einen Blick, ruhig, wirkt verlässlich | Design: Vertrauen, Aufbau der Infos |
 | [monzo.com](https://monzo.com) (Banking-App) | spricht junge Leute in einfacher Sprache an und wirkt trotzdem seriös; klares Raster mit 3 Spalten, runde Karten, dunkles Navy, Bilder kippen beim Drüberfahren | Sprache (Brand Voice) und Design: Raster, Karten, Ruhe mit einem spielerischen Detail |
 
-Headspace und Gumroad sind seit 03.12.2026 keine Vorbilder mehr fürs Aussehen. Was schon entschieden ist (weiche Bewegungskurve, Karten heben sich, Sticker kippen), bleibt als eigene Calmpass-Regel.
+Headspace und Gumroad sind seit 03.12.2026 keine Vorbilder mehr fürs Aussehen.
 
 Gleicher Seitentyp (App für Privatleute), kein direkter Wettbewerber.
 
