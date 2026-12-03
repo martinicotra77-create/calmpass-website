@@ -1,6 +1,6 @@
 # DESIGN.md · Calmpass Website
 
-**Version 1.5 · 03.12.2026** · Phase 2 (Design). 1.5: erstes Grid gebaut (Kurs Schritt 4), dabei nachgeschärft: Handy luftiger mit kleineren Überschriften, Hero-Überschrift mit Zeilenabstand 1,1 und am Desktop 72 px, am Handy deutliche Farbe beim Antippen und Karten ohne Bewegung, Hamburger-Menü unter 1024 px, im Hero nur der Button. 1.1: Section 5 mit Beweis-Block, Verweis auf Website-Texte. 1.2: Abstände (Handy luftig, Computer Mischung), Formen dezenter, Button auf Navy in Maize. 1.3: Referenzen gewählt, Animationen entschieden (Vorlage `vorlagen/handy-vorfuehrung.html`), alles gegen die Referenzen geprüft und fertig. 1.4: Punkt 6 „Nicht so“ wird zu „So gestalten wir“ (Regeln positiv formuliert, Abschluss-Check). Gliederung nach Kurs-Leitfaden „Von der Marke zum Website-Design“, Schritt 3.
+**Version 1.5 · 03.12.2026** · Phase 2 (Design). 1.5: erstes Grid gebaut (Kurs Schritt 4), dabei nachgeschärft: Handy luftiger mit kleineren Überschriften, Hero-Überschrift mit Zeilenabstand 1,1 und am Desktop 72 px, am Handy deutliche Farbe beim Antippen und Karten ohne Bewegung, Hamburger-Menü unter 1024 px, im Hero nur der Button. Referenzen fürs Aussehen nur noch Flighty und Monzo (Raster-Detektive, `raster-detektive.md`). 1.1: Section 5 mit Beweis-Block, Verweis auf Website-Texte. 1.2: Abstände (Handy luftig, Computer Mischung), Formen dezenter, Button auf Navy in Maize. 1.3: Referenzen gewählt, Animationen entschieden (Vorlage `vorlagen/handy-vorfuehrung.html`), alles gegen die Referenzen geprüft und fertig. 1.4: Punkt 6 „Nicht so“ wird zu „So gestalten wir“ (Regeln positiv formuliert, Abschluss-Check). Gliederung nach Kurs-Leitfaden „Von der Marke zum Website-Design“, Schritt 3.
 
 **BRIEF.md** sagt, *was* auf die Website kommt. **DESIGN.md** sagt, *wie es aussieht*. Claude hält sich bei allem, was gebaut wird, an beide Dateien, besonders an Punkt 6 „So gestalten wir“ (nach dem Bauen den Abschluss-Check abhaken). Wenn etwas fehlt oder sich widerspricht: zuerst fragen.
 
@@ -134,9 +134,9 @@
 **Bildsprache:** „Reise-Scrapbook aus der Kamerarolle“. Fotos im Handy-Look (Blitz, Fensterplatz, Pass in der Hand), freigestellt mit Creme-Rand + Navy-Kontur, 2–6° schräg, 1–3 Sticker, Logo-Sticker einmal. Kein Text im Bild. Jedes Foto mit Alt-Text, Deko-Sticker mit `alt=""`. Bis echte Fotos da sind: neutrale Flächen mit Beschriftung.
 
 **Bewegung: sanft und mit Absicht.**
-- Dauer **200–450 ms**, Kurve weich federnd `cubic-bezier(.32,.94,.6,1)` (Idee Headspace). Nichts länger als 900 ms.
+- Dauer **200–450 ms**, Kurve weich federnd `cubic-bezier(.32,.94,.6,1)`. Nichts länger als 900 ms.
 - **Buttons: nichts bewegt sich, der Schatten bleibt fest.** Nur die Farbe ändert sich: Drüberfahren etwas dunkler (Tiefes Aqua `#185a5e`, Maize `#e6b23c`), Klicken noch dunkler (`#12474a`, `#d9a52f`), 200 ms. (Entschieden 02.12.2026: Bewegen und bunte Lagen wie bei Gumroad waren zu unruhig.) **Am Handy und auf Touch-Geräten** (03.12.2026) wechselt die Farbe beim Antippen deutlich: Tiefes Aqua → Navy, Weiß → Aqua Splash, Maize auf Navy → Aqua Splash. Drüberfahren nur mit Maus.
-- Karten (Idee Gumroad): beim Drüberfahren 2 px nach oben links, Schatten von 3 auf 5 px, der kleine Sticker in der Karte kippt von −6° auf 6°. **Nur Tablet/Desktop mit Maus.** Am Handy bleiben die Info-Karten ruhig (03.12.2026).
+- Karten: beim Drüberfahren 2 px nach oben links, Schatten von 3 auf 5 px, der kleine Sticker in der Karte kippt von −6° auf 6°. **Nur Tablet/Desktop mit Maus.** Am Handy bleiben die Info-Karten ruhig (03.12.2026).
 - Sections: beim Hineinscrollen einmal sanft einblenden (Deckkraft 0 → 1, 12 px nach oben), nur einmal, nicht bei jedem Scrollen.
 - Logo: Das Flugzeug hebt beim ersten Laden einmal ab (600 ms). Sticker im Hero wackeln beim Laden einmal leicht.
 - Countdown und Fortschritt: Balken füllt sich beim Erscheinen einmal.
@@ -205,16 +205,17 @@
 | Raster und Formen | ✅ Raster wie vorgeschlagen; Formen dezenter (Ecken 16 px, Linie 1,5 px, Schatten 3/2 px); Button auf Navy in Maize | 02.12.2026 |
 | Bewegung | ✅ weich federnd (Headspace), Buttons nur Farbwechsel, Karten heben sich (Gumroad), Handy-Vorführung zum Anklicken mit Vor der Reise · Während · Danach (Flighty) | 02.12.2026 |
 | Gegenprüfung | ✅ Abstände, Formen und Bewegung gegen die Referenzen geprüft, passt | 02.12.2026 |
+| Referenzen | ✅ fürs Aussehen nur noch Flighty und Monzo, Headspace und Gumroad raus | 03.12.2026 |
 | Erstes Grid | ✅ Homepage gebaut und am Handy nachgeschärft: luftiger, kleinere Überschriften, Hero-Zeilenabstand 1,1 (Desktop 72 px), Farbe beim Antippen, Karten am Handy ruhig, Hamburger-Menü, im Hero nur der Button | 03.12.2026 |
 
-**Referenzen (Kurs Schritt 2) ✅ gewählt am 02.12.2026:**
+**Referenzen (Kurs Schritt 2) ✅ gewählt am 02.12.2026, am 03.12.2026 verkleinert:** Fürs Aussehen gelten nur noch **Flighty und Monzo**. Was ich mag: clean und professionell, aber trotzdem spielerisch (Auswertung in `raster-detektive.md`).
 
 | Website | Was ich mir abschaue | Für |
 |---|---|---|
 | [flighty.com](https://flighty.com) (Flug-Tracker-App) | Reise-App, die Stress nimmt: klare Infos auf einen Blick, ruhig, wirkt verlässlich | Design: Vertrauen, Aufbau der Infos |
-| [headspace.com](https://www.headspace.com) (Meditations-App) | ruhig und trotzdem verspielt, freundliche Illustrationen, warme Farben, sanfte Bewegung | Design: Stimmung, Bewegung |
-| [gumroad.com](https://gumroad.com) | Sticker-Look mit harten Schatten und Linien, mutig. Bei uns bewusst dezenter umgesetzt | Design: Formen, Buttons |
-| [monzo.com](https://monzo.com) (Banking-App) | spricht junge Leute in einfacher Sprache an und wirkt trotzdem seriös | Sprache (Brand Voice), nicht Design |
+| [monzo.com](https://monzo.com) (Banking-App) | spricht junge Leute in einfacher Sprache an und wirkt trotzdem seriös; klares Raster mit 3 Spalten, runde Karten, dunkles Navy, Bilder kippen beim Drüberfahren | Sprache (Brand Voice) und Design: Raster, Karten, Ruhe mit einem spielerischen Detail |
+
+Headspace und Gumroad sind seit 03.12.2026 keine Vorbilder mehr fürs Aussehen. Was schon entschieden ist (weiche Bewegungskurve, Karten heben sich, Sticker kippen), bleibt als eigene Calmpass-Regel.
 
 Gleicher Seitentyp (App für Privatleute), kein direkter Wettbewerber.
 

@@ -161,7 +161,7 @@ const istAktiv = (p) => aktuell === p.url || (p.url !== '/' && aktuell?.startsWi
   .voll-nav .klein{margin-top:var(--s-3)}
   @media (min-width:600px){.voll-cta{width:auto;align-self:flex-start}}
 
-  /* Sanft öffnen (Headspace-Kurve), bei reduzierter Bewegung sofort */
+  /* Sanft öffnen (weiche Kurve), bei reduzierter Bewegung sofort */
   @media (prefers-reduced-motion:no-preference){
     .menue-voll[open]{animation:menue-rein 300ms var(--ease)}
     .menue-voll[open] li{animation:menue-zeile 350ms var(--ease) both}
