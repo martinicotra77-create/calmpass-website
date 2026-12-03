@@ -1,0 +1,34 @@
+---
+// Problem (Kurs Tag 4, Fahrplan App, Section 3): „Versteht ihr mein Problem?“
+// Baustein „Drei Karten“ (DESIGN.md Punkt 8). Probleme aus BRIEF.md (Zielgruppe A und B) und fundament.md.
+import Icon from '../Icon.astro';
+
+const probleme = [
+  ['globe', '30 Tabs offen', 'Visum, Impfungen, Einreise: zehn Websites, und jede sagt etwas anderes.'],
+  ['uhr', 'Nachts noch googeln', 'Foren widersprechen sich. Und welche Info ist überhaupt noch aktuell?'],
+  ['plane', 'Angst vor dem Gate', 'Eine Frist verpasst oder eine neue Regel übersehen, und die Reise endet am Schalter.'],
+];
+---
+<section class="section" id="problem" aria-labelledby="problem-titel">
+  <div class="inner">
+    <div class="sek-kopf rein">
+      <div><p class="kicker">Das Problem</p><h2 id="problem-titel">Kommt dir das <em>bekannt vor?</em></h2></div>
+      <div><p>Ob du neun Monate oder neun Tage vorher anfängst: Eine Fernreise zu planen kostet Nerven.</p></div>
+    </div>
+    <ul role="list" class="raster rein">
+      {probleme.map(([icon, titel, text]) => (
+        <li class="karte problem sp-4">
+          <span class="problem-ico"><Icon name={icon} size={22} /></span>
+          <h3>{titel}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .problem{padding:var(--s-5) var(--s-4)}
+  .problem-ico{width:48px;height:48px;display:grid;place-items:center;margin-bottom:var(--s-3);border-radius:14px;background:var(--c-f-navy);color:var(--c-navy)}
+  .problem p{margin-top:6px;color:var(--c-text-2)}
+</style>

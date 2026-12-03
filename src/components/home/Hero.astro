@@ -1,19 +1,44 @@
 ---
 // Hero (Designkonzept v1): Reisefoto mit Navy-Verlauf, Serif-Titel, ein Button.
 // 03.12.2026: Suchfeld, Foto-Ort, Agenten-Reihe und Beispiel-Widget entfernt, im Hero nur der Button „Länder-Check starten“.
+// 03.12.2026 (Kurs Tag 4, Hero-Variante 3): Handy mit Beispiel-App schwebt rechts über dem Foto, dazu ein Hinweis eines Agenten.
+// Am Handy und Tablet (unter 1024 px) fällt das Handy weg, wie bei Flighty: dort zählt Text + Button.
 import Icon from '../Icon.astro';
 import { cta } from '../../data/pages.mjs';
+
+const todos = [
+  ['chip-ok', 'Erledigt', 'Reisepass geprüft', 'Quelle: Auswärtiges Amt'],
+  ['chip-warn', 'Bald', 'Impfberatung buchen', 'am besten diese Woche'],
+  ['chip-ok', 'Erledigt', 'Flugticket', 'liegt im Tresor'],
+];
 ---
 <section class="hero" aria-labelledby="hero-titel">
   <img class="hero-bild" src="/bilder/hero-b.jpg" alt="" width="2000" height="1333" fetchpriority="high" />
 
-  <div class="inner hero-text">
-    <p class="kicker">Dein KI-Reisebegleiter für Fernreisen</p>
-    <h1 id="hero-titel">Weit weg reisen. <em>Ganz entspannt</em> ankommen.</h1>
-    <p class="hero-sub">Spezialisierte Agenten kümmern sich um Visum, Impfungen, Dokumente, Route und Budget. Jede Antwort mit Quelle von offiziellen Stellen und Prüfdatum. Und alles bleibt deins: Route und Tagesplan passt du selbst an oder erstellst sie ganz neu.</p>
+  <div class="inner hero-raster">
+    <div class="hero-text">
+      <p class="kicker">Dein KI-Reisebegleiter für Fernreisen</p>
+      <h1 id="hero-titel">Weit weg reisen. <em>Ganz entspannt</em> ankommen.</h1>
+      <p class="hero-sub">Spezialisierte Agenten kümmern sich um Visum, Impfungen, Dokumente, Route und Budget. Jede Antwort mit Quelle von offiziellen Stellen und Prüfdatum. Und alles bleibt deins: Route und Tagesplan passt du selbst an oder erstellst sie ganz neu.</p>
 
-    <a class="btn btn-haupt hero-cta" href={cta.url}>Länder-Check starten <Icon name="arrow-right" size={16} /></a>
-    <p class="hinweis">15 Fernziele, jedes einzeln geprüft. Der Check ist gratis.</p>
+      <a class="btn btn-haupt hero-cta" href={cta.url}>Länder-Check starten <Icon name="arrow-right" size={16} /></a>
+      <p class="hinweis">15 Fernziele, jedes einzeln geprüft. Der Check ist gratis.</p>
+    </div>
+
+    <!-- Beispiel-App: reine Deko, für Screenreader ausgeblendet -->
+    <div class="hero-handy" aria-hidden="true">
+      <div class="handy">
+        <div class="notch"></div>
+        <p class="h-kopf">Thailand · noch 42 Tage</p>
+        <p class="h-titel">Heute nur eins: Impfberatung buchen</p>
+        <div class="h-balken"><i></i></div>
+        {todos.map(([chip, wort, titel, info]) => (
+          <div class="todo"><span><b>{titel}</b><small>{info}</small></span><span class:list={['chip', chip]}>{wort}</span></div>
+        ))}
+        <p class="h-bsp">Beispiel</p>
+      </div>
+      <div class="note"><b><Icon name="glocke" size={14} />Gesundheits-Agent</b>Noch 42 Tage. Heute nur eins, den Rest haben wir im Blick.</div>
+    </div>
   </div>
 </section>
 
@@ -30,9 +55,35 @@ import { cta } from '../../data/pages.mjs';
   .hero-cta{margin-top:var(--s-5);min-height:52px;padding:0 28px;width:100%}
   .hinweis{margin-top:var(--s-3);font-size:var(--fs-klein);color:rgba(247,247,245,.85)}
 
+  /* Handy mit Beispiel-App: erst ab 1024 px */
+  .hero-handy{display:none}
+
   @media (min-width:640px){.hero-cta{width:auto}}
   @media (min-width:1024px){
     .hero{justify-content:center;min-height:max(720px,min(100svh,860px));padding:150px 0 110px;border-radius:0 0 var(--r-xl) var(--r-xl)}
     .hero::after{background:linear-gradient(90deg,rgba(14,47,78,.92) 0%,rgba(14,47,78,.72) 38%,rgba(14,47,78,.15) 70%,rgba(14,47,78,0) 100%),linear-gradient(0deg,rgba(14,47,78,.55) 0%,rgba(14,47,78,0) 35%)}
+    .hero-raster{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s-7)}
+    .hero-handy{display:block;position:relative;margin-right:var(--s-6)}
+    .handy{position:relative;width:260px;height:530px;padding:48px 16px 16px;border:7px solid var(--c-navy);border-radius:42px;background:var(--c-offwhite);color:var(--c-navy);box-shadow:0 30px 80px rgba(4,20,36,.45);rotate:3deg}
+    .notch{position:absolute;top:9px;left:50%;width:84px;height:22px;margin-left:-42px;background:var(--c-navy);border-radius:var(--r-rund)}
+    .h-kopf{font-size:.6875rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--c-text-3)}
+    .h-titel{margin-top:6px;font-family:var(--serif);font-size:1.625rem;line-height:1.05}
+    .h-balken{height:6px;margin:14px 0 16px;border-radius:var(--r-rund);background:var(--c-f-navy);overflow:hidden}
+    .h-balken i{display:block;width:64%;height:100%;border-radius:inherit;background:var(--c-petrol)}
+    .todo{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;padding:10px 12px;border:var(--kontur);border-radius:var(--r-m);background:var(--c-weiss)}
+    .todo b{display:block;font-size:.8125rem;line-height:1.3}
+    .todo small{display:block;font-size:.6875rem;color:var(--c-text-2)}
+    .h-bsp{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:.6875rem;color:var(--c-text-3)}
+    /* Hinweis eines Agenten schwebt links neben dem Handy */
+    .note{position:absolute;left:-170px;bottom:56px;width:220px;padding:12px 14px;border-radius:var(--r-m);background:rgba(252,252,251,.97);color:var(--c-navy);box-shadow:var(--sh-2);font-size:.8125rem;line-height:1.4;rotate:-2deg}
+    .note b{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:.75rem;color:var(--c-petrol)}
   }
+  /* Sanft hereinschweben, nur einmal, nicht bei „weniger Bewegung“ */
+  @media (min-width:1024px) and (prefers-reduced-motion:no-preference){
+    .handy{animation:schweben 900ms var(--ease) .3s both}
+    .note{animation:schweben 700ms var(--ease) 1.1s both}
+    :global(html.intro:not(.intro-skip)) .handy{animation-delay:2.3s}
+    :global(html.intro:not(.intro-skip)) .note{animation-delay:3s}
+  }
+  @keyframes schweben{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 </style>

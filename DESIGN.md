@@ -118,8 +118,9 @@ Helle Status-Flächen: Petrol `#E4F1F1` · Maize `#FCF1D6` · Navy `#ECEFF2` · 
 
 | # | Section | Hintergrund | Form |
 |---|---|---|---|
-| 1 | Hero | Foto Wat Arun + Navy-Verlauf | Kicker, Serif-Headline, Subline (Agenten + „Route und Tagesplan passt du selbst an“), **ein Button** „Länder-Check starten“. Kein Suchfeld, kein Foto-Ort, keine Agenten-Chips, kein Beispiel-Widget |
+| 1 | Hero | Foto Wat Arun + Navy-Verlauf | Kicker, Serif-Headline, Subline (Agenten + „Route und Tagesplan passt du selbst an“), **ein Button** „Länder-Check starten“. Kein Suchfeld, kein Foto-Ort, keine Agenten-Chips. **Ab 1024 px Handy mit Beispiel-App** (Thailand, 3 To-dos mit Chips) leicht gedreht rechts über dem Foto, daneben Hinweis vom Gesundheits-Agent (Hero-Variante 3, Kurs Tag 4). Am Handy ohne Handy-Bild |
 | 2 | Quellen | Off-White, Linie unten | „Unsere Agenten prüfen gegen offizielle Stellen“ + Namen in Serif (Auswärtiges Amt, RKI, STIKO, Botschaften, Visa-Portale), keine fremden Logos |
+| 2b | Problem | Off-White | Kicker „Das Problem“, H2 „Kommt dir das *bekannt vor?*“, **drei Karten**: 30 Tabs offen · Nachts noch googeln · Angst vor dem Gate (aus BRIEF Zielgruppe A/B) |
 | 3 | Agenten | Off-White | **Karussell mit genau einer Karte**: Visa-Agent (Navy, Beispiel-Chat) + 8 Agenten, Pfeile mit Zähler „1 / 9“ unter der Karte (Handy und Desktop), wischen, Pfeiltasten |
 | 4 | So funktioniert's | Papier, Linien oben/unten | 3 Schritte 01 Ziel, Datum und Ticket · 02 Agenten prüfen alles · 03 Entspannt bis zum Abflug, je Beispielzeilen mit Chip |
 | 5 | Reiseziele | Off-White | Section-Kopf + „Alle 15 Länder“ klappt die Länderliste auf (Pillen mit Link zur Länderseite). Keine Foto-Kacheln |

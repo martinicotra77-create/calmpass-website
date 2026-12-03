@@ -121,6 +121,7 @@ Calmpass ist eine **App mit KI-Agenten** (bestätigt 03.12.2026). Die Homepage z
    - Subline: Spezialisierte Agenten kümmern sich um Visum, Impfungen, Dokumente, Route und Budget. Jede Antwort mit Quelle von offiziellen Stellen und Prüfdatum. Und alles bleibt deins: Route und Tagesplan passt du selbst an oder erstellst sie ganz neu.
    - Nur ein Button „Länder-Check starten“ → `/reiseziele` (Suchfeld, Foto-Ort, Agenten-Chips und Beispiel-Widget entfernt, 03.12.2026)
 2. **Quellen-Leiste** · Aufgabe: „Stimmen die Infos?“ · Auswärtiges Amt, RKI, STIKO, Botschaften, offizielle Visa-Portale
+   - **Problem (neu, Kurs Tag 4)** · Aufgabe: „Versteht ihr mein Problem?“ · H2 „Kommt dir das bekannt vor?“ · 30 Tabs offen · Nachts noch googeln · Angst vor dem Gate
 3. **Agenten-Karussell, eine Karte sichtbar** · Aufgabe: „Was kann die App?“ · Visa-Agent mit Beispiel-Chat, dazu Gesundheit & Impfungen, Dokumenten-Tresor, Route, Tagesplan, Budget, Sicherheit, Wetter & Packliste, „Dein eigener Agent“ (bald). Route und Tagesplan frei anpassbar
 4. **So funktioniert's in 3 Schritten** · Aufgabe: „Reicht die Zeit noch?“ · ① Ziel, Datum und Ticket ② Agenten prüfen alles ③ Entspannt bis zum Abflug
 5. **Reiseziele** · keine Foto-Kacheln, „Alle 15 Länder“ klappt die Liste auf, jedes Land führt zur Länderseite
