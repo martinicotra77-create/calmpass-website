@@ -12,6 +12,8 @@
   --c-offwhite:#F7F7F5; --c-papier:#FCFCFB; --c-weiss:#FFFFFF;
   --c-text:var(--c-navy); --c-text-2:rgba(14,47,78,.70); --c-text-3:rgba(14,47,78,.68);
   --c-linie:rgba(14,47,78,.10); --c-linie-2:rgba(14,47,78,.18);
+  /* Rand von Eingabefeldern: mind. 3 : 1 zum Weiß (WCAG 1.4.11), 55 % Navy = 3,43 : 1 */
+  --c-rand-feld:rgba(14,47,78,.55);
   /* Helle Flächen für Status-Etiketten */
   --c-f-petrol:#E4F1F1; --c-f-maize:#FCF1D6; --c-f-navy:#ECEFF2; --c-f-rot:#F6E4DE;
   /* Dunkle Schrift auf hellen Status-Flächen (Kontrast AA) und Hilfsfarben für App-Einblick */

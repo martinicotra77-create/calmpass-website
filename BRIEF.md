@@ -60,7 +60,7 @@ Bewusst nicht: Pauschalreisende, Geschäftsreisende, Kurztrips in Europa.
 
 ## 4. Marke ✅ (Branding v4, von mir Schritt für Schritt geprüft am 02.12.2026)
 
-Alles mit Begründung, Barrierefreiheit und Beispielen: `../branding/calmpass-branding-v4.html` · Brand Guidelines (10 Folien, Canva): https://www.canva.com/design/DAHclsjVljQ/edit · Look der Website im Detail: `DESIGN.md`
+Alles mit Begründung, Barrierefreiheit und Beispielen: `../branding/calmpass-branding-v4-1.html` (Look 2.0, Logos als SVG/PNG zum Herunterladen) · Brand Guidelines (10 Folien, Canva): https://www.canva.com/design/DAHclsjVljQ/edit · Look der Website im Detail: `DESIGN.md`
 
 - **Ansprache:** du
 - **Tonalität in drei Adjektiven:** entspannt, smart, verlässlich ✅ (seit 03.12.2026, vorher „verspielt“; passt zum ruhigen Look 2.0). Wie eine Nachricht von einer Freundin, höchstens ein Emoji.
