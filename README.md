@@ -7,6 +7,8 @@ Woche 2: Übung 1 (Website-Job) und Übung 2 (Sitemap), danach BRIEF.md (v1.7), 
 | Was | Wie |
 | --- | --- |
 | **`vorschau-starten.bat`** | Doppelklick: startet die Website und öffnet `vorschau.html` mit Handy (375 px) und Desktop (1280 px) nebeneinander. Zum Beenden das Fenster „Calmpass Website“ schließen. |
+| **`website-ansehen.bat`** | Doppelklick: baut die Website und zeigt sie unter http://localhost:4325 (fertiger Stand, wie in den Sitzungen). Zum Beenden das Fenster „Calmpass Website 4325“ schließen. |
+| **`Calmpass Website (online).url`** | Doppelklick: öffnet die Website online, geht immer, auch ohne Server. |
 | `vorschau.html` | Vorschau Handy + Desktop. Zeigt nur etwas, wenn die Website läuft (`npm run dev`). |
 | **`uebungen.html`** | Doppelklick, öffnet im Browser. Übung 1 und 2 auf einer Seite: Job wählen, Fragen, Seiten und Plätze ändern, Variante A/B umschalten. Diagramm und Checkliste passen sich sofort an. Gespeichert wird im Browser, Export per „Als Markdown herunterladen“. |
 | `website-job.md` | Übung 1 als Text: drei Vorschläge und meine Entscheidung (Vorschlag 3, Vertrauen + Planen ohne Stress) |
