@@ -8,6 +8,7 @@ Woche 2: Übung 1 (Website-Job) und Übung 2 (Sitemap), danach BRIEF.md (v1.3), 
 | --- | --- |
 | **`vorschau-starten.bat`** | Doppelklick: startet die Website und öffnet `vorschau.html` mit Handy (375 px) und Desktop (1280 px) nebeneinander. Zum Beenden das Fenster „Calmpass Website“ schließen. |
 | `vorschau.html` | Vorschau Handy + Desktop. Zeigt nur etwas, wenn die Website läuft (`npm run dev`). |
+| `raster-detektive.md` | Breakout 1: Flighty, Gumroad /about und Monzo bei 375, 768 und 1440 px zerlegt (Raster, Elemente, Mobile), mit Ideen für Calmpass |
 | **`uebungen.html`** | Doppelklick, öffnet im Browser. Übung 1 und 2 auf einer Seite: Job wählen, Fragen, Seiten und Plätze ändern, Variante A/B umschalten. Diagramm und Checkliste passen sich sofort an. Gespeichert wird im Browser, Export per „Als Markdown herunterladen“. |
 | `website-job.md` | Übung 1 als Text: drei Vorschläge und meine Entscheidung (Vorschlag 3, Vertrauen + Planen ohne Stress) |
 | `sitemap.md` | Übung 2 als Text: 10 Fragen, Variante A und B, Empfehlung, Mermaid-Diagramm, Checkliste |
