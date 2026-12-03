@@ -1,6 +1,6 @@
 # DESIGN.md · Calmpass Website
 
-**Version 1.5 · 03.12.2026** · Phase 2 (Design). 1.5: erstes Grid gebaut (Kurs Schritt 4), dabei nachgeschärft: Handy luftiger mit kleineren Überschriften, Hero-Überschrift mit Zeilenabstand 1,1 und am Desktop 72 px, am Handy deutliche Farbe beim Antippen und Karten ohne Bewegung, Hamburger-Menü unter 1024 px, im Hero nur der Button. Referenzen fürs Aussehen nur noch Flighty und Monzo (Raster-Detektive, `raster-detektive.md`). 1.1: Section 5 mit Beweis-Block, Verweis auf Website-Texte. 1.2: Abstände (Handy luftig, Computer Mischung), Formen dezenter, Button auf Navy in Maize. 1.3: Referenzen gewählt, Animationen entschieden (Vorlage `vorlagen/handy-vorfuehrung.html`), alles gegen die Referenzen geprüft und fertig. 1.4: Punkt 6 „Nicht so“ wird zu „So gestalten wir“ (Regeln positiv formuliert, Abschluss-Check). Gliederung nach Kurs-Leitfaden „Von der Marke zum Website-Design“, Schritt 3.
+**Version 1.5 · 03.12.2026** · Phase 2 (Design). 1.5: erstes Grid gebaut (Kurs Schritt 4), dabei nachgeschärft: Handy luftiger mit kleineren Überschriften, Hero-Überschrift mit Zeilenabstand 1,1 und am Desktop 72 px, am Handy deutliche Farbe beim Antippen und Karten ohne Bewegung, Hamburger-Menü unter 1024 px, im Hero nur der Button. Referenzen fürs Aussehen nur noch Flighty, Gumroad und Monzo (Raster-Detektive, `raster-detektive.md`). 1.1: Section 5 mit Beweis-Block, Verweis auf Website-Texte. 1.2: Abstände (Handy luftig, Computer Mischung), Formen dezenter, Button auf Navy in Maize. 1.3: Referenzen gewählt, Animationen entschieden (Vorlage `vorlagen/handy-vorfuehrung.html`), alles gegen die Referenzen geprüft und fertig. 1.4: Punkt 6 „Nicht so“ wird zu „So gestalten wir“ (Regeln positiv formuliert, Abschluss-Check). Gliederung nach Kurs-Leitfaden „Von der Marke zum Website-Design“, Schritt 3.
 
 **BRIEF.md** sagt, *was* auf die Website kommt. **DESIGN.md** sagt, *wie es aussieht*. Claude hält sich bei allem, was gebaut wird, an beide Dateien, besonders an Punkt 6 „So gestalten wir“ (nach dem Bauen den Abschluss-Check abhaken). Wenn etwas fehlt oder sich widerspricht: zuerst fragen.
 
@@ -150,7 +150,7 @@
 
 ### Eigenständiger Stil
 
-- **Clean, professionell und trotzdem spielerisch** (wie Flighty und Monzo): Raster, Schrift und Farben bleiben ruhig und streng. Spielerisch wird es durch **ein** auffälliges Element pro Ansicht (Sticker, Collage im Hero oder Handy-Vorführung) und durch kleine Momente beim Drüberfahren: Bewegung weich federnd, Karten heben sich leicht, der Sticker in der Karte kippt (Punkt 5).
+- **Clean, professionell und trotzdem spielerisch** (wie Flighty, Gumroad und Monzo): Raster, Schrift und Farben bleiben ruhig und streng. Spielerisch wird es durch **ein** auffälliges Element pro Ansicht (Sticker, Collage im Hero oder Handy-Vorführung) und durch kleine Momente beim Drüberfahren: Bewegung weich federnd, Karten heben sich leicht, der Sticker in der Karte kippt (Punkt 5).
 - **Flächen:** nur Volltöne aus Punkt 2. Tiefe entsteht durch harte Schatten, Abstände und Schriftgrößen.
 - **Schrift:** nur **Lexend**, für Headlines und für Fließtext. Bricolage Grotesque steckt nur im Wortlogo-SVG.
 - **Hero:** asymmetrisch und linksbündig, die Headline dominiert. Features folgen in unterschiedlicher Gewichtung, z. B. 1 großes + 2 kleine Elemente oder eine Liste.
@@ -206,17 +206,18 @@
 | Raster und Formen | ✅ Raster wie vorgeschlagen; Formen dezenter (Ecken 16 px, Linie 1,5 px, Schatten 3/2 px); Button auf Navy in Maize | 02.12.2026 |
 | Bewegung | ✅ weich federnd (Headspace), Buttons nur Farbwechsel, Karten heben sich (Gumroad), Handy-Vorführung zum Anklicken mit Vor der Reise · Während · Danach (Flighty) | 02.12.2026 |
 | Gegenprüfung | ✅ Abstände, Formen und Bewegung gegen die Referenzen geprüft, passt | 02.12.2026 |
-| Referenzen | ✅ fürs Aussehen nur noch Flighty und Monzo, Headspace und Gumroad raus | 03.12.2026 |
+| Referenzen | ✅ fürs Aussehen nur noch Flighty, Gumroad und Monzo, Headspace raus | 03.12.2026 |
 | Erstes Grid | ✅ Homepage gebaut und am Handy nachgeschärft: luftiger, kleinere Überschriften, Hero-Zeilenabstand 1,1 (Desktop 72 px), Farbe beim Antippen, Karten am Handy ruhig, Hamburger-Menü, im Hero nur der Button | 03.12.2026 |
 
-**Referenzen (Kurs Schritt 2) ✅ gewählt am 02.12.2026, am 03.12.2026 verkleinert:** Fürs Aussehen gelten nur noch **Flighty und Monzo**. Was ich mag: clean und professionell, aber trotzdem spielerisch (Auswertung in `raster-detektive.md`).
+**Referenzen (Kurs Schritt 2) ✅ gewählt am 02.12.2026, am 03.12.2026 verkleinert:** Fürs Aussehen gelten nur noch **Flighty, Gumroad und Monzo**. Was ich mag: clean und professionell, aber trotzdem spielerisch (Auswertung in `raster-detektive.md`).
 
 | Website | Was ich mir abschaue | Für |
 |---|---|---|
 | [flighty.com](https://flighty.com) (Flug-Tracker-App) | Reise-App, die Stress nimmt: klare Infos auf einen Blick, ruhig, wirkt verlässlich | Design: Vertrauen, Aufbau der Infos |
+| [gumroad.com](https://gumroad.com) | Sticker-Look mit harten Schatten und Linien, mutig; festes Raster (1120 px), Bento-Karten. Bei uns bewusst dezenter umgesetzt | Design: Formen, Karten, Sticker |
 | [monzo.com](https://monzo.com) (Banking-App) | spricht junge Leute in einfacher Sprache an und wirkt trotzdem seriös; klares Raster mit 3 Spalten, runde Karten, dunkles Navy, Bilder kippen beim Drüberfahren | Sprache (Brand Voice) und Design: Raster, Karten, Ruhe mit einem spielerischen Detail |
 
-Headspace und Gumroad sind seit 03.12.2026 keine Vorbilder mehr fürs Aussehen.
+Headspace ist seit 03.12.2026 kein Vorbild mehr fürs Aussehen.
 
 Gleicher Seitentyp (App für Privatleute), kein direkter Wettbewerber.
 

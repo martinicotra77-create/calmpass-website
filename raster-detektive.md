@@ -16,7 +16,7 @@ Pro Referenz drei Schritte: **1. Raster finden** (Spalten, Linien, Rand) · **2.
 
 **Das Rezept dahinter:** Raster, Schrift und Farben bleiben streng und ruhig. Das macht es clean und professionell. Spielerisch wird es durch **ein** auffälliges Element pro Ansicht (Münzen, Benachrichtigungs-Karten, kippende Bilder) und durch kleine Überraschungen beim Drüberfahren, nie durch alles gleichzeitig.
 
-**Entschieden 03.12.2026:** Fürs Aussehen bleiben nur **Flighty und Monzo** als Referenzen (DESIGN.md Punkt 7). Headspace und Gumroad sind raus, Gumroad bleibt hier nur als Vergleich stehen.
+**Entschieden 03.12.2026:** Fürs Aussehen bleiben **Flighty, Gumroad und Monzo** als Referenzen (DESIGN.md Punkt 7). Headspace ist raus.
 
 **Für Calmpass heißt das:** Navy, Lexend, Konturen und das 1120-px-Raster sind der ruhige Teil. Die Sticker, die Collage im Hero und die Handy-Vorführung sind der spielerische Teil. Pro Ansicht nur eins davon in den Vordergrund.
 
