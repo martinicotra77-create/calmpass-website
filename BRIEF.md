@@ -118,7 +118,7 @@ Calmpass ist eine **App mit KI-Agenten** (bestätigt 03.12.2026). Die Homepage z
 1. **Hero** · Aufgabe: sagen, was Calmpass ist
    - Kicker: Dein KI-Reisebegleiter für Fernreisen
    - Headline: **Weit weg reisen. *Ganz entspannt* ankommen.**
-   - Subline: Spezialisierte Agenten kümmern sich um Visum, Impfungen, Dokumente, Route und Budget. Jede Antwort mit Quelle von offiziellen Stellen und Prüfdatum. Und alles bleibt deins: Route und Tagesplan passt du selbst an oder erstellst sie ganz neu.
+   - Subline: Spezialisierte KI-Agenten klären Visum, Impfungen und Dokumente für dich, mit Quelle und Prüfdatum. Route und Tagesplan passt du selbst an. (geschärft Kurs Tag 4)
    - Nur ein Button „Länder-Check starten“ → `/reiseziele` (Suchfeld, Foto-Ort, Agenten-Chips und Beispiel-Widget entfernt, 03.12.2026)
 2. **Quellen-Leiste** · Aufgabe: „Stimmen die Infos?“ · Auswärtiges Amt, RKI, STIKO, Botschaften, offizielle Visa-Portale
    - **Problem (neu, Kurs Tag 4)** · Aufgabe: „Versteht ihr mein Problem?“ · H2 „Kommt dir das bekannt vor?“ · 30 Tabs offen · Nachts noch googeln · Angst vor dem Gate
@@ -127,6 +127,8 @@ Calmpass ist eine **App mit KI-Agenten** (bestätigt 03.12.2026). Die Homepage z
 5. **Reiseziele** · keine Foto-Kacheln, „Alle 15 Länder“ klappt die Liste auf, jedes Land führt zur Länderseite
 6. **FAQ** · Stimmen die Infos? · Googeln ist doch gratis? · Noch eine App? · Ich hab doch meine Excel-Liste. · Was passiert mit meinen Daten? · Ist das ein Abo? (Link zu `/angebot`) · Gibt es mein Reiseziel?
 7. **Foto-Band (Schluss-CTA)** · „Weniger Tabs. Mehr Vorfreude.“ · Button „Länder-Check starten“ → `/reiseziele` · Fakten: 15 Fernziele · Quelle und Prüfdatum · 1× pro Reise, kein Abo
+
+**Überschriften (H2), geschärft am 03.12.2026 (Kurs Tag 4, Schritt 3):** Problem „Kommt dir das *bekannt vor?*“ · Agenten „Ein Team, das *für dich mitdenkt.*“ · Ablauf „In drei Schritten *startklar.*“ · Reiseziele „Wohin geht deine *nächste Reise?*“ · FAQ „Was du vorher *wissen willst.*“ · Schluss „Weniger Tabs. *Mehr Vorfreude.*“ Die Quellen-Leiste hat bewusst keine H2.
 
 Kein Preis auf der Homepage, nur auf `/angebot`.
 
