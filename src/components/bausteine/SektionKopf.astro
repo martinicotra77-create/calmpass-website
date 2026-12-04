@@ -2,10 +2,13 @@
 // Baustein „Section-Kopf“ (DESIGN.md Punkt 8): Kicker, Überschrift mit kursivem Wort, Einleitung.
 // art: 'stapel' = Text direkt unter der H2 (Standard seit 03.12.2026), 'mitte' = zentriert,
 //      'seite' = am Desktop links Titel, rechts Einleitung.
+// danach: Text nach dem kursiven Wort („Egal, *wann* du anfängst“).
+// Slot „aktion“: Button unter der Einleitung (z. B. <Knopf slot="aktion" …>), 04.12.2026.
 // Beispiel: <SektionKopf kicker="Das Problem" titel="Kommt dir das" betont="bekannt vor?" id="problem-titel">Einleitung</SektionKopf>
 interface Props {
   titel: string;
   betont?: string;
+  danach?: string;
   kicker?: string;
   id?: string;
   art?: 'stapel' | 'mitte' | 'seite';
@@ -14,10 +17,10 @@ interface Props {
   class?: string;
   style?: string;
 }
-const { titel, betont, kicker, id, art = 'stapel', ebene = 'h2', rein = true, class: extra, ...rest } = Astro.props as Props;
+const { titel, betont, danach, kicker, id, art = 'stapel', ebene = 'h2', rein = true, class: extra, ...rest } = Astro.props as Props;
 const H = ebene;
 ---
 <div class:list={['sek-kopf', { 'sek-kopf-stapel': art !== 'seite', 'sek-kopf-mitte': art === 'mitte', rein }, extra]} {...rest}>
-  <div>{kicker && <p class="kicker">{kicker}</p>}<H id={id}>{titel}{betont && ' '}{betont && <em>{betont}</em>}</H></div>
-  {Astro.slots.has('default') && <div><p><slot /></p></div>}
+  <div>{kicker && <p class="kicker">{kicker}</p>}<H id={id}>{titel}{betont && ' '}{betont && <em>{betont}</em>}{danach && ' '}{danach}</H></div>
+  {(Astro.slots.has('default') || Astro.slots.has('aktion')) && <div>{Astro.slots.has('default') && <p><slot /></p>}<slot name="aktion" /></div>}
 </div>

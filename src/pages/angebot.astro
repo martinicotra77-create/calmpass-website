@@ -2,45 +2,67 @@
 // /angebot „So funktioniert's“ im Look 2.0 (DESIGN.md). Texte aus texte/angebot.md (v1.0, von mir geprüft),
 // dazu der Einblick in die App (Dashboard aus Designkonzept v1) und die Handy-Vorführung Vor · Während · Danach.
 // Preis steht nur auf dieser Seite. Haupt-Button der Ansicht: Länder-Check starten.
+// 04.12.2026: aus Bausteinen gebaut (FotoKopf, SektionKopf, ChipKarte, DreiKarten, Checkliste, Auswahl, PreisKarten,
+// Akkordeon, Schluss, Knopf). Nur Tresor und Gruppe sind eigene Teile dieser Seite.
 import Site from '../layouts/Site.astro';
-import Icon from '../components/Icon.astro';
 import AppEinblick from '../components/angebot/AppEinblick.astro';
 import ReiseVorfuehrung from '../components/angebot/ReiseVorfuehrung.astro';
+import FotoKopf from '../components/bausteine/FotoKopf.astro';
+import SektionKopf from '../components/bausteine/SektionKopf.astro';
+import Knopf from '../components/bausteine/Knopf.astro';
+import ChipKarte from '../components/bausteine/ChipKarte.astro';
+import DreiKarten from '../components/bausteine/DreiKarten.astro';
+import Checkliste from '../components/bausteine/Checkliste.astro';
 import Auswahl from '../components/bausteine/Auswahl.astro';
-import Schluss from '../components/bausteine/Schluss.astro';
+import PreisKarten from '../components/bausteine/PreisKarten.astro';
 import Akkordeon from '../components/bausteine/Akkordeon.astro';
+import Schluss from '../components/bausteine/Schluss.astro';
 import { laender, cta } from '../data/pages.mjs';
 
+const nutzen = [
+  { icon: 'kalender', titel: 'Deine Timeline', text: 'Alles, was du für deine Reise brauchst, in der richtigen Reihenfolge, von Visum über Impfungen bis Reisepass. Bei jedem Punkt steht die Frist, der Link zur offiziellen Stelle und das Datum, an dem wir es geprüft haben.' },
+  { icon: 'glocke', titel: 'Änderungs-Alarm', text: 'Ändert sich eine offizielle Quelle, kriegst du eine Nachricht. Du siehst darin genau, was neu ist und was du jetzt tun musst.' },
+  { icon: 'funken', titel: 'Express-Modus', text: 'Wenig Zeit? Dann zeigt dir Calmpass nur das, was wirklich zählt. Das Wichtigste steht oben, und du siehst sofort, wo es eng wird.' },
+];
+
+const preise = [
+  { chip: 'Zum Start', titel: 'Gratis-Check und 7 Tage testen', betrag: '0 €', punkte: [
+    { text: '<strong>Gratis-Check:</strong> deine wichtigsten To-dos per Mail, ohne Konto' },
+    { text: '<strong>7 Tage testen:</strong> alles freigeschaltet' },
+    { text: 'Endet von allein, du musst nichts kündigen' },
+  ] },
+  { chip: 'Pro Reise', chipArt: 'ok' as const, hervor: true, titel: 'Calmpass-Pass', betrag: 'ca. 10 €', zusatz: 'pro Reise', punkte: [
+    { text: 'Alles bis zur Rückkehr' },
+    { text: 'Einmal zahlen, kein Abo' },
+  ] },
+  { chip: 'Für die Gruppe', titel: 'Calmpass-Gruppen-Pass', betrag: 'ca. 20 €', zusatz: 'pro Reise', punkte: [
+    { icon: 'nutzer', text: 'Für die ganze Gruppe, jede:r mit eigener Liste' },
+    { text: 'Einmal zahlen, kein Abo' },
+  ] },
+];
+
 const faq = [
-  ['Ist das ein Abo?', 'Nein. Du zahlst einmal pro Reise, danach ist Schluss.'],
-  ['Was passiert nach den 7 Tagen?', 'Nichts, außer du willst weitermachen. Es verlängert sich nichts automatisch.'],
-  ['Warum nicht einfach googeln?', 'Kannst du! Aber Calmpass sortiert alles nach Frist, prüft die Quellen und sagt dir, wenn sich was ändert.'],
-  ['Stimmen die Infos?', 'Wir nehmen sie von offiziellen Stellen und schreiben bei jedem Punkt dazu, wann wir sie geprüft haben. Maßgeblich ist immer die offizielle Stelle.'],
+  { frage: 'Ist das ein Abo?', antwort: 'Nein. Du zahlst einmal pro Reise, danach ist Schluss.' },
+  { frage: 'Was passiert nach den 7 Tagen?', antwort: 'Nichts, außer du willst weitermachen. Es verlängert sich nichts automatisch.' },
+  { frage: 'Warum nicht einfach googeln?', antwort: 'Kannst du! Aber Calmpass sortiert alles nach Frist, prüft die Quellen und sagt dir, wenn sich was ändert.' },
+  { frage: 'Stimmen die Infos?', antwort: 'Wir nehmen sie von offiziellen Stellen und schreiben bei jedem Punkt dazu, wann wir sie geprüft haben. Maßgeblich ist immer die offizielle Stelle.' },
 ];
 ---
 <Site url="/angebot" beschreibung="So bringt dich Calmpass entspannt zum Gate: KI-Agenten für Visum, Impfungen, Dokumente und Route, mit Quelle und Prüfdatum. Gratis-Check, 7 Tage testen, einmal pro Reise zahlen.">
 
   <!-- Kopf -->
-  <section class="seiten-kopf">
-    <img class="kopf-bild" src="/bilder/phuket.jpg" alt="" fetchpriority="high" />
-    <div class="inner">
-      <p class="kicker">So funktioniert's</p>
-      <h1>So bringt dich Calmpass <em>entspannt</em> zum Gate.</h1>
-      <p class="gross leise">Du sagst uns Reiseziel und Abflugdatum. Wir machen daraus deine Liste: was du brauchst, bis wann, und woher wir das wissen.</p>
-      <div class="kopf-aktionen">
-        <a class="btn btn-haupt" href={cta.url}>Länder-Check starten</a>
-        <a class="btn btn-glas" href="#preise" data-zu-preisen>Was es kostet</a>
-      </div>
-    </div>
-  </section>
+  <FotoKopf
+    bild="/bilder/phuket.jpg" kicker="So funktioniert's"
+    titel="So bringt dich Calmpass" betont="entspannt" danach="zum Gate."
+    text="Du sagst uns Reiseziel und Abflugdatum. Wir machen daraus deine Liste: was du brauchst, bis wann, und woher wir das wissen.">
+    <Knopf href={cta.url}>Länder-Check starten</Knopf>
+    <Knopf art="glas" href="#preise" data-zu-preisen>Was es kostet</Knopf>
+  </FotoKopf>
 
   <!-- Einblick in die App -->
   <section class="section einblick-sek" aria-labelledby="app-titel">
     <div class="inner">
-      <div class="sek-kopf sek-kopf-stapel rein">
-        <div><p class="kicker">Ein Blick in die App</p><h2 id="app-titel">Deine ganze Reise <em>auf einen Blick.</em></h2></div>
-        <div><p>Acht KI-Agenten arbeiten für dich: Visum, Impfungen, Dokumente, Route, Highlights, Budget, Sicherheit und Wetter. Du siehst, was erledigt ist und was als Nächstes dran ist.</p></div>
-      </div>
+      <SektionKopf kicker="Ein Blick in die App" titel="Deine ganze Reise" betont="auf einen Blick." id="app-titel">Acht KI-Agenten arbeiten für dich: Visum, Impfungen, Dokumente, Route, Highlights, Budget, Sicherheit und Wetter. Du siehst, was erledigt ist und was als Nächstes dran ist.</SektionKopf>
       <div class="rein"><AppEinblick /></div>
     </div>
   </section>
@@ -48,28 +70,16 @@ const faq = [
   <!-- 1 · Für wen -->
   <section class="section bg-papier linien" aria-labelledby="wen-titel">
     <div class="inner">
-      <div class="sek-kopf rein">
-        <div><p class="kicker">Für wen?</p><h2 id="wen-titel">Egal, <em>wann</em> du anfängst</h2></div>
-      </div>
+      <SektionKopf kicker="Für wen?" titel="Egal," betont="wann" id="wen-titel" danach="du anfängst" />
       <div class="zwei rein">
-        <article class="karte wen">
-          <span class="chip chip-ok"><Icon name="kalender" size={14} />Abflug in mehr als 6 Wochen</span>
-          <h3>Du planst gern früh und willst nichts verpassen.</h3>
-          <ul role="list" class="haken">
-            <li><Icon name="check" size={18} />Jede Woche ein To-do, nicht mehr.</li>
-            <li><Icon name="check" size={18} />Ändert sich eine Einreiseregel, sagen wir dir Bescheid.</li>
-          </ul>
-          <p class="plus"><strong>Dein Plus:</strong> Monate Vorfreude statt Stress in der letzten Woche.</p>
-        </article>
-        <article class="karte wen">
-          <span class="chip chip-warn"><Icon name="uhr" size={14} />Abflug in 6 Wochen oder weniger</span>
-          <h3>Spontan gebucht, und jetzt wird's knapp?</h3>
-          <ul role="list" class="haken">
-            <li><Icon name="check" size={18} />Sofort sehen, was Pflicht ist.</li>
-            <li><Icon name="check" size={18} />Sortiert nach Frist, mit dem Hinweis, ob die Zeit noch reicht.</li>
-          </ul>
-          <p class="plus"><strong>Dein Plus:</strong> Alles Nötige erledigt, entspannt am Gate.</p>
-        </article>
+        <ChipKarte chip={{ icon: 'kalender', text: 'Abflug in mehr als 6 Wochen', art: 'ok' }}
+          titel="Du planst gern früh und willst nichts verpassen."
+          punkte={[{ text: 'Jede Woche ein To-do, nicht mehr.' }, { text: 'Ändert sich eine Einreiseregel, sagen wir dir Bescheid.' }]}
+          plus="Monate Vorfreude statt Stress in der letzten Woche." />
+        <ChipKarte chip={{ icon: 'uhr', text: 'Abflug in 6 Wochen oder weniger', art: 'warn' }}
+          titel="Spontan gebucht, und jetzt wird's knapp?"
+          punkte={[{ text: 'Sofort sehen, was Pflicht ist.' }, { text: 'Sortiert nach Frist, mit dem Hinweis, ob die Zeit noch reicht.' }]}
+          plus="Alles Nötige erledigt, entspannt am Gate." />
       </div>
     </div>
   </section>
@@ -77,10 +87,7 @@ const faq = [
   <!-- Vor · Während · Danach -->
   <section class="section" aria-labelledby="phasen-titel">
     <div class="inner">
-      <div class="sek-kopf sek-kopf-stapel rein">
-        <div><p class="kicker">Vor, während und nach der Reise</p><h2 id="phasen-titel">Planen <em>ohne Stress.</em></h2></div>
-        <div><p>Erinnerungen, Änderungs-Alarm, Dokumenten-Tresor: Calmpass begleitet dich die ganze Reise lang. Klick dich durch.</p></div>
-      </div>
+      <SektionKopf kicker="Vor, während und nach der Reise" titel="Planen" betont="ohne Stress." id="phasen-titel">Erinnerungen, Änderungs-Alarm, Dokumenten-Tresor: Calmpass begleitet dich die ganze Reise lang. Klick dich durch.</SektionKopf>
       <ReiseVorfuehrung />
     </div>
   </section>
@@ -88,31 +95,13 @@ const faq = [
   <!-- 2 · Was es bringt -->
   <section class="section bg-papier linien" aria-labelledby="bringt-titel">
     <div class="inner">
-      <div class="sek-kopf rein">
-        <div><p class="kicker">Was es bringt</p><h2 id="bringt-titel">Drei Dinge, die dir <em>Googeln nicht abnimmt</em></h2></div>
-      </div>
-      <div class="drei rein">
-        <article class="karte nutzen">
-          <span class="n-ico"><Icon name="kalender" size={24} /></span>
-          <h3>Deine Timeline</h3>
-          <p>Alles, was du für deine Reise brauchst, in der richtigen Reihenfolge, von Visum über Impfungen bis Reisepass. Bei jedem Punkt steht die Frist, der Link zur offiziellen Stelle und das Datum, an dem wir es geprüft haben.</p>
-        </article>
-        <article class="karte nutzen">
-          <span class="n-ico"><Icon name="glocke" size={24} /></span>
-          <h3>Änderungs-Alarm</h3>
-          <p>Ändert sich eine offizielle Quelle, kriegst du eine Nachricht. Du siehst darin genau, was neu ist und was du jetzt tun musst.</p>
-        </article>
-        <article class="karte nutzen">
-          <span class="n-ico"><Icon name="funken" size={24} /></span>
-          <h3>Express-Modus</h3>
-          <p>Wenig Zeit? Dann zeigt dir Calmpass nur das, was wirklich zählt. Das Wichtigste steht oben, und du siehst sofort, wo es eng wird.</p>
-        </article>
-      </div>
+      <SektionKopf kicker="Was es bringt" titel="Drei Dinge, die dir" betont="Googeln nicht abnimmt" id="bringt-titel" />
+      <DreiKarten karten={nutzen} />
       <p class="klein leise kleingedruckt">Maßgeblich ist immer die offizielle Stelle. Wir verlinken sie bei jedem Punkt.</p>
     </div>
   </section>
 
-  <!-- 3 · Tresor + 4 · Gruppen -->
+  <!-- 3 · Tresor + 4 · Gruppen (eigene Teile dieser Seite, Listen als Baustein Checkliste) -->
   <section class="section" aria-label="Dokumenten-Tresor und Gruppenreisen">
     <div class="inner zwei">
       <article class="tresor rein" aria-labelledby="tresor-titel">
@@ -121,11 +110,11 @@ const faq = [
           <p class="kicker">Dokumenten-Tresor</p>
           <h2 id="tresor-titel">Alle Dokumente <em>an einem Ort</em></h2>
           <p>Reisepass, Visum, Impfpass, Flugtickets, Hotelbuchung: Alles liegt in deinem Tresor in der App, nicht mehr verteilt auf Mails, Screenshots und Papierstapel.</p>
-          <ul role="list" class="haken hell">
-            <li><Icon name="lock" size={18} /><span><strong>Verschlüsselt</strong> gespeichert, auf Servern in der EU</span></li>
-            <li><Icon name="wlan-aus" size={18} /><span><strong>Offline</strong> dabei, auch am Gate ohne WLAN</span></li>
-            <li><Icon name="shield-check" size={18} /><span><strong>Nur du</strong> entscheidest, was rein kommt und wer es sieht</span></li>
-          </ul>
+          <Checkliste hell punkte={[
+            { icon: 'lock', text: '<strong>Verschlüsselt</strong> gespeichert, auf Servern in der EU' },
+            { icon: 'wlan-aus', text: '<strong>Offline</strong> dabei, auch am Gate ohne WLAN' },
+            { icon: 'shield-check', text: '<strong>Nur du</strong> entscheidest, was rein kommt und wer es sieht' },
+          ]} />
           <p class="klein">Für deinen Impfpass fragen wir dich vorher extra, ob du einverstanden bist. Das sind Gesundheitsdaten, und die schützen wir besonders.</p>
         </div>
       </article>
@@ -140,21 +129,21 @@ const faq = [
           <li><span class="avatar a3" aria-hidden="true">LB</span>Lea<span class="chip chip-ok">Fertig</span></li>
           <li><span class="avatar a4" aria-hidden="true">JN</span>Jonas<span class="chip chip-info">2 offen</span></li>
         </ul>
-        <ul role="list" class="haken">
-          <li><Icon name="nutzer" size={18} />Du siehst auf einen Blick, wer schon fertig ist und wo noch was fehlt.</li>
-          <li><Icon name="check" size={18} />Keine WhatsApp-Gruppe mit 200 Nachrichten zum Thema Visum.</li>
-        </ul>
+        <Checkliste punkte={[
+          { icon: 'nutzer', text: 'Du siehst auf einen Blick, wer schon fertig ist und wo noch was fehlt.' },
+          { text: 'Keine WhatsApp-Gruppe mit 200 Nachrichten zum Thema Visum.' },
+        ]} />
       </article>
     </div>
   </section>
 
-  <!-- 5 · Startländer -->
+  <!-- 5 · Startländer (wie „Reiseziele“ auf der Startseite: Section-Kopf mittig + Auswahl) -->
   <section class="section bg-papier linien" aria-labelledby="laender-titel">
     <div class="inner">
-      <div class="sek-kopf sek-kopf-stapel sek-kopf-mitte rein">
-        <div><p class="kicker">Die 15 Startländer</p><h2 id="laender-titel">Hier <em>geht's los</em></h2></div>
-        <div><p>Wir starten mit 15 Fernreisezielen und prüfen jedes davon genau. Dein Ziel ist nicht dabei? Sag uns, wohin du willst, dann wissen wir, welches Land als Nächstes kommt.</p><a class="btn btn-zweit wunsch" href="/kontakt">Wunschziel nennen</a></div>
-      </div>
+      <SektionKopf kicker="Die 15 Startländer" titel="Hier" betont="geht's los" id="laender-titel" art="mitte">
+        Wir starten mit 15 Fernreisezielen und prüfen jedes davon genau. Dein Ziel ist nicht dabei? Sag uns, wohin du willst, dann wissen wir, welches Land als Nächstes kommt.
+        <Knopf slot="aktion" art="zweit" href="/kontakt" class="wunsch">Wunschziel nennen</Knopf>
+      </SektionKopf>
       <Auswahl text="Land wählen" zusatz="15 Fernziele" eintraege={laender.map((l) => ({ name: l.name, href: `/reiseziele/${l.slug}` }))} />
     </div>
   </section>
@@ -162,33 +151,8 @@ const faq = [
   <!-- 6 · Preise -->
   <section class="section" id="preise" aria-labelledby="preis-titel">
     <div class="inner">
-      <div class="sek-kopf rein">
-        <div><p class="kicker">Was es kostet</p><h2 id="preis-titel">Fair, und <em>ohne Abo</em></h2></div>
-      </div>
-      <div class="drei rein">
-        <article class="karte preis">
-          <span class="chip chip-info">Zum Start</span>
-          <h3>Gratis-Check und 7 Tage testen</h3>
-          <p class="betrag">0 €</p>
-          <ul role="list" class="haken">
-            <li><Icon name="check" size={18} /><span><strong>Gratis-Check:</strong> deine wichtigsten To-dos per Mail, ohne Konto</span></li>
-            <li><Icon name="check" size={18} /><span><strong>7 Tage testen:</strong> alles freigeschaltet</span></li>
-            <li><Icon name="check" size={18} />Endet von allein, du musst nichts kündigen</li>
-          </ul>
-        </article>
-        <article class="karte preis haupt-preis">
-          <span class="chip chip-ok">Pro Reise</span>
-          <h3>Calmpass-Pass</h3>
-          <p class="betrag">ca. 10 € <small>pro Reise</small></p>
-          <ul role="list" class="haken"><li><Icon name="check" size={18} />Alles bis zur Rückkehr</li><li><Icon name="check" size={18} />Einmal zahlen, kein Abo</li></ul>
-        </article>
-        <article class="karte preis">
-          <span class="chip chip-info">Für die Gruppe</span>
-          <h3>Calmpass-Gruppen-Pass</h3>
-          <p class="betrag">ca. 20 € <small>pro Reise</small></p>
-          <ul role="list" class="haken"><li><Icon name="nutzer" size={18} />Für die ganze Gruppe, jede:r mit eigener Liste</li><li><Icon name="check" size={18} />Einmal zahlen, kein Abo</li></ul>
-        </article>
-      </div>
+      <SektionKopf kicker="Was es kostet" titel="Fair, und" betont="ohne Abo" id="preis-titel" />
+      <PreisKarten karten={preise} />
       <p class="klein leise kleingedruckt">Die Testphase endet spätestens 14 Tage vor deinem Abflug, damit du rechtzeitig weißt, ob du den Pass willst. Manche Links führen zu Partnern, zum Beispiel für Versicherungen. Die markieren wir immer als „Werbung“.</p>
     </div>
   </section>
@@ -199,64 +163,18 @@ const faq = [
   <!-- 8 · FAQ zuletzt vor dem Footer, wie auf der Startseite (Akkordeon mit Rahmen und Suche) -->
   <section class="section" aria-labelledby="faq-titel">
     <div class="inner">
-      <Akkordeon fragen={faq.map(([frage, antwort]) => ({ frage, antwort }))} titel="FAQ" titelId="faq-titel" rahmen suche />
+      <Akkordeon fragen={faq} titel="FAQ" titelId="faq-titel" rahmen suche />
     </div>
   </section>
-
 </Site>
 
-<script>
-  // „Was es kostet“ (oben): sanft zu den Preisen scrollen, dann färben sich die Ränder der Preiskarten
-  // nacheinander Petrol und leuchten kurz auf. Bei erneutem Klick startet die Animation neu.
-  const knopf = document.querySelector<HTMLAnchorElement>('[data-zu-preisen]');
-  const preise = document.getElementById('preise');
-  knopf?.addEventListener('click', (e) => {
-    if (!preise) return;
-    e.preventDefault();
-    const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    preise.classList.remove('hervor');
-    preise.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth' });
-    history.replaceState(null, '', '#preise');
-    let fertig = false;
-    const los = () => { if (fertig) return; fertig = true; void preise.offsetWidth; preise.classList.add('hervor'); };
-    addEventListener('scrollend', los, { once: true });
-    setTimeout(los, ruhig ? 0 : 900);
-  });
-</script>
-
 <style>
-  /* Kopf wie der Hero der Startseite (04.12.2026): Foto (Phuket) mit Navy-Verlauf, helle Schrift, Ecken unten rund */
-  .seiten-kopf{position:relative;isolation:isolate;margin:0 var(--s-3);padding:var(--s-8) 0 var(--s-7);border-radius:var(--r-l);overflow:hidden;background:var(--c-navy);color:var(--c-offwhite)}
-  .kopf-bild{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
-  .seiten-kopf::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(14,47,78,.94) 0%,rgba(14,47,78,.7) 50%,rgba(14,47,78,.4) 100%)}
-  .seiten-kopf .kicker{color:var(--c-aqua)}
-  .seiten-kopf h1{margin-top:var(--s-3);max-width:14ch;color:var(--c-offwhite)}
-  .seiten-kopf h1 em{color:var(--c-aqua)}
-  .seiten-kopf .gross{margin-top:var(--s-4);max-width:560px;color:rgba(247,247,245,.88)}
-  .kopf-aktionen{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-5);margin-top:var(--s-5)}
   .einblick-sek{padding-top:var(--s-6)}
   .linien{border-top:var(--kontur);border-bottom:var(--kontur)}
   .kleingedruckt{margin-top:var(--s-4)}
-
-  .zwei,.drei{display:grid;gap:var(--s-3)}
-  @media (min-width:900px){.zwei{grid-template-columns:1fr 1fr;gap:var(--s-4)}.drei{grid-template-columns:repeat(3,1fr);gap:var(--s-4)}}
-
-  .haken{display:grid;gap:10px;margin:var(--s-4) 0 0}
-  .haken li{display:flex;gap:10px;align-items:flex-start}
-  .haken :global(svg){flex:none;margin-top:3px;color:var(--c-petrol)}
-  .haken.hell :global(svg){color:var(--c-aqua)}
-
-  /* Für wen */
-  .wen{padding:28px}
-  .wen h3{margin-top:var(--s-4);font-family:var(--serif);font-weight:400;font-size:1.875rem;line-height:1.1}
-  .plus{margin-top:var(--s-4);padding-top:var(--s-3);border-top:var(--kontur);color:var(--c-text-2)}
-  .plus strong{color:var(--c-text)}
-
-  /* Nutzen */
-  .nutzen{padding:28px}
-  .n-ico{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:var(--c-navy);color:var(--c-aqua)}
-  .nutzen h3{margin-top:20px}
-  .nutzen p{margin-top:8px;color:var(--c-text-2);font-size:.9375rem}
+  .zwei{display:grid;gap:var(--s-3)}
+  @media (min-width:900px){.zwei{grid-template-columns:1fr 1fr;gap:var(--s-4)}}
+  :global(.wunsch){margin-top:var(--s-4)}
 
   /* Tresor */
   .tresor{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:560px;border-radius:var(--r-l);overflow:hidden;color:var(--c-offwhite)}
@@ -278,31 +196,4 @@ const faq = [
   .leute .chip{margin-left:auto}
   .avatar{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:600;color:var(--c-weiss)}
   .a1{background:var(--c-petrol)} .a2{background:var(--c-navy)} .a3{background:var(--c-navy-2)} .a4{background:var(--c-navy-3)}
-
-  /* Länder */
-  .wunsch{margin-top:var(--s-4)}
-
-  /* Preise */
-  .preis{display:flex;flex-direction:column;padding:28px;transition:transform var(--t-normal) var(--ease),border-color var(--t-schnell) var(--ease),box-shadow var(--t-normal) var(--ease)}
-  /* Maus drüber oder antippen: Karte hebt sich 6 px, Rand wird Petrol, Schatten größer */
-  @media (hover:hover){.preis:hover{transform:translateY(-6px);border-color:var(--c-petrol);box-shadow:0 0 0 3px var(--c-f-petrol),var(--sh-2)}}
-  .preis:active{transform:translateY(-6px);border-color:var(--c-petrol);box-shadow:0 0 0 3px var(--c-f-petrol),var(--sh-2)}
-  .preis .chip{align-self:flex-start;margin-bottom:12px}
-  .betrag{font-family:var(--serif);font-size:3.5rem;line-height:1;margin-top:var(--s-3)}
-  .betrag small{font-family:var(--font);font-size:.9375rem;color:var(--c-text-2)}
-  .haupt-preis{border-color:var(--c-petrol);box-shadow:0 0 0 3px var(--c-f-petrol),var(--sh-1)}
-  /* Nach Klick auf „Was es kostet“: Rand wird Petrol, kurzes Aufleuchten, Karten nacheinander */
-  .hervor .preis{border-color:var(--c-petrol);animation:rand-an 1.4s var(--ease) backwards}
-  .hervor .preis:nth-child(2){animation-delay:.15s}
-  .hervor .preis:nth-child(3){animation-delay:.3s}
-  @keyframes rand-an{
-    0%{border-color:var(--c-linie-2);box-shadow:0 0 0 0 var(--c-f-petrol),var(--sh-1)}
-    35%{border-color:var(--c-petrol);box-shadow:0 0 0 8px var(--c-f-petrol),var(--sh-2)}
-    100%{border-color:var(--c-petrol);box-shadow:0 0 0 3px var(--c-f-petrol),var(--sh-1)}
-  }
-
-  @media (min-width:1024px){
-    .seiten-kopf{margin:0 var(--s-4);padding:var(--s-9) 0 var(--s-8);border-radius:var(--r-xl)}
-    .seiten-kopf::after{background:linear-gradient(90deg,rgba(14,47,78,.92) 0%,rgba(14,47,78,.72) 38%,rgba(14,47,78,.15) 70%,rgba(14,47,78,0) 100%),linear-gradient(0deg,rgba(14,47,78,.55) 0%,rgba(14,47,78,0) 35%)}
-  }
 </style>

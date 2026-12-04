@@ -1,0 +1,28 @@
+---
+// Baustein „Chip-Karte“ (04.12.2026, aus /angebot „Für wen?“): weiße Karte, oben ein Status-Chip mit Icon,
+// H3 in Instrument Serif, Checkliste, unten abgetrennt „Dein Plus“. Zwei nebeneinander am Desktop.
+import Icon from '../Icon.astro';
+import Checkliste from './Checkliste.astro';
+interface Props {
+  chip: { text: string; icon?: string; art?: 'ok' | 'warn' | 'info' };
+  titel: string;
+  punkte?: { text: string; icon?: string }[];
+  plus?: string;
+  class?: string;
+  style?: string;
+}
+const { chip, titel, punkte, plus, class: extra, ...rest } = Astro.props as Props;
+---
+<article class:list={['karte', 'chip-karte', extra]} {...rest}>
+  <span class={`chip chip-${chip.art ?? 'ok'}`}>{chip.icon && <Icon name={chip.icon} size={14} />}{chip.text}</span>
+  <h3>{titel}</h3>
+  {punkte && <Checkliste punkte={punkte} />}
+  {plus && <p class="plus"><strong>Dein Plus:</strong> <span set:html={plus} /></p>}
+</article>
+
+<style>
+  .chip-karte{padding:28px}
+  .chip-karte h3{margin-top:var(--s-4);font-family:var(--serif);font-weight:400;font-size:1.875rem;line-height:1.1}
+  .plus{margin-top:var(--s-4);padding-top:var(--s-3);border-top:var(--kontur);color:var(--c-text-2)}
+  .plus strong{color:var(--c-text)}
+</style>

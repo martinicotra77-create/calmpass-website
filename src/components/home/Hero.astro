@@ -1,45 +1,20 @@
 ---
-// Hero (Designkonzept v1, Kurs Tag 4 Fahrplan „Was ist das, für wen?“): Reisefoto mit Navy-Verlauf, Serif-Titel, ein Button (Baustein Knopf).
+// Hero (Designkonzept v1, Kurs Tag 4 Fahrplan „Was ist das, für wen?“): Reisefoto mit Navy-Verlauf, Serif-Titel, ein Button.
 // 03.12.2026: Pfeil auf dem Button entfernt (Änderung aus dem Browser übernommen).
 // 03.12.2026: Suchfeld, Foto-Ort, Agenten-Reihe und Beispiel-Widget entfernt, im Hero nur der Button „Länder-Check starten“.
 // 03.12.2026: Handy mit Beispiel-App in die Section „Agenten“ verschoben (HandyBeispiel.astro). Rechts zeigt sich jetzt das Foto.
 // 04.12.2026: Hauptkeyword „Einreisebestimmungen“ in die Unterzeile (Keyword-Detektiv), Claim bleibt.
+// 04.12.2026: aus den Bausteinen FotoKopf (art „start“) und Knopf gebaut.
 // Kurs Tag 5 (03.12.2026) getestet: Hero ohne Foto. Entscheidung: echtes Foto bleibt.
+import FotoKopf from '../bausteine/FotoKopf.astro';
 import Knopf from '../bausteine/Knopf.astro';
 import { cta } from '../../data/pages.mjs';
 ---
-<section class="hero" aria-labelledby="hero-titel">
-  <img class="hero-bild" src="/bilder/hero-b.jpg" alt="" width="2000" height="1333" fetchpriority="high" />
-
-  <div class="inner">
-    <div class="hero-text">
-      <p class="kicker">Dein KI-Reisebegleiter für Fernreisen</p>
-      <h1 id="hero-titel">Weit weg reisen. <em>Ganz entspannt</em> ankommen.</h1>
-      <p class="hero-sub">Spezialisierte KI-Agenten klären Einreisebestimmungen, Visum und Impfungen für dich, mit Quelle und Prüfdatum. Route und Tagesplan passt du selbst an.</p>
-
-      <Knopf href={cta.url} class="hero-cta">Länder-Check starten</Knopf>
-      <p class="hinweis">15 Fernziele, jedes einzeln geprüft. Der Check ist gratis.</p>
-    </div>
-  </div>
-</section>
-
-<style>
-  .hero{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:max(640px,100svh);padding:140px 0 var(--s-7);color:var(--c-offwhite);background:var(--c-navy);overflow:hidden;border-radius:0 0 var(--r-l) var(--r-l)}
-  .hero-bild{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 55%}
-  /* Verlauf: am Handy von unten dunkel, damit der Text immer lesbar bleibt */
-  .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(14,47,78,.94) 0%,rgba(14,47,78,.7) 50%,rgba(14,47,78,.4) 100%)}
-  .hero .kicker{color:var(--c-aqua)}
-  .hero h1{font-size:var(--fs-display);line-height:.98;letter-spacing:-.02em;margin-top:var(--s-3);max-width:12ch}
-  .hero h1 em{color:var(--c-aqua)}
-  .hero-sub{margin-top:var(--s-4);font-size:var(--fs-gross);line-height:1.6;max-width:560px;color:rgba(247,247,245,.88);text-wrap:balance}
-
-  .hero-cta{margin-top:var(--s-5);min-height:52px;padding:0 28px;width:100%}
-  .hinweis{margin-top:var(--s-3);font-size:var(--fs-klein);color:rgba(247,247,245,.85)}
-
-  @media (min-width:640px){.hero-cta{width:auto}}
-  @media (min-width:1024px){
-    .hero{justify-content:center;min-height:max(720px,min(100svh,860px));padding:150px 0 110px;border-radius:0 0 var(--r-xl) var(--r-xl)}
-    /* Verlauf von links: unter dem Text dunkel, rechts zeigt sich das Foto */
-    .hero::after{background:linear-gradient(90deg,rgba(14,47,78,.92) 0%,rgba(14,47,78,.72) 38%,rgba(14,47,78,.15) 70%,rgba(14,47,78,0) 100%),linear-gradient(0deg,rgba(14,47,78,.55) 0%,rgba(14,47,78,0) 35%)}
-  }
-</style>
+<FotoKopf
+  art="start" id="hero-titel" bild="/bilder/hero-b.jpg" bildPos="60% 55%" breite={2000} hoehe={1333}
+  kicker="Dein KI-Reisebegleiter für Fernreisen"
+  titel="Weit weg reisen." betont="Ganz entspannt" danach="ankommen."
+  text="Spezialisierte KI-Agenten klären Einreisebestimmungen, Visum und Impfungen für dich, mit Quelle und Prüfdatum. Route und Tagesplan passt du selbst an.">
+  <Knopf href={cta.url}>Länder-Check starten</Knopf>
+  <p class="hinweis" slot="unter">15 Fernziele, jedes einzeln geprüft. Der Check ist gratis.</p>
+</FotoKopf>

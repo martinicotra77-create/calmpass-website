@@ -1,0 +1,23 @@
+---
+// Baustein „Checkliste“ (04.12.2026, aus /angebot): Liste mit Icon vor jeder Zeile (Standard: Haken in Petrol).
+// hell: Icons in Aqua, für Navy- und Foto-Flächen. text darf einfaches HTML enthalten (z. B. <strong>).
+// Beispiel: <Checkliste punkte={[{ text: 'Ohne Konto' }, { icon: 'nutzer', text: 'Für die ganze Gruppe' }]} />
+import Icon from '../Icon.astro';
+interface Props {
+  punkte: { text: string; icon?: string }[];
+  hell?: boolean;
+  class?: string;
+  style?: string;
+}
+const { punkte, hell = false, class: extra, ...rest } = Astro.props as Props;
+---
+<ul role="list" class:list={['haken', { hell }, extra]} {...rest}>
+  {punkte.map((p) => <li><Icon name={p.icon ?? 'check'} size={18} /><span set:html={p.text} /></li>)}
+</ul>
+
+<style>
+  .haken{display:grid;gap:10px;margin:var(--s-4) 0 0}
+  .haken li{display:flex;gap:10px;align-items:flex-start}
+  .haken :global(svg){flex:none;margin-top:3px;color:var(--c-petrol)}
+  .haken.hell :global(svg){color:var(--c-aqua)}
+</style>

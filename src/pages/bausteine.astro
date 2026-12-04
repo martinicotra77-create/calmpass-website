@@ -16,6 +16,11 @@ import Zitat from '../components/bausteine/Zitat.astro';
 import Laufband from '../components/bausteine/Laufband.astro';
 import TextBild from '../components/bausteine/TextBild.astro';
 import CtaBand from '../components/bausteine/CtaBand.astro';
+import FotoKopf from '../components/bausteine/FotoKopf.astro';
+import Checkliste from '../components/bausteine/Checkliste.astro';
+import ChipKarte from '../components/bausteine/ChipKarte.astro';
+import PreisKarten from '../components/bausteine/PreisKarten.astro';
+import Schluss from '../components/bausteine/Schluss.astro';
 import { laender } from '../data/pages.mjs';
 const page = { titel: 'Bausteine', url: '/bausteine', bereich: 'versteckt' };
 
@@ -120,6 +125,24 @@ const fragen = [
       <h2 class="board-titel">Akkordeon mit Rahmen und Suche</h2>
       <Akkordeon fragen={fragen} titel="FAQ" titelId="board-faq" rahmen suche />
 
+      <h2 class="board-titel">Chip-Karte und Checkliste <small>ChipKarte.astro · Checkliste.astro</small></h2>
+      <p class="leise board-text">Chip mit Icon, H3 in Serif, Checkliste (Haken in Petrol, auf Navy mit „hell“ in Aqua), unten „Dein Plus“.</p>
+      <div class="board-zwei">
+        <ChipKarte chip={{ icon: 'kalender', text: 'Abflug in mehr als 6 Wochen', art: 'ok' }} titel="Du planst gern früh." punkte={[{ text: 'Jede Woche ein To-do.' }, { icon: 'glocke', text: 'Änderungs-Alarm inklusive.' }]} plus="Monate Vorfreude." />
+        <div class="board-navy board-hell"><Checkliste hell punkte={[{ icon: 'lock', text: '<strong>Verschlüsselt</strong> in der EU' }, { icon: 'wlan-aus', text: '<strong>Offline</strong> dabei' }]} /></div>
+      </div>
+
+      <h2 class="board-titel">Preiskarten <small>PreisKarten.astro</small></h2>
+      <p class="leise board-text">Nur auf /angebot. Maus drüber: Karte hebt sich 6 px, Rand Petrol. Ein Link mit data-zu-preisen scrollt hierher und lässt die Ränder aufleuchten.</p>
+      <div id="board-preise">
+        <PreisKarten karten={[
+          { chip: 'Zum Start', titel: 'Gratis', betrag: '0 €', punkte: [{ text: 'Ohne Konto' }] },
+          { chip: 'Pro Reise', chipArt: 'ok', hervor: true, titel: 'Calmpass-Pass', betrag: 'ca. 10 €', zusatz: 'pro Reise', punkte: [{ text: 'Kein Abo' }] },
+          { chip: 'Für die Gruppe', titel: 'Gruppen-Pass', betrag: 'ca. 20 €', zusatz: 'pro Reise', punkte: [{ icon: 'nutzer', text: 'Ganze Gruppe' }] },
+        ]} />
+      </div>
+      <div class="board-reihe board-abstand"><Knopf art="zweit" href="#board-preise" data-zu-preisen>Rand-Animation testen</Knopf></div>
+
       <h2 class="board-titel">Testimonial <small>Zitat.astro · Laufband.astro</small></h2>
       <p class="leise board-text">Nur echte Stimmen. Bis dahin steht ein gekennzeichneter Platzhalter da.</p>
       <Zitat />
@@ -131,7 +154,7 @@ const fragen = [
 
       <h2 class="board-titel">Section-Typen</h2>
       <TextBild kicker="Text und Bild" titel="Sechs plus" betont="sechs Spalten." bild="/bilder/kyoto.jpg" alt="Tempel in Kyoto" link={{ text: 'Mehr erfahren', href: '#' }}>
-        <p>Links Kicker, H2, Text und Pfeil-Link, rechts ein Foto mit 24 px Ecken. Am Handy steht das Foto unter dem Text.</p>
+        <p>Links Kicker, H2, Text und Text-Link, rechts ein Foto mit 24 px Ecken. Am Handy steht das Foto unter dem Text.</p>
       </TextBild>
 
       <div class="board-abstand">
@@ -141,6 +164,13 @@ const fragen = [
   </section>
 
   <CtaBand bild="/bilder/strand.jpg" id="board-band" titel="CTA-Band" betont="mit Foto." text="Wie das Foto-Band der Homepage, mit bis zu drei ehrlichen Fakten." knopf="Länder-Check starten" href="#" fakten={[{ wert: '15', text: 'Fernziele' }, { wert: '1×', text: 'pro Reise zahlen' }]} />
+
+  <div class="board-abstand"><FotoKopf bild="/bilder/phuket.jpg" id="board-kopf" kicker="Foto-Kopf · FotoKopf.astro" titel="Kopf einer" betont="Unterseite" danach="mit Foto." text="art = seite. Die Startseite nutzt art = start (bildschirmhoch, Kopf liegt darüber).">
+    <Knopf href="#">Länder-Check starten</Knopf>
+    <Knopf art="glas" href="#">Was es kostet</Knopf>
+  </FotoKopf></div>
+
+  <div class="board-abstand"><Schluss bild="/bilder/bali.jpg" id="board-schluss" /></div>
 
   <Toast text="Danke, gesendet! Deine Liste kommt per Mail." />
 </Site>
@@ -166,6 +196,9 @@ const fragen = [
   .formular{display:grid;gap:var(--s-3);align-content:start}
   .formular .board-titel{margin-bottom:0}
   .formular :global(.btn){justify-self:start}
+  .board-hell{color:var(--c-offwhite)}
+  .board-zwei{display:grid;gap:var(--s-3)}
+  @media (min-width:900px){.board-zwei{grid-template-columns:1fr 1fr;gap:var(--s-4);align-items:start}}
   .board-laufband{margin-top:var(--s-4)}
   .demo-mini{display:grid;gap:4px;width:170px;padding:18px 16px;border-radius:var(--r-m);background:var(--c-weiss);border:var(--kontur);font-weight:600}
 </style>

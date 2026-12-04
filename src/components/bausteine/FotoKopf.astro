@@ -1,0 +1,65 @@
+---
+// Baustein „Foto-Kopf“ (04.12.2026, aus Hero der Startseite und Kopf von /angebot): Reisefoto mit Navy-Verlauf,
+// Kicker in Aqua, H1 in Instrument Serif mit kursivem Wort in Aqua, Unterzeile, darunter die Buttons (Slot).
+// art: 'start' = Hero der Startseite (bildschirmhoch, Kopf liegt durchsichtig darüber, große Display-Schrift)
+//      'seite' = Kopf einer Unterseite (Karte mit runden Ecken unter dem hellen Kopf).
+// Slot „unter“: kleiner Hinweis unter den Buttons. Am Desktop Verlauf von links, rechts zeigt sich das Foto.
+// Beispiel: <FotoKopf bild="/bilder/phuket.jpg" kicker="So funktioniert's" titel="So bringt dich Calmpass" betont="entspannt" danach="zum Gate." text="…"><Knopf …/></FotoKopf>
+interface Props {
+  bild: string;
+  bildPos?: string;
+  breite?: number;
+  hoehe?: number;
+  kicker?: string;
+  titel: string;
+  betont?: string;
+  danach?: string;
+  text?: string;
+  art?: 'start' | 'seite';
+  id?: string;
+}
+const { bild, bildPos = '60% 50%', breite, hoehe, kicker, titel, betont, danach, text, art = 'seite', id = 'kopf-titel' } = Astro.props as Props;
+---
+<section class:list={['fotokopf', `fotokopf-${art}`]} aria-labelledby={id}>
+  <img class="fotokopf-bild" src={bild} alt="" width={breite} height={hoehe} fetchpriority="high" style={`object-position:${bildPos}`} />
+  <div class="inner">
+    <div class:list={['fotokopf-text', { 'hero-text': art === 'start' }]}>
+      {kicker && <p class="kicker">{kicker}</p>}
+      <h1 id={id}>{titel}{betont && ' '}{betont && <em>{betont}</em>}{danach && ' '}{danach}</h1>
+      {text && <p class:list={['fotokopf-sub', { gross: art === 'seite' }]}>{text}</p>}
+      {Astro.slots.has('default') && <div class="fotokopf-aktionen"><slot /></div>}
+      <slot name="unter" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .fotokopf{position:relative;isolation:isolate;overflow:hidden;background:var(--c-navy);color:var(--c-offwhite)}
+  .fotokopf-bild{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+  /* Verlauf: am Handy von unten dunkel, damit der Text immer lesbar bleibt */
+  .fotokopf::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(14,47,78,.94) 0%,rgba(14,47,78,.7) 50%,rgba(14,47,78,.4) 100%)}
+  .fotokopf .kicker{color:var(--c-aqua)}
+  .fotokopf h1{margin-top:var(--s-3);color:var(--c-offwhite)}
+  .fotokopf h1 em{color:var(--c-aqua)}
+  .fotokopf-sub{margin-top:var(--s-4);max-width:560px;color:rgba(247,247,245,.88)}
+  .fotokopf-aktionen{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-5);margin-top:var(--s-5)}
+  .fotokopf :global(.hinweis){margin-top:var(--s-3);font-size:var(--fs-klein);color:rgba(247,247,245,.85)}
+
+  /* Start: Hero der Startseite */
+  .fotokopf-start{display:flex;flex-direction:column;justify-content:flex-end;min-height:max(640px,100svh);padding:140px 0 var(--s-7);border-radius:0 0 var(--r-l) var(--r-l)}
+  .fotokopf-start h1{font-size:var(--fs-display);line-height:.98;letter-spacing:-.02em;max-width:12ch}
+  .fotokopf-start .fotokopf-sub{font-size:var(--fs-gross);line-height:1.6;text-wrap:balance}
+  .fotokopf-start .fotokopf-aktionen :global(.btn){min-height:52px;padding:0 28px;width:100%}
+
+  /* Seite: Kopf einer Unterseite */
+  .fotokopf-seite{margin:0 var(--s-3);padding:var(--s-8) 0 var(--s-7);border-radius:var(--r-l)}
+  .fotokopf-seite h1{max-width:14ch}
+
+  @media (min-width:640px){.fotokopf-start .fotokopf-aktionen :global(.btn){width:auto}}
+  @media (min-width:1024px){
+    .fotokopf-start{justify-content:center;min-height:max(720px,min(100svh,860px));padding:150px 0 110px;border-radius:0 0 var(--r-xl) var(--r-xl)}
+    .fotokopf-seite{margin:0 var(--s-4);padding:var(--s-9) 0 var(--s-8);border-radius:var(--r-xl)}
+    /* Verlauf von links: unter dem Text dunkel, rechts zeigt sich das Foto */
+    .fotokopf::after{background:linear-gradient(90deg,rgba(14,47,78,.92) 0%,rgba(14,47,78,.72) 38%,rgba(14,47,78,.15) 70%,rgba(14,47,78,0) 100%),linear-gradient(0deg,rgba(14,47,78,.55) 0%,rgba(14,47,78,0) 35%)}
+  }
+</style>
