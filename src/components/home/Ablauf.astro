@@ -4,17 +4,17 @@ import SektionKopf from '../bausteine/SektionKopf.astro';
 import Schritte from '../bausteine/Schritte.astro';
 
 const schritte: { titel: string; text: string; beispiel: { icon: string; text: string; chip: string; art?: "ok" | "warn" | "info" }[] }[] = [
-  { titel: 'Ziel, Datum und Ticket', text: 'Eins von 15 Fernzielen wählen, Abflugdatum dazu und dein Flugticket hochladen. Mehr brauchen die Agenten nicht.',
+  { titel: 'Ziel, Datum und Ticket', text: 'Eins von 15 Fernzielen wählen, Abflugdatum dazu, Flugticket hochladen. Mehr brauchen die Agenten nicht.',
     beispiel: [{ icon: 'map-pin', text: 'Thailand', chip: '15. Jan' }, { icon: 'plane', text: 'Flugticket', chip: 'Im Tresor', art: 'ok' }] },
-  { titel: 'Agenten prüfen alles', text: 'Visum, Gesundheit, Dokumente und Route, jeweils mit Quelle und Prüfdatum.',
+  { titel: 'Die Agenten prüfen', text: 'Visum, Gesundheit, Dokumente und Route, jeweils mit Quelle und Prüfdatum.',
     beispiel: [{ icon: 'pass', text: 'Einreise', chip: 'Geprüft', art: 'ok' }, { icon: 'spritze', text: 'Impfberatung', chip: 'Bald fällig', art: 'warn' }] },
-  { titel: 'Entspannt bis zum Abflug', text: 'Erinnerungen, wenn etwas fällig wird oder sich eine Regel ändert.',
+  { titel: 'Immer das nächste To-do', text: 'Du siehst, was jetzt fällig ist, und bekommst eine Erinnerung, wenn sich eine Regel ändert.',
     beispiel: [{ icon: 'glocke', text: 'Einreiseformular', chip: 'in 40 Tagen' }] },
 ];
 ---
 <section class="section ablauf" id="ablauf" aria-labelledby="ablauf-titel">
   <div class="inner">
-    <SektionKopf kicker="So funktioniert's" titel="In drei Schritten" betont="startklar." id="ablauf-titel">Egal ob du 9 Monate oder 9 Tage vorher anfängst: Calmpass sortiert alles nach Frist und sagt dir, was jetzt dran ist.</SektionKopf>
+    <SektionKopf kicker="So funktioniert's" titel="In drei Schritten" betont="startklar." id="ablauf-titel">Egal ob du 9 Monate oder 9 Tage vorher anfängst: Calmpass sortiert alles nach Frist und zeigt dir, was jetzt dran ist.</SektionKopf>
     <Schritte schritte={schritte} />
   </div>
 </section>

@@ -6,7 +6,7 @@ import { laender } from '../../data/pages.mjs';
 ---
 <section class="section" id="ziele" aria-labelledby="ziele-titel">
   <div class="inner">
-    <SektionKopf kicker="15 Fernziele zum Start" titel="Wohin geht deine" betont="nächste Reise?" id="ziele-titel" art="mitte">Jedes Land ist einzeln geprüft. Den Länder-Check liest du gratis, bevor du überhaupt ein Konto anlegst.</SektionKopf>
+    <SektionKopf kicker="15 Fernziele zum Start" titel="Wohin geht deine" betont="nächste Reise?" id="ziele-titel" art="mitte">Für 15 Fernziele gibt es einen eigenen Länder-Check, mit den Einreisebestimmungen für Deutsche, Visum, Impfungen und Fristen auf einer Zeitachse. Du liest ihn gratis und ohne Konto.</SektionKopf>
     <Auswahl text="Land wählen" zusatz="15 Fernziele" eintraege={laender.map((l) => ({ name: l.name, href: `/reiseziele/${l.slug}` }))} />
   </div>
 </section>

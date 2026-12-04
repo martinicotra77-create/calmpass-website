@@ -9,14 +9,14 @@ import Knopf from '../bausteine/Knopf.astro';
 import HandyBeispiel from './HandyBeispiel.astro';
 
 const agenten = [
-  { icon: 'spritze', titel: 'Gesundheit & Impfungen', text: 'Plant Impfberatung und Fristen rückwärts vom Abflug.' },
-  { icon: 'tresor', titel: 'Dokumenten-Tresor', text: 'Pass, Impfpass und Tickets verschlüsselt, auch offline dabei.' },
+  { icon: 'spritze', titel: 'Gesundheit & Impfungen', text: 'Zeigt die offiziellen Empfehlungen für dein Ziel und rechnet Fristen vom Abflug zurück. Was du persönlich brauchst, klärt die reisemedizinische Beratung.' },
+  { icon: 'tresor', titel: 'Dokumenten-Tresor', text: 'Pass, Impfpass und Tickets an einem Ort, verschlüsselt auf EU-Servern und auch offline dabei.' },
   { icon: 'route', titel: 'Route', text: 'Schlägt Stopps und Fahrzeiten vor. Du änderst sie oder planst selbst.' },
   { icon: 'kalender', titel: 'Tagesplan', text: 'Tage mit Öffnungszeiten und Kleiderregeln, frei anpassbar.' },
   { icon: 'budget', titel: 'Budget', text: 'Behält deine Kosten im Blick, in Euro und Landeswährung.' },
-  { icon: 'shield-check', titel: 'Sicherheit', text: 'Meldet sich, sobald sich Reisehinweise ändern.' },
+  { icon: 'shield-check', titel: 'Sicherheit', text: 'Meldet sich, wenn das Auswärtige Amt die Reisehinweise für dein Ziel ändert.' },
   { icon: 'sonne', titel: 'Wetter & Packliste', text: 'Reisezeit, Klima und was in den Koffer gehört.' },
-  { icon: 'funken', titel: 'Dein eigener Agent', text: 'Sag, was dir wichtig ist. Calmpass lernt mit.', bald: true },
+  { icon: 'funken', titel: 'Dein eigener Agent', text: 'Sag, was dir wichtig ist, zum Beispiel vegetarisch essen oder tauchen.', bald: true },
 ];
 // Farben der Karten im Wechsel (alle mit Kontrast AA): Navy, Petrol, Aqua (Navy-Schrift), Navy-2
 const farben = ['f-petrol', 'f-aqua', 'f-navy2', 'f-navy'];
@@ -24,7 +24,7 @@ const nr = (i: number) => String(i).padStart(2, '0');
 ---
 <section class="section" id="agenten" aria-labelledby="agenten-titel">
   <div class="inner">
-    <SektionKopf kicker="Ein Team für deine Reise" titel="Ein Team, das" betont="für dich mitdenkt." id="agenten-titel">Jeder Agent kennt sein Thema genau. Zusammen behalten sie deine Reise im Blick, und du kannst alles selbst ändern.</SektionKopf>
+    <SektionKopf kicker="Ein Team für deine Reise" titel="Ein Team, das" betont="für dich mitdenkt." id="agenten-titel">Jeder Agent kennt sein Thema und liest dafür offizielle Quellen. Du siehst, was sie finden, und entscheidest selbst.</SektionKopf>
 
     <div class="agenten-raster">
       <div class="stapel-spalte rein">
@@ -32,6 +32,7 @@ const nr = (i: number) => String(i).padStart(2, '0');
           <li class="karte-a f-visa" data-karte>
             <div class="k-kopf"><span class="k-nr" aria-hidden="true">01</span><span class="k-pille">Visa-Agent</span></div>
             <h3>Frag einfach. Mit Quelle zurück.</h3>
+            <p class="k-text">Prüft, ob du ein Visum oder eine Einreisegenehmigung brauchst und bis wann. Beantragen kannst du nur auf der offiziellen Seite, wir verlinken sie.</p>
             <div class="chat" aria-label="Beispiel-Unterhaltung">
               <p class="bubble du">Brauche ich für 14 Tage Thailand ein Visum?</p>
               <p class="bubble cp">Ich prüfe die Einreiseregeln für deutsche Staatsangehörige.<small>Quelle: Auswärtiges Amt · mit Prüfdatum</small></p>
@@ -46,6 +47,7 @@ const nr = (i: number) => String(i).padStart(2, '0');
           ))}
         </Kartenstapel>
         <Knopf art="zweit" href="/angebot" class="so-btn">So funktioniert's</Knopf>
+        <p class="klein leise ki-hinweis">Von einer KI zusammengefasst und von uns geprüft. Verbindlich ist immer die verlinkte Originalquelle.</p>
       </div>
 
       <div class="handy-spalte rein"><HandyBeispiel /></div>
@@ -83,6 +85,7 @@ const nr = (i: number) => String(i).padStart(2, '0');
   .f-aqua .k-ico{background:rgba(14,47,78,.1)}
   .f-aqua .k-fuss p{color:rgba(14,47,78,.85)}
 
+  .k-text{font-size:.9375rem;line-height:1.5;color:rgba(247,247,245,.85)}
   .chat{display:flex;flex-direction:column;gap:8px;margin-top:auto}
   .bubble{max-width:92%;margin:0;padding:10px 14px;border-radius:16px;font-size:.875rem;line-height:1.45}
   .bubble.du{align-self:flex-end;background:var(--c-petrol);color:var(--c-weiss);border-bottom-right-radius:6px}
@@ -90,6 +93,7 @@ const nr = (i: number) => String(i).padStart(2, '0');
   .bubble.cp small{display:block;margin-top:6px;color:var(--c-aqua);font-size:.75rem}
 
   .so-btn{margin-top:var(--s-4)}
+  .ki-hinweis{margin-top:var(--s-3);max-width:420px;text-align:center}
 
   @media (min-width:1024px){.karte-a{min-height:380px;padding:32px}}
 </style>

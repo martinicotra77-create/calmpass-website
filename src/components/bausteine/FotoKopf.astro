@@ -39,7 +39,7 @@ const { bild, bildPos = '60% 50%', breite, hoehe, kicker, titel, betont, danach,
   /* Verlauf: am Handy von unten dunkel, damit der Text immer lesbar bleibt */
   .fotokopf::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(14,47,78,.94) 0%,rgba(14,47,78,.7) 50%,rgba(14,47,78,.4) 100%)}
   .fotokopf .kicker{color:var(--c-aqua)}
-  .fotokopf h1{margin-top:var(--s-3);color:var(--c-offwhite)}
+  .fotokopf h1{margin-top:var(--s-3);color:var(--c-offwhite);hyphens:manual}
   .fotokopf h1 em{color:var(--c-aqua)}
   .fotokopf-sub{margin-top:var(--s-4);max-width:560px;color:rgba(247,247,245,.88)}
   .fotokopf-aktionen{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-5);margin-top:var(--s-5)}
@@ -47,7 +47,7 @@ const { bild, bildPos = '60% 50%', breite, hoehe, kicker, titel, betont, danach,
 
   /* Start: Hero der Startseite */
   .fotokopf-start{display:flex;flex-direction:column;justify-content:flex-end;min-height:max(640px,100svh);padding:140px 0 var(--s-7);border-radius:0 0 var(--r-l) var(--r-l)}
-  .fotokopf-start h1{font-size:var(--fs-display);line-height:.98;letter-spacing:-.02em;max-width:12ch}
+  .fotokopf-start h1{font-size:var(--fs-display);line-height:.98;letter-spacing:-.02em;max-width:14ch}
   .fotokopf-start .fotokopf-sub{font-size:var(--fs-gross);line-height:1.6;text-wrap:balance}
   .fotokopf-start .fotokopf-aktionen :global(.btn){min-height:52px;padding:0 28px;width:100%}
 

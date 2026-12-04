@@ -4,7 +4,7 @@
 // 03.12.2026: Suchfeld, Foto-Ort, Agenten-Reihe und Beispiel-Widget entfernt, im Hero nur der Button „Länder-Check starten“.
 // 03.12.2026: Handy mit Beispiel-App in die Section „Agenten“ verschoben (HandyBeispiel.astro). Rechts zeigt sich jetzt das Foto.
 // 04.12.2026: Hauptkeyword „Einreisebestimmungen“ in die Unterzeile (Keyword-Detektiv), Claim bleibt.
-// 04.12.2026: aus den Bausteinen FotoKopf (art „start“) und Knopf gebaut.
+// 04.12.2026: aus den Bausteinen FotoKopf (art „start“) und Knopf gebaut. Finale Texte aus texte/home.md eingebaut.
 // Kurs Tag 5 (03.12.2026) getestet: Hero ohne Foto. Entscheidung: echtes Foto bleibt.
 import FotoKopf from '../bausteine/FotoKopf.astro';
 import Knopf from '../bausteine/Knopf.astro';
@@ -13,8 +13,8 @@ import { cta } from '../../data/pages.mjs';
 <FotoKopf
   art="start" id="hero-titel" bild="/bilder/hero-b.jpg" bildPos="60% 55%" breite={2000} hoehe={1333}
   kicker="Dein KI-Reisebegleiter für Fernreisen"
-  titel="Weit weg reisen." betont="Ganz entspannt" danach="ankommen."
-  text="Spezialisierte KI-Agenten klären Einreisebestimmungen, Visum und Impfungen für dich, mit Quelle und Prüfdatum. Route und Tagesplan passt du selbst an.">
+  titel="Weit weg reisen." betont="Einreise­bestimmungen im Griff."
+  text="Was brauchst du für deine Fernreise? KI-Agenten sammeln Visum, Impfungen und Fristen aus offiziellen Quellen und zeigen dir, was als Nächstes dran ist.">
   <Knopf href={cta.url}>Länder-Check starten</Knopf>
-  <p class="hinweis" slot="unter">15 Fernziele, jedes einzeln geprüft. Der Check ist gratis.</p>
+  <p class="hinweis" slot="unter">15 Fernziele zum Start. Der Check ist gratis.</p>
 </FotoKopf>

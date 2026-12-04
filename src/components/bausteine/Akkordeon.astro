@@ -3,11 +3,13 @@
 // Grundstil in global.css (.akkordeon). Optionen:
 //   rahmen: Navy-Rahmen mit Titel links und (mit suche) Suchfeld rechts, Fragen als weiße Zeilen mit Schatten (FAQ-Vorlage)
 //   suche:  Suchfeld blendet Fragen aus, in denen das Wort nicht vorkommt, und klappt Treffer auf
+// betont: kursives Wort nach dem Titel (04.12.2026).
 // antwort darf einfaches HTML enthalten (z. B. einen Link).
 import Icon from '../Icon.astro';
 interface Props {
   fragen: { frage: string; antwort: string; offen?: boolean }[];
   titel?: string;
+  betont?: string;
   titelId?: string;
   rahmen?: boolean;
   suche?: boolean;
@@ -15,12 +17,12 @@ interface Props {
   class?: string;
   style?: string;
 }
-const { fragen, titel, titelId, rahmen = false, suche = false, leer = 'Keine passende Frage gefunden. Schreib uns gern über <a href="/kontakt">Kontakt</a>.', class: extra, ...rest } = Astro.props as Props;
+const { fragen, titel, betont, titelId, rahmen = false, suche = false, leer = 'Keine passende Frage gefunden. Schreib uns gern über <a href="/kontakt">Kontakt</a>.', class: extra, ...rest } = Astro.props as Props;
 ---
 <div class:list={['akk', { 'akk-rahmen': rahmen, rein: rahmen }, extra]} data-akk {...rest}>
   {(titel || suche) && (
     <div class="akk-kopf">
-      {titel && <h2 id={titelId}>{titel}</h2>}
+      {titel && <h2 id={titelId}>{titel}{betont && ' '}{betont && <em>{betont}</em>}</h2>}
       {suche && <label class="suche"><span class="nur-sr">Fragen durchsuchen</span><input type="search" placeholder="Suchen …" autocomplete="off" data-akk-suche /><Icon name="search" size={18} /></label>}
     </div>
   )}

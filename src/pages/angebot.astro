@@ -3,7 +3,9 @@
 // dazu der Einblick in die App (Dashboard aus Designkonzept v1) und die Handy-Vorführung Vor · Während · Danach.
 // Preis steht nur auf dieser Seite. Haupt-Button der Ansicht: Länder-Check starten.
 // 04.12.2026: aus Bausteinen gebaut (FotoKopf, SektionKopf, ChipKarte, DreiKarten, Checkliste, Auswahl, PreisKarten,
-// Akkordeon, Schluss, Knopf). Nur Tresor und Gruppe sind eigene Teile dieser Seite.
+// Akkordeon, Schluss, Knopf, Karte). Nur Tresor und Gruppe sind eigene Teile dieser Seite.
+// 04.12.2026: finale Texte aus texte/angebot.md (1.2) eingebaut. Abweichend vom Text bleiben die Design-Entscheidungen
+// vom selben Tag: Button „Was es kostet“, „Wunschziel nennen“ als Button, Preise in drei Karten, FAQ zuletzt.
 import Site from '../layouts/Site.astro';
 import AppEinblick from '../components/angebot/AppEinblick.astro';
 import ReiseVorfuehrung from '../components/angebot/ReiseVorfuehrung.astro';
@@ -17,12 +19,13 @@ import Auswahl from '../components/bausteine/Auswahl.astro';
 import PreisKarten from '../components/bausteine/PreisKarten.astro';
 import Akkordeon from '../components/bausteine/Akkordeon.astro';
 import Schluss from '../components/bausteine/Schluss.astro';
+import Karte from '../components/bausteine/Karte.astro';
 import { laender, cta } from '../data/pages.mjs';
 
 const nutzen = [
-  { icon: 'kalender', titel: 'Deine Timeline', text: 'Alles, was du für deine Reise brauchst, in der richtigen Reihenfolge, von Visum über Impfungen bis Reisepass. Bei jedem Punkt steht die Frist, der Link zur offiziellen Stelle und das Datum, an dem wir es geprüft haben.' },
-  { icon: 'glocke', titel: 'Änderungs-Alarm', text: 'Ändert sich eine offizielle Quelle, kriegst du eine Nachricht. Du siehst darin genau, was neu ist und was du jetzt tun musst.' },
-  { icon: 'funken', titel: 'Express-Modus', text: 'Wenig Zeit? Dann zeigt dir Calmpass nur das, was wirklich zählt. Das Wichtigste steht oben, und du siehst sofort, wo es eng wird.' },
+  { icon: 'kalender', titel: 'Deine Reise-To-do-Liste', text: 'Alles, was du für deine Reise brauchst, in der richtigen Reihenfolge, von Visum über Impfungen bis Reisepass. Bei jedem Punkt stehen die Frist, der Link zur offiziellen Stelle und das Prüfdatum, also der Tag, an dem wir es zuletzt geprüft haben.' },
+  { icon: 'glocke', titel: 'Bescheid, wenn sich Einreisebestimmungen ändern', text: 'Ändert sich eine offizielle Quelle für dein Ziel, bekommst du eine Nachricht. Darin steht, was neu ist und was du jetzt tun solltest.' },
+  { icon: 'funken', titel: 'Express-Modus', text: 'Wenig Zeit? Dann zeigt dir Calmpass nur, was wirklich zählt. Das Dringendste steht oben, und du siehst sofort, wo es eng wird.' },
 ];
 
 const preise = [
@@ -35,25 +38,26 @@ const preise = [
     { text: 'Alles bis zur Rückkehr' },
     { text: 'Einmal zahlen, kein Abo' },
   ] },
-  { chip: 'Für die Gruppe', titel: 'Calmpass-Gruppen-Pass', betrag: 'ca. 20 €', zusatz: 'pro Reise', punkte: [
+  { chip: 'Für die Gruppe', titel: 'Calmpass-Gruppen-Pass', betrag: 'ca. 20 €', zusatz: 'für die ganze Gruppe', punkte: [
     { icon: 'nutzer', text: 'Für die ganze Gruppe, jede:r mit eigener Liste' },
     { text: 'Einmal zahlen, kein Abo' },
   ] },
 ];
 
 const faq = [
+  { frage: 'Gibt es eine App, die mir sagt, was ich vor der Fernreise wann erledigen muss?', antwort: 'Ja, Calmpass sortiert Visum, Impfungen und Dokumente nach Frist und zeigt dir immer das nächste To-do.' },
+  { frage: 'Was kostet Calmpass?', antwort: 'Der Länder-Check ist gratis, 7 Tage kannst du alles testen. Danach kostet ein Calmpass-Pass ca. 10 € pro Reise, ohne Abo.' },
+  { frage: 'Bekomme ich Bescheid, wenn sich Einreisebestimmungen ändern?', antwort: 'Ja, mit dem Calmpass-Pass meldet sich die App, wenn sich eine Regel für dein Ziel ändert, mit Link zur Quelle.' },
   { frage: 'Ist das ein Abo?', antwort: 'Nein. Du zahlst einmal pro Reise, danach ist Schluss.' },
   { frage: 'Was passiert nach den 7 Tagen?', antwort: 'Nichts, außer du willst weitermachen. Es verlängert sich nichts automatisch.' },
-  { frage: 'Warum nicht einfach googeln?', antwort: 'Kannst du! Aber Calmpass sortiert alles nach Frist, prüft die Quellen und sagt dir, wenn sich was ändert.' },
-  { frage: 'Stimmen die Infos?', antwort: 'Wir nehmen sie von offiziellen Stellen und schreiben bei jedem Punkt dazu, wann wir sie geprüft haben. Maßgeblich ist immer die offizielle Stelle.' },
 ];
 ---
-<Site url="/angebot" beschreibung="So bringt dich Calmpass entspannt zum Gate: KI-Agenten für Visum, Impfungen, Dokumente und Route, mit Quelle und Prüfdatum. Gratis-Check, 7 Tage testen, einmal pro Reise zahlen.">
+<Site url="/angebot" seoTitel="Reiseplanung für Fernreisen: So funktioniert's · Calmpass" beschreibung="Reiseplanung für deine Fernreise: Calmpass sortiert Visum, Impfungen und Dokumente nach Frist und zeigt dir das nächste To-do. Check gratis, danach ca. 10 € pro Reise.">
 
   <!-- Kopf -->
   <FotoKopf
     bild="/bilder/phuket.jpg" kicker="So funktioniert's"
-    titel="So bringt dich Calmpass" betont="entspannt" danach="zum Gate."
+    titel="Reiseplanung für Fernreisen:" betont="immer das nächste To-do."
     text="Du sagst uns Reiseziel und Abflugdatum. Wir machen daraus deine Liste: was du brauchst, bis wann, und woher wir das wissen.">
     <Knopf href={cta.url}>Länder-Check starten</Knopf>
     <Knopf art="glas" href="#preise" data-zu-preisen>Was es kostet</Knopf>
@@ -62,7 +66,7 @@ const faq = [
   <!-- Einblick in die App -->
   <section class="section einblick-sek" aria-labelledby="app-titel">
     <div class="inner">
-      <SektionKopf kicker="Ein Blick in die App" titel="Deine ganze Reise" betont="auf einen Blick." id="app-titel">Acht KI-Agenten arbeiten für dich: Visum, Impfungen, Dokumente, Route, Highlights, Budget, Sicherheit und Wetter. Du siehst, was erledigt ist und was als Nächstes dran ist.</SektionKopf>
+      <SektionKopf kicker="Ein Blick in die App" titel="Deine ganze Reise" betont="auf einen Blick." id="app-titel">Acht KI-Agenten arbeiten für dich, jeder mit seinem Thema. Du siehst, was erledigt ist und was als Nächstes dran ist.</SektionKopf>
       <div class="rein"><AppEinblick /></div>
     </div>
   </section>
@@ -70,25 +74,17 @@ const faq = [
   <!-- 1 · Für wen -->
   <section class="section bg-papier linien" aria-labelledby="wen-titel">
     <div class="inner">
-      <SektionKopf kicker="Für wen?" titel="Egal," betont="wann" id="wen-titel" danach="du anfängst" />
+      <SektionKopf kicker="Für wen?" titel="Für dich, egal" betont="wann" id="wen-titel" danach="du anfängst" />
       <div class="zwei rein">
         <ChipKarte chip={{ icon: 'kalender', text: 'Abflug in mehr als 6 Wochen', art: 'ok' }}
           titel="Du planst gern früh und willst nichts verpassen."
           punkte={[{ text: 'Jede Woche ein To-do, nicht mehr.' }, { text: 'Ändert sich eine Einreiseregel, sagen wir dir Bescheid.' }]}
-          plus="Monate Vorfreude statt Stress in der letzten Woche." />
+          plus="Du hast Monate Zeit für die Vorfreude." />
         <ChipKarte chip={{ icon: 'uhr', text: 'Abflug in 6 Wochen oder weniger', art: 'warn' }}
           titel="Spontan gebucht, und jetzt wird's knapp?"
           punkte={[{ text: 'Sofort sehen, was Pflicht ist.' }, { text: 'Sortiert nach Frist, mit dem Hinweis, ob die Zeit noch reicht.' }]}
-          plus="Alles Nötige erledigt, entspannt am Gate." />
+          plus="Du weißt, was heute dran ist." />
       </div>
-    </div>
-  </section>
-
-  <!-- Vor · Während · Danach -->
-  <section class="section" aria-labelledby="phasen-titel">
-    <div class="inner">
-      <SektionKopf kicker="Vor, während und nach der Reise" titel="Planen" betont="ohne Stress." id="phasen-titel">Erinnerungen, Änderungs-Alarm, Dokumenten-Tresor: Calmpass begleitet dich die ganze Reise lang. Klick dich durch.</SektionKopf>
-      <ReiseVorfuehrung />
     </div>
   </section>
 
@@ -101,6 +97,14 @@ const faq = [
     </div>
   </section>
 
+  <!-- Vor · Während · Danach -->
+  <section class="section" aria-labelledby="phasen-titel">
+    <div class="inner">
+      <SektionKopf kicker="Vor, während und nach der Reise" titel="Planen" betont="ohne Stress." id="phasen-titel" art="mitte">Erinnerungen, Änderungs-Alarm, Dokumenten-Tresor: Calmpass begleitet dich die ganze Reise lang. Klick dich durch.</SektionKopf>
+      <ReiseVorfuehrung />
+    </div>
+  </section>
+
   <!-- 3 · Tresor + 4 · Gruppen (eigene Teile dieser Seite, Listen als Baustein Checkliste) -->
   <section class="section" aria-label="Dokumenten-Tresor und Gruppenreisen">
     <div class="inner zwei">
@@ -108,12 +112,12 @@ const faq = [
         <img src="/bilder/hero-a.jpg" alt="" loading="lazy" />
         <div class="tresor-innen">
           <p class="kicker">Dokumenten-Tresor</p>
-          <h2 id="tresor-titel">Alle Dokumente <em>an einem Ort</em></h2>
-          <p>Reisepass, Visum, Impfpass, Flugtickets, Hotelbuchung: Alles liegt in deinem Tresor in der App, nicht mehr verteilt auf Mails, Screenshots und Papierstapel.</p>
+          <h2 id="tresor-titel">Reisedokumente digital speichern, <em>an einem Ort</em></h2>
+          <p>Reisepass, Visum, Impfpass, Flugtickets, Hotelbuchung: Alles liegt in deinem Tresor in der App, statt verteilt auf Mails, Screenshots und Papierstapel.</p>
           <Checkliste hell punkte={[
             { icon: 'lock', text: '<strong>Verschlüsselt</strong> gespeichert, auf Servern in der EU' },
             { icon: 'wlan-aus', text: '<strong>Offline</strong> dabei, auch am Gate ohne WLAN' },
-            { icon: 'shield-check', text: '<strong>Nur du</strong> entscheidest, was rein kommt und wer es sieht' },
+            { icon: 'shield-check', text: '<strong>Nur du</strong> entscheidest, was reinkommt und wer es sieht' },
           ]} />
           <p class="klein">Für deinen Impfpass fragen wir dich vorher extra, ob du einverstanden bist. Das sind Gesundheitsdaten, und die schützen wir besonders.</p>
         </div>
@@ -121,7 +125,7 @@ const faq = [
 
       <article class="karte gruppe rein" aria-labelledby="gruppe-titel">
         <p class="kicker">Gruppenreisen</p>
-        <h2 id="gruppe-titel">Ihr reist zu viert? <em>Easy.</em></h2>
+        <h2 id="gruppe-titel">Gruppenreise planen? <em>Easy.</em></h2>
         <p>Eine Person legt die Reise an, die anderen kommen per Link dazu. Jede:r bekommt eine eigene Liste, weil nicht alle dasselbe brauchen, zum Beispiel bei verschiedenen Pässen.</p>
         <ul role="list" class="leute" aria-label="Beispiel: Stand der Gruppe">
           <li><span class="avatar a1" aria-hidden="true">MK</span>Mara<span class="chip chip-ok">Fertig</span></li>
@@ -130,40 +134,53 @@ const faq = [
           <li><span class="avatar a4" aria-hidden="true">JN</span>Jonas<span class="chip chip-info">2 offen</span></li>
         </ul>
         <Checkliste punkte={[
-          { icon: 'nutzer', text: 'Du siehst auf einen Blick, wer schon fertig ist und wo noch was fehlt.' },
-          { text: 'Keine WhatsApp-Gruppe mit 200 Nachrichten zum Thema Visum.' },
+          { icon: 'nutzer', text: 'Du siehst auf einen Blick, wer fertig ist und wo noch was fehlt.' },
+          { text: 'Keine WhatsApp-Gruppe mit 200 Nachrichten zum Thema Visum. 😄' },
         ]} />
       </article>
     </div>
   </section>
 
-  <!-- 5 · Startländer (wie „Reiseziele“ auf der Startseite: Section-Kopf mittig + Auswahl) -->
+  <!-- 5 · Beweise (texte/angebot.md Abschnitt 6, Beispielkarte aus texte/beweise.md; Thailand vor dem Livegang prüfen) -->
+  <section class="section" aria-labelledby="beweis-titel">
+    <div class="inner zwei beweise">
+      <SektionKopf kicker="Quelle und Prüfdatum" titel="Woran du siehst, dass die Infos" betont="stimmen" id="beweis-titel">Bei jedem Punkt steht die offizielle Quelle mit Link und das Prüfdatum. Visa beantragst du immer auf der offiziellen Seite, mit der dort genannten Gebühr. Deine Dokumente liegen auf Servern in der EU.</SektionKopf>
+      <div class="rein">
+        <p class="kicker beispiel">So sieht ein Punkt bei uns aus</p>
+        <Karte icon="check" titel="Thailand · Reisepass" text="Muss bei der Einreise noch mindestens 6 Monate gültig sein.">
+          <p class="quelle"><span class="chip chip-ok">Geprüft</span>Quelle: Auswärtiges Amt · geprüft am 01.12.2026</p>
+        </Karte>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Startländer (wie „Reiseziele“ auf der Startseite: Section-Kopf mittig + Auswahl) -->
   <section class="section bg-papier linien" aria-labelledby="laender-titel">
     <div class="inner">
-      <SektionKopf kicker="Die 15 Startländer" titel="Hier" betont="geht's los" id="laender-titel" art="mitte">
-        Wir starten mit 15 Fernreisezielen und prüfen jedes davon genau. Dein Ziel ist nicht dabei? Sag uns, wohin du willst, dann wissen wir, welches Land als Nächstes kommt.
+      <SektionKopf kicker="Die Startländer" titel="15 Fernziele" betont="zum Start" id="laender-titel" art="mitte">
+        Wir starten mit 15 Fernzielen. Dein Ziel ist nicht dabei? Sag uns, wohin du willst, dann wissen wir, welches Land als Nächstes kommt.
         <Knopf slot="aktion" art="zweit" href="/kontakt" class="wunsch">Wunschziel nennen</Knopf>
       </SektionKopf>
       <Auswahl text="Land wählen" zusatz="15 Fernziele" eintraege={laender.map((l) => ({ name: l.name, href: `/reiseziele/${l.slug}` }))} />
     </div>
   </section>
 
-  <!-- 6 · Preise -->
+  <!-- 7 · Preise -->
   <section class="section" id="preise" aria-labelledby="preis-titel">
     <div class="inner">
-      <SektionKopf kicker="Was es kostet" titel="Fair, und" betont="ohne Abo" id="preis-titel" />
+      <SektionKopf kicker="Was es kostet" titel="Was Calmpass kostet:" betont="fair und ohne Abo" id="preis-titel" />
       <PreisKarten karten={preise} />
       <p class="klein leise kleingedruckt">Die Testphase endet spätestens 14 Tage vor deinem Abflug, damit du rechtzeitig weißt, ob du den Pass willst. Manche Links führen zu Partnern, zum Beispiel für Versicherungen. Die markieren wir immer als „Werbung“.</p>
     </div>
   </section>
 
-  <!-- 7 · Schluss-Band -->
+  <!-- 8 · Schluss-Band -->
   <Schluss />
 
-  <!-- 8 · FAQ zuletzt vor dem Footer, wie auf der Startseite (Akkordeon mit Rahmen und Suche) -->
+  <!-- 9 · FAQ zuletzt vor dem Footer, wie auf der Startseite (Akkordeon mit Rahmen und Suche) -->
   <section class="section" aria-labelledby="faq-titel">
     <div class="inner">
-      <Akkordeon fragen={faq} titel="FAQ" titelId="faq-titel" rahmen suche />
+      <Akkordeon fragen={faq} titel="Häufige Fragen" betont="zur Reiseplanung" titelId="faq-titel" rahmen suche />
     </div>
   </section>
 </Site>
@@ -175,6 +192,11 @@ const faq = [
   .zwei{display:grid;gap:var(--s-3)}
   @media (min-width:900px){.zwei{grid-template-columns:1fr 1fr;gap:var(--s-4)}}
   :global(.wunsch){margin-top:var(--s-4)}
+
+  /* Beweise: links Section-Kopf, rechts Beispielkarte */
+  .beweise{align-items:center}
+  .beispiel{margin-bottom:var(--s-3)}
+  .quelle{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:var(--s-3);padding-top:var(--s-3);border-top:var(--kontur);font-size:var(--fs-klein);color:var(--c-text-2)}
 
   /* Tresor */
   .tresor{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:560px;border-radius:var(--r-l);overflow:hidden;color:var(--c-offwhite)}
