@@ -1,6 +1,6 @@
 # BRIEF.md · Calmpass Website
 
-**Version 1.7 · 03.12.2026** · Abgleich mit DESIGN.md 2.3: Homepage-Storyline (Punkt 7) nach den Vorlagen (Agenten als Kartenstapel, Stimmen mit Video und Laufband, Auswahl für die Reiseziele, FAQ mit Suche am Schluss), Quellen-Leiste entfernt (Quellen jetzt im Footer). 1.6: Abgleich mit DESIGN.md 2.2: Punkt 4 „Marke“ auf Look 2.0, Adjektiv „verlässlich“ statt „verspielt“, Section „Stimmen“ als Platzhalter, Sitemap mit `/bausteine`, Technik-Anhang aktualisiert. 1.5: Angebotsseite (Punkt 8) gebaut, mit App-Einblick und Handy-Vorführung. 1.4: Homepage-Storyline (Punkt 7) auf Look 2.0 mit KI-Agenten umgestellt. 1.3: Homepage als erstes Grid gebaut (Kurs Schritt 4), Hero-CTA ist nur noch ein Button. 1.2: Texte der Angebotsseite (Punkt 8) und Über uns (Punkt 9), Beweise (Punkt 10), Kontakt und Danke (Punkt 11) in `texte/`. Enthält auch Punkt 4 „Marke“ (Branding v4, seit Version 1.1). Teil C zeigt nur noch Offenes. Ältere Versionen gelöscht, sie stehen in der Git-Historie.
+**Version 1.8 · 04.12.2026** · Keyword-Detektiv: Hauptkeyword „Einreisebestimmungen“ in der Subline des Hero, neue FAQ-Frage „Brauche ich ein Visum für Thailand?“ (Details in `keyword-detektiv.md`). Version 1.7 (03.12.2026): Abgleich mit DESIGN.md 2.3: Homepage-Storyline (Punkt 7) nach den Vorlagen (Agenten als Kartenstapel, Stimmen mit Video und Laufband, Auswahl für die Reiseziele, FAQ mit Suche am Schluss), Quellen-Leiste entfernt (Quellen jetzt im Footer). 1.6: Abgleich mit DESIGN.md 2.2: Punkt 4 „Marke“ auf Look 2.0, Adjektiv „verlässlich“ statt „verspielt“, Section „Stimmen“ als Platzhalter, Sitemap mit `/bausteine`, Technik-Anhang aktualisiert. 1.5: Angebotsseite (Punkt 8) gebaut, mit App-Einblick und Handy-Vorführung. 1.4: Homepage-Storyline (Punkt 7) auf Look 2.0 mit KI-Agenten umgestellt. 1.3: Homepage als erstes Grid gebaut (Kurs Schritt 4), Hero-CTA ist nur noch ein Button. 1.2: Texte der Angebotsseite (Punkt 8) und Über uns (Punkt 9), Beweise (Punkt 10), Kontakt und Danke (Punkt 11) in `texte/`. Enthält auch Punkt 4 „Marke“ (Branding v4, seit Version 1.1). Teil C zeigt nur noch Offenes. Ältere Versionen gelöscht, sie stehen in der Git-Historie.
 Abschluss Phase 1 (Briefing), Weg B (eigene Sitemap).
 Gliederung nach „BRIEF.md in 10 Minuten“ (Woche 2). Quellen: Cockpit Part 1 (`notizen/calmpass-cockpit/` im Second Brain), `fundament.md`, `website-job.md`, `sitemap.md`, `src/data/pages.mjs`, Wireframes in `src/pages/`, `../Calmpass_Core_Architecture.html` (Anhang C).
 
@@ -119,7 +119,7 @@ Calmpass ist eine **App mit KI-Agenten** (bestätigt 03.12.2026). Die Homepage z
 1. **Hero** · Aufgabe: sagen, was Calmpass ist
    - Kicker: Dein KI-Reisebegleiter für Fernreisen
    - Headline: **Weit weg reisen. *Ganz entspannt* ankommen.**
-   - Subline: Spezialisierte KI-Agenten klären Visum, Impfungen und Dokumente für dich, mit Quelle und Prüfdatum. Route und Tagesplan passt du selbst an. (geschärft Kurs Tag 4)
+   - Subline: Spezialisierte KI-Agenten klären Einreisebestimmungen, Visum und Impfungen für dich, mit Quelle und Prüfdatum. Route und Tagesplan passt du selbst an. (geschärft Kurs Tag 4, Hauptkeyword seit 04.12.2026)
    - Nur ein Button „Länder-Check starten“ → `/reiseziele` (Suchfeld, Foto-Ort, Agenten-Chips und Beispiel-Widget entfernt, 03.12.2026)
 2. **Problem (Kurs Tag 4)** · Aufgabe: „Versteht ihr mein Problem?“ · H2 „Kommt dir das bekannt vor?“ · 30 Tabs offen · Nachts noch googeln · Angst vor dem Gate
 3. **Agenten als Kartenstapel** · Aufgabe: „Was kann die App?“ · Visa-Agent mit Beispiel-Chat, dazu Gesundheit & Impfungen, Dokumenten-Tresor, Route, Tagesplan, Budget, Sicherheit, Wetter & Packliste, „Dein eigener Agent“ (bald). Route und Tagesplan frei anpassbar
@@ -127,7 +127,7 @@ Calmpass ist eine **App mit KI-Agenten** (bestätigt 03.12.2026). Die Homepage z
    - **Stimmen (Platzhalter, Kurs Tag 4)** · Aufgabe: „Hat das schon jemand genutzt?“ · Video, Ergebnis-Zahl, Zitat und Laufband als Platzhalter, echte Stimmen erst nach der Testphase
 5. **Reiseziele** · keine Foto-Kacheln, Auswahl „Land wählen“ klappt die Liste auf, jedes Land führt zur Länderseite
 6. **Foto-Band (Schluss-CTA)** · „Weniger Tabs. Mehr Vorfreude.“ · Button „Länder-Check starten“ → `/reiseziele` · Fakten: 15 Fernziele · Quelle und Prüfdatum · 1× pro Reise, kein Abo
-7. **FAQ** (mit Suchfeld, alle Fragen zu) · Stimmen die Infos? · Googeln ist doch gratis? · Noch eine App? · Ich hab doch meine Excel-Liste. · Was passiert mit meinen Daten? · Ist das ein Abo? (Link zu `/angebot`) · Gibt es mein Reiseziel?
+7. **FAQ** (mit Suchfeld, alle Fragen zu) · Stimmen die Infos? · Googeln ist doch gratis? · Noch eine App? · Ich hab doch meine Excel-Liste. · Was passiert mit meinen Daten? · Ist das ein Abo? (Link zu `/angebot`) · Brauche ich ein Visum für Thailand? (Link zum Länder-Check Thailand, Keyword) · Gibt es mein Reiseziel?
 
 Die Quellen (Auswärtiges Amt, RKI, STIKO, Botschaften, Visa-Portale) stehen seit 03.12.2026 im Footer statt in einer eigenen Leiste.
 

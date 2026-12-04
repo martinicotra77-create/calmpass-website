@@ -1,6 +1,6 @@
 # Calmpass · Capstone-Website
 
-Woche 2: Übung 1 (Website-Job) und Übung 2 (Sitemap), danach BRIEF.md (v1.7), DESIGN.md (v2.3, Look 2.0) und die Website-Texte in `texte/`. Seit 03.12.2026 hat die **Homepage den Look 2.0** aus dem Designkonzept (neutral, Off-White, Instrument Serif, Reisefotos, Intro mit Wortlogo). Handy und Desktop. Am 03.12.2026 (Kurs Tag 4) dazu: **Bausteine** als Komponenten in `src/components/bausteine/` (DESIGN.md Punkt 8, Stil-Board `/bausteine`), Menü als Pillen, Kartenstapel für die Agenten, Länder-Auswahl, FAQ mit Suche, Footer als Navy-Karte, Problem-Section, Stimmen-Section (Platzhalter), geschärfte Überschriften und ein **Moodboard** mit Leitbild-Prompt in `moodboard/`. Auch **So funktioniert's** (`/angebot`) ist fertig: Einblick in die App (Dashboard) und Handy-Vorführung Vor · Während · Danach. Die übrigen Unterseiten sind innen noch graue Wireframes, Kopf und Fuß haben schon das Design.
+Woche 2: Übung 1 (Website-Job) und Übung 2 (Sitemap), danach BRIEF.md (v1.8), DESIGN.md (v2.3, Look 2.0) und die Website-Texte in `texte/`. Seit 03.12.2026 hat die **Homepage den Look 2.0** aus dem Designkonzept (neutral, Off-White, Instrument Serif, Reisefotos, Intro mit Wortlogo). Handy und Desktop. Am 03.12.2026 (Kurs Tag 4) dazu: **Bausteine** als Komponenten in `src/components/bausteine/` (DESIGN.md Punkt 8, Stil-Board `/bausteine`), Menü als Pillen, Kartenstapel für die Agenten, Länder-Auswahl, FAQ mit Suche, Footer als Navy-Karte, Problem-Section, Stimmen-Section (Platzhalter), geschärfte Überschriften und ein **Moodboard** mit Leitbild-Prompt in `moodboard/`. Auch **So funktioniert's** (`/angebot`) ist fertig: Einblick in die App (Dashboard) und Handy-Vorführung Vor · Während · Danach. Die übrigen Unterseiten sind innen noch graue Wireframes, Kopf und Fuß haben schon das Design.
 
 ## Ansehen und ändern
 
@@ -13,8 +13,9 @@ Woche 2: Übung 1 (Website-Job) und Übung 2 (Sitemap), danach BRIEF.md (v1.7), 
 | **`uebungen.html`** | Doppelklick, öffnet im Browser. Übung 1 und 2 auf einer Seite: Job wählen, Fragen, Seiten und Plätze ändern, Variante A/B umschalten. Diagramm und Checkliste passen sich sofort an. Gespeichert wird im Browser, Export per „Als Markdown herunterladen“. |
 | `website-job.md` | Übung 1 als Text: drei Vorschläge und meine Entscheidung (Vorschlag 3, Vertrauen + Planen ohne Stress) |
 | `sitemap.md` | Übung 2 als Text: 10 Fragen, Variante A und B, Empfehlung, Mermaid-Diagramm, Checkliste |
+| `keyword-detektiv.md` | Breakout Keyword-Detektiv: drei Wettbewerber, Tabelle und Gap, Hauptkeyword „Einreisebestimmungen“, fünf Long-Tails, Google-Check, was auf der Website umgesetzt ist |
 | `fundament.md` | Kurzfassung des Strategischen Fundaments für die Website |
-| `BRIEF.md` | Briefing für die Website, Version 1.7 |
+| `BRIEF.md` | Briefing für die Website, Version 1.8 |
 | `DESIGN.md` | Look der Website, Version 2.3: Farben, Schrift, Abstände, Formen, Bilder, Bewegung, Gestaltungsregeln mit Abschluss-Check, Punkt 8 Bausteine |
 | **`moodboard/moodboard.html`** | Doppelklick: Bildwelt „Weite, Licht und Ruhe“ (5 Fotos, So ja / So nicht, Farben). `moodboard/leitbild-prompt.md`: Prompt fürs Hero-Bild (Nano Banana oder Canva, 16:9) |
 | **`konzept/designkonzept-v1.html`** | Doppelklick: Designkonzept Startseite + KI-Reiseplaner-Dashboard (Umschalter unten). Bilder in `konzept/bilder/`, Schrift in `konzept/schriften/` |
