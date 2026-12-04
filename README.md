@@ -1,6 +1,6 @@
 # Calmpass · Capstone-Website
 
-Woche 2: Übung 1 (Website-Job) und Übung 2 (Sitemap), danach BRIEF.md (v1.8), DESIGN.md (v2.3, Look 2.0) und die Website-Texte in `texte/`. Seit 03.12.2026 hat die **Homepage den Look 2.0** aus dem Designkonzept (neutral, Off-White, Instrument Serif, Reisefotos, Intro mit Wortlogo). Handy und Desktop. Am 03.12.2026 (Kurs Tag 4) dazu: **Bausteine** als Komponenten in `src/components/bausteine/` (DESIGN.md Punkt 8, Stil-Board `/bausteine`), Menü als Pillen, Kartenstapel für die Agenten, Länder-Auswahl, FAQ mit Suche, Footer als Navy-Karte, Problem-Section, Stimmen-Section (Platzhalter), geschärfte Überschriften und ein **Moodboard** mit Leitbild-Prompt in `moodboard/`. Auch **So funktioniert's** (`/angebot`) ist fertig: Einblick in die App (Dashboard) und Handy-Vorführung Vor · Während · Danach. Die übrigen Unterseiten sind innen noch graue Wireframes, Kopf und Fuß haben schon das Design.
+Woche 2: Übung 1 (Website-Job) und Übung 2 (Sitemap), danach BRIEF.md (v1.9), DESIGN.md (v2.3, Look 2.0) und die Website-Texte in `texte/`. Seit 03.12.2026 hat die **Homepage den Look 2.0** aus dem Designkonzept (neutral, Off-White, Instrument Serif, Reisefotos, Intro mit Wortlogo). Handy und Desktop. Am 03.12.2026 (Kurs Tag 4) dazu: **Bausteine** als Komponenten in `src/components/bausteine/` (DESIGN.md Punkt 8, Stil-Board `/bausteine`), Menü als Pillen, Kartenstapel für die Agenten, Länder-Auswahl, FAQ mit Suche, Footer als Navy-Karte, Problem-Section, Stimmen-Section (Platzhalter), geschärfte Überschriften und ein **Moodboard** mit Leitbild-Prompt in `moodboard/`. Auch **So funktioniert's** (`/angebot`) ist fertig: Einblick in die App (Dashboard) und Handy-Vorführung Vor · Während · Danach. Die übrigen Unterseiten sind innen noch graue Wireframes, Kopf und Fuß haben schon das Design.
 
 ## Ansehen und ändern
 
@@ -16,13 +16,13 @@ Woche 2: Übung 1 (Website-Job) und Übung 2 (Sitemap), danach BRIEF.md (v1.8), 
 | `keyword-detektiv.md` | Breakout Keyword-Detektiv: drei Wettbewerber, Tabelle und Gap, Hauptkeyword „Einreisebestimmungen“, fünf Long-Tails, Google-Check, was auf der Website umgesetzt ist |
 | **`WERKZEUGE.md`** | Welches Werkzeug bei welchem Schritt (AI-Toolbox Part II): was eingerichtet ist, Landkarte bis Livegang, Prompt-Vorlage mit STOPP, Shot-Board Hero-Clip, Kosten und Rechte |
 | `fundament.md` | Kurzfassung des Strategischen Fundaments für die Website |
-| `BRIEF.md` | Briefing für die Website, Version 1.8 |
+| `BRIEF.md` | Briefing für die Website, Version 1.9 (mit Keyword-Map, Regeln für Texte und Sales-Page-Skizze am Ende) |
 | `DESIGN.md` | Look der Website, Version 2.3: Farben, Schrift, Abstände, Formen, Bilder, Bewegung, Gestaltungsregeln mit Abschluss-Check, Punkt 8 Bausteine |
 | **`moodboard/moodboard.html`** | Doppelklick: Bildwelt „Weite, Licht und Ruhe“ (5 Fotos, So ja / So nicht, Farben). `moodboard/leitbild-prompt.md`: Prompt fürs Hero-Bild (Nano Banana oder Canva, 16:9) |
 | **`konzept/designkonzept-v1.html`** | Doppelklick: Designkonzept Startseite + KI-Reiseplaner-Dashboard (Umschalter unten). Bilder in `konzept/bilder/`, Schrift in `konzept/schriften/` |
 | `referenzen/` | Die vier gültigen Referenzbilder für den Look 2.0 (DESIGN.md Punkt 7) |
 | `miro/` | Alle Dokumente zum Teilen und für Miro: jede MD-Datei als lesbares HTML und als MD, Core Architecture, Brand Board, Übersicht `miro/index.html`. Online: https://martinicotra77-create.github.io/calmpass-website/miro/ · erzeugt von `miro-erzeugen.mjs` (läuft bei `veroeffentlichen.mjs` mit) |
-| `texte/` | Website-Texte: `angebot.md`, `ueber-uns.md`, `beweise.md`, `kontakt.md`, `danke.md`. Länderseiten folgen. |
+| `texte/` | Website-Texte: `home.md`, `angebot.md`, `ueber-uns.md`, `kontakt.md` (final seit 04.12.2026, Kurs Tag 5, noch nicht in die Seiten eingebaut), `beweise.md`, `danke.md`. Länderseiten folgen. |
 | Online | https://martinicotra77-create.github.io/calmpass-website/website/ (Website) · https://martinicotra77-create.github.io/calmpass-website/miro/ (alle Dokumente, für Miro) · https://martinicotra77-create.github.io/calmpass-website/website/bausteine/ (Stil-Board) |
 | Website | Im Ordner im Terminal: `npm run dev`, dann http://localhost:4321 öffnen. Homepage und `/angebot` im Look 2.0, übrige Unterseiten noch Wireframes. |
 

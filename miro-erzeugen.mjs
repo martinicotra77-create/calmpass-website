@@ -127,6 +127,7 @@ const md = [
   ['raster-detektive.md', 'raster-detektive', 'Raster-Detektive', 'Design', 'Auswertung der Referenz-Websites'],
   ['WERKZEUGE.md', 'werkzeuge', 'WERKZEUGE.md', 'Planung', 'Welches Werkzeug bei welchem Schritt'],
   ['moodboard/leitbild-prompt.md', 'leitbild-prompt', 'Leitbild-Prompt', 'Design', 'Prompt fürs Hero-Bild'],
+  ['texte/home.md', 'text-home', 'Text: Homepage', 'Texte', 'Finale Texte, Kurs Tag 5'],
   ['texte/angebot.md', 'text-angebot', 'Text: Angebot', 'Texte', 'So funktioniert\'s'],
   ['texte/ueber-uns.md', 'text-ueber-uns', 'Text: Über uns', 'Texte', 'Wer dahintersteht'],
   ['texte/beweise.md', 'text-beweise', 'Text: Beweise', 'Texte', 'Woher die Infos kommen'],

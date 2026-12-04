@@ -1,132 +1,125 @@
 # Texte · Angebotsseite (`/angebot`, „So funktioniert's“)
 
-**Version 1.1 · 03.12.2026** · auf der Website gebaut (`src/pages/angebot.astro`, Look 2.0). Dazu neu: Abschnitt „Ein Blick in die App“ mit Satz zu den Agenten („Acht KI-Agenten arbeiten für dich …“) und die Handy-Vorführung Vor · Während · Danach. Emojis in den Überschriften weggelassen (passt nicht zur Serif-Schrift).
-**Version 1.0 · 02.12.2026** · gemeinsam erarbeitet, Abschnitt für Abschnitt von mir geprüft. Aufbau aus dem Wireframe `src/pages/angebot.astro`, Inhalte aus Cockpit 1.2/1.3, Ton nach Brand Voice (immer Du, höchstens ein Emoji pro Abschnitt, junge Leute ansprechen).
+**Version 1.2 · 04.12.2026** · Kurs Woche 2, Tag 5, Schritt 2: final nach Keyword-Map (Hauptkeyword „Reiseplanung“) und Seiten-Fahrplan (Angebot + App), mit Copywriting-Skill und /brand-review. Neu: Section „Woran du siehst, dass die Infos stimmen“, FAQ mit GEO-Fragen, Produktname **Calmpass-Pass** (statt „Reise-Pass“, Verwechslung mit dem Reisepass), Versprechen entfernt („entspannt zum Gate“). Noch nicht in die Seite eingebaut (Bausteine entscheide ich in Schritt 4).
+Version 1.1 (03.12.2026): auf der Website gebaut, Abschnitt „Ein Blick in die App“ und Handy-Vorführung. Version 1.0 (02.12.2026): gemeinsam erarbeitet.
+
+Ton wie in `home.md` (nichts versprechen, Humor höchstens 2 Stellen 😄, höchstens 1 Emoji/Ausrufezeichen).
 
 > **offen** = muss ich noch prüfen oder entscheiden.
 
 ---
 
-## Kopf
+## SEO
 
-**Headline:** So bringt dich Calmpass entspannt zum Gate.
+- **Title:** Reiseplanung für Fernreisen: So funktioniert's · Calmpass
+- **Meta:** Reiseplanung für deine Fernreise: Calmpass sortiert Visum, Impfungen und Dokumente nach Frist und zeigt dir das nächste To-do. Check gratis, danach ca. 10 € pro Reise.
 
-**Subline:** Du sagst uns Reiseziel und Abflugdatum. Wir machen daraus deine Liste: was du brauchst, bis wann, und woher wir das wissen.
+## 1 · Kopf
 
----
+- **H1:** Reiseplanung für Fernreisen: *immer das nächste To-do.*
+- **Subline:** Du sagst uns Reiseziel und Abflugdatum. Wir machen daraus deine Liste: was du brauchst, bis wann, und woher wir das wissen.
+- **Button:** Länder-Check starten
+- Darunter: Einblick in die App (Dashboard, als Beispiel gekennzeichnet). Satz dazu: Acht KI-Agenten arbeiten für dich, jeder mit seinem Thema.
 
-## 1 · Für wen?
+## 2 · Für wen
 
-*Frage: „Ist das was für mich?“*
-
-**Überschrift:** Egal, wann du anfängst
+**H2:** Für dich, egal wann du anfängst
 
 **Karte 1 · Abflug in mehr als 6 Wochen**
 Du planst gern früh und willst nichts verpassen.
 → Jede Woche ein To-do, nicht mehr.
 → Ändert sich eine Einreiseregel, sagen wir dir Bescheid.
-**Dein Plus:** Monate Vorfreude statt Stress in der letzten Woche.
+**Dein Plus:** Du hast Monate Zeit für die Vorfreude.
 
 **Karte 2 · Abflug in 6 Wochen oder weniger**
 Spontan gebucht, und jetzt wird's knapp?
 → Sofort sehen, was Pflicht ist.
 → Sortiert nach Frist, mit dem Hinweis, ob die Zeit noch reicht.
-**Dein Plus:** Alles Nötige erledigt, entspannt am Gate.
+**Dein Plus:** Du weißt, was heute dran ist.
 
----
+## 3 · Was es bringt
 
-## 2 · Was es bringt
+**H2:** Drei Dinge, die dir Googeln nicht abnimmt 😄
 
-*Frage: „Bekomme ich Bescheid, wenn sich Regeln ändern?“*
+**H3 · Deine Reise-To-do-Liste**
+Alles, was du für deine Reise brauchst, in der richtigen Reihenfolge, von Visum über Impfungen bis Reisepass. Bei jedem Punkt stehen die Frist, der Link zur offiziellen Stelle und das Prüfdatum, also der Tag, an dem wir es zuletzt geprüft haben.
 
-**Überschrift:** Drei Dinge, die dir Googeln nicht abnimmt
+**H3 · Bescheid, wenn sich Einreisebestimmungen ändern**
+Ändert sich eine offizielle Quelle für dein Ziel, bekommst du eine Nachricht. Darin steht, was neu ist und was du jetzt tun solltest.
 
-**Deine Timeline 🗓️**
-Alles, was du für deine Reise brauchst, in der richtigen Reihenfolge, von Visum über Impfungen bis Reisepass. Bei jedem Punkt steht die Frist, der Link zur offiziellen Stelle und das Datum, an dem wir es geprüft haben.
-
-**Änderungs-Alarm**
-Ändert sich eine offizielle Quelle, kriegst du eine Nachricht. Du siehst darin genau, was neu ist und was du jetzt tun musst.
-
-**Express-Modus**
-Wenig Zeit? Dann zeigt dir Calmpass nur das, was wirklich zählt. Das Wichtigste steht oben, und du siehst sofort, wo es eng wird.
+**H3 · Express-Modus**
+Wenig Zeit? Dann zeigt dir Calmpass nur, was wirklich zählt. Das Dringendste steht oben, und du siehst sofort, wo es eng wird.
 
 *Kleingedruckt:* Maßgeblich ist immer die offizielle Stelle. Wir verlinken sie bei jedem Punkt.
 
----
+Darunter: Handy-Vorführung Vor der Reise · Während · Danach (zum Anklicken).
 
-## 3 · Dokumenten-Tresor
+## 4 · Dokumenten-Tresor
 
-*Frage: „Wo habe ich unterwegs alle Dokumente?“*
+**H2:** Reisedokumente digital speichern, an einem Ort
 
-**Überschrift:** Alle Dokumente an einem Ort 🔒
-
-Reisepass, Visum, Impfpass, Flugtickets, Hotelbuchung: Alles liegt in deinem Tresor in der App, nicht mehr verteilt auf Mails, Screenshots und Papierstapel.
+Reisepass, Visum, Impfpass, Flugtickets, Hotelbuchung: Alles liegt in deinem Tresor in der App, statt verteilt auf Mails, Screenshots und Papierstapel.
 
 → **Verschlüsselt** gespeichert, auf Servern in der EU
 → **Offline** dabei, auch am Gate ohne WLAN
-→ **Nur du** entscheidest, was rein kommt und wer es sieht
+→ **Nur du** entscheidest, was reinkommt und wer es sieht
 
 *Kleingedruckt:* Für deinen Impfpass fragen wir dich vorher extra, ob du einverstanden bist. Das sind Gesundheitsdaten, und die schützen wir besonders.
 
----
+## 5 · Gruppenreisen
 
-## 4 · Gruppenreisen
-
-*Frage: „Kann ich das für meine Reisegruppe nutzen?“*
-
-**Überschrift:** Ihr reist zu viert? Easy.
+**H2:** Gruppenreise planen? Easy.
 
 Eine Person legt die Reise an, die anderen kommen per Link dazu. Jede:r bekommt eine eigene Liste, weil nicht alle dasselbe brauchen, zum Beispiel bei verschiedenen Pässen.
 
-→ Du siehst auf einen Blick, wer schon fertig ist ✓ und wo noch was fehlt !
-→ Keine WhatsApp-Gruppe mit 200 Nachrichten zum Thema Visum
+→ Du siehst auf einen Blick, wer fertig ist und wo noch was fehlt.
+→ Keine WhatsApp-Gruppe mit 200 Nachrichten zum Thema Visum. 😄
 
----
+## 6 · Beweise
 
-## 5 · Die 15 Startländer
+**H2:** Woran du siehst, dass die Infos stimmen
 
-*Frage: „Gibt es das für mein Reiseziel?“*
+Bei jedem Punkt steht die offizielle Quelle mit Link und das Prüfdatum. Visa beantragst du immer auf der offiziellen Seite, mit der dort genannten Gebühr. Deine Dokumente liegen auf Servern in der EU.
 
-**Überschrift:** Hier geht's los
+Dazu die Beispielkarte Thailand aus `beweise.md`. **offen:** vor dem Livegang beim Auswärtigen Amt prüfen. Stimmen erst nach der Testphase.
 
-Wir starten mit 15 Fernreisezielen und prüfen jedes davon genau:
+## 7 · Die 15 Startländer
+
+**H2:** 15 Fernziele zum Start
+
+Wir starten mit 15 Fernzielen:
 
 Thailand · Japan · USA · Malediven · Mexiko · Kenia · Dominikanische Republik · Sri Lanka · Vietnam · Bali · Sansibar · Südafrika · Australien · Indien · Peru
 
-Dein Ziel ist nicht dabei? Sag uns, wohin du willst, dann wissen wir, welches Land als Nächstes kommt.
+Dein Ziel ist nicht dabei? [Sag uns, wohin du willst](/kontakt), dann wissen wir, welches Land als Nächstes kommt. *(nur Textlink, kein zweiter Button)*
 
-**Button:** Länder-Check starten
+## 8 · Was es kostet
 
----
+**H2:** Was Calmpass kostet: fair und ohne Abo
 
-## 6 · Was es kostet
-
-*Frage: „Was kostet das, ist das ein Abo?“*
-
-**Überschrift:** Fair, und ohne Abo
-
-| Gratis-Check | 7 Tage testen | Reise-Pass |
+| Gratis-Check | 7 Tage testen | Calmpass-Pass |
 |---|---|---|
 | **0 €** | **0 €** | **ca. 10 €** pro Reise |
 | Deine wichtigsten To-dos per Mail | Alles freigeschaltet | Alles bis zur Rückkehr |
 | Ohne Konto | Endet von allein, du musst nichts kündigen (**offen**) | Einmal zahlen, kein Abo |
 
-**Gruppen-Pass:** ca. 20 € für die ganze Gruppe.
+**Calmpass-Gruppen-Pass:** ca. 20 € für die ganze Gruppe.
 
 *Kleingedruckt:* Die Testphase endet spätestens 14 Tage vor deinem Abflug, damit du rechtzeitig weißt, ob du den Pass willst. Manche Links führen zu Partnern, zum Beispiel für Versicherungen. Die markieren wir immer als „Werbung“.
 
----
+## 9 · FAQ
 
-## 7 · FAQ + Schluss
+**H2:** Häufige Fragen zur Reiseplanung
 
-*Frage: „Was ist mit meinen Zweifeln?“*
+1. **Gibt es eine App, die mir sagt, was ich vor der Fernreise wann erledigen muss?** Ja, Calmpass sortiert Visum, Impfungen und Dokumente nach Frist und zeigt dir immer das nächste To-do.
+2. **Was kostet Calmpass?** Der Länder-Check ist gratis, 7 Tage kannst du alles testen. Danach kostet ein Calmpass-Pass ca. 10 € pro Reise, ohne Abo.
+3. **Bekomme ich Bescheid, wenn sich Einreisebestimmungen ändern?** Ja, mit dem Calmpass-Pass meldet sich die App, wenn sich eine Regel für dein Ziel ändert, mit Link zur Quelle.
+4. **Ist das ein Abo?** Nein. Du zahlst einmal pro Reise, danach ist Schluss.
+5. **Was passiert nach den 7 Tagen?** Nichts, außer du willst weitermachen. Es verlängert sich nichts automatisch. (**offen**, siehe unten)
 
-- **Ist das ein Abo?** Nein. Du zahlst einmal pro Reise, danach ist Schluss.
-- **Was passiert nach den 7 Tagen?** Nichts, außer du willst weitermachen. Es verlängert sich nichts automatisch. (**offen**, siehe unten)
-- **Warum nicht einfach googeln?** Kannst du! Aber Calmpass sortiert alles nach Frist, prüft die Quellen und sagt dir, wenn sich was ändert.
-- **Stimmen die Infos?** Wir nehmen sie von offiziellen Stellen und schreiben bei jedem Punkt dazu, wann wir sie geprüft haben. Maßgeblich ist immer die offizielle Stelle.
+## 10 · Schluss
 
-**Schluss:** Wohin geht's bei dir? 🌍
+**H2:** Wohin geht's bei dir?
 **Button:** Länder-Check starten
 
 ---
@@ -134,4 +127,4 @@ Dein Ziel ist nicht dabei? Sag uns, wohin du willst, dann wissen wir, welches La
 ## Offen
 
 - **Preise:** „ca. 10 €“ und „ca. 20 €“ bleiben, bis ich die Preise in Woche 3 festlege. Dann „ca.“ streichen.
-- **Testphase:** Prüfen, ob die 7 Tage wirklich von allein enden, ohne automatische Umwandlung in einen bezahlten Pass. Davon hängen „Endet von allein, du musst nichts kündigen“ (Abschnitt 6) und die FAQ „Was passiert nach den 7 Tagen?“ ab.
+- **Testphase:** prüfen, ob die 7 Tage wirklich von allein enden, ohne automatische Umwandlung in einen bezahlten Pass (Abschnitt 8 und FAQ 5).

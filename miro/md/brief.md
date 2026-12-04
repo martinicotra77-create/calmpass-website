@@ -1,6 +1,6 @@
 # BRIEF.md · Calmpass Website
 
-**Version 1.8 · 04.12.2026** · Keyword-Detektiv: Hauptkeyword „Einreisebestimmungen“ in der Subline des Hero, neue FAQ-Frage „Brauche ich ein Visum für Thailand?“ (Details in `keyword-detektiv.md`). Version 1.7 (03.12.2026): Abgleich mit DESIGN.md 2.3: Homepage-Storyline (Punkt 7) nach den Vorlagen (Agenten als Kartenstapel, Stimmen mit Video und Laufband, Auswahl für die Reiseziele, FAQ mit Suche am Schluss), Quellen-Leiste entfernt (Quellen jetzt im Footer). 1.6: Abgleich mit DESIGN.md 2.2: Punkt 4 „Marke“ auf Look 2.0, Adjektiv „verlässlich“ statt „verspielt“, Section „Stimmen“ als Platzhalter, Sitemap mit `/bausteine`, Technik-Anhang aktualisiert. 1.5: Angebotsseite (Punkt 8) gebaut, mit App-Einblick und Handy-Vorführung. 1.4: Homepage-Storyline (Punkt 7) auf Look 2.0 mit KI-Agenten umgestellt. 1.3: Homepage als erstes Grid gebaut (Kurs Schritt 4), Hero-CTA ist nur noch ein Button. 1.2: Texte der Angebotsseite (Punkt 8) und Über uns (Punkt 9), Beweise (Punkt 10), Kontakt und Danke (Punkt 11) in `texte/`. Enthält auch Punkt 4 „Marke“ (Branding v4, seit Version 1.1). Teil C zeigt nur noch Offenes. Ältere Versionen gelöscht, sie stehen in der Git-Historie.
+**Version 1.9 · 04.12.2026** · Kurs Tag 5: Keyword-Map (Schritt 1) und Sales-Page-Skizze am Ende angehängt, finale Texte für Home, Angebot, Über uns, Kontakt in `texte/` (Schritt 2, noch nicht eingebaut), Regeln für Texte in Punkt 4, Produktname Calmpass-Pass. Version 1.8: Keyword-Detektiv: Hauptkeyword „Einreisebestimmungen“ in der Subline des Hero, neue FAQ-Frage „Brauche ich ein Visum für Thailand?“ (Details in `keyword-detektiv.md`). Version 1.7 (03.12.2026): Abgleich mit DESIGN.md 2.3: Homepage-Storyline (Punkt 7) nach den Vorlagen (Agenten als Kartenstapel, Stimmen mit Video und Laufband, Auswahl für die Reiseziele, FAQ mit Suche am Schluss), Quellen-Leiste entfernt (Quellen jetzt im Footer). 1.6: Abgleich mit DESIGN.md 2.2: Punkt 4 „Marke“ auf Look 2.0, Adjektiv „verlässlich“ statt „verspielt“, Section „Stimmen“ als Platzhalter, Sitemap mit `/bausteine`, Technik-Anhang aktualisiert. 1.5: Angebotsseite (Punkt 8) gebaut, mit App-Einblick und Handy-Vorführung. 1.4: Homepage-Storyline (Punkt 7) auf Look 2.0 mit KI-Agenten umgestellt. 1.3: Homepage als erstes Grid gebaut (Kurs Schritt 4), Hero-CTA ist nur noch ein Button. 1.2: Texte der Angebotsseite (Punkt 8) und Über uns (Punkt 9), Beweise (Punkt 10), Kontakt und Danke (Punkt 11) in `texte/`. Enthält auch Punkt 4 „Marke“ (Branding v4, seit Version 1.1). Teil C zeigt nur noch Offenes. Ältere Versionen gelöscht, sie stehen in der Git-Historie.
 Abschluss Phase 1 (Briefing), Weg B (eigene Sitemap).
 Gliederung nach „BRIEF.md in 10 Minuten“ (Woche 2). Quellen: Cockpit Part 1 (`notizen/calmpass-cockpit/` im Second Brain), `fundament.md`, `website-job.md`, `sitemap.md`, `src/data/pages.mjs`, Wireframes in `src/pages/`, `../Calmpass_Core_Architecture.html` (Anhang C).
 
@@ -64,6 +64,7 @@ Alles mit Begründung, Barrierefreiheit und Beispielen: `../branding/calmpass-br
 
 - **Ansprache:** du
 - **Tonalität in drei Adjektiven:** entspannt, smart, verlässlich ✅ (seit 03.12.2026, vorher „verspielt“; passt zum ruhigen Look 2.0). Wie eine Nachricht von einer Freundin, höchstens ein Emoji.
+- **Regeln für Texte ✅ (04.12.2026):** wie eine Freundin, die trotzdem professionell bleibt · **nichts versprechen** („hilft“, „zeigt“ statt „sorgt dafür“, kein „stressfrei“, „nie“, „garantiert“; Calmpass ist ein Hilfsmittel, damit junge Leute ruhig bleiben und alles im Griff haben) · einfache Sprache, leicht zu verstehen · **Humor höchstens 2 Stellen pro Seite**, wo es passt, über die Situation (Tabs, Suchverlauf, Excel), nie über Ängste · höchstens 1 Ausrufezeichen pro Seite. Produktname **Calmpass-Pass** (statt „Reise-Pass“, damit man ihn nicht mit dem Reisepass verwechselt).
 - **Logo:** Wortlogo „.calmpass“ (Punkt vorn, einfarbig: Navy auf hell, Off-White auf dunkel). Auf der Website als Kombi-Logo (`public/logo/`), die Bildmarke aus Branding v4 nur noch als App-Icon und Favicon. Dateien in `../branding/logo/`. Mindestgröße Wortlogo 80 px, Bildmarke 16 px.
 - **Farben:**
   - Calm Navy `#0E2F4E`: Hauptfarbe, Text, Konturen
@@ -103,7 +104,7 @@ Geprüft gegen das Default-Setup: Home, Angebot (`/angebot`), Über uns, Kontakt
 | Gratis-Check | `/gratis-check` | Unterseite | Persönliche Liste für dein Reisedatum per Mail. |
 | Impressum | `/impressum` | Footer | Pflichtangaben nach § 5 DDG. |
 | Datenschutz | `/datenschutz` | Footer | Datenschutzerklärung nach DSGVO, auch für die Formulare. |
-| AGB | `/agb` | Footer | Regeln für Testwoche und Reise-Pass. |
+| AGB | `/agb` | Footer | Regeln für Testwoche und Calmpass-Pass. |
 | Danke | `/danke` | versteckt, noindex | Bestätigt den Gratis-Check und nennt den nächsten Schritt. |
 | LP Frühplaner | `/lp/fruehplaner` | versteckt, noindex | Für Mara aus Ads und Newsletter (Woche 3). |
 | LP Last-Minute | `/lp/last-minute` | versteckt, noindex | Für Tim aus Ads (Woche 3). |
@@ -149,7 +150,7 @@ Gebaut am 03.12.2026 im Look 2.0 (`src/pages/angebot.astro`, Texte aus `texte/an
 6. Wie es läuft und was es kostet
 7. FAQ und CTA Länder-Check
 
-**Preise (stehen im Fundament):** Gratis-Check immer gratis · 7 Tage alles testen (endet spätestens 14 Tage vor Abflug) · Reise-Pass ca. 10 € pro Reise, kein Abo · Gruppen-Pass ca. 20 €. Feinschliff der Preise: Woche 3.
+**Preise (stehen im Fundament):** Gratis-Check immer gratis · 7 Tage alles testen (endet spätestens 14 Tage vor Abflug) · Calmpass-Pass ca. 10 € pro Reise, kein Abo · Calmpass-Gruppen-Pass ca. 20 €. Feinschliff der Preise: Woche 3.
 **Partner-Links:** immer als „Werbung“ gekennzeichnet.
 
 Texte ✅ (02.12.2026): `texte/angebot.md`. Noch offen: Preise ohne „ca.“ (Woche 3) und prüfen, ob die Testphase von allein endet (kein automatischer Pass).
@@ -194,7 +195,8 @@ Hier steht nur, was noch offen ist. Erledigtes ist oben in den Abschnitten mit �
 | Punkt | Status | Wann |
 | --- | --- | --- |
 | Texte und Design in die übrigen Astro-Seiten einbauen (Homepage und `/angebot` stehen seit 03.12.2026) | offen | nächster Schritt |
-| Texte Über uns und Beweise um die KI-Agenten ergänzen | offen | Kurs Tag 5 (Texte) |
+| Finale Texte aus `texte/` (home, angebot, ueber-uns, kontakt, Stand 04.12.2026) in die Seiten einbauen | offen | nach dem Design (Kurs Tag 5, Schritt 4: erst entscheiden, welche Bausteine bleiben) |
+| Text Beweise um die KI-Agenten ergänzen | offen | bald |
 | Echte Stimmen statt Platzhalter (Section „Stimmen“) | offen | nach der Testphase |
 | Brand Guidelines in Canva (Version 4.1): Titel auf Instrument Serif, von Hand (Konnektor kann keine Schriftart wechseln) | offen | bald |
 | Seite `/reiseziele` mit Länder-Auswahl bauen (Ziel des Hero-Buttons) | offen | nächster Schritt |
@@ -243,3 +245,122 @@ Hier steht nur, was noch offen ist. Erledigtes ist oben in den Abschnitten mit �
 
 - **Länderseite (für alle 15):** Kurz: Was du für [Land] brauchst → Zeitachse (Visum, Einreiseformular, Impfungen, Dokumente) → Quelle + Stand-Datum bei jedem Punkt → So hilft dir die App → CTA Gratis-Check.
 - **Landingpages (Woche 3):** `/lp/fruehplaner` Hero „Freu dich auf Japan, nicht auf die To-do-Liste“ (Positionierung A) · `/lp/last-minute` Hero „Abflug in 3 Wochen? Das musst du heute erledigen“ (Positionierung B). Beide Hero-Texte stehen so in meinen Wireframes.
+
+---
+
+## Keyword-Map (Kurs Woche 2, Tag 5, Schritt 1 · 04.12.2026)
+
+Recherche wie mit Ahrefs/Sistrix, erst mit Websuche, dann mit **Firecrawl** gegengelesen (Pflicht-Werkzeug, Gratis-Konto). Volumen nur aus **Google Trends** (Deutschland, 12 Monate), keine erfundenen Suchvolumen. Zahlen mit ≈ sind umgerechnet auf „urlaub checkliste“ = 1 (aus dem Breakout, `keyword-detektiv.md`). Werte ohne ≈ stammen aus einem eigenen Vergleich (0–100) und sind nicht auf diese Skala umgerechnet.
+
+### Wettbewerbs-Check
+
+Gelesen: Startseite und eine Angebots-/Länderseite von **A · TUI** (tui.com, Einreisebestimmungen), **B · buch-dein-visum.de** (Visa-Agentur), **C · iVisa** (Visa-Dienst mit App). Dazu **D · weg.de** (Startseite und Einreise-Seite, mit Firecrawl gelesen).
+
+- **A · TUI:** Einreise-Seite ist nur eine Länderliste (Thailand als PDF), Sie-Ansprache, Ziel ist Urlaub buchen. Keine Quelle, kein Stand.
+- **B · buch-dein-visum:** viel Tiefe (21 FAQ-Fragen zu Thailand), Sie-Ansprache, werblich („GÜNSTIG“), Preise widersprüchlich (ab 65 € / ab 109 €), ein Stand-Datum pro Seite (Juni 2026).
+- **D · weg.de:** Title „Einreisebestimmungen weltweit 2026 – Reiseziele im Überblick“, Meta „… direkt vom Auswärtigen Amt. Jetzt informieren & entspannt reisen!“. Die Seite ist eine Linkliste zum Auswärtigen Amt plus Ratgeber (Reisepass oder Personalausweis, ESTA/eTA, EES/ETIAS) und 8 FAQ-Fragen. Keine eigenen Länderinhalte, keine Zeitachse, Ziel ist Urlaub buchen. **Achtung:** auch weg.de verspricht „entspannt reisen“. Abheben muss sich Calmpass über Frist, Quelle pro Regel und das persönliche To-do, nicht über das Wort „entspannt“.
+- **C · iVisa:** du-Ansprache, 3 Schritte, „privates Unternehmen, keine Behörde“ (nur auf der Startseite), Vertrauen über „99 % Genehmigungsquote“ und Bewertungen. Visum Thailand 129,95 €, Ankunftskarte (TDAC) 69,95 € inkl. Servicegebühr, nicht aufgeschlüsselt.
+
+**Gap**
+
+| Frage der Zielgruppe | Status |
+| --- | --- |
+| Brauche ich ein Visum? Wie lange muss der Pass gültig sein? Was kostet das Visum? | Pflicht (alle haben es) |
+| Stimmen die Infos, wie aktuell? (Quelle und Prüfdatum **pro Regel**) | prüfen (B nur Datum pro Seite, C ohne Datum, D verlinkt nur das Auswärtige Amt) |
+| Visum, Impfungen, Dokumente auf einer Seite | prüfen (nur B, Impfungen am Rand) |
+| Ist das eine Behörde? | prüfen (nur C) |
+| Was muss ich bis wann erledigen? (Zeitachse ab Abflugdatum) | **Chance** |
+| Reicht die Zeit noch? (Last-Minute) | **Chance** |
+| Bekomme ich Bescheid, wenn sich eine Regel ändert? | **Chance** (Achtung: App „Sicher Reisen“ des Auswärtigen Amts kann Push) |
+| Offizielle Gebühr oder Servicegebühr? | **Chance** |
+| Wie organisieren wir das als Gruppe? | **Chance** |
+
+**Google Trends (04.12.2026):** „Reisebestimmungen“ 0, „Einreisebestimmungen“ ≈ 7,1, die Leute sagen also **Ein**reisebestimmungen. „reise-apps“ 0, TripIt 0: Nach Planungs-Apps sucht kaum jemand. „esta usa“ 46,5 und „visum japan“ 7,0 im selben Vergleich, „reiseplanung app“, „fernreise planen“, „fernreise last minute“ je 0. Verwandte Themen bei esta usa und visum japan: Reisepass. Bei „Im Trend“ (Reisen) tauchte am 04.12. „reisepass“ auf.
+
+### Map
+
+| Seite | Hauptkeyword | Suchabsicht | Long-Tails |
+| --- | --- | --- | --- |
+| **Home** `/` | **Einreisebestimmungen** (≈ 7,1) | informieren | einreisebestimmungen fernreise · was brauche ich für eine fernreise · einreisebestimmungen aktuell · einreisebestimmungen für deutsche · reisepass gültigkeit einreise |
+| **Angebot** `/angebot` | **Reiseplanung** (Signal, etwa halb so stark wie „fernreise“) | vergleichen | reiseplanung app · reise to do liste · reisedokumente digital speichern · änderung einreisebestimmungen benachrichtigung · gruppenreise planen |
+| **Über uns** `/ueber-uns` | **Calmpass** (Marke) | vertrauen | calmpass erfahrungen · einreiseinfos offizielle quellen · ki reiseplaner seriös |
+| **Kontakt** `/kontakt` | **Calmpass Kontakt** | vertrauen, handeln | calmpass support · calmpass hilfe app · calmpass e-mail |
+| **Sales-Page A** `/lp/fruehplaner` (versteckt) | **Fernreise planen** (kein messbares Volumen) | informieren, planen | fernreise vorbereitung wochen vorher · wann visum beantragen vor reise · wann impfen vor fernreise · japan reise vorbereiten |
+| **Sales-Page B** `/lp/last-minute` (versteckt) | **Fernreise last minute was beachten** (kein messbares Volumen) | handeln | visum kurzfristig beantragen · abflug in 2 wochen was erledigen · impfungen last minute fernreise · reisepass schnell beantragen |
+| *Länderseiten* `/reiseziele/[land]` | *einreise [land]* (Thailand ≈ 4,1) | informieren | visum [land] (Thailand ≈ 3,9, Japan 7,0*) · impfungen [land] (Thailand ≈ 2,2) · esta usa (46,5*) · digital arrival card thailand · einreise australien |
+
+\* eigener Vergleich, nicht umgerechnet.
+
+Regeln: Kein Keyword doppelt. `einreise / visum / impfungen [land]` gehören nur den Länderseiten. Die Sales-Pages sind noindex, ihre Keywords sind die Botschaft der Anzeige bzw. des Newsletters, die H1 wiederholt das Versprechen.
+
+### GEO-Fragen (werden FAQ und Antwort-Absätze)
+
+Ton: wie eine Freundin, die sich auskennt. Nichts versprechen, keine festen Visa-Regeln, verbindlich ist immer die zuständige Stelle.
+
+**Home**
+1. *Wo finde ich die aktuellen Einreisebestimmungen für meine Fernreise?* Beim Auswärtigen Amt und den Botschaften. Calmpass fasst sie pro Land zusammen, nach Frist sortiert, mit Link zur Quelle und Prüfdatum.
+2. *Was brauche ich für eine Fernreise?* Meist einen Reisepass, je nach Land ein Visum oder eine Einreisegenehmigung und manchmal Impfungen. Was für dein Ziel gilt, zeigt dir der Länder-Check.
+3. *Wie lange muss mein Reisepass noch gültig sein?* Das legt jedes Land selbst fest, oft sind es mehrere Monate über die Rückreise hinaus. Den Wert für dein Ziel findest du mit Quelle im Länder-Check.
+
+**Angebot**
+1. *Gibt es eine App, die mir sagt, was ich vor der Fernreise wann erledigen muss?* Ja, Calmpass sortiert Visum, Impfungen und Dokumente nach Frist und zeigt dir immer das nächste To-do.
+2. *Was kostet Calmpass?* Der Länder-Check ist gratis, 7 Tage kannst du alles testen, danach kostet ein Calmpass-Pass ca. 10 € pro Reise, ohne Abo (Preise final: Woche 3).
+3. *Bekomme ich Bescheid, wenn sich Einreisebestimmungen ändern?* Mit dem Calmpass-Pass meldet sich Calmpass, wenn sich eine Regel für dein Ziel ändert, mit Link zur Quelle.
+
+**Über uns**
+1. *Wer steckt hinter Calmpass?* Martina, die selbst erlebt hat, wie stressig das Organisieren einer Fernreise sein kann, und Calmpass als Hilfe dafür gebaut hat.
+2. *Woher hat Calmpass seine Informationen?* Aus offiziellen Quellen wie Auswärtigem Amt, RKI/STIKO und Botschaften, jede Info mit Link und Prüfdatum.
+3. *Ist Calmpass eine Behörde?* Nein. Calmpass ist keine Behörde und keine Rechtsberatung, Anträge stellst du immer auf der offiziellen Seite, die wir verlinken.
+
+**Kontakt**
+1. *Wie erreiche ich Calmpass?* Über das Kontaktformular oder per Mail an hallo@calmpass.de.
+2. *Wie schnell antwortet Calmpass?* Innerhalb von 2 Werktagen.
+3. *Kann Calmpass meine Visa-Frage verbindlich beantworten?* Nein, verbindlich ist nur die zuständige Botschaft oder Behörde. Wir helfen dir, die richtige Stelle und Quelle zu finden.
+
+**Sales-Page A · Frühplaner**
+1. *Wann sollte ich mit der Planung einer Fernreise anfangen?* Je früher, desto ruhiger, weil manche Visa und Impfungen Wochen Vorlauf brauchen. Calmpass zeigt dir ab heute jede Woche nur das nächste To-do.
+2. *Wann muss ich ein Visum beantragen?* Das hängt vom Land ab, manche Anträge gehen erst wenige Monate vor Abflug. Die Frist für dein Ziel steht im Länder-Check.
+3. *Wann sollte ich mich vor einer Fernreise impfen lassen?* Plan die reisemedizinische Beratung etwa 6–8 Wochen vor Abreise ein, dort klärst du, was du persönlich brauchst.
+
+**Sales-Page B · Last-Minute**
+1. *Meine Fernreise ist in 2 Wochen, was muss ich jetzt noch erledigen?* Zuerst Pass, Einreisegenehmigung und Pflicht-Impfungen prüfen. Calmpass sortiert das für dein Ziel nach Dringlichkeit.
+2. *Kann ich ein Visum kurzfristig beantragen?* Für manche Länder geht das online in wenigen Tagen, für andere nicht. Im Länder-Check siehst du, ob die Zeit für dein Ziel reicht.
+3. *Wie bekomme ich schnell einen Reisepass?* Beim Bürgeramt gibt es gegen Aufpreis den Expressreisepass, der meist in wenigen Werktagen fertig ist.
+
+**Noch offen:** „esta usa“ und „visum japan“ auf die Breakout-Skala umrechnen (Vergleich mit „urlaub checkliste“) · Gebühr der Thailand Digital Arrival Card beim offiziellen Portal prüfen, bevor sie auf die Länderseite kommt.
+
+---
+
+## Sales-Page-Skizze (Kurs Woche 2, Tag 5, Schritt 2 · 04.12.2026)
+
+Nach Seiten-Fahrplan Teil 4. Beide versteckt (noindex, ohne Menü), Besucher:innen kommen über Anzeigen oder Newsletter. **Ein CTA**, nach jedem zweiten Abschnitt wiederholt: **„Meine Liste anfordern“** (Gratis-Check). Gebaut wird am Mittwoch in Woche 3. Keine erfundenen Zahlen, Preise oder Stimmen.
+
+### B · Last-Minute `/lp/last-minute` (Tim, Abflug in 6 Wochen oder weniger)
+
+Angebot: Gratis-Check im Express-Modus, danach 7 Tage testen · Keyword: fernreise last minute was beachten
+
+1. **Hero:** H1 „Abflug in 3 Wochen? Das musst du heute erledigen.“, ein Satz zum Express-Modus, Button, Vertrauenssignal „Quelle und Prüfdatum bei jedem Punkt“.
+2. **Kennst du das?** Spontan gebucht, 30 Tabs offen, und niemand sagt dir, was zuerst kommt.
+3. **Was es kostet, nichts zu tun:** Manche Einreisegenehmigungen und Impfungen brauchen Vorlauf, ohne Plan wird es am Ende hektisch (ruhig, ohne Angstmache).
+4. **Die Lösung:** Calmpass sortiert Pass, Einreise, Visum und Impfungen nach Dringlichkeit und zeigt, ob die Zeit noch reicht.
+5. **Was du bekommst:** Liste nach Frist, Express-Modus, Link zur offiziellen Antragsseite, Erinnerungen bis zum Abflug.
+6. **Beweise:** Quelle und Prüfdatum, Beispielkarte. Stimmen **offen** (nach der Testphase).
+7. **Für wen, für wen nicht:** Für dich, wenn du in 6 Wochen oder weniger fliegst. Nicht für Pauschal- und Geschäftsreisen.
+8. **Das Angebot:** Gratis-Check sofort per Mail, 7 Tage alles testen, Calmpass-Pass ca. 10 € pro Reise (**offen** bis Woche 3).
+9. **Einwände:** Googeln ist gratis? · Reicht die Zeit überhaupt noch? · Kann ich ein Visum kurzfristig beantragen? · Wie bekomme ich schnell einen Reisepass? · Ist das ein Abo?
+10. **Abschluss:** „Heute eine Sache erledigen, den Rest im Blick haben.“ Letzter Button, Mini-Footer mit Impressum und Datenschutz.
+
+### A · Frühplaner `/lp/fruehplaner` (Mara, Abflug in mehr als 6 Wochen)
+
+Angebot: Gratis-Check mit einem To-do pro Woche per Mail · Keyword: fernreise planen
+
+1. **Hero:** H1 „Freu dich auf Japan, nicht auf die To-do-Liste.“, Button, Vertrauenssignal offizielle Quellen.
+2. **Kennst du das?** Excel-Liste von vor 3 Monaten, und du weißt nicht, ob sich seitdem eine Regel geändert hat.
+3. **Was es kostet, nichts zu tun:** Wer früh plant, aber nicht nachprüft, merkt Änderungen manchmal erst kurz vor dem Abflug.
+4. **Die Lösung:** Jede Woche nur das nächste To-do, und Calmpass meldet sich, wenn sich eine Regel für dein Ziel ändert.
+5. **Was du bekommst:** Wochen-To-do per Mail, Änderungs-Alarm, Dokumenten-Tresor, Gruppen-Funktion.
+6. **Beweise:** wie bei B, Stimmen **offen**.
+7. **Für wen, für wen nicht:** Für dich, wenn du mehr als 6 Wochen vorher anfängst. Nicht für Kurztrips in Europa.
+8. **Das Angebot:** Gratis-Check, 7 Tage testen, Calmpass-Pass ca. 10 € (**offen**).
+9. **Einwände:** Hab doch Excel. · Stimmen die Infos? · Noch eine App? · Wann muss ich das Visum beantragen? · Ist das ein Abo?
+10. **Abschluss:** „Ein To-do pro Woche. Der Rest ist Vorfreude.“ Button, Mini-Footer.

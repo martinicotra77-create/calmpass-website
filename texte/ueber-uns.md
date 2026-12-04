@@ -1,12 +1,24 @@
 # Texte · Über uns (`/ueber-uns`)
 
-**Version 1.0 · 02.12.2026** · gemeinsam erarbeitet und von mir geprüft. Aufbau aus dem Wireframe `src/pages/ueber-uns.astro` (Mission, woher die Infos kommen, wer dahintersteht, CTA). Ton nach Brand Voice. Name der Freundin bleibt bewusst draußen.
+**Version 1.1 · 04.12.2026** · Kurs Woche 2, Tag 5, Schritt 2: final nach Keyword-Map (Hauptkeyword „Calmpass“) und Seiten-Fahrplan Teil 2, mit Copywriting-Skill und /brand-review. Geschichte bleibt Wort für Wort. Neu: „Wofür wir stehen“ statt „Unsere Mission“ (der alte Satz hat Stress-Freiheit versprochen), Section zu den KI-Agenten, FAQ mit GEO-Fragen. Gestrichen: Meilensteine (noch keine echten Zahlen), eigene Gründerin-Section (steckt in der Geschichte). Noch nicht in die Seite eingebaut (Bausteine entscheide ich in Schritt 4).
+Version 1.0 (02.12.2026): gemeinsam erarbeitet. Name der Freundin bleibt bewusst draußen.
+
+Ton wie in `home.md`. Ich-Form für die Geschichte, Wir-Form für Calmpass als Marke.
 
 ---
 
-**Headline:** Calmpass ist auf einer Reise nach Mauritius entstanden.
+## SEO
 
-## Wer dahintersteht
+- **Title:** Über Calmpass: wer dahintersteckt und woher die Infos kommen
+- **Meta:** Calmpass ist auf einer Reise nach Mauritius entstanden. Wer dahintersteckt, woher die Einreise-Infos kommen und wie die KI-Agenten arbeiten.
+
+## 1 · Kopf
+
+**H1:** Calmpass ist auf einer Reise nach Mauritius entstanden.
+
+## 2 · Wie alles anfing (mit Portrait, Foto **offen**)
+
+**H2:** Wie alles anfing
 
 Hi, ich bin Martina 👋
 
@@ -16,18 +28,34 @@ Da kam mir die Frage: Warum gibt es nichts, das uns beiden hilft? Ihr, damit sie
 
 Daraus ist Calmpass geworden.
 
-## Unsere Mission
+## 3 · Werte
 
-Wir nehmen dir den Stress rund um deine Fernreise ab, damit du dich nur noch freuen musst. Egal, ob du 9 Monate oder 9 Tage vorher anfängst.
+**H2:** Wofür wir stehen
 
-## Woher unsere Infos kommen
+Calmpass soll dir helfen, vor der Fernreise ruhig zu bleiben und den Überblick zu behalten. Egal, ob du 9 Monate oder 9 Tage vorher anfängst.
 
-Wir verlassen uns nicht auf Foren oder Hörensagen. Unsere Infos kommen vom Auswärtigen Amt, von den offiziellen Visa-Stellen und von den Botschaften der Reiseländer. Bei jedem Punkt steht der Link zur Quelle und das Datum, an dem wir ihn geprüft haben. Maßgeblich ist immer die offizielle Stelle.
+- **H3 · Offizielle Quellen statt Foren:** Unsere Infos kommen vom Auswärtigen Amt, von offiziellen Visa-Stellen und von den Botschaften. Bei jedem Punkt stehen Link und Prüfdatum.
+- **H3 · Ehrlich über KI:** KI-Agenten fassen die Quellen zusammen, wir prüfen das Ergebnis. Was eine KI geschrieben hat, kennzeichnen wir.
+- **H3 · Klar, was verbindlich ist:** Wir sagen dir, was zu tun ist und bis wann. Verbindlich ist immer die zuständige Stelle, und das schreiben wir auch dazu.
 
-## Schluss
+## 4 · Arbeitsweise
 
-Egal, ob du planst wie meine Freundin oder wie ich: Wohin geht's bei dir?
+**H2:** So arbeiten die KI-Agenten
 
+Jeder Agent kümmert sich um ein Thema, etwa Visum, Impfungen oder Sicherheit, und liest dafür nur offizielle Quellen. Wir verlassen uns nicht auf Foren oder Hörensagen. Ändert sich eine Quelle, prüfen wir den Punkt neu und setzen ein neues Prüfdatum. Maßgeblich ist immer die offizielle Stelle.
+
+## 5 · FAQ
+
+**H2:** Fragen zu Calmpass
+
+1. **Wer steckt hinter Calmpass?** Ich, Martina. Ich habe selbst erlebt, wie stressig das Organisieren einer Fernreise sein kann, und Calmpass als Hilfe dafür gebaut.
+2. **Woher kommen die Infos?** Aus offiziellen Quellen wie Auswärtigem Amt, RKI/STIKO und Botschaften, jede mit Link und Prüfdatum.
+3. **Ist Calmpass eine Behörde?** Nein, und auch keine Rechtsberatung. Anträge stellst du immer auf der offiziellen Seite, die wir verlinken.
+4. **Gibt es schon Erfahrungen mit Calmpass?** Noch nicht, Calmpass ist neu. Echte Stimmen zeigen wir, sobald es sie gibt.
+
+## 6 · Schluss
+
+**H2:** Egal, ob du planst wie meine Freundin oder wie ich: Wohin geht's bei dir? 😄
 **Button:** Länder-Check starten
 
 ---
