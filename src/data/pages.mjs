@@ -48,7 +48,7 @@ export const pages = [
   { titel: 'Datenschutz', url: '/datenschutz', bereich: 'footer',
     job: 'Datenschutzerklärung nach DSGVO, auch für das Formular.' },
   { titel: 'AGB', url: '/agb', bereich: 'footer',
-    job: 'Regeln für Testwoche und Reise-Pass (nötig, sobald verkauft wird).' },
+    job: 'Regeln für Testwoche und Calmpass-Pass (nötig, sobald verkauft wird).' },
 
   { titel: 'Danke', url: '/danke', bereich: 'versteckt',
     job: 'Bestätigt den Gratis-Check und nennt den nächsten Schritt.' },
