@@ -5,12 +5,12 @@
 import Site from './Site.astro';
 import { byUrl } from '../data/pages.mjs';
 
-const { url, sections = [] } = Astro.props;
+const { url, sections = [], seoTitel, beschreibung } = Astro.props;
 // Länderseiten geben ihre Seite direkt mit, alle anderen werden über die URL gefunden.
 const page = Astro.props.page ?? byUrl(url);
 const noindex = page?.bereich === 'versteckt';
 ---
-<Site url={url} page={page}>
+<Site url={url} page={page} seoTitel={seoTitel} beschreibung={beschreibung}>
   <div class="inner wireframe">
     <p class="hinweis">Wireframe · {page?.url}{noindex && ' · versteckt, noindex'}</p>
     <h1>{page?.titel}</h1>

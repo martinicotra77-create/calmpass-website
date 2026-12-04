@@ -1,5 +1,6 @@
 ---
 // FAQ (Kurs Tag 4 Fahrplan, Section „Was hält mich noch ab?“). Baustein: Akkordeon mit Rahmen und Suche (Vorlage 03.12.2026).
+// 04.12.2026: Frage „Brauche ich ein Visum für Thailand?“ ergänzt (Keyword-Detektiv, Long-Tail „visum thailand“).
 // Keine Frage ist offen. Fragen aus BRIEF.md Punkt 7. Antworten aus texte/angebot.md (FAQ), texte/beweise.md und BRIEF.md Punkt 2, 3, 6.
 import Akkordeon from '../bausteine/Akkordeon.astro';
 import { laender } from '../../data/pages.mjs';
@@ -12,6 +13,7 @@ const fragen = [
   { frage: 'Ich hab doch meine Excel-Liste.', antwort: 'Deine Liste merkt nicht, wenn sich eine Einreiseregel ändert. Calmpass schon, und sagt dir, was neu ist, mit Quelle und Stand-Datum.' },
   { frage: 'Was passiert mit meinen Daten?', antwort: 'Deine Dokumente liegen verschlüsselt auf Servern in der EU, und nur du entscheidest, wer sie sieht. Impfdaten speichern wir nur mit deiner ausdrücklichen Einwilligung, die du jederzeit widerrufen kannst.' },
   { frage: 'Ist das ein Abo?', antwort: 'Nein. Du zahlst einmal pro Reise, danach ist Schluss. Wie es genau läuft, steht unter <a href="/angebot">So funktioniert\'s</a>.' },
+  { frage: 'Brauche ich ein Visum für Thailand?', antwort: 'Das hängt von deinem Pass, der Aufenthaltsdauer und dem Reisezweck ab, und die Regeln ändern sich. Im <a href="/reiseziele/thailand">Länder-Check Thailand</a> stehen Einreise, Visum und Impfungen mit Quelle und Stand-Datum. Maßgeblich ist immer die offizielle Stelle.' },
   { frage: 'Gibt es mein Reiseziel?', antwort: `Wir starten mit 15 Ländern: ${liste}. Weitere kommen dazu, sobald wir sie genauso sorgfältig geprüft haben.` },
 ];
 ---

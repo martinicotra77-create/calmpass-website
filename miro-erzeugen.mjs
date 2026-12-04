@@ -122,6 +122,7 @@ const md = [
   ['sitemap.md', 'sitemap', 'Sitemap (Übung 2)', 'Planung', 'Alle Seiten mit Aufgabe'],
   ['fundament.md', 'fundament', 'Strategisches Fundament', 'Planung', 'Kurzfassung der Strategie für die Website'],
   ['BRIEF.md', 'brief', 'BRIEF.md', 'Planung', 'Was auf die Website kommt'],
+  ['keyword-detektiv.md', 'keyword-detektiv', 'Keyword-Detektiv', 'Planung', 'Wettbewerber, Keywords und SEO-Tags'],
   ['DESIGN.md', 'design', 'DESIGN.md', 'Design', 'Wie die Website aussieht, mit Bausteinen'],
   ['raster-detektive.md', 'raster-detektive', 'Raster-Detektive', 'Design', 'Auswertung der Referenz-Websites'],
   ['moodboard/leitbild-prompt.md', 'leitbild-prompt', 'Leitbild-Prompt', 'Design', 'Prompt fürs Hero-Bild'],
