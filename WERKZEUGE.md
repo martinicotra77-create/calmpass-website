@@ -27,7 +27,7 @@ Nach dem Kurs-PDF „AI-Toolbox Part II: Website, Bild und Motion“ (Woche 2 un
 - Runway, Higgsfield: Die Credits gehen über dein eigenes Konto.
 - Claude SEO, Vercel: erst in Woche 3.
 
-Einrichten, wenn du sie brauchst. Der Schlüssel kommt dann in `C:\Users\Marty\keys.md`, nie in den Projektordner.
+Einrichten, wenn du sie brauchst. Der Schlüssel kommt dann in `keys.md` in deinem Benutzerordner (außerhalb aller Projekte), nie in den Projektordner.
 
 ## 2 · Landkarte für Calmpass
 
