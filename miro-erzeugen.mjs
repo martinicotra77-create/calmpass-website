@@ -125,6 +125,7 @@ const md = [
   ['keyword-detektiv.md', 'keyword-detektiv', 'Keyword-Detektiv', 'Planung', 'Wettbewerber, Keywords und SEO-Tags'],
   ['DESIGN.md', 'design', 'DESIGN.md', 'Design', 'Wie die Website aussieht, mit Bausteinen'],
   ['raster-detektive.md', 'raster-detektive', 'Raster-Detektive', 'Design', 'Auswertung der Referenz-Websites'],
+  ['WERKZEUGE.md', 'werkzeuge', 'WERKZEUGE.md', 'Planung', 'Welches Werkzeug bei welchem Schritt'],
   ['moodboard/leitbild-prompt.md', 'leitbild-prompt', 'Leitbild-Prompt', 'Design', 'Prompt fürs Hero-Bild'],
   ['texte/angebot.md', 'text-angebot', 'Text: Angebot', 'Texte', 'So funktioniert\'s'],
   ['texte/ueber-uns.md', 'text-ueber-uns', 'Text: Über uns', 'Texte', 'Wer dahintersteht'],

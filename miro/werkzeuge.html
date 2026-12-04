@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>WERKZEUGE.md · Calmpass</title>
+<link rel="icon" href="../public/logo/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Lexend";src:url("../public/fonts/lexend-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("../public/fonts/InstrumentSerif-Regular.ttf");font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("../public/fonts/InstrumentSerif-Italic.ttf");font-style:italic;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#F7F7F5;color:#0E2F4E;font-family:"Lexend",system-ui,sans-serif;font-size:16px;line-height:1.65}
+main{max-width:860px;margin:0 auto;padding:40px 24px 80px}
+.oben{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:32px;font-size:14px}
+.oben img{height:30px}
+a{color:#1F6B70;text-underline-offset:.18em;overflow-wrap:anywhere}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em}
+h1{font-size:clamp(2.5rem,2rem + 2.5vw,3.75rem);margin:0 0 16px}
+h2{font-size:clamp(1.75rem,1.5rem + 1vw,2.4rem);margin:48px 0 12px;padding-top:24px;border-top:1px solid rgba(14,47,78,.12)}
+h3{font-size:1.1rem;margin:28px 0 8px}
+h4,h5,h6{font-size:1rem;margin:20px 0 6px}
+h1 em,h2 em{color:#1F6B70}
+code{font-family:Consolas,monospace;font-size:.88em;background:#ECEFF2;padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre{background:#0E2F4E;color:#F7F7F5;padding:16px;border-radius:12px;overflow-x:auto}
+pre code{background:none;color:inherit}
+.tab{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{border:1px solid rgba(14,47,78,.14);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#E4F1F1}
+blockquote{margin:16px 0;padding:4px 18px;border-left:3px solid #85CED1;background:#fff;border-radius:0 12px 12px 0}
+hr{border:0;border-top:1px solid rgba(14,47,78,.12);margin:32px 0}
+img{max-width:100%}
+.knopf{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(14,47,78,.2);background:#fff;color:#0E2F4E;font-weight:600;text-decoration:none}
+.karten{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin:16px 0}
+.karte{display:flex;flex-direction:column;gap:6px;padding:18px 20px;background:#fff;border:1px solid rgba(14,47,78,.1);border-radius:18px}
+.karte b{font-size:1.05rem}
+.karte span{font-size:14px;color:rgba(14,47,78,.72)}
+.karte .links{display:flex;gap:14px;margin-top:auto;padding-top:6px;font-size:14px;font-weight:600}
+.leise{color:rgba(14,47,78,.72)}
+</style></head>
+<body><main>
+<div class="oben"><img src="../public/logo/calmpass-logo-kombi-hell.svg" alt="calmpass"><a class="knopf" href="./">Alle Dokumente</a></div>
+<h1>WERKZEUGE.md · Calmpass Website</h1>
+<p>Nach dem Kurs-PDF „AI-Toolbox Part II: Website, Bild und Motion“ (Woche 2 und 3). Hier steht, welches Werkzeug bei welchem Schritt dran ist, was schon erledigt ist und wie ein Prompt aussieht. Eingerichtet am 04.12.2026.</p>
+<h2>1 · Was eingerichtet ist</h2>
+<div class="tab"><table><thead><tr><th>Werkzeug</th><th>Art</th><th>Aufrufen mit</th><th>Status</th></tr></thead><tbody><tr><td>Marketing-Plugin</td><td>Plugin</td><td><code>/seo-audit</code>, <code>/competitive-brief</code>, <code>/brand-review</code>, <code>/draft-content</code></td><td>✔ läuft</td></tr><tr><td>Design-Plugin</td><td>Plugin</td><td><code>/design-critique</code>, <code>/accessibility-review</code>, <code>/ux-copy</code></td><td>✔ läuft</td></tr><tr><td><strong>Brand Voice</strong></td><td>Plugin (Anthropic)</td><td>„Nutze Brand Voice …“, prüft Texte gegen die Marke</td><td>✔ neu</td></tr><tr><td><strong>Copywriting</strong></td><td>Skill (Corey Haines)</td><td>„Nutze den Skill copywriting …“</td><td>✔ neu</td></tr><tr><td>frontend-design</td><td>Skill</td><td>„Nutze frontend-design …“, immer mit DESIGN.md</td><td>✔ läuft</td></tr><tr><td><strong>UI UX Pro Max</strong></td><td>Skill</td><td>„Nutze UI UX Pro Max …“, Stile, Kontraste, UX-Regeln</td><td>✔ neu</td></tr><tr><td><strong>Taste</strong></td><td>Skill</td><td>„Nutze den Skill Taste …“, gegen den KI-Einheitslook, prüft im Browser</td><td>✔ neu</td></tr><tr><td>Superpowers</td><td>Plugin</td><td>erst planen, dann bauen</td><td>✔ läuft</td></tr><tr><td><strong>Firecrawl</strong></td><td>Plugin + Connector</td><td>„Nutze Firecrawl …“, Websites auslesen, Suche</td><td>⚠️ einmal anmelden: <code>/mcp</code> → firecrawl</td></tr><tr><td>Canva</td><td>Connector</td><td>Brand Guidelines, Hintergrund entfernen, Clips bis 8 s</td><td>✔ läuft</td></tr><tr><td><strong>Adobe</strong></td><td>Connector</td><td>Freistellen, Retusche, Licht</td><td>⚠️ wieder eingeschaltet, einmal anmelden: <code>/mcp</code> → claude.ai Adobe</td></tr><tr><td>Figma</td><td>Connector</td><td>Designs lesen und schreiben</td><td>✔ läuft</td></tr><tr><td>Playwright, Chrome DevTools</td><td>Plugin</td><td>Screenshots, Handy/Desktop, Lighthouse</td><td>✔ läuft</td></tr><tr><td>Nano Banana</td><td>Website (Gemini-App)</td><td>Bilder, Claude schreibt den Prompt</td><td>im Browser</td></tr><tr><td>Kling</td><td>Website</td><td>Bild zu Video, Free mit Tageslimit</td><td>im Browser</td></tr></tbody></table></div>
+<p><strong>Bewusst nicht eingerichtet:</strong></p>
+<ul><li>Stitch-MCP, 21st-MCP, Nano-Banana-MCP: Das ist die Pro-Stufe und braucht jeweils einen eigenen Schlüssel.</li><li>Runway, Higgsfield: Die Credits gehen über dein eigenes Konto.</li><li>Claude SEO, Vercel: erst in Woche 3.</li></ul>
+<p>Einrichten, wenn du sie brauchst. Der Schlüssel kommt dann in <code>C:\Users\Marty\keys.md</code>, nie in den Projektordner.</p>
+<h2>2 · Landkarte für Calmpass</h2>
+<div class="tab"><table><thead><tr><th>Wann</th><th>Schritt</th><th>Werkzeug (Intermediate)</th><th>Stand</th></tr></thead><tbody><tr><td>W2 Di</td><td>Inhalt</td><td>BRIEF.md, Marketing-Plugin</td><td>✅ BRIEF 1.8</td></tr><tr><td>W2 Mi</td><td>Design-Richtung</td><td>Referenzen, Moodboard</td><td>✅ DESIGN 2.3, Look 2.0</td></tr><tr><td>W2 Do</td><td>Bausteine und Homepage</td><td>frontend-design</td><td>✅ 16 Bausteine, Homepage</td></tr><tr><td>W2 Do</td><td>Keywords</td><td>Firecrawl (Pflicht), Marketing-Plugin</td><td>✅ mit Claude-Websuche gemacht. Mit Firecrawl nachprüfen, sobald es angemeldet ist</td></tr><tr><td><strong>W2 Fr</strong></td><td><strong>Texte</strong></td><td>Copywriting, Brand Voice</td><td>⏭ Über uns und Beweise mit den KI-Agenten, Länderseiten</td></tr><tr><td><strong>W2 Fr</strong></td><td><strong>Produktmotive, Bildset</strong></td><td>Nano Banana, Canva, Adobe</td><td>⏭ Calmpass ist eine App: Screens im Handy-Rahmen statt Packshot. Leitbild = Hero-Foto Wat Arun</td></tr><tr><td><strong>W2 Fr</strong></td><td><strong>Hero-Clip</strong></td><td>Kling oder Canva „Video-Clip erstellen“</td><td>⏭ Shot-Board unten zuerst</td></tr><tr><td><strong>W2 Fr</strong></td><td><strong>Motion einbauen</strong></td><td>Taste, frontend-design, UI UX Pro Max</td><td>⏭ nach DESIGN.md Punkt 5</td></tr><tr><td>W2 Fr, W3 Di</td><td>Polieren</td><td><code>/design-critique</code>, <code>/accessibility-review</code>, Playwright, Lighthouse</td><td></td></tr><tr><td>W3 Di</td><td>Formular, CRM, Termine</td><td>HubSpot (Connector)</td><td></td></tr><tr><td>W3 Do</td><td>SEO und GEO technisch</td><td><code>/seo-audit</code>, Claude SEO</td><td></td></tr><tr><td>W3 Fr</td><td>Live gehen</td><td>Netlify Drop oder Vercel</td><td></td></tr></tbody></table></div>
+<h3>Vorher entscheiden (Konflikte mit DESIGN.md)</h3>
+<ol><li><strong>KI-Bilder:</strong> In DESIGN.md Punkt 5 steht „keine KI-Bilder“. Ein Hero-Clip aus dem echten Wat-Arun-Foto wäre KI-Bewegtbild. Du kannst den Clip nur als Test machen, oder du änderst die Regel und kennzeichnest den Clip.</li><li><strong>Parallax:</strong> In DESIGN.md steht „Kein Parallax“. Laut Kurs reichen 2 bis 3 Bewegungsarten pro Seite. Calmpass hat schon das Intro, das Einblenden beim Scrollen, den Kartenstapel und das Laufband. Ein Hero-Loop wäre die nächste Bewegungsart, dann besser eine andere weglassen.</li></ol>
+<h2>3 · Prompt-Vorlage in Phasen (mit STOPP)</h2>
+<pre><code>Lies BRIEF.md, DESIGN.md und WERKZEUGE.md.
+
+Phase 1 · [Werkzeug, z. B. Skill copywriting]: [Aufgabe].
+STOPP. Zeig mir das Ergebnis und warte.
+
+Phase 2 · [Werkzeug, z. B. Brand Voice]: Prüf das Ergebnis gegen unsere Marke.
+STOPP. Warte auf mein Okay.
+
+Phase 3 · [Werkzeug, z. B. frontend-design]: Bau es in [Datei/Section] ein, nur aus den Bausteinen.
+STOPP. Screenshot Handy (375 px) und Desktop (1280 px).
+
+Schlägt ein Werkzeug etwas Neues vor, frag: „Sollen wir die DESIGN.md anpassen?“</code></pre>
+<p><strong>Feedback mit Screenshot:</strong> Nenn die Section, häng den Screenshot an und sag konkret, was sich ändern soll.</p>
+<h2>4 · Shot-Board Hero-Clip (Vorlage)</h2>
+<div class="tab"><table><thead><tr><th>Feld</th><th>Calmpass</th></tr></thead><tbody><tr><td>Startbild</td><td>Hero-Foto Wat Arun (<code>public/bilder/</code>)</td></tr><tr><td>Bewegung</td><td>genau eine, z. B. die Kamera schiebt sich langsam nach vorn. Oder das Wasser glitzert und das Boot treibt</td></tr><tr><td>Licht</td><td>wie im Leitbild: goldene Stunde, leichter Dunst</td></tr><tr><td>Dauer</td><td>6 bis 8 Sekunden, Ende gleich Anfang (nahtlose Schleife)</td></tr><tr><td>Ohne</td><td>Text, Logo, Personen, schnelle Schnitte</td></tr><tr><td>Einbau</td><td>stumm, Standbild als Vorschau (<code>poster</code>), unter 3 MB (HandBrake). Am Handy nur das Standbild. Bei „Bewegung reduzieren“ nur das Standbild</td></tr></tbody></table></div>
+<h2>5 · Kosten und Rechte</h2>
+<ul><li><strong>Ohne Zusatz-Abo möglich:</strong> Claude Pro, Marketing-Plugin, Firecrawl Free (1.000 Credits im Monat), Canva Pro, Adobe, Nano Banana in der Gemini-App, Kling mit Free-Credits.</li><li><strong>Runway und Higgsfield:</strong> Die Credits gehen über dein eigenes Konto. Vorher ein Ausgabenlimit setzen.</li><li><strong>Schlüssel:</strong> nie in den Chat und nie in den Projektordner. Wurde einer geteilt, beim Anbieter löschen und neu erzeugen.</li><li><strong>Rechte:</strong> keine echten Personen ohne Einverständnis, keine fremden Marken im Bild. Keine Rechtsberatung.</li></ul>
+</main></body></html>

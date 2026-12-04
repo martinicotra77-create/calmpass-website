@@ -14,6 +14,7 @@ Woche 2: Übung 1 (Website-Job) und Übung 2 (Sitemap), danach BRIEF.md (v1.8), 
 | `website-job.md` | Übung 1 als Text: drei Vorschläge und meine Entscheidung (Vorschlag 3, Vertrauen + Planen ohne Stress) |
 | `sitemap.md` | Übung 2 als Text: 10 Fragen, Variante A und B, Empfehlung, Mermaid-Diagramm, Checkliste |
 | `keyword-detektiv.md` | Breakout Keyword-Detektiv: drei Wettbewerber, Tabelle und Gap, Hauptkeyword „Einreisebestimmungen“, fünf Long-Tails, Google-Check, was auf der Website umgesetzt ist |
+| **`WERKZEUGE.md`** | Welches Werkzeug bei welchem Schritt (AI-Toolbox Part II): was eingerichtet ist, Landkarte bis Livegang, Prompt-Vorlage mit STOPP, Shot-Board Hero-Clip, Kosten und Rechte |
 | `fundament.md` | Kurzfassung des Strategischen Fundaments für die Website |
 | `BRIEF.md` | Briefing für die Website, Version 1.8 |
 | `DESIGN.md` | Look der Website, Version 2.3: Farben, Schrift, Abstände, Formen, Bilder, Bewegung, Gestaltungsregeln mit Abschluss-Check, Punkt 8 Bausteine |
