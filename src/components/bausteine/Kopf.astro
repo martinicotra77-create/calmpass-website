@@ -1,47 +1,40 @@
 ---
-// Baustein „Header mit Menü und CTA“ (DESIGN.md Punkt 8). Logo, Menü als Pillen, rechts ein Button.
-// Startseite (start): durchsichtig über dem Hero-Foto, Pillen auf Navy-Glas. Sonst Off-White mit Linie unten.
-// Unter 1024 px (mit JavaScript): Knopf „Menü“, das Menü öffnet bildschirmfüllend (<dialog>).
-// schlicht (Landingpages, 04.12.2026): nur das Logo, kein Menü, kein Button. Der eine CTA steht auf der Seite.
+// Baustein „Header“ (DESIGN.md Punkt 8, umgebaut 04.12.2026): auf allen Seiten gleich, auf allen Bildschirmgrößen.
+// Links das Logo (immer Link zur Startseite), rechts EIN Menü-Button, nur das Hamburger-Icon (rund, 44 px). Alle Navigationspunkte
+// und der Button „Länder-Check starten“ stehen im Menü. Klick öffnet ein <dialog>:
+//   ab 1024 px als aufklappende Liste oben rechts (Dropdown), darunter als Vollbild-Menü.
+// Esc, „Schließen“ oder Klick daneben schließen. Ohne JavaScript stehen die Links als Pillen unter dem Logo.
+// Startseite: Kopf liegt durchsichtig über dem Hero-Foto, Button auf Navy-Glas.
 import Icon from '../Icon.astro';
-import { nav, cta } from '../../data/pages.mjs';
-interface Props { aktuell?: string; schlicht?: boolean }
-const { aktuell, schlicht = false } = Astro.props as Props;
+import { nav, cta, menueExtra } from '../../data/pages.mjs';
+interface Props { aktuell?: string }
+const { aktuell } = Astro.props as Props;
 const start = aktuell === '/';
-const menue = nav.filter((p) => p.url !== '/');
+const menue = [...nav.filter((p) => p.url !== '/'), ...menueExtra];
 const istAktiv = (p: { url: string }) => aktuell === p.url || (p.url !== '/' && aktuell?.startsWith(p.url + '/'));
 ---
-{schlicht ? (
-<header class="kopf">
-  <div class="inner kopf-raster">
-    <span class="logo"><img src="/logo/calmpass-logo-kombi-hell.svg" alt="calmpass" width="165" height="40" /></span>
-  </div>
-</header>
-) : (<>
 <header class:list={['kopf', { 'kopf-hero': start }]}>
   <div class="inner kopf-raster">
     <a class="logo" href="/">
       <img src={start ? '/logo/calmpass-logo-kombi-dunkel.svg' : '/logo/calmpass-logo-kombi-hell.svg'} alt="calmpass, zur Startseite" width="165" height="40" />
     </a>
 
-    <!-- Desktop (ab 1024 px) und Handy ohne JavaScript: Menü direkt im Kopf -->
+    <!-- Nur ohne JavaScript: alle Links als Pillen unter dem Logo -->
     <nav class="menue" aria-label="Hauptnavigation">
       <ul role="list">
         {menue.map((p) => <li><a href={p.url} aria-current={istAktiv(p) ? 'page' : undefined}>{p.titel}</a></li>)}
+        <li><a href={cta.url}>Länder-Check starten</a></li>
       </ul>
     </nav>
-    <a class:list={['btn', 'kopf-cta', start ? 'btn-hell' : 'btn-haupt']} href={cta.url}>{cta.titel} starten</a>
 
-    <!-- Handy und Tablet: Hamburger öffnet das Menü über den ganzen Bildschirm -->
-    <button class="burger" type="button" aria-haspopup="dialog" aria-controls="menue-voll" data-menue-auf>
+    <button class="burger" type="button" aria-haspopup="dialog" aria-controls="menue-voll" aria-expanded="false" aria-label="Menü öffnen" data-menue-auf>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
-      <span>Menü</span>
     </button>
   </div>
 </header>
 
 <dialog id="menue-voll" class="menue-voll" aria-label="Menü">
-  <div class="inner voll-kopf">
+  <div class="voll-kopf">
     <a class="logo" href="/">
       <img src="/logo/calmpass-logo-kombi-hell.svg" alt="calmpass, zur Startseite" width="165" height="40" />
     </a>
@@ -50,7 +43,7 @@ const istAktiv = (p: { url: string }) => aktuell === p.url || (p.url !== '/' && 
       <span>Schließen</span>
     </button>
   </div>
-  <nav class="inner voll-nav" aria-label="Hauptnavigation">
+  <nav class="voll-nav" aria-label="Hauptnavigation">
     <ul role="list">
       <li><a href="/" aria-current={start ? 'page' : undefined}>Home</a></li>
       {menue.map((p) => <li><a href={p.url} aria-current={istAktiv(p) ? 'page' : undefined}>{p.titel}</a></li>)}
@@ -59,20 +52,22 @@ const istAktiv = (p: { url: string }) => aktuell === p.url || (p.url !== '/' && 
     <p class="klein leise">15 Länder, jedes einzeln geprüft. Der Check ist gratis.</p>
   </nav>
 </dialog>
-</>)}
 
 <script>
-  // Hamburger-Menü: <dialog> hält den Fokus im Menü, Esc schließt, Seite dahinter scrollt nicht
+  // Menü: <dialog> hält den Fokus im Menü, Esc schließt, Seite dahinter scrollt nicht
   const dialog = document.querySelector<HTMLDialogElement>('#menue-voll');
   const auf = document.querySelector<HTMLButtonElement>('[data-menue-auf]');
   const zu = document.querySelector<HTMLButtonElement>('[data-menue-zu]');
   if (dialog && auf && zu) {
     // Fokus beim Öffnen auf „Schließen“ (nicht per autofocus, das lässt die Seite beim Laden springen)
-    auf.addEventListener('click', () => { dialog.showModal(); document.documentElement.classList.add('menue-offen'); zu.focus(); });
+    auf.addEventListener('click', () => { dialog.showModal(); auf.setAttribute('aria-expanded', 'true'); document.documentElement.classList.add('menue-offen'); zu.focus(); });
     zu.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('close', () => { document.documentElement.classList.remove('menue-offen'); auf.focus(); });
-    // Wird das Fenster breiter als 1024 px, braucht es das Vollbild-Menü nicht mehr
-    matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches && dialog.open) dialog.close(); });
+    // Klick außerhalb der Liste (auf den abgedunkelten Hintergrund, nur beim Dropdown ab 1024 px) schließt
+    dialog.addEventListener('click', (e) => {
+      const r = dialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+    });
+    dialog.addEventListener('close', () => { auf.setAttribute('aria-expanded', 'false'); document.documentElement.classList.remove('menue-offen'); auf.focus(); });
   }
 </script>
 
@@ -81,66 +76,76 @@ const istAktiv = (p: { url: string }) => aktuell === p.url || (p.url !== '/' && 
   .kopf{background:var(--c-offwhite);border-bottom:var(--kontur)}
   .kopf-hero{position:absolute;left:0;right:0;top:0;z-index:5;background:transparent;border-bottom:0;color:var(--c-offwhite)}
   .kopf-raster{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s-2) var(--s-3);min-height:80px;padding-top:var(--s-3);padding-bottom:var(--s-3)}
-  .logo{flex:none;display:inline-flex;min-height:44px;align-items:center}
+  .logo{flex:none;display:inline-flex;min-height:44px;align-items:center;border-radius:10px;transition:opacity var(--t-schnell) var(--ease)}
+  @media (hover:hover){.logo:hover{opacity:.8}}
   .logo img{height:30px;width:auto;max-width:none}
 
-  /* Ohne JavaScript (Handy): Menü als Zeile unter dem Logo */
+  /* Ohne JavaScript: Links als Pillen in einer Zeile unter dem Logo */
   .menue{order:3;flex-basis:100%}
   .menue ul{display:flex;flex-wrap:wrap;gap:var(--s-2);padding:0;margin:0}
-  /* Menüpunkte als Pillen (03.12.2026): gut lesbar, 44 px hoch, Lexend 600. Auf hellem Kopf weiß mit Kontur. */
-  .menue a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--c-linie-2);border-radius:var(--r-rund);background:var(--c-weiss);color:var(--c-navy);font-weight:600;font-size:.9375rem;text-decoration:none;transition:background-color var(--t-schnell) var(--ease),border-color var(--t-schnell) var(--ease),transform var(--t-schnell) var(--ease),box-shadow var(--t-schnell) var(--ease)}
+  .menue a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--c-linie-2);border-radius:var(--r-rund);background:var(--c-weiss);color:var(--c-navy);font-weight:600;font-size:.9375rem;text-decoration:none}
   .menue a[aria-current="page"]{background:var(--c-f-petrol);border-color:var(--c-petrol)}
-  @media (hover:hover){.menue a:hover{border-color:var(--c-navy);transform:translateY(-2px);box-shadow:0 6px 16px rgba(14,47,78,.14)}}
-  .menue a:active,.burger:active{transform:scale(.97);box-shadow:none}
-  .menue a:active{background:var(--c-f-petrol)}
-  /* Über dem Hero-Foto: Navy-Glas hinter jeder Pille, damit die Schrift auf jedem Bildteil lesbar ist (mind. 4,5 : 1) */
-  .kopf-hero .menue a{background:var(--c-navy-glas);border-color:rgba(247,247,245,.35);color:var(--c-offwhite);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-  @media (hover:hover){.kopf-hero .menue a:hover{background:var(--c-navy-glas-2);border-color:rgba(247,247,245,.7)}}
-  .kopf-hero .menue a:active{background:var(--c-navy)}
-  .kopf-cta{min-height:44px;padding:0 20px}
-  .burger{display:none}
+  .kopf-hero .menue a{background:var(--c-navy-glas);border-color:rgba(247,247,245,.35);color:var(--c-offwhite)}
+  :global(.js) .menue{display:none}
 
-  /* Mit JavaScript unter 1024 px: nur Logo + Hamburger */
-  @media (max-width:1023px){
-    :global(.js) .menue,:global(.js) .kopf-cta{display:none}
-    :global(.js) .burger{display:inline-flex}
+  /* Button „Menü“ (nur mit JavaScript), Pille wie die Buttons: hebt sich beim Drüberfahren, drückt sich beim Klick ein */
+  .burger{display:none;align-items:center;gap:var(--s-2);min-height:44px;padding:0 18px;font:inherit;font-size:.9375rem;font-weight:600;color:var(--c-navy);background:var(--c-weiss);border:1px solid var(--c-linie-2);border-radius:var(--r-rund);cursor:pointer;transition:background-color var(--t-schnell) var(--ease),border-color var(--t-schnell) var(--ease),transform var(--t-schnell) var(--ease),box-shadow var(--t-schnell) var(--ease);-webkit-tap-highlight-color:transparent}
+  :global(.js) .burger{display:inline-flex}
+  .burger[data-menue-auf]{justify-content:center;width:48px;min-height:48px;padding:0}
+  .kopf-hero .burger{color:var(--c-offwhite);background:var(--c-navy-glas);border-color:rgba(247,247,245,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  @media (hover:hover){
+    .burger:hover{border-color:var(--c-navy);transform:translateY(-2px);box-shadow:0 6px 16px rgba(14,47,78,.14)}
+    .kopf-hero .burger:hover{background:var(--c-navy-glas-2);border-color:rgba(247,247,245,.7)}
   }
-  .burger{align-items:center;gap:var(--s-2);min-height:44px;padding:0 var(--s-3);font:inherit;font-size:.9375rem;font-weight:600;color:var(--c-navy);background:var(--c-weiss);border:1px solid var(--c-linie-2);border-radius:var(--r-rund);cursor:pointer;transition:background-color var(--t-schnell) var(--ease),transform var(--t-schnell) var(--ease);-webkit-tap-highlight-color:transparent}
-  .kopf-hero .burger{color:var(--c-offwhite);background:rgba(14,47,78,.25);border-color:rgba(247,247,245,.45);backdrop-filter:blur(6px)}
-  @media (hover:hover){.burger:hover{background:var(--c-offwhite)} .kopf-hero .burger:hover{background:rgba(14,47,78,.45)}}
-  .burger:active{background:var(--c-f-petrol)}
+  .burger:active{transform:scale(.97);box-shadow:none;background:var(--c-f-petrol)}
+  .kopf-hero .burger:active{background:var(--c-navy)}
 
   @media (min-width:1024px){
-    .kopf-raster{flex-wrap:nowrap;min-height:88px}
-    .menue{order:0;flex:1 1 auto}
+    .kopf-raster{min-height:88px}
     .logo img{height:34px}
-    .menue ul{justify-content:flex-end;gap:10px;margin:0 var(--s-3) 0 0}
   }
 
-  /* ---------- Vollbild-Menü (Handy und Tablet) ---------- */
-  .menue-voll{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:var(--c-offwhite);color:var(--c-navy);overflow-y:auto}
+  /* ---------- Menü: Handy und Tablet Vollbild ---------- */
+  .menue-voll{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0 var(--rand);border:0;background:var(--c-offwhite);color:var(--c-navy);overflow-y:auto}
   .menue-voll::backdrop{background:var(--c-navy)}
   .menue-voll[open]{display:flex;flex-direction:column}
   .voll-kopf{display:flex;justify-content:space-between;align-items:center;min-height:80px;border-bottom:var(--kontur)}
   .zu{display:inline-flex}
-  .voll-nav{display:flex;flex-direction:column;padding-top:var(--s-5);padding-bottom:var(--s-6);flex:1}
-  .voll-nav ul{padding:0;margin:0 0 var(--s-6)}
+  .voll-nav{display:flex;flex-direction:column;padding-top:var(--s-4);padding-bottom:var(--s-6);flex:1}
+  .voll-nav ul{padding:0;margin:0 0 var(--s-5)}
   .voll-nav li{border-bottom:var(--kontur)}
-  .voll-nav li a{display:flex;align-items:center;min-height:72px;font-family:var(--serif);font-size:2.5rem;line-height:1.1;color:var(--c-navy);text-decoration:none}
+  .voll-nav li a{display:flex;align-items:center;min-height:60px;font-family:var(--serif);font-size:2.25rem;line-height:1.1;color:var(--c-navy);text-decoration:none;transition:color var(--t-schnell) var(--ease),padding var(--t-schnell) var(--ease)}
   .voll-nav li a:hover,.voll-nav li a[aria-current="page"]{font-style:italic;color:var(--c-petrol)}
   .voll-cta{width:100%;min-height:52px}
   .voll-nav .klein{margin-top:var(--s-3)}
   @media (min-width:600px){.voll-cta{width:auto;align-self:flex-start}}
 
+  /* ---------- Ab 1024 px: aufklappende Liste oben rechts (Dropdown) ---------- */
+  @media (min-width:1024px){
+    .menue-voll{inset:auto;top:12px;right:max(var(--rand),calc((100vw - var(--max)) / 2 - 8px));left:auto;width:400px;height:auto;max-height:calc(100vh - 24px);padding:0 28px;border-radius:var(--r-l);background:var(--c-weiss);box-shadow:0 24px 60px rgba(14,47,78,.28)}
+    .menue-voll::backdrop{background:rgba(14,47,78,.35)}
+    .voll-kopf{min-height:76px}
+    .voll-kopf .logo img{height:28px}
+    .voll-nav{padding-top:var(--s-2);padding-bottom:var(--s-5)}
+    .voll-nav ul{margin-bottom:var(--s-4)}
+    .voll-nav li a{min-height:52px;font-size:1.75rem}
+    @media (hover:hover){.voll-nav li a:hover{padding-left:6px}}
+    .voll-cta{width:100%;align-self:stretch}
+  }
+
   /* Sanft öffnen (weiche Kurve), bei reduzierter Bewegung sofort */
   @media (prefers-reduced-motion:no-preference){
     .menue-voll[open]{animation:menue-rein 300ms var(--ease)}
     .menue-voll[open] li{animation:menue-zeile 350ms var(--ease) both}
-    .menue-voll[open] li:nth-child(2){animation-delay:40ms}
-    .menue-voll[open] li:nth-child(3){animation-delay:80ms}
-    .menue-voll[open] li:nth-child(4){animation-delay:120ms}
+    .menue-voll[open] li:nth-child(2){animation-delay:30ms}
+    .menue-voll[open] li:nth-child(3){animation-delay:60ms}
+    .menue-voll[open] li:nth-child(4){animation-delay:90ms}
+    .menue-voll[open] li:nth-child(5){animation-delay:120ms}
+    .menue-voll[open] li:nth-child(6){animation-delay:150ms}
+    .menue-voll[open] li:nth-child(7){animation-delay:180ms}
+    .menue-voll[open] li:nth-child(n+8){animation-delay:210ms}
   }
-  @keyframes menue-rein{from{opacity:0}to{opacity:1}}
-  @keyframes menue-zeile{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes menue-rein{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  @keyframes menue-zeile{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   :global(html.menue-offen){overflow:hidden}
 </style>

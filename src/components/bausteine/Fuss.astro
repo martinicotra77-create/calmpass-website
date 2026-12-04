@@ -2,27 +2,16 @@
 // Baustein „Footer“ (DESIGN.md Punkt 8, 03.12.2026 nach Vorlage): Navy-Karte mit drei Spalten.
 // Links Logo, Satz und Quellen, Mitte große nummerierte Hauptlinks, rechts Rechtliches in Großbuchstaben,
 // Hinweis und Kontakt. Am Handy untereinander.
-// schlicht (Landingpages, 04.12.2026): Mini-Footer mit Impressum, Datenschutz und Hinweis.
-import { nav, cta, footer } from '../../data/pages.mjs';
+// Auf jeder Seite gleich (auch Landingpages). Das Logo führt zur Startseite (04.12.2026).
+import { nav, cta, footer, menueExtra } from '../../data/pages.mjs';
 const menue = nav.filter((p) => p.url !== '/');
-interface Props { schlicht?: boolean }
-const { schlicht = false } = Astro.props as Props;
-const recht = footer.filter((p) => p.url !== '/agb');
 ---
-{schlicht ? (
-<footer class="fuss fuss-mini">
-  <div class="inner mini-raster">
-    <p>© {new Date().getFullYear()} Calmpass · Maßgeblich ist immer die offizielle Stelle.</p>
-    <ul role="list">{recht.map((p) => <li><a href={p.url}>{p.titel}</a></li>)}</ul>
-  </div>
-</footer>
-) : (
 <footer class="fuss">
   <div class="inner">
     <div class="fuss-karte">
       <div class="fuss-marke">
         <div class="fuss-siegel">
-          <img src="/logo/calmpass-logo-kombi-dunkel.svg" alt="calmpass" width="165" height="40" />
+          <a class="fuss-logo" href="/"><img src="/logo/calmpass-logo-kombi-dunkel.svg" alt="calmpass, zur Startseite" width="165" height="40" /></a>
         </div>
         <p>Calmpass nimmt dir den Stress rund um deine Fernreise ab. Unsere Agenten prüfen gegen offizielle Stellen, nicht gegen Foren:</p>
         <p class="fuss-quellen">Auswärtiges Amt · Robert Koch-Institut · STIKO · Botschaften · Offizielle Visa-Portale</p>
@@ -30,7 +19,7 @@ const recht = footer.filter((p) => p.url !== '/agb');
 
       <nav class="fuss-haupt" aria-label="Footer">
         <ol role="list">
-          {[...menue, cta].map((p, i) => <li><a href={p.url}>{p.titel}<span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span></a></li>)}
+          {[...menue, cta, ...menueExtra.filter((p) => p.url !== cta.url)].map((p, i) => <li><a href={p.url}>{p.titel}<span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span></a></li>)}
         </ol>
       </nav>
 
@@ -45,13 +34,14 @@ const recht = footer.filter((p) => p.url !== '/agb');
     <p class="fuss-copy">© {new Date().getFullYear()} Calmpass</p>
   </div>
 </footer>
-)}
 
 <style>
   .fuss{padding:var(--s-4) 0 var(--s-5);background:var(--c-offwhite)}
   .fuss-karte{display:grid;gap:var(--s-6);padding:32px 24px;border-radius:var(--r-xl);background:var(--c-navy);color:var(--c-offwhite)}
   .fuss-siegel{display:flex;align-items:center;gap:var(--s-3)}
   .fuss-siegel img{height:32px;width:auto}
+  .fuss-logo{display:inline-flex;align-items:center;min-height:44px;border-radius:10px;transition:opacity var(--t-schnell) var(--ease)}
+  @media (hover:hover){.fuss-logo:hover{opacity:.8}}
   .fuss-marke p{margin-top:var(--s-3);max-width:34ch;font-size:var(--fs-klein);line-height:1.6;color:rgba(247,247,245,.8)}
   .fuss-marke .fuss-quellen{margin-top:var(--s-2);color:var(--c-aqua)}
   /* Mitte: große Hauptlinks mit Nummer, feine Linien dazwischen */
@@ -69,10 +59,6 @@ const recht = footer.filter((p) => p.url !== '/agb');
   .fuss-kontakt small{display:block;font-size:.75rem;color:rgba(247,247,245,.72)}
   .fuss-kontakt a{display:inline-flex;align-items:center;min-height:44px;color:var(--c-offwhite);font-weight:600;text-underline-offset:.3em}
   .fuss a:focus-visible{outline-color:var(--c-aqua)}
-  .fuss-mini{padding:var(--s-5) 0;border-top:var(--kontur)}
-  .mini-raster{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s-2) var(--s-4);font-size:var(--fs-klein);color:var(--c-text-2)}
-  .mini-raster ul{display:flex;gap:var(--s-4);margin:0;padding:0}
-  .mini-raster a{display:inline-flex;align-items:center;min-height:44px;color:var(--c-navy);font-weight:600}
   .fuss-copy{max-width:none;margin-top:var(--s-3);text-align:center;font-size:.75rem;color:var(--c-text-2)}
   @media (min-width:1024px){
     .fuss{padding:var(--s-5) 0 var(--s-6)}

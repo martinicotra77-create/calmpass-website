@@ -9,7 +9,7 @@ import Kopf from '../components/bausteine/Kopf.astro';
 import Fuss from '../components/bausteine/Fuss.astro';
 import { byUrl } from '../data/pages.mjs';
 
-const { url, beschreibung, seoTitel, schlicht = false } = Astro.props; // schlicht: Landingpages ohne Menü, mit Mini-Footer // seoTitel: Title-Tag für Google (Keyword-Detektiv 04.12.2026), sonst Standard
+const { url, beschreibung, seoTitel } = Astro.props; // Kopf und Fuß sind seit 04.12.2026 auf allen Seiten gleich. // seoTitel: Title-Tag für Google (Keyword-Detektiv 04.12.2026), sonst Standard
 // Länderseiten geben ihre Seite direkt mit, alle anderen werden über die URL gefunden.
 const page = Astro.props.page ?? byUrl(url);
 const aktuell = page?.url ?? url;
@@ -51,13 +51,13 @@ const noindex = page?.bereich === 'versteckt';
       </div>
     )}
     <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-    <Kopf aktuell={aktuell} schlicht={schlicht} />
+    <Kopf aktuell={aktuell} />
 
     <main id="inhalt">
       <slot />
     </main>
 
-    <Fuss schlicht={schlicht} />
+    <Fuss />
 
     <script>
       // iPhone (Safari) zeigt :active beim Antippen nur, wenn die Seite auf Berührungen hört

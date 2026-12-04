@@ -1,6 +1,6 @@
 ---
 // Landingpage A · Frühplaner (/lp/fruehplaner, versteckt, noindex) im Look 2.0, nur aus Bausteinen (04.12.2026).
-// Aufbau nach der Sales-Page-Skizze in BRIEF.md (10 Abschnitte). Schlicht: kein Menü, Mini-Footer, ein CTA
+// Aufbau nach der Sales-Page-Skizze in BRIEF.md (10 Abschnitte). Kopf und Footer wie auf allen Seiten, ein CTA
 // „Meine Liste anfordern“ (springt zum Gratis-Check unten), nach jedem zweiten Abschnitt wiederholt.
 // Keine erfundenen Zahlen, Preise oder Stimmen. Die Wochen-Zeitachse ist ein Beispiel ohne feste Regeln.
 import Site from '../../layouts/Site.astro';
@@ -45,7 +45,7 @@ const einwaende = [
   { frage: 'Ist das ein Abo?', antwort: 'Nein. Der Gratis-Check kostet nichts, den Calmpass-Pass zahlst du einmal pro Reise.' },
 ];
 ---
-<Site url="/lp/fruehplaner" schlicht seoTitel="Fernreise planen: ein To-do pro Woche · Calmpass" beschreibung="Fernreise planen ohne Stress: jede Woche nur das nächste To-do per Mail, aus offiziellen Quellen, und Bescheid, wenn sich eine Regel ändert.">
+<Site url="/lp/fruehplaner" seoTitel="Fernreise planen: ein To-do pro Woche · Calmpass" beschreibung="Fernreise planen ohne Stress: jede Woche nur das nächste To-do per Mail, aus offiziellen Quellen, und Bescheid, wenn sich eine Regel ändert.">
 
   <!-- 1 · Hero -->
   <FotoKopf bild="/bilder/kyoto.jpg" kicker="Fernreise planen" titel="Freu dich auf Japan," betont="nicht auf die To-do-Liste."

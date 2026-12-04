@@ -63,6 +63,14 @@ export const pages = [
 ];
 
 export const nav = pages.filter((p) => p.bereich === 'nav');
+// Zusätzlich im Menü und im Footer (Wunsch 04.12.2026): Reiseziele, Gratis-Check und beide Landingpages.
+// Die Landingpages bleiben noindex, sind aber jetzt verlinkt.
+export const menueExtra = [
+  { titel: 'Reiseziele', url: '/reiseziele' },
+  { titel: 'Gratis-Check', url: '/gratis-check' },
+  { titel: 'Last-Minute', url: '/lp/last-minute' },
+  { titel: 'Frühplaner', url: '/lp/fruehplaner' },
+];
 // Haupt-CTA. Fehlt er, bricht der Build mit klarer Meldung ab (und TypeScript weiß: cta ist immer da).
 const ctaSeite = pages.find((p) => p.bereich === 'cta');
 if (!ctaSeite) throw new Error('pages.mjs: Es fehlt eine Seite mit bereich "cta".');
