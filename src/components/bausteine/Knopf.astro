@@ -1,17 +1,17 @@
 ---
 // Baustein „Button“ (DESIGN.md Punkt 8). Pille. Drüberfahren: Farbe ändert sich, hebt sich 2 px. Klick: drückt sich ein (global.css).
 // art: 'haupt' = Petrol, genau einer pro Ansicht · 'zweit' = weiß mit Kontur · 'hell' = auf Foto und Navy
-//      'glas' = durchsichtig auf Navy · 'pfeil' = Text-Link in Petrol (ohne Pfeil-Icon seit 04.12.2026).
+//      'glas' = durchsichtig auf Navy. Kein Text-Link-Button mehr (04.12.2026).
 // Mit href wird es ein Link, ohne href ein <button>.
 interface Props {
   href?: string;
-  art?: 'haupt' | 'zweit' | 'hell' | 'glas' | 'pfeil';
+  art?: 'haupt' | 'zweit' | 'hell' | 'glas';
   type?: 'button' | 'submit';
   class?: string;
   style?: string;
 }
 const { href, art = 'haupt', type = 'button', class: extra, ...rest } = Astro.props as Props;
-const klasse = art === 'pfeil' ? ['link-pfeil', extra] : ['btn', `btn-${art}`, extra];
+const klasse = ['btn', `btn-${art}`, extra];
 ---
 {href
   ? <a class:list={klasse} href={href} {...rest}><slot /></a>

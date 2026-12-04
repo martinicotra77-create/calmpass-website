@@ -1,7 +1,7 @@
 ---
 // Baustein „Preiskarten“ (04.12.2026, aus /angebot „Was es kostet“): drei weiße Karten mit Chip, H3, Betrag in
-// Instrument Serif und Checkliste. hervor: Rand Petrol mit heller Aura (der Hauptpreis).
-// Maus drüber oder antippen: Karte hebt sich 6 px, Rand wird Petrol.
+// Instrument Serif und Checkliste. In Ruhe ganz weiß ohne Rand.
+// Maus drüber oder antippen: Rand Petrol mit heller Aura, Karte hebt sich 6 px.
 // Ein Link mit data-zu-preisen und href="#<id der Section>" scrollt sanft hierher, dann leuchten die Ränder nacheinander auf.
 // Preis steht nur auf /angebot (DESIGN.md).
 import Checkliste from './Checkliste.astro';
@@ -13,7 +13,6 @@ interface Props {
     chip?: string;
     chipArt?: 'ok' | 'warn' | 'info';
     punkte: { text: string; icon?: string }[];
-    hervor?: boolean;
   }[];
   class?: string;
   style?: string;
@@ -22,7 +21,7 @@ const { karten, class: extra, ...rest } = Astro.props as Props;
 ---
 <div class:list={['preise', 'rein', extra]} {...rest}>
   {karten.map((k) => (
-    <article class:list={['karte', 'preis', { 'haupt-preis': k.hervor }]}>
+    <article class="karte preis">
       {k.chip && <span class={`chip chip-${k.chipArt ?? 'info'}`}>{k.chip}</span>}
       <h3>{k.titel}</h3>
       <p class="betrag">{k.betrag}{k.zusatz && ' '}{k.zusatz && <small>{k.zusatz}</small>}</p>
@@ -55,22 +54,20 @@ const { karten, class: extra, ...rest } = Astro.props as Props;
   .preise{display:grid;gap:var(--s-3)}
   @media (min-width:900px){.preise{grid-template-columns:repeat(3,1fr);gap:var(--s-4)}}
 
-  .preis{display:flex;flex-direction:column;padding:28px;transition:transform var(--t-normal) var(--ease),border-color var(--t-schnell) var(--ease),box-shadow var(--t-normal) var(--ease)}
-  /* Maus drüber oder antippen: Karte hebt sich 6 px, Rand wird Petrol, Schatten größer */
+  .preis{display:flex;flex-direction:column;padding:28px;border-color:transparent;transition:transform var(--t-normal) var(--ease),border-color var(--t-schnell) var(--ease),box-shadow var(--t-normal) var(--ease)}
+  /* Maus drüber oder antippen: Rand wird Petrol mit Aura, Karte hebt sich 6 px, Schatten größer */
   @media (hover:hover){.preis:hover{transform:translateY(-6px);border-color:var(--c-petrol);box-shadow:0 0 0 3px var(--c-f-petrol),var(--sh-2)}}
   .preis:active{transform:translateY(-6px);border-color:var(--c-petrol);box-shadow:0 0 0 3px var(--c-f-petrol),var(--sh-2)}
   .preis .chip{align-self:flex-start;margin-bottom:12px}
   .betrag{font-family:var(--serif);font-size:3.5rem;line-height:1;margin-top:var(--s-3)}
   .betrag small{font-family:var(--font);font-size:.9375rem;color:var(--c-text-2)}
-  .haupt-preis{border-color:var(--c-petrol);box-shadow:0 0 0 3px var(--c-f-petrol),var(--sh-1)}
 
-  /* Nach Klick auf einen Link mit data-zu-preisen: Rand wird Petrol, kurzes Aufleuchten, Karten nacheinander */
-  :global(.hervor) .preis{border-color:var(--c-petrol);animation:rand-an 1.4s var(--ease) backwards}
+  /* Nach Klick auf einen Link mit data-zu-preisen: Rand leuchtet kurz Petrol auf, Karten nacheinander, danach wieder weiß */
+  :global(.hervor) .preis{animation:rand-an 1.6s var(--ease)}
   :global(.hervor) .preis:nth-child(2){animation-delay:.15s}
   :global(.hervor) .preis:nth-child(3){animation-delay:.3s}
   @keyframes rand-an{
-    0%{border-color:var(--c-linie-2);box-shadow:0 0 0 0 var(--c-f-petrol),var(--sh-1)}
-    35%{border-color:var(--c-petrol);box-shadow:0 0 0 8px var(--c-f-petrol),var(--sh-2)}
-    100%{border-color:var(--c-petrol);box-shadow:0 0 0 3px var(--c-f-petrol),var(--sh-1)}
+    0%,100%{border-color:transparent;box-shadow:0 0 0 0 transparent,var(--sh-1)}
+    35%,60%{border-color:var(--c-petrol);box-shadow:0 0 0 6px var(--c-f-petrol),var(--sh-2)}
   }
 </style>
