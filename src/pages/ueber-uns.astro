@@ -1,10 +1,76 @@
 ---
-import Base from '../layouts/Base.astro';
-const sections = [
-  ['Mission: weniger Reisestress, mehr Vorfreude', 'Warum gerade ihr?'],
-  ['Woher die Infos kommen: Auswärtiges Amt, offizielle Antragsseiten, Prüfdatum', 'Stimmen die Infos?'],
-  ['Wer dahintersteht', 'Wer steckt dahinter?'],
-  ['CTA Länder-Check', ''],
+// /ueber-uns im Look 2.0 (DESIGN.md), nur aus Bausteinen (04.12.2026). Texte aus texte/ueber-uns.md (1.1).
+// Reihenfolge wie auf /angebot: Schluss-Band, danach FAQ zuletzt vor dem Footer. Ein Emoji pro Seite (👋 in der Geschichte).
+// Portrait für „Wie alles anfing“ ist noch offen, bis dahin steht die Geschichte allein.
+import Site from '../layouts/Site.astro';
+import FotoKopf from '../components/bausteine/FotoKopf.astro';
+import SektionKopf from '../components/bausteine/SektionKopf.astro';
+import DreiKarten from '../components/bausteine/DreiKarten.astro';
+import Akkordeon from '../components/bausteine/Akkordeon.astro';
+import Schluss from '../components/bausteine/Schluss.astro';
+
+const werte = [
+  { icon: 'file-check', titel: 'Offizielle Quellen statt Foren', text: 'Unsere Infos kommen vom Auswärtigen Amt, von offiziellen Visa-Stellen und von den Botschaften. Bei jedem Punkt stehen Link und Prüfdatum.' },
+  { icon: 'funken', titel: 'Ehrlich über KI', text: 'KI-Agenten fassen die Quellen zusammen, wir prüfen das Ergebnis. Was eine KI geschrieben hat, kennzeichnen wir.' },
+  { icon: 'shield-check', titel: 'Klar, was verbindlich ist', text: 'Wir sagen dir, was zu tun ist und bis wann. Verbindlich ist immer die zuständige Stelle, und das schreiben wir auch dazu.' },
+];
+
+const faq = [
+  { frage: 'Wer steckt hinter Calmpass?', antwort: 'Ich, Martina. Ich habe selbst erlebt, wie stressig das Organisieren einer Fernreise sein kann, und Calmpass als Hilfe dafür gebaut.' },
+  { frage: 'Woher kommen die Infos?', antwort: 'Aus offiziellen Quellen wie Auswärtigem Amt, RKI/STIKO und Botschaften, jede mit Link und Prüfdatum.' },
+  { frage: 'Ist Calmpass eine Behörde?', antwort: 'Nein, und auch keine Rechtsberatung. Anträge stellst du immer auf der offiziellen Seite, die wir verlinken.' },
+  { frage: 'Gibt es schon Erfahrungen mit Calmpass?', antwort: 'Noch nicht, Calmpass ist neu. Echte Stimmen zeigen wir, sobald es sie gibt.' },
 ];
 ---
-<Base url="/ueber-uns" sections={sections} />
+<Site url="/ueber-uns" seoTitel="Über Calmpass: wer dahintersteckt und woher die Infos kommen" beschreibung="Calmpass ist auf einer Reise nach Mauritius entstanden. Wer dahintersteckt, woher die Einreise-Infos kommen und wie die KI-Agenten arbeiten.">
+
+  <!-- 1 · Kopf -->
+  <FotoKopf bild="/bilder/strand.jpg" bildPos="50% 60%" kicker="Über uns" titel="Calmpass ist auf einer Reise nach" betont="Mauritius" danach="entstanden." />
+
+  <!-- 2 · Wie alles anfing -->
+  <section class="section" aria-labelledby="anfang-titel">
+    <div class="inner geschichte">
+      <SektionKopf kicker="Die Geschichte" titel="Wie alles" betont="anfing" id="anfang-titel" />
+      <div class="geschichte-text rein">
+        <p class="hallo">Hi, ich bin Martina 👋</p>
+        <p>Meine beste Freundin und ich reisen ständig zusammen, mal kurz, mal weit weg. Bei unserer Reise nach Mauritius ist mir klar geworden, wie unterschiedlich wir sind. Sie plant Monate im Voraus und kümmert sich um alles: Dokumente, Tickets, Impfungen, alles, was wir für die Reise brauchen. Dafür hat sie tausend Tabs, Listen und Folien. Ich helfe mit, aber nicht so, wie ich gern würde, weil mich das ganze Organisieren stresst.</p>
+        <p>Da kam mir die Frage: Warum gibt es nichts, das uns beiden hilft? Ihr, damit sie nicht alles allein recherchieren muss, und mir, damit ich entspannt mitplanen kann, statt es vor mir herzuschieben.</p>
+        <p class="schluss-satz">Daraus ist Calmpass geworden.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Wofür wir stehen -->
+  <section class="section linien" aria-labelledby="werte-titel">
+    <div class="inner">
+      <SektionKopf kicker="Unsere Werte" titel="Wofür wir" betont="stehen" id="werte-titel">Calmpass soll dir helfen, vor der Fernreise ruhig zu bleiben und den Überblick zu behalten. Egal, ob du 9 Monate oder 9 Tage vorher anfängst.</SektionKopf>
+      <DreiKarten karten={werte} />
+    </div>
+  </section>
+
+  <!-- 4 · So arbeiten die KI-Agenten -->
+  <section class="section" aria-labelledby="agenten-titel">
+    <div class="inner">
+      <SektionKopf kicker="Unsere Arbeitsweise" titel="So arbeiten die" betont="KI-Agenten" id="agenten-titel" art="mitte">Jeder Agent kümmert sich um ein Thema, etwa Visum, Impfungen oder Sicherheit, und liest dafür nur offizielle Quellen. Wir verlassen uns nicht auf Foren oder Hörensagen. Ändert sich eine Quelle, prüfen wir den Punkt neu und setzen ein neues Prüfdatum. Maßgeblich ist immer die offizielle Stelle.</SektionKopf>
+    </div>
+  </section>
+
+  <!-- 5 · Schluss-Band -->
+  <Schluss bild="/bilder/kenia.jpg" vorher="Egal, ob du planst wie meine Freundin oder wie ich:" />
+
+  <!-- 6 · FAQ zuletzt vor dem Footer -->
+  <section class="section" aria-labelledby="faq-titel">
+    <div class="inner">
+      <Akkordeon fragen={faq} titel="Fragen zu" betont="Calmpass" titelId="faq-titel" rahmen />
+    </div>
+  </section>
+</Site>
+
+<style>
+  .linien{border-top:var(--kontur);border-bottom:var(--kontur)}
+  .geschichte{display:grid;gap:var(--s-5)}
+  .geschichte-text{display:grid;gap:var(--s-3);max-width:640px;font-size:var(--fs-gross);line-height:1.65;color:var(--c-text-2)}
+  .geschichte-text .hallo{font-family:var(--serif);font-size:clamp(1.75rem,1.4rem + 1.2vw,2.25rem);line-height:1.15;color:var(--c-navy)}
+  .geschichte-text .schluss-satz{font-weight:600;color:var(--c-navy)}
+  @media (min-width:1024px){.geschichte{grid-template-columns:5fr 7fr;gap:var(--s-7);align-items:start}}
+</style>

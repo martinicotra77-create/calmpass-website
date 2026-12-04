@@ -1,8 +1,83 @@
 ---
-import Base from '../layouts/Base.astro';
-const sections = [
-  ['Kontaktformular (Name, E-Mail, Nachricht, Datenschutz-Einwilligung)', 'Wie erreiche ich euch?'],
-  ['Antwortzeit und E-Mail-Adresse', ''],
+// /kontakt im Look 2.0 (DESIGN.md), nur aus Bausteinen (04.12.2026). Texte aus texte/kontakt.md (1.1).
+// Formular zeigt nur das Pop-up (Toast), verschickt wird noch nichts. Ein Emoji pro Seite (😄 im Kopf).
+// FAQ-Frage 4 (Hilfe-Center) ist im Text noch „offen“.
+import Site from '../layouts/Site.astro';
+import FotoKopf from '../components/bausteine/FotoKopf.astro';
+import SektionKopf from '../components/bausteine/SektionKopf.astro';
+import Feld from '../components/bausteine/Feld.astro';
+import Knopf from '../components/bausteine/Knopf.astro';
+import Toast from '../components/bausteine/Toast.astro';
+import Schritte from '../components/bausteine/Schritte.astro';
+import Akkordeon from '../components/bausteine/Akkordeon.astro';
+
+const mail = 'hallo@calmpass.de';
+
+const schritte = [
+  { titel: 'Nachricht kommt an', text: 'Deine Nachricht kommt an, du siehst eine Bestätigung.' },
+  { titel: 'Wir antworten', text: 'Wir antworten innerhalb von 2 Werktagen per Mail.' },
+  { titel: 'Link zur Stelle', text: 'Geht es um Visum oder Impfungen, schicken wir dir den Link zur zuständigen Stelle.' },
+];
+
+const faq = [
+  { frage: 'Wie erreiche ich euch?', antwort: `Über das Formular oben oder per Mail an <a href="mailto:${mail}">${mail}</a>.` },
+  { frage: 'Wie schnell antwortet ihr?', antwort: 'Innerhalb von 2 Werktagen.' },
+  { frage: 'Ist eure Antwort verbindlich?', antwort: 'Nein, verbindlich ist nur die zuständige Botschaft oder Behörde. Wir helfen dir, die richtige Stelle zu finden.' },
+  { frage: 'Wo finde ich Hilfe in der App?', antwort: 'Das Hilfe-Center kommt mit der App. Bis dahin schreib uns einfach.' },
 ];
 ---
-<Base url="/kontakt" sections={sections} />
+<Site url="/kontakt" seoTitel="Calmpass Kontakt: Frag uns einfach" beschreibung="Fragen zu deiner Reise oder zu Calmpass? Schreib uns über das Formular oder an hallo@calmpass.de. Wir antworten innerhalb von 2 Werktagen.">
+
+  <!-- 1 · Kopf -->
+  <FotoKopf bild="/bilder/markt.jpg" kicker="Kontakt" titel="Kontakt zu Calmpass:" betont="Frag uns einfach."
+    text="Du hast eine Frage zu deiner Reise, zu Calmpass oder zum Preis? Auch „Brauche ich wirklich einen Adapter?“ ist erlaubt. 😄 Schreib uns, wir antworten innerhalb von 2 Werktagen." />
+
+  <!-- 2 · Kontaktwege -->
+  <section class="section" aria-labelledby="wege-titel">
+    <div class="inner wege">
+      <div>
+        <SektionKopf kicker="Kontaktwege" titel="Schreib uns" betont="oder schick eine Mail" id="wege-titel" />
+        <div class="mail rein">
+          <p class="leise">Lieber per Mail?</p>
+          <a href={`mailto:${mail}`}>{mail}</a>
+        </div>
+      </div>
+      <form class="formular rein" data-toast-form>
+        <Feld id="k-name" label="Name" autocomplete="name" required />
+        <Feld id="k-mail" label="E-Mail" type="email" autocomplete="email" placeholder="name@beispiel.de" required />
+        <Feld id="k-nachricht" label="Deine Nachricht" art="textarea" required />
+        <Feld id="k-ok" art="haken" label='Ich bin einverstanden, dass ihr meine Angaben speichert, um mir zu antworten. (<a href="/datenschutz">Datenschutz</a>)' required />
+        <Knopf type="submit">Nachricht senden</Knopf>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3 · Was danach passiert -->
+  <section class="section linien" aria-labelledby="danach-titel">
+    <div class="inner">
+      <SektionKopf kicker="Was danach passiert" titel="So geht's nach" betont="deiner Nachricht" id="danach-titel" />
+      <Schritte schritte={schritte} />
+    </div>
+  </section>
+
+  <!-- 4 · Kurz-FAQ zuletzt vor dem Footer -->
+  <section class="section" aria-labelledby="faq-titel">
+    <div class="inner">
+      <Akkordeon fragen={faq} titel="Kurz" betont="vorab" titelId="faq-titel" rahmen />
+      <p class="klein leise kleingedruckt">Wir geben keine Rechtsberatung und keine medizinische Beratung. Bei Fragen zu Visum oder Impfungen verweisen wir dich auf die offizielle Stelle.</p>
+    </div>
+  </section>
+
+  <Toast text="Danke! Deine Nachricht ist bei uns. Wir melden uns innerhalb von 2 Werktagen." />
+</Site>
+
+<style>
+  .linien{border-top:var(--kontur);border-bottom:var(--kontur)}
+  .wege{display:grid;gap:var(--s-6)}
+  .mail{margin-top:var(--s-5)}
+  .mail a{display:inline-block;margin-top:4px;font-family:var(--serif);font-size:clamp(1.5rem,1.2rem + 1vw,2rem);color:var(--c-petrol);text-decoration:underline;text-underline-offset:4px}
+  .formular{display:grid;gap:var(--s-3);padding:28px;border-radius:var(--r-l);background:var(--c-weiss);border:var(--kontur);box-shadow:var(--sh-1)}
+  .formular :global(.btn){justify-self:start;margin-top:var(--s-2)}
+  .kleingedruckt{margin-top:var(--s-4)}
+  @media (min-width:1024px){.wege{grid-template-columns:5fr 7fr;gap:var(--s-7);align-items:start}.formular{padding:40px}}
+</style>

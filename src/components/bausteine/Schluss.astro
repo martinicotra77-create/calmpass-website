@@ -1,17 +1,18 @@
 ---
 // Baustein „Schluss“ (04.12.2026): letzte Section vor dem Footer, Foto + Navy-Verlauf, H2 „Wohin geht's bei dir?“
-// und genau ein heller Button. Nur auf /angebot.
+// und genau ein heller Button. vorher: optionaler Satz vor „Wohin geht's“ (Über uns). Auf /angebot und /ueber-uns.
 import { cta } from '../../data/pages.mjs';
 interface Props {
   bild?: string;
+  vorher?: string;
   id?: string;
 }
-const { bild = '/bilder/strand.jpg', id = 'schluss-titel' } = Astro.props as Props;
+const { bild = '/bilder/strand.jpg', vorher, id = 'schluss-titel' } = Astro.props as Props;
 ---
 <section class="schluss" aria-labelledby={id}>
   <img src={bild} alt="" loading="lazy" />
   <div class="inner schluss-innen">
-    <h2 id={id}>Wohin geht's <em>bei dir?</em></h2>
+    <h2 id={id}>{vorher && `${vorher} `}Wohin geht's <em>bei dir?</em></h2>
     <a class="btn btn-hell" href={cta.url}>Länder-Check starten</a>
   </div>
 </section>
@@ -21,6 +22,7 @@ const { bild = '/bilder/strand.jpg', id = 'schluss-titel' } = Astro.props as Pro
   .schluss img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
   .schluss::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,47,78,.9) 0%,rgba(14,47,78,.55) 70%,rgba(14,47,78,.35) 100%)}
   .schluss-innen{display:grid;gap:var(--s-5);justify-items:start;padding-top:var(--s-7);padding-bottom:var(--s-7)}
+  .schluss h2{max-width:22ch}
   .schluss h2 em{color:var(--c-aqua)}
   @media (min-width:1024px){.schluss{margin:0 var(--s-4) var(--s-4);border-radius:var(--r-xl)}}
 </style>

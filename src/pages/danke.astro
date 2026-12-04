@@ -1,5 +1,43 @@
 ---
-import Base from '../layouts/Base.astro';
-const sections = [['Danke! Deine Liste kommt per Mail. Nächster Schritt: Testwoche starten', '']];
+// /danke (versteckt, noindex) im Look 2.0, nur aus Bausteinen (04.12.2026). Texte aus texte/danke.md (1.0).
+// Erscheint nach dem Gratis-Check (Double-Opt-in, Strecke A/B nach Abflugdatum). Pfeile aus dem Text als Karten.
+import Site from '../layouts/Site.astro';
+import FotoKopf from '../components/bausteine/FotoKopf.astro';
+import SektionKopf from '../components/bausteine/SektionKopf.astro';
+import Karte from '../components/bausteine/Karte.astro';
+import CtaBand from '../components/bausteine/CtaBand.astro';
+
+const wege = [
+  { icon: 'kalender', titel: 'Abflug in mehr als 6 Wochen', text: 'Du bekommst jede Woche ein To-do per Mail, ganz entspannt.' },
+  { icon: 'uhr', titel: 'Abflug in 6 Wochen oder weniger', text: 'Du bekommst sofort die wichtigsten Punkte, sortiert nach Frist.' },
+];
 ---
-<Base url="/danke" sections={sections} />
+<Site url="/danke" seoTitel="Fast geschafft! · Calmpass">
+
+  <!-- 1 · Kopf -->
+  <FotoKopf bild="/bilder/bali.jpg" kicker="Gratis-Check" titel="Fast" betont="geschafft! ✈️"
+    text="Check kurz dein Postfach und bestätige deine Mail-Adresse. Danach schicken wir dir deine Liste." />
+
+  <!-- 2 · Was dann passiert -->
+  <section class="section" aria-labelledby="danach-titel">
+    <div class="inner">
+      <SektionKopf kicker="Was dann passiert" titel="Hängt von deinem" betont="Abflug ab" id="danach-titel" />
+      <div class="zwei rein">{wege.map((w) => <Karte {...w} />)}</div>
+      <p class="klein leise spam">Keine Mail da? Schau im Spam-Ordner nach. Wenn sie dort auch nicht ist, <a href="/kontakt">schreib uns</a>.</p>
+    </div>
+  </section>
+
+  <!-- 3 · Nächster Schritt -->
+  <section class="section" aria-labelledby="weiter-titel">
+    <div class="inner">
+      <CtaBand id="weiter-titel" titel="Willst du alles" betont="auf einmal sehen?" text="Mit Erinnerungen und Dokumenten-Tresor: Dann teste Calmpass 7 Tage lang kostenlos." knopf="Testwoche starten" href="/angebot" />
+    </div>
+  </section>
+</Site>
+
+<style>
+  .zwei{display:grid;gap:var(--s-3)}
+  .spam{margin-top:var(--s-4)}
+  .spam a{color:var(--c-petrol);text-decoration:underline}
+  @media (min-width:900px){.zwei{grid-template-columns:1fr 1fr;gap:var(--s-4)}}
+</style>

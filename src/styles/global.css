@@ -124,6 +124,11 @@ a{color:var(--c-petrol);text-decoration:underline;text-underline-offset:.18em;te
 .feld label{font-size:var(--fs-klein);font-weight:600;color:var(--c-navy)}
 .feld input,.feld select,.feld textarea{width:100%;min-height:52px;padding:12px 16px;border:1px solid var(--c-rand-feld);border-radius:var(--r-m);background:var(--c-weiss);color:var(--c-navy);font:inherit;font-size:1rem;transition:border-color var(--t-schnell) var(--ease),box-shadow var(--t-schnell) var(--ease)}
 .feld textarea{min-height:120px;resize:vertical}
+.feld-haken{grid-template-columns:auto 1fr;align-items:start;gap:12px}
+.feld-haken input{width:22px;height:22px;min-height:0;margin:1px 0 0;padding:0;accent-color:var(--c-petrol)}
+.feld-haken label{font-weight:400;color:var(--c-text-2);line-height:1.5}
+.feld-haken label a{color:var(--c-petrol);text-decoration:underline}
+.feld-haken .hilfe,.feld-haken .fehler{grid-column:2}
 @media (hover:hover){.feld input:hover,.feld select:hover,.feld textarea:hover{border-color:var(--c-navy)}}
 .feld input:focus-visible,.feld select:focus-visible,.feld textarea:focus-visible{outline:none;border-color:var(--c-petrol);box-shadow:0 0 0 3px var(--c-f-petrol)}
 .feld .hilfe{font-size:var(--fs-klein);color:var(--c-text-2)}
