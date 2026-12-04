@@ -45,10 +45,14 @@ a{color:var(--c-petrol);text-decoration:underline;text-underline-offset:.18em;te
 .sek-kopf-mitte{justify-items:center;text-align:center}
 .sek-kopf-mitte h2{margin-inline:auto}
 .link-pfeil{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:var(--s-2);font-weight:600;color:var(--c-petrol);text-decoration:none;transition:gap var(--t-schnell) var(--ease)}
-.link-pfeil:hover{gap:10px}
+.link-pfeil{text-decoration-line:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:5px;transition:color var(--t-schnell) var(--ease),text-decoration-color var(--t-schnell) var(--ease)}
+@media (hover:hover){.link-pfeil:hover{color:var(--c-petrol-hover);text-decoration-color:currentColor}}
+.link-pfeil:active{opacity:.7}
 
-/* Buttons: Pille, nur die Farbe ändert sich */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:48px;padding:0 24px;border:1px solid transparent;border-radius:var(--r-rund);font:inherit;font-size:.9375rem;font-weight:600;line-height:1;text-decoration:none;cursor:pointer;transition:background-color var(--t-schnell) var(--ease),border-color var(--t-schnell) var(--ease);-webkit-tap-highlight-color:transparent}
+/* Buttons: Pille. Maus drüber: Farbe ändert sich, Button hebt sich 2 px mit Schatten. Klick: drückt sich leicht ein (04.12.2026) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:48px;padding:0 24px;border:1px solid transparent;border-radius:var(--r-rund);font:inherit;font-size:.9375rem;font-weight:600;line-height:1;text-decoration:none;cursor:pointer;transition:background-color var(--t-schnell) var(--ease),border-color var(--t-schnell) var(--ease),transform var(--t-schnell) var(--ease),box-shadow var(--t-schnell) var(--ease);-webkit-tap-highlight-color:transparent}
+@media (hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(14,47,78,.18)}}
+.btn:active{transform:translateY(0) scale(.97);box-shadow:none}
 .btn-haupt{background:var(--c-petrol);color:var(--c-weiss)}
 .btn-zweit{background:var(--c-weiss);color:var(--c-navy);border-color:var(--c-linie-2)}
 .btn-hell{background:var(--c-offwhite);color:var(--c-navy)}

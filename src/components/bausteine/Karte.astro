@@ -1,6 +1,6 @@
 ---
 // Baustein „Karte“ (DESIGN.md Punkt 8, Kurs Tag 4 Element-Galerie „Karten“, Stufe Besser).
-// Weiß, Kontur, Ecken 24 px, Icon-Kachel, H3, Text. Mit href: ganze Karte ist ein Link, hebt sich mit Maus 4 px, „Mehr →“.
+// Weiß, Kontur, Ecken 24 px, Icon-Kachel, H3, Text. Mit href: ganze Karte ist ein Link, hebt sich mit Maus 4 px, „Mehr“.
 // hervor: Karte wird Navy mit heller Schrift, wenn sie oben steht (.oben, siehe DreiKarten) oder am Desktop beim Drüberfahren.
 import Icon from '../Icon.astro';
 interface Props {
@@ -21,7 +21,7 @@ const Tag = href ? 'a' : 'div';
   <h3>{titel}</h3>
   {text && <p>{text}</p>}
   <slot />
-  {href && <span class="link-pfeil">{mehr} <Icon name="arrow-right" size={16} /></span>}
+  {href && <span class="link-pfeil">{mehr}</span>}
 </Tag>
 
 <style>

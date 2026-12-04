@@ -1,7 +1,6 @@
 ---
 // Section-Typ „Text und Bild“ (DESIGN.md Punkt 8): 6 + 6 Spalten, links Kicker, H2, Text, Pfeil-Link,
 // rechts Foto mit 24 px Ecken. umgedreht: Foto links. Am Handy steht das Foto unter dem Text.
-import Icon from '../Icon.astro';
 interface Props {
   titel: string;
   betont?: string;
@@ -21,7 +20,7 @@ const { titel, betont, kicker, bild, alt, link, umgedreht = false, id, class: ex
     {kicker && <p class="kicker">{kicker}</p>}
     <h2 id={id}>{titel}{betont && ' '}{betont && <em>{betont}</em>}</h2>
     <div class="tb-inhalt"><slot /></div>
-    {link && <a class="link-pfeil" href={link.href}>{link.text} <Icon name="arrow-right" size={16} /></a>}
+    {link && <a class="link-pfeil" href={link.href}>{link.text}</a>}
   </div>
   <img class="sp-6 tb-bild" src={bild} alt={alt} loading="lazy" />
 </div>

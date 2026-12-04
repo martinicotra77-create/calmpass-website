@@ -134,7 +134,7 @@ Die Quellen-Leiste nach dem Hero ist seit 03.12.2026 weg, die Quellen stehen im 
 **Bewegung: ruhig.**
 - **Intro** (nur Startseite, einmal pro Besuch): Navy-Fläche, Wortlogo, Off-White-Karte zieht auf und wird zur Seite, ca. 2,1 s. Klick oder Taste überspringt. `?intro` erzwingt es zum Testen.
 - Dauer 200–300 ms, Kurve `cubic-bezier(.32,.94,.6,1)`.
-- Buttons: nur die Farbe ändert sich. Drüberfahren nur mit Maus.
+- Buttons: die Farbe ändert sich + neuer Effekt (04.12.2026): Maus drüber = Button hebt sich 2 px mit weichem Schatten. Klick/Antippen = drückt sich leicht ein (97 %). Drüberfahren nur mit Maus.
 - Kartenstapel: oberste Karte fliegt nach links weg (380 ms), die anderen rücken mit Tiefe nach. Karten mit Link (`.karte-link`) heben sich beim Drüberfahren 4 px (nur mit Maus).
 - Sections blenden beim Hineinscrollen einmal ein (16 px, 600 ms).
 - **`prefers-reduced-motion`:** alles aus, auch das Intro.

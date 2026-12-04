@@ -1,20 +1,18 @@
 ---
-// Baustein „Button“ (DESIGN.md Punkt 8). Pille, nur die Farbe ändert sich beim Drüberfahren.
+// Baustein „Button“ (DESIGN.md Punkt 8). Pille. Drüberfahren: Farbe ändert sich, hebt sich 2 px. Klick: drückt sich ein (global.css).
 // art: 'haupt' = Petrol, genau einer pro Ansicht · 'zweit' = weiß mit Kontur · 'hell' = auf Foto und Navy
-//      'glas' = durchsichtig auf Navy · 'pfeil' = Text-Link in Petrol mit Pfeil.
+//      'glas' = durchsichtig auf Navy · 'pfeil' = Text-Link in Petrol (ohne Pfeil-Icon seit 04.12.2026).
 // Mit href wird es ein Link, ohne href ein <button>.
-import Icon from '../Icon.astro';
 interface Props {
   href?: string;
   art?: 'haupt' | 'zweit' | 'hell' | 'glas' | 'pfeil';
-  pfeil?: boolean;
   type?: 'button' | 'submit';
   class?: string;
   style?: string;
 }
-const { href, art = 'haupt', pfeil = art === 'pfeil', type = 'button', class: extra, ...rest } = Astro.props as Props;
+const { href, art = 'haupt', type = 'button', class: extra, ...rest } = Astro.props as Props;
 const klasse = art === 'pfeil' ? ['link-pfeil', extra] : ['btn', `btn-${art}`, extra];
 ---
 {href
-  ? <a class:list={klasse} href={href} {...rest}><slot />{pfeil && <Icon name="arrow-right" size={16} />}</a>
-  : <button class:list={klasse} type={type} {...rest}><slot />{pfeil && <Icon name="arrow-right" size={16} />}</button>}
+  ? <a class:list={klasse} href={href} {...rest}><slot /></a>
+  : <button class:list={klasse} type={type} {...rest}><slot /></button>}
