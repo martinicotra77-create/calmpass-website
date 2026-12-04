@@ -1,0 +1,42 @@
+---
+// Baustein „Zeitachse“ (04.12.2026, BRIEF.md A3 Vorlage Länderseite): was bis wann, untereinander an einer Linie.
+// Pro Punkt: Zeit (Kicker), H3, ein Satz, optional Status-Chip und Quelle mit Prüfdatum. Auf Länderseiten und /lp/last-minute.
+interface Punkt { zeit: string; titel: string; text: string; chip?: string; art?: 'ok' | 'warn' | 'info'; quelle?: string }
+interface Props {
+  punkte: Punkt[];
+  class?: string;
+}
+const { punkte, class: extra } = Astro.props as Props;
+---
+<ol class:list={['zeitachse', 'rein', extra]} role="list">
+  {punkte.map((p) => (
+    <li>
+      <p class="za-zeit">{p.zeit}</p>
+      <div class="za-karte">
+        <div class="za-kopf"><h3>{p.titel}</h3>{p.chip && <span class={`chip chip-${p.art ?? 'info'}`}>{p.chip}</span>}</div>
+        <p>{p.text}</p>
+        {p.quelle && <p class="za-quelle">{p.quelle}</p>}
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .zeitachse{position:relative;display:grid;gap:var(--s-4);margin:0;padding:0 0 0 28px}
+  .zeitachse::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--c-f-petrol)}
+  .zeitachse li{position:relative}
+  .zeitachse li::before{content:"";position:absolute;left:-28px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--c-weiss);border:3px solid var(--c-petrol)}
+  .za-zeit{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--c-petrol)}
+  .za-karte{margin-top:10px;padding:24px;border-radius:var(--r-l);background:var(--c-weiss);border:var(--kontur);box-shadow:var(--sh-1)}
+  .za-kopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px}
+  .za-karte > p{margin-top:8px;color:var(--c-text-2);font-size:.9375rem}
+  .za-karte > p.za-quelle{margin-top:var(--s-3);padding-top:var(--s-3);border-top:var(--kontur);font-size:var(--fs-klein)}
+  @media (min-width:1024px){
+    .zeitachse{padding-left:0;gap:var(--s-5)}
+    .zeitachse::before{left:calc(200px + 7px)}
+    .zeitachse li{display:grid;grid-template-columns:200px 1fr;column-gap:36px}
+    .zeitachse li::before{left:200px}
+    .za-zeit{padding-top:4px;padding-right:var(--s-3);text-align:right}
+    .za-karte{margin-top:0;padding:28px 32px}
+  }
+</style>

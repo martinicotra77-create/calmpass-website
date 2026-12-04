@@ -2,14 +2,22 @@
 // Baustein „Header mit Menü und CTA“ (DESIGN.md Punkt 8). Logo, Menü als Pillen, rechts ein Button.
 // Startseite (start): durchsichtig über dem Hero-Foto, Pillen auf Navy-Glas. Sonst Off-White mit Linie unten.
 // Unter 1024 px (mit JavaScript): Knopf „Menü“, das Menü öffnet bildschirmfüllend (<dialog>).
+// schlicht (Landingpages, 04.12.2026): nur das Logo, kein Menü, kein Button. Der eine CTA steht auf der Seite.
 import Icon from '../Icon.astro';
 import { nav, cta } from '../../data/pages.mjs';
-interface Props { aktuell?: string }
-const { aktuell } = Astro.props as Props;
+interface Props { aktuell?: string; schlicht?: boolean }
+const { aktuell, schlicht = false } = Astro.props as Props;
 const start = aktuell === '/';
 const menue = nav.filter((p) => p.url !== '/');
 const istAktiv = (p: { url: string }) => aktuell === p.url || (p.url !== '/' && aktuell?.startsWith(p.url + '/'));
 ---
+{schlicht ? (
+<header class="kopf">
+  <div class="inner kopf-raster">
+    <span class="logo"><img src="/logo/calmpass-logo-kombi-hell.svg" alt="calmpass" width="165" height="40" /></span>
+  </div>
+</header>
+) : (<>
 <header class:list={['kopf', { 'kopf-hero': start }]}>
   <div class="inner kopf-raster">
     <a class="logo" href="/">
@@ -51,6 +59,7 @@ const istAktiv = (p: { url: string }) => aktuell === p.url || (p.url !== '/' && 
     <p class="klein leise">15 Länder, jedes einzeln geprüft. Der Check ist gratis.</p>
   </nav>
 </dialog>
+</>)}
 
 <script>
   // Hamburger-Menü: <dialog> hält den Fokus im Menü, Esc schließt, Seite dahinter scrollt nicht

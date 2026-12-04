@@ -1,12 +1,59 @@
 ---
-import Base from '../../layouts/Base.astro';
+// /reiseziele (Haupt-CTA „Länder-Check“) im Look 2.0, nur aus Bausteinen (04.12.2026). Keine Foto-Kacheln (BRIEF.md):
+// jedes Land als Karte mit Link zur Länderseite. Danach Beweis, Wunschziel und FAQ.
+import Site from '../../layouts/Site.astro';
+import FotoKopf from '../../components/bausteine/FotoKopf.astro';
+import SektionKopf from '../../components/bausteine/SektionKopf.astro';
+import DreiKarten from '../../components/bausteine/DreiKarten.astro';
+import Beweis from '../../components/bausteine/Beweis.astro';
+import CtaBand from '../../components/bausteine/CtaBand.astro';
+import Akkordeon from '../../components/bausteine/Akkordeon.astro';
 import { laender } from '../../data/pages.mjs';
-const sections = [
-  ['Suche: Wohin fliegst du?', 'Gibt es das für mein Reiseziel?'],
-  ['Hinweis: Nur offizielle Quellen (Auswärtiges Amt, offizielle Antragsseiten), mit Stand-Datum', 'Stimmen die Infos?'],
+
+const karten = laender.map((l) => ({ icon: 'map-pin', titel: l.name, href: `/reiseziele/${l.slug}` }));
+
+const faq = [
+  { frage: 'Gibt es den Länder-Check für mein Reiseziel?', antwort: 'Zum Start für 15 Fernziele. Dein Ziel ist nicht dabei? <a href="/kontakt">Schreib uns</a>, dann wissen wir, welches Land als Nächstes kommt.' },
+  { frage: 'Stimmen die Infos?', antwort: 'Sie kommen aus offiziellen Quellen wie dem Auswärtigen Amt, mit Link und Prüfdatum. Maßgeblich ist immer die zuständige Stelle.' },
+  { frage: 'Was kostet der Länder-Check?', antwort: 'Nichts. Die Liste für dein Reisedatum bekommst du mit dem <a href="/gratis-check">Gratis-Check</a> per Mail.' },
 ];
 ---
-<Base url="/reiseziele" sections={sections}>
-  <h2>Die 15 Startländer</h2>
-  <ul>{laender.map((l) => <li><a href={`/reiseziele/${l.slug}`}>{l.name}</a></li>)}</ul>
-</Base>
+<Site url="/reiseziele" seoTitel="Länder-Check: Einreisebestimmungen für 15 Fernziele · Calmpass" beschreibung="Wähl dein Fernziel und sieh, was du für Visum, Impfungen und Dokumente wann brauchst, aus offiziellen Quellen mit Prüfdatum. Gratis.">
+
+  <!-- 1 · Kopf -->
+  <FotoKopf bild="/bilder/kyoto.jpg" kicker="Länder-Check" titel="Wohin" betont="fliegst du?"
+    text="Wähl dein Ziel und sieh, was du wann brauchst: Visum, Impfungen und Dokumente, aus offiziellen Quellen mit Prüfdatum. Der Check ist gratis." />
+
+  <!-- 2 · Die 15 Länder -->
+  <section class="section" aria-labelledby="laender-titel">
+    <div class="inner">
+      <SektionKopf kicker="Die Startländer" titel="15 Fernziele," betont="jedes einzeln geprüft" id="laender-titel">Wir starten lieber mit 15 Zielen, die stimmen, als mit 200 halbgaren.</SektionKopf>
+      <DreiKarten karten={karten} class="laender" />
+    </div>
+  </section>
+
+  <!-- 3 · Beweis -->
+  <section class="section linien" aria-labelledby="beweis-titel">
+    <div class="inner">
+      <Beweis>Unsere Infos kommen vom Auswärtigen Amt, von offiziellen Visa-Stellen und Botschaften. Bei jedem Punkt siehst du den Link zur Quelle und das Datum, an dem wir ihn geprüft haben.</Beweis>
+    </div>
+  </section>
+
+  <!-- 4 · Wunschziel -->
+  <section class="section" aria-labelledby="wunsch-titel">
+    <div class="inner">
+      <CtaBand id="wunsch-titel" titel="Dein Ziel ist" betont="nicht dabei?" text="Sag uns, wohin du willst. Dann wissen wir, welches Land als Nächstes kommt." knopf="Wunschziel nennen" href="/kontakt" />
+    </div>
+  </section>
+
+  <!-- 5 · FAQ zuletzt vor dem Footer -->
+  <section class="section" aria-labelledby="faq-titel">
+    <div class="inner">
+      <Akkordeon fragen={faq} titel="Fragen zum" betont="Länder-Check" titelId="faq-titel" rahmen />
+    </div>
+  </section>
+</Site>
+
+<style>
+  .linien{border-top:var(--kontur);border-bottom:var(--kontur)}
+</style>

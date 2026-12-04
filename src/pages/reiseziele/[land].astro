@@ -1,5 +1,16 @@
 ---
-import Base from '../../layouts/Base.astro';
+// Länderseite /reiseziele/[land] im Look 2.0, nur aus Bausteinen (04.12.2026), Vorlage aus BRIEF.md A3:
+// Kurz → Zeitachse → Quelle und Prüfdatum → So hilft die App → Gratis-Check (Land vorausgewählt) → andere Länder.
+// WICHTIG: Die Angaben pro Land (Visum, Fristen, Impfungen) sind noch nicht recherchiert (eigene Sitzung, Quelle +
+// Prüfdatum). Bis dahin zeigt die Zeitachse nur den allgemeinen Ablauf und sagt ehrlich „in Prüfung“. Keine Regeln erfinden.
+import Site from '../../layouts/Site.astro';
+import FotoKopf from '../../components/bausteine/FotoKopf.astro';
+import SektionKopf from '../../components/bausteine/SektionKopf.astro';
+import Zeitachse from '../../components/bausteine/Zeitachse.astro';
+import DreiKarten from '../../components/bausteine/DreiKarten.astro';
+import GratisCheck from '../../components/bausteine/GratisCheck.astro';
+import Auswahl from '../../components/bausteine/Auswahl.astro';
+import Knopf from '../../components/bausteine/Knopf.astro';
 import { laender, byUrl } from '../../data/pages.mjs';
 
 export function getStaticPaths() {
@@ -8,17 +19,79 @@ export function getStaticPaths() {
 const { land } = Astro.props;
 const vorlage = byUrl('/reiseziele/[land]');
 const page = { ...vorlage, titel: `Länder-Check ${land.name}`, url: `/reiseziele/${land.slug}` };
-const sections = [
-  [`Kurz: Was du für ${land.name} brauchst`, 'Was muss ich tun?'],
-  ['Zeitachse: was bis wann (Visum, Einreiseformular, Impfungen, Dokumente)', 'Reicht die Zeit noch?'],
-  ['Quelle und Stand-Datum bei jedem Punkt · „maßgeblich ist die offizielle Stelle“', 'Stimmen die Infos?'],
-  ['So hilft dir die App beim Planen: Erinnerungen, Änderungs-Alarm, Dokumenten-Tresor, ein Konto auch für Gruppenreisen', 'Wie behalte ich alles im Griff?'],
-  ['CTA: Gratis-Check für dein Reisedatum', 'Was jetzt?'],
+
+// Foto pro Land, sonst Strand
+const fotos: Record<string, string> = { thailand: 'phuket', japan: 'kyoto', kenia: 'kenia', peru: 'peru', indonesien: 'bali', tansania: 'kenia' };
+const bild = `/bilder/${fotos[land.slug] ?? 'strand'}.jpg`;
+const kurz = land.name.replace(/ \(.*\)$/, ''); // „Indonesien (Bali)“ → „Indonesien“
+
+const pruefung = `Angaben für ${kurz} in Prüfung`;
+const zeitachse = [
+  { zeit: 'Jetzt', titel: 'Reisepass prüfen', text: 'Ist dein Pass lange genug gültig, und hast du genug freie Seiten? Manche Länder verlangen eine Mindestgültigkeit über die Reise hinaus.', chip: pruefung },
+  { zeit: 'Je nach Land', titel: 'Visum oder Einreisegenehmigung', text: 'Ob du eins brauchst und ab wann du es beantragen kannst, hängt vom Ziel ab. Beantragen kannst du nur auf der offiziellen Seite, wir verlinken sie.', chip: pruefung },
+  { zeit: 'Etwa 6–8 Wochen vorher', titel: 'Reisemedizinische Beratung', text: 'Dort klärst du, welche Impfungen du persönlich brauchst. Manche brauchen mehrere Termine.', chip: pruefung },
+  { zeit: 'Kurz vor dem Abflug', titel: 'Einreiseformular und Dokumente', text: 'Manche Länder wollen vorab ein Online-Formular. Dazu Tickets, Unterkunft und Versicherung griffbereit, am besten im Tresor.', chip: pruefung },
+];
+
+const hilfe = [
+  { icon: 'kalender', titel: 'Erinnerungen', text: 'Calmpass sagt dir, was als Nächstes dran ist, passend zu deinem Abflugdatum.' },
+  { icon: 'glocke', titel: 'Änderungs-Alarm', text: `Ändert sich eine offizielle Quelle für ${kurz}, bekommst du eine Nachricht mit dem, was neu ist.` },
+  { icon: 'tresor', titel: 'Dokumenten-Tresor', text: 'Pass, Tickets und Nachweise an einem Ort, auch offline. Ein Konto reicht für die ganze Gruppe.' },
 ];
 ---
-<Base
+<Site
   page={page}
-  sections={sections}
-  seoTitel={`Einreise ${land.name}: Visum, Impfungen & Fristen · Calmpass`}
-  beschreibung={`Einreise ${land.name}: Was du für Visum, Impfungen und Dokumente wann brauchst, aus offiziellen Quellen mit Stand-Datum. Danach Gratis-Check für dein Reisedatum.`}
-/>
+  seoTitel={`Einreise ${kurz}: Visum, Impfungen & Fristen · Calmpass`}
+  beschreibung={`Einreise ${kurz}: Was du für Visum, Impfungen und Dokumente wann brauchst, aus offiziellen Quellen mit Prüfdatum. Danach Gratis-Check für dein Reisedatum.`}
+>
+  <!-- 1 · Kopf -->
+  <FotoKopf bild={bild} kicker={`Länder-Check · ${land.name}`} titel={`Einreise ${kurz}:`} betont="was du wann brauchst."
+    text={`Visum, Impfungen und Dokumente für ${kurz} auf einer Zeitachse, aus offiziellen Quellen mit Prüfdatum.`}>
+    <Knopf href="#check">Liste für mein Datum</Knopf>
+  </FotoKopf>
+
+  <!-- 2 · Zeitachse -->
+  <section class="section" aria-labelledby="zeit-titel">
+    <div class="inner">
+      <SektionKopf kicker="Was bis wann" titel={`Deine Reise nach ${kurz}`} betont="Schritt für Schritt" id="zeit-titel">
+        So läuft die Vorbereitung für eine Fernreise ab. Die geprüften Angaben für {kurz}, jede mit Quelle und Prüfdatum, ergänzen wir gerade.
+      </SektionKopf>
+      <Zeitachse punkte={zeitachse} />
+      <p class="klein leise hinweis">Maßgeblich ist immer die offizielle Stelle, zum Beispiel die <a href="https://www.auswaertiges-amt.de/de/reiseundsicherheit/reise-und-sicherheitshinweise" rel="noopener">Reise- und Sicherheitshinweise des Auswärtigen Amts</a>. Calmpass ist keine Behörde und keine Rechtsberatung.</p>
+    </div>
+  </section>
+
+  <!-- 3 · So hilft dir die App -->
+  <section class="section linien" aria-labelledby="hilfe-titel">
+    <div class="inner">
+      <SektionKopf kicker="So hilft dir Calmpass" titel="Alles im Blick," betont="bis zum Abflug" id="hilfe-titel" />
+      <DreiKarten karten={hilfe} />
+    </div>
+  </section>
+
+  <!-- 4 · Gratis-Check mit vorausgewähltem Land -->
+  <section class="section" id="check" aria-labelledby="check-titel">
+    <div class="inner raster-zwei">
+      <SektionKopf kicker="Gratis-Check" titel="Deine Liste für" betont={kurz} id="check-titel">
+        Gib dein Abflugdatum ein, dann schicken wir dir per Mail, was du wann erledigen solltest. Gratis, ohne Konto.
+      </SektionKopf>
+      <GratisCheck land={land.name} />
+    </div>
+  </section>
+
+  <!-- 5 · Andere Länder -->
+  <section class="section bg-papier linien" aria-labelledby="andere-titel">
+    <div class="inner">
+      <SektionKopf kicker="Die Startländer" titel="Woanders" betont="hin?" id="andere-titel" art="mitte" />
+      <Auswahl text="Land wählen" zusatz="15 Fernziele" eintraege={laender.map((l) => ({ name: l.name, href: `/reiseziele/${l.slug}` }))} />
+    </div>
+  </section>
+</Site>
+
+<style>
+  .linien{border-top:var(--kontur);border-bottom:var(--kontur)}
+  .hinweis{margin-top:var(--s-5);max-width:720px}
+  .hinweis a{color:var(--c-petrol);text-decoration:underline}
+  .raster-zwei{display:grid;gap:var(--s-6)}
+  @media (min-width:1024px){.raster-zwei{grid-template-columns:5fr 7fr;gap:var(--s-7);align-items:start}}
+</style>

@@ -194,8 +194,7 @@ Hier steht nur, was noch offen ist. Erledigtes ist oben in den Abschnitten mit �
 
 | Punkt | Status | Wann |
 | --- | --- | --- |
-| Texte und Design in die übrigen Astro-Seiten einbauen (Homepage und `/angebot` stehen seit 03.12.2026) | offen | nächster Schritt |
-| Finale Texte aus `texte/` (home, angebot, ueber-uns, kontakt, Stand 04.12.2026) in die Seiten einbauen | offen | nach dem Design (Kurs Tag 5, Schritt 4: erst entscheiden, welche Bausteine bleiben) |
+| Impressum, Datenschutz, AGB und 404 im Design (alle anderen Seiten stehen seit 04.12.2026, aus Bausteinen) | offen | vor dem Livegang |
 | Text Beweise um die KI-Agenten ergänzen | offen | bald |
 | Echte Stimmen statt Platzhalter (Section „Stimmen“) | offen | nach der Testphase |
 | Brand Guidelines in Canva (Version 4.1): Titel auf Instrument Serif, von Hand (Konnektor kann keine Schriftart wechseln) | offen | bald |
@@ -237,7 +236,7 @@ Hier steht nur, was noch offen ist. Erledigtes ist oben in den Abschnitten mit �
 
 ## A2 · Technik
 
-- **Astro 7** + `@astrojs/sitemap`, Code in `src/` (Homepage und `/angebot` im Look 2.0, übrige Unterseiten noch Wireframes; `npm run dev` → http://localhost:4321).
+- **Astro 7** + `@astrojs/sitemap`, Code in `src/` (alle Seiten im Look 2.0 aus Bausteinen, nur Rechtliches und 404 noch Wireframes; `npm run dev` → http://localhost:4321).
 - Versteckte Seiten: `noindex`, nicht in `sitemap.xml`.
 - Online: Website https://martinicotra77-create.github.io/calmpass-website/website/ · Übungen https://martinicotra77-create.github.io/calmpass-website/
 

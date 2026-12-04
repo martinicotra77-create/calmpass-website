@@ -1,9 +1,136 @@
 ---
-import Base from '../../layouts/Base.astro';
-const sections = [
-  ['Hero: Freu dich auf Japan, nicht auf die To-do-Liste', 'Was ist das?'],
-  ['Jede Woche nur das nächste To-do · Änderungs-Alarm mit Quelle', 'Bekomme ich Bescheid, wenn sich Regeln ändern?'],
-  ['CTA Länder-Check', ''],
+// Landingpage A · Frühplaner (/lp/fruehplaner, versteckt, noindex) im Look 2.0, nur aus Bausteinen (04.12.2026).
+// Aufbau nach der Sales-Page-Skizze in BRIEF.md (10 Abschnitte). Schlicht: kein Menü, Mini-Footer, ein CTA
+// „Meine Liste anfordern“ (springt zum Gratis-Check unten), nach jedem zweiten Abschnitt wiederholt.
+// Keine erfundenen Zahlen, Preise oder Stimmen. Die Wochen-Zeitachse ist ein Beispiel ohne feste Regeln.
+import Site from '../../layouts/Site.astro';
+import FotoKopf from '../../components/bausteine/FotoKopf.astro';
+import SektionKopf from '../../components/bausteine/SektionKopf.astro';
+import DreiKarten from '../../components/bausteine/DreiKarten.astro';
+import Zeitachse from '../../components/bausteine/Zeitachse.astro';
+import Checkliste from '../../components/bausteine/Checkliste.astro';
+import Beweis from '../../components/bausteine/Beweis.astro';
+import ChipKarte from '../../components/bausteine/ChipKarte.astro';
+import PreisKarten from '../../components/bausteine/PreisKarten.astro';
+import Akkordeon from '../../components/bausteine/Akkordeon.astro';
+import GratisCheck from '../../components/bausteine/GratisCheck.astro';
+import Knopf from '../../components/bausteine/Knopf.astro';
+import { preise } from '../../data/preise.mjs';
+
+const kennst = [
+  { icon: 'liste', titel: 'Die Liste von vor 3 Monaten', text: 'Alles drin, sauber sortiert. Aber stimmt das alles noch?' },
+  { icon: 'glocke', titel: 'Regeln ändern sich', text: 'Einreiseformulare oder Gebühren ändern sich manchmal, ohne dass es dir jemand sagt.' },
+  { icon: 'nutzer', titel: 'Alle fragen dich', text: 'Du recherchierst für die ganze Gruppe, und die anderen fragen, was sie noch tun müssen.' },
+];
+
+const wochen = [
+  { zeit: 'Diese Woche', titel: 'Reisepass prüfen', text: 'Ist er für dein Ziel lange genug gültig? Dann ist der erste Punkt schon erledigt.', chip: 'Ein To-do', art: 'info' as const },
+  { zeit: 'Nächste Woche', titel: 'Einreiseregeln lesen', text: 'Brauchst du ein Visum oder eine Einreisegenehmigung, und ab wann kannst du sie beantragen?', chip: 'Ein To-do', art: 'info' as const },
+  { zeit: 'Etwa 6–8 Wochen vorher', titel: 'Reisemedizinische Beratung', text: 'Termin machen und klären, welche Impfungen du persönlich brauchst.', chip: 'Ein To-do', art: 'info' as const },
+  { zeit: 'Die ganze Zeit', titel: 'Änderungs-Alarm', text: 'Ändert sich eine offizielle Quelle für dein Ziel, bekommst du eine Nachricht mit dem, was neu ist.', chip: 'Läuft mit', art: 'ok' as const },
+];
+
+const bekommst = [
+  { icon: 'kalender', text: '<strong>Jede Woche ein To-do</strong> per Mail' },
+  { icon: 'glocke', text: '<strong>Änderungs-Alarm</strong> mit Link zur Quelle' },
+  { icon: 'tresor', text: '<strong>Dokumenten-Tresor</strong> für Pass, Tickets und Nachweise' },
+  { icon: 'nutzer', text: '<strong>Für die ganze Gruppe,</strong> jede:r mit eigener Liste' },
+];
+
+const einwaende = [
+  { frage: 'Ich hab doch schon eine Liste.', antwort: 'Behalt sie gern. Calmpass prüft dazu, ob sich etwas geändert hat, und sagt dir, was diese Woche dran ist.' },
+  { frage: 'Stimmen die Infos?', antwort: 'Sie kommen aus offiziellen Quellen wie Auswärtigem Amt, RKI/STIKO und Botschaften, jede mit Link und Prüfdatum. Maßgeblich ist immer die zuständige Stelle.' },
+  { frage: 'Noch eine App?', antwort: 'Der Gratis-Check kommt per Mail, ohne App und ohne Konto. Die App kannst du danach 7 Tage testen.' },
+  { frage: 'Wann muss ich das Visum beantragen?', antwort: 'Das hängt vom Land ab, manche Anträge gehen erst wenige Monate vor Abflug. Die Frist für dein Ziel steht im Länder-Check.' },
+  { frage: 'Ist das ein Abo?', antwort: 'Nein. Der Gratis-Check kostet nichts, den Calmpass-Pass zahlst du einmal pro Reise.' },
 ];
 ---
-<Base url="/lp/fruehplaner" sections={sections} />
+<Site url="/lp/fruehplaner" schlicht seoTitel="Fernreise planen: ein To-do pro Woche · Calmpass" beschreibung="Fernreise planen ohne Stress: jede Woche nur das nächste To-do per Mail, aus offiziellen Quellen, und Bescheid, wenn sich eine Regel ändert.">
+
+  <!-- 1 · Hero -->
+  <FotoKopf bild="/bilder/kyoto.jpg" kicker="Fernreise planen" titel="Freu dich auf Japan," betont="nicht auf die To-do-Liste."
+    text="Jede Woche nur das nächste To-do per Mail, aus offiziellen Quellen. Und ändert sich eine Regel für dein Ziel, sagen wir dir Bescheid.">
+    <Knopf href="#check">Meine Liste anfordern</Knopf>
+    <p class="hinweis" slot="unter">Offizielle Quellen, mit Prüfdatum bei jedem Punkt.</p>
+  </FotoKopf>
+
+  <!-- 2 · Kennst du das? -->
+  <section class="section" aria-labelledby="kennst-titel">
+    <div class="inner">
+      <SektionKopf kicker="Kennst du das?" titel="Früh dran," betont="und trotzdem unsicher" id="kennst-titel" />
+      <DreiKarten karten={kennst} />
+    </div>
+  </section>
+
+  <!-- 3 + 4 · Was es kostet, nichts zu tun · Die Lösung -->
+  <section class="section linien" aria-labelledby="loesung-titel">
+    <div class="inner">
+      <SektionKopf kicker="Früh planen ist gut" titel="Nachprüfen ist" betont="besser" id="loesung-titel">
+        Wer früh plant, aber nicht nachprüft, merkt Änderungen manchmal erst kurz vor dem Abflug. Calmpass schickt dir jede Woche nur das nächste To-do und meldet sich, wenn sich etwas ändert. So könnte das aussehen:
+      </SektionKopf>
+      <Zeitachse punkte={wochen} />
+      <div class="cta-zeile"><Knopf href="#check">Meine Liste anfordern</Knopf></div>
+    </div>
+  </section>
+
+  <!-- 5 · Was du bekommst -->
+  <section class="section" aria-labelledby="bekommst-titel">
+    <div class="inner raster-zwei">
+      <SektionKopf kicker="Was du bekommst" titel="Ein To-do pro Woche," betont="alles an einem Ort" id="bekommst-titel" />
+      <Checkliste punkte={bekommst} class="rein" />
+    </div>
+  </section>
+
+  <!-- 6 · Beweise -->
+  <section class="section linien" aria-labelledby="beweis-titel">
+    <div class="inner">
+      <Beweis>Unsere Infos kommen vom Auswärtigen Amt, von offiziellen Visa-Stellen und Botschaften. Bei jedem Punkt siehst du den Link zur Quelle und das Prüfdatum. Calmpass ist neu, Kundenstimmen zeigen wir, sobald die ersten Reisen vorbei sind.</Beweis>
+      <div class="cta-zeile"><Knopf href="#check">Meine Liste anfordern</Knopf></div>
+    </div>
+  </section>
+
+  <!-- 7 · Für wen, für wen nicht -->
+  <section class="section" aria-labelledby="wen-titel">
+    <div class="inner">
+      <SektionKopf kicker="Für wen" titel="Passt Calmpass" betont="zu dir?" id="wen-titel" />
+      <div class="zwei rein">
+        <ChipKarte chip={{ icon: 'kalender', text: 'Für dich', art: 'ok' }} titel="Du fängst mehr als 6 Wochen vorher an." punkte={[{ text: 'Fernreise, gern mit Gruppe' }, { text: 'Du willst entspannt Schritt für Schritt planen' }]} />
+        <ChipKarte chip={{ icon: 'x', text: 'Eher nicht' }} titel="Kurztrip in Europa?" punkte={[{ icon: 'x', text: 'Dafür brauchst du Calmpass meist nicht, wir sind für Fernreisen gemacht' }]} />
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · Das Angebot -->
+  <section class="section linien" aria-labelledby="preis-titel">
+    <div class="inner">
+      <SektionKopf kicker="Das Angebot" titel="Erst gratis," betont="dann ohne Abo" id="preis-titel">Der Gratis-Check schickt dir jede Woche ein To-do. Willst du alles auf einmal sehen, teste Calmpass 7 Tage.</SektionKopf>
+      <PreisKarten karten={preise} />
+    </div>
+  </section>
+
+  <!-- 9 · Einwände -->
+  <section class="section" aria-labelledby="faq-titel">
+    <div class="inner">
+      <Akkordeon fragen={einwaende} titel="Bevor du" betont="fragst" titelId="faq-titel" rahmen />
+    </div>
+  </section>
+
+  <!-- 10 · Abschluss mit Gratis-Check -->
+  <section class="section bg-papier linien" id="check" aria-labelledby="check-titel">
+    <div class="inner raster-zwei">
+      <SektionKopf kicker="Gratis-Check" titel="Ein To-do pro Woche." betont="Der Rest ist Vorfreude." id="check-titel">
+        Ziel und Abflugdatum eingeben, dann kommt jede Woche das nächste To-do per Mail.
+      </SektionKopf>
+      <GratisCheck id="lp" />
+    </div>
+  </section>
+</Site>
+
+<style>
+  .linien{border-top:var(--kontur);border-bottom:var(--kontur)}
+  .cta-zeile{margin-top:var(--s-6);display:flex;justify-content:center}
+  .zwei{display:grid;gap:var(--s-3)}
+  .raster-zwei{display:grid;gap:var(--s-6)}
+  @media (min-width:900px){.zwei{grid-template-columns:1fr 1fr;gap:var(--s-4)}}
+  @media (min-width:1024px){.raster-zwei{grid-template-columns:5fr 7fr;gap:var(--s-7);align-items:start}}
+</style>

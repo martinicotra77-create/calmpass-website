@@ -1,6 +1,6 @@
 ---
 // Baustein „Formularfeld“ (DESIGN.md Punkt 8): Label oben, Feld 52 px, Schrift 16 px (kein Zoom am iPhone),
-// Hilfetext darunter. Fehler: rote Kontur und ein Satz, nie nur Farbe. optionen macht daraus ein Auswahlfeld,
+// Hilfetext darunter. Fehler: rote Kontur und ein Satz, nie nur Farbe. optionen macht daraus ein Auswahlfeld (platzhalter = leere erste Zeile, gewaehlt = vorausgewählt),
 // art="textarea" ein mehrzeiliges Feld, art="haken" ein Häkchen mit Text daneben (Einwilligung, Text darf einen Link enthalten, 04.12.2026). Weitere Angaben (required, autocomplete …) gehen direkt ans Feld.
 import type { HTMLAttributes } from 'astro/types';
 interface Props extends Omit<HTMLAttributes<'input'>, 'id' | 'type' | 'class'> {
@@ -11,10 +11,12 @@ interface Props extends Omit<HTMLAttributes<'input'>, 'id' | 'type' | 'class'> {
   hilfe?: string;
   fehler?: string;
   optionen?: string[];
+  platzhalter?: string;
+  gewaehlt?: string;
   class?: string;
   style?: string;
 }
-const { id, label, type = 'text', hilfe, fehler, optionen, art: artWahl, class: extra, ...rest } = Astro.props as Props;
+const { id, label, type = 'text', hilfe, fehler, optionen, platzhalter, gewaehlt, art: artWahl, class: extra, ...rest } = Astro.props as Props;
 const art = optionen ? 'select' : (artWahl ?? 'input');
 const beschreibung = [hilfe && `${id}-hilfe`, fehler && `${id}-fehler`].filter(Boolean).join(' ') || undefined;
 const fehlt = fehler ? 'true' : undefined;
@@ -22,7 +24,7 @@ const fehlt = fehler ? 'true' : undefined;
 <div class:list={['feld', { 'feld-haken': art === 'haken' }, extra]}>
   {art === 'haken' && <input id={id} type="checkbox" aria-describedby={beschreibung} aria-invalid={fehlt} {...rest} />}
   {art === 'haken' ? <label for={id} set:html={label} /> : <label for={id}>{label}</label>}
-  {art === 'select' && <select id={id} aria-describedby={beschreibung} aria-invalid={fehlt} {...rest}>{optionen!.map((o) => <option>{o}</option>)}</select>}
+  {art === 'select' && <select id={id} aria-describedby={beschreibung} aria-invalid={fehlt} {...rest}>{platzhalter && <option value="" disabled selected={!gewaehlt}>{platzhalter}</option>}{optionen!.map((o) => <option selected={o === gewaehlt}>{o}</option>)}</select>}
   {art === 'textarea' && <textarea id={id} aria-describedby={beschreibung} aria-invalid={fehlt} {...rest} />}
   {art === 'input' && <input id={id} type={type} aria-describedby={beschreibung} aria-invalid={fehlt} {...rest} />}
   {hilfe && <span class="hilfe" id={`${id}-hilfe`}>{hilfe}</span>}

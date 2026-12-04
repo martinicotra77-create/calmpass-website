@@ -1,18 +1,19 @@
 ---
 // Baustein „Schluss“ (04.12.2026): letzte Section vor dem Footer, Foto + Navy-Verlauf, H2 „Wohin geht's bei dir?“
-// und genau ein heller Button. vorher: optionaler Satz vor „Wohin geht's“ (Über uns). Auf /angebot und /ueber-uns.
+// und genau ein heller Button. vorher/danach: optionaler Text davor oder dahinter (Über uns). Auf /angebot und /ueber-uns.
 import { cta } from '../../data/pages.mjs';
 interface Props {
   bild?: string;
   vorher?: string;
+  danach?: string;
   id?: string;
 }
-const { bild = '/bilder/strand.jpg', vorher, id = 'schluss-titel' } = Astro.props as Props;
+const { bild = '/bilder/strand.jpg', vorher, danach, id = 'schluss-titel' } = Astro.props as Props;
 ---
 <section class="schluss" aria-labelledby={id}>
   <img src={bild} alt="" loading="lazy" />
   <div class="inner schluss-innen">
-    <h2 id={id}>{vorher && `${vorher} `}Wohin geht's <em>bei dir?</em></h2>
+    <h2 id={id}>{vorher && `${vorher} `}Wohin geht's <em>bei dir?</em>{danach && ` ${danach}`}</h2>
     <a class="btn btn-hell" href={cta.url}>Länder-Check starten</a>
   </div>
 </section>

@@ -3,7 +3,7 @@
 // dazu der Einblick in die App (Dashboard aus Designkonzept v1) und die Handy-Vorführung Vor · Während · Danach.
 // Preis steht nur auf dieser Seite. Haupt-Button der Ansicht: Länder-Check starten.
 // 04.12.2026: aus Bausteinen gebaut (FotoKopf, SektionKopf, ChipKarte, DreiKarten, Checkliste, Auswahl, PreisKarten,
-// Akkordeon, Schluss, Knopf, Karte). Nur Tresor und Gruppe sind eigene Teile dieser Seite.
+// Akkordeon, Schluss, Knopf, Beweis). Nur Tresor und Gruppe sind eigene Teile dieser Seite.
 // 04.12.2026: finale Texte aus texte/angebot.md (1.2) eingebaut. Abweichend vom Text bleiben die Design-Entscheidungen
 // vom selben Tag: Button „Was es kostet“, „Wunschziel nennen“ als Button, Preise in drei Karten, FAQ zuletzt.
 import Site from '../layouts/Site.astro';
@@ -19,8 +19,9 @@ import Auswahl from '../components/bausteine/Auswahl.astro';
 import PreisKarten from '../components/bausteine/PreisKarten.astro';
 import Akkordeon from '../components/bausteine/Akkordeon.astro';
 import Schluss from '../components/bausteine/Schluss.astro';
-import Karte from '../components/bausteine/Karte.astro';
+import Beweis from '../components/bausteine/Beweis.astro';
 import { laender, cta } from '../data/pages.mjs';
+import { preise } from '../data/preise.mjs';
 
 const nutzen = [
   { icon: 'kalender', titel: 'Deine Reise-To-do-Liste', text: 'Alles, was du für deine Reise brauchst, in der richtigen Reihenfolge, von Visum über Impfungen bis Reisepass. Bei jedem Punkt stehen die Frist, der Link zur offiziellen Stelle und das Prüfdatum, also der Tag, an dem wir es zuletzt geprüft haben.' },
@@ -28,21 +29,6 @@ const nutzen = [
   { icon: 'funken', titel: 'Express-Modus', text: 'Wenig Zeit? Dann zeigt dir Calmpass nur, was wirklich zählt. Das Dringendste steht oben, und du siehst sofort, wo es eng wird.' },
 ];
 
-const preise = [
-  { chip: 'Zum Start', titel: 'Gratis-Check und 7 Tage testen', betrag: '0 €', punkte: [
-    { text: '<strong>Gratis-Check:</strong> deine wichtigsten To-dos per Mail, ohne Konto' },
-    { text: '<strong>7 Tage testen:</strong> alles freigeschaltet' },
-    { text: 'Endet von allein, du musst nichts kündigen' },
-  ] },
-  { chip: 'Pro Reise', chipArt: 'ok' as const, titel: 'Calmpass-Pass', betrag: 'ca. 10 €', zusatz: 'pro Reise', punkte: [
-    { text: 'Alles bis zur Rückkehr' },
-    { text: 'Einmal zahlen, kein Abo' },
-  ] },
-  { chip: 'Für die Gruppe', titel: 'Calmpass-Gruppen-Pass', betrag: 'ca. 20 €', zusatz: 'für die ganze Gruppe', punkte: [
-    { icon: 'nutzer', text: 'Für die ganze Gruppe, jede:r mit eigener Liste' },
-    { text: 'Einmal zahlen, kein Abo' },
-  ] },
-];
 
 const faq = [
   { frage: 'Gibt es eine App, die mir sagt, was ich vor der Fernreise wann erledigen muss?', antwort: 'Ja, Calmpass sortiert Visum, Impfungen und Dokumente nach Frist und zeigt dir immer das nächste To-do.' },
@@ -143,14 +129,8 @@ const faq = [
 
   <!-- 5 · Beweise (texte/angebot.md Abschnitt 6, Beispielkarte aus texte/beweise.md; Thailand vor dem Livegang prüfen) -->
   <section class="section" aria-labelledby="beweis-titel">
-    <div class="inner zwei beweise">
-      <SektionKopf kicker="Quelle und Prüfdatum" titel="Woran du siehst, dass die Infos" betont="stimmen" id="beweis-titel">Bei jedem Punkt steht die offizielle Quelle mit Link und das Prüfdatum. Visa beantragst du immer auf der offiziellen Seite, mit der dort genannten Gebühr. Deine Dokumente liegen auf Servern in der EU.</SektionKopf>
-      <div class="rein">
-        <p class="kicker beispiel">So sieht ein Punkt bei uns aus</p>
-        <Karte icon="check" titel="Thailand · Reisepass" text="Muss bei der Einreise noch mindestens 6 Monate gültig sein.">
-          <p class="quelle"><span class="chip chip-ok">Geprüft</span>Quelle: Auswärtiges Amt · geprüft am 01.12.2026</p>
-        </Karte>
-      </div>
+    <div class="inner">
+      <Beweis>Bei jedem Punkt steht die offizielle Quelle mit Link und das Prüfdatum. Visa beantragst du immer auf der offiziellen Seite, mit der dort genannten Gebühr. Deine Dokumente liegen auf Servern in der EU.</Beweis>
     </div>
   </section>
 
@@ -193,10 +173,6 @@ const faq = [
   @media (min-width:900px){.zwei{grid-template-columns:1fr 1fr;gap:var(--s-4)}}
   :global(.wunsch){margin-top:var(--s-4)}
 
-  /* Beweise: links Section-Kopf, rechts Beispielkarte */
-  .beweise{align-items:center}
-  .beispiel{margin-bottom:var(--s-3)}
-  .quelle{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:var(--s-3);padding-top:var(--s-3);border-top:var(--kontur);font-size:var(--fs-klein);color:var(--c-text-2)}
 
   /* Tresor */
   .tresor{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:560px;border-radius:var(--r-l);overflow:hidden;color:var(--c-offwhite)}

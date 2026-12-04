@@ -21,6 +21,9 @@ import Checkliste from '../components/bausteine/Checkliste.astro';
 import ChipKarte from '../components/bausteine/ChipKarte.astro';
 import PreisKarten from '../components/bausteine/PreisKarten.astro';
 import Schluss from '../components/bausteine/Schluss.astro';
+import GratisCheck from '../components/bausteine/GratisCheck.astro';
+import Zeitachse from '../components/bausteine/Zeitachse.astro';
+import Beweis from '../components/bausteine/Beweis.astro';
 import { laender } from '../data/pages.mjs';
 const page = { titel: 'Bausteine', url: '/bausteine', bereich: 'versteckt' };
 
@@ -137,6 +140,20 @@ const fragen = [
       </div>
       <div class="board-reihe board-abstand"><Knopf art="zweit" href="#board-preise" data-zu-preisen>Rand-Animation testen</Knopf></div>
 
+      <h2 class="board-titel">Gratis-Check-Formular <small>GratisCheck.astro</small></h2>
+      <p class="leise board-text">Reiseziel (15, mit land vorausgewählt), Abflugdatum, E-Mail, Einwilligung, Button → /danke. Felder ohne name, es wird nichts übertragen.</p>
+      <div class="board-schmal"><GratisCheck id="board-gc" land="Japan" /></div>
+
+      <h2 class="board-titel">Zeitachse <small>Zeitachse.astro</small></h2>
+      <p class="leise board-text">Was bis wann: Zeit, H3, ein Satz, Status-Chip, optional Quelle. Am Desktop Zeit links neben der Linie.</p>
+      <Zeitachse punkte={[
+        { zeit: 'Heute', titel: 'Reisepass prüfen', text: 'Gültig genug für dein Ziel?', chip: 'Dringend', art: 'warn' },
+        { zeit: 'Diese Woche', titel: 'Einreisegenehmigung', text: 'Mit Link zur offiziellen Antragsseite.', chip: 'Bald', art: 'warn', quelle: 'Quelle: Auswärtiges Amt · geprüft am 01.12.2026' },
+      ]} />
+
+      <h2 class="board-titel">Beweis <small>Beweis.astro</small></h2>
+      <Beweis id="board-beweis">Section-Kopf links (Text als Slot), rechts die Beispielkarte mit Quelle und Prüfdatum.</Beweis>
+
       <h2 class="board-titel">Testimonial <small>Zitat.astro · Laufband.astro</small></h2>
       <p class="leise board-text">Nur echte Stimmen. Bis dahin steht ein gekennzeichneter Platzhalter da.</p>
       <Zitat />
@@ -170,6 +187,7 @@ const fragen = [
 </Site>
 
 <style>
+  .board-schmal{max-width:640px}
   .board-titel{margin:var(--s-8) 0 var(--s-3);font-size:clamp(1.75rem,1.5rem + 1vw,2.25rem)}
   .board-titel small{font-family:var(--font);font-size:var(--fs-klein);color:var(--c-text-2);letter-spacing:0;margin-left:8px;white-space:nowrap}
   .board-text{margin-bottom:var(--s-4)}

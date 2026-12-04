@@ -1,9 +1,136 @@
 ---
-import Base from '../../layouts/Base.astro';
-const sections = [
-  ['Hero: Abflug in 3 Wochen? Das musst du heute erledigen', 'Reicht die Zeit noch?'],
-  ['Nur das Zwingende, nach Frist sortiert, mit Link zur offiziellen Quelle', 'Was ist zwingend?'],
-  ['CTA Länder-Check', ''],
+// Landingpage B · Last-Minute (/lp/last-minute, versteckt, noindex) im Look 2.0, nur aus Bausteinen (04.12.2026).
+// Aufbau nach der Sales-Page-Skizze in BRIEF.md (10 Abschnitte). Schlicht: kein Menü, Mini-Footer, ein CTA
+// „Meine Liste anfordern“ (springt zum Gratis-Check unten), nach jedem zweiten Abschnitt wiederholt.
+// Keine erfundenen Zahlen, Preise oder Stimmen. Die Zeitachse ist ein Beispiel ohne feste Regeln.
+import Site from '../../layouts/Site.astro';
+import FotoKopf from '../../components/bausteine/FotoKopf.astro';
+import SektionKopf from '../../components/bausteine/SektionKopf.astro';
+import DreiKarten from '../../components/bausteine/DreiKarten.astro';
+import Zeitachse from '../../components/bausteine/Zeitachse.astro';
+import Checkliste from '../../components/bausteine/Checkliste.astro';
+import Beweis from '../../components/bausteine/Beweis.astro';
+import ChipKarte from '../../components/bausteine/ChipKarte.astro';
+import PreisKarten from '../../components/bausteine/PreisKarten.astro';
+import Akkordeon from '../../components/bausteine/Akkordeon.astro';
+import GratisCheck from '../../components/bausteine/GratisCheck.astro';
+import Knopf from '../../components/bausteine/Knopf.astro';
+import { preise } from '../../data/preise.mjs';
+
+const kennst = [
+  { icon: 'plane', titel: 'Spontan gebucht', text: 'Der Flug geht in ein paar Wochen. Vorbereitet ist noch nichts.' },
+  { icon: 'search', titel: '30 Tabs offen', text: 'Foren, Blogs, Behördenseiten, und jede sagt etwas anderes.' },
+  { icon: 'liste', titel: 'Was kommt zuerst?', text: 'Pass, Visum, Impfungen: Niemand sagt dir, was dringend ist und was Zeit hat.' },
+];
+
+const beispiel = [
+  { zeit: 'Heute', titel: 'Reisepass prüfen', text: 'Gültig genug für dein Ziel? Wenn nicht, gibt es beim Bürgeramt den Expressreisepass.', chip: 'Dringend', art: 'warn' as const },
+  { zeit: 'Diese Woche', titel: 'Einreisegenehmigung oder Visum', text: 'Ob du eins brauchst und wie lange es dauert, steht im Länder-Check, mit Link zur offiziellen Antragsseite.', chip: 'Bald', art: 'warn' as const },
+  { zeit: 'Diese Woche', titel: 'Reisemedizinische Beratung', text: 'Termin anfragen und klären, welche Impfungen du persönlich brauchst.', chip: 'Bald', art: 'warn' as const },
+  { zeit: 'Vor dem Abflug', titel: 'Einreiseformular und Dokumente', text: 'Falls dein Ziel ein Online-Formular will, erinnern wir dich rechtzeitig.', chip: 'Hat Zeit', art: 'ok' as const },
+];
+
+const bekommst = [
+  { icon: 'liste', text: '<strong>Deine Liste nach Frist,</strong> das Dringendste oben' },
+  { icon: 'funken', text: '<strong>Express-Modus:</strong> nur, was wirklich zählt' },
+  { icon: 'external-link', text: '<strong>Link zur offiziellen Antragsseite,</strong> mit der offiziellen Gebühr' },
+  { icon: 'glocke', text: '<strong>Erinnerungen</strong> bis zum Abflug' },
+];
+
+const einwaende = [
+  { frage: 'Googeln ist doch gratis?', antwort: 'Stimmt. Aber du musst selbst herausfinden, welche Seite offiziell ist und was zuerst kommt. Calmpass sortiert das für dich, mit Link zur Quelle. Und der Gratis-Check kostet auch nichts.' },
+  { frage: 'Reicht die Zeit überhaupt noch?', antwort: 'Das hängt von deinem Ziel ab. Im Gratis-Check siehst du für dein Datum, was dringend ist und wo es eng wird.' },
+  { frage: 'Kann ich ein Visum kurzfristig beantragen?', antwort: 'Für manche Länder geht das online in wenigen Tagen, für andere nicht. Im Länder-Check siehst du, ob die Zeit für dein Ziel reicht.' },
+  { frage: 'Wie bekomme ich schnell einen Reisepass?', antwort: 'Beim Bürgeramt gibt es gegen Aufpreis den Expressreisepass, der meist in wenigen Werktagen fertig ist.' },
+  { frage: 'Ist das ein Abo?', antwort: 'Nein. Der Gratis-Check kostet nichts, den Calmpass-Pass zahlst du einmal pro Reise.' },
 ];
 ---
-<Base url="/lp/last-minute" sections={sections} />
+<Site url="/lp/last-minute" schlicht seoTitel="Fernreise last minute: Das musst du heute erledigen · Calmpass" beschreibung="Abflug in wenigen Wochen? Calmpass sortiert Pass, Einreise, Visum und Impfungen für dein Ziel nach Dringlichkeit. Gratis-Check per Mail.">
+
+  <!-- 1 · Hero -->
+  <FotoKopf bild="/bilder/phuket.jpg" kicker="Fernreise last minute" titel="Abflug in 3 Wochen?" betont="Das musst du heute erledigen."
+    text="Calmpass sortiert Pass, Einreise, Visum und Impfungen für dein Ziel nach Dringlichkeit. Im Express-Modus siehst du sofort, was zuerst kommt.">
+    <Knopf href="#check">Meine Liste anfordern</Knopf>
+    <p class="hinweis" slot="unter">Quelle und Prüfdatum bei jedem Punkt.</p>
+  </FotoKopf>
+
+  <!-- 2 · Kennst du das? -->
+  <section class="section" aria-labelledby="kennst-titel">
+    <div class="inner">
+      <SektionKopf kicker="Kennst du das?" titel="Gebucht ist schnell." betont="Und jetzt?" id="kennst-titel" />
+      <DreiKarten karten={kennst} />
+    </div>
+  </section>
+
+  <!-- 3 + 4 · Was es kostet, nichts zu tun · Die Lösung -->
+  <section class="section linien" aria-labelledby="loesung-titel">
+    <div class="inner">
+      <SektionKopf kicker="Ohne Plan wird es hektisch" titel="Erst das Dringende," betont="dann der Rest" id="loesung-titel">
+        Manche Einreisegenehmigungen und Impfungen brauchen Vorlauf. Calmpass sortiert alles für dein Ziel nach Dringlichkeit und zeigt dir, ob die Zeit noch reicht. So könnte deine Liste aussehen:
+      </SektionKopf>
+      <Zeitachse punkte={beispiel} />
+      <div class="cta-zeile"><Knopf href="#check">Meine Liste anfordern</Knopf></div>
+    </div>
+  </section>
+
+  <!-- 5 · Was du bekommst -->
+  <section class="section" aria-labelledby="bekommst-titel">
+    <div class="inner raster-zwei">
+      <SektionKopf kicker="Was du bekommst" titel="Alles für dein Ziel," betont="nach Frist sortiert" id="bekommst-titel" />
+      <Checkliste punkte={bekommst} class="rein" />
+    </div>
+  </section>
+
+  <!-- 6 · Beweise -->
+  <section class="section linien" aria-labelledby="beweis-titel">
+    <div class="inner">
+      <Beweis>Unsere Infos kommen vom Auswärtigen Amt, von offiziellen Visa-Stellen und Botschaften. Fürs Visum verlinken wir immer die offizielle Antragsseite. Calmpass ist neu, Kundenstimmen zeigen wir, sobald die ersten Reisen vorbei sind.</Beweis>
+      <div class="cta-zeile"><Knopf href="#check">Meine Liste anfordern</Knopf></div>
+    </div>
+  </section>
+
+  <!-- 7 · Für wen, für wen nicht -->
+  <section class="section" aria-labelledby="wen-titel">
+    <div class="inner">
+      <SektionKopf kicker="Für wen" titel="Passt Calmpass" betont="zu dir?" id="wen-titel" />
+      <div class="zwei rein">
+        <ChipKarte chip={{ icon: 'uhr', text: 'Für dich', art: 'ok' }} titel="Du fliegst in 6 Wochen oder weniger." punkte={[{ text: 'Spontan gebuchte Fernreise' }, { text: 'Du willst wissen, was zuerst kommt' }]} />
+        <ChipKarte chip={{ icon: 'x', text: 'Eher nicht' }} titel="Pauschal- oder Geschäftsreise?" punkte={[{ icon: 'x', text: 'Da kümmert sich meist der Veranstalter oder die Firma' }]} />
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · Das Angebot -->
+  <section class="section linien" aria-labelledby="preis-titel">
+    <div class="inner">
+      <SektionKopf kicker="Das Angebot" titel="Erst gratis," betont="dann ohne Abo" id="preis-titel">Der Gratis-Check kommt sofort per Mail. Danach kannst du 7 Tage alles testen.</SektionKopf>
+      <PreisKarten karten={preise} />
+    </div>
+  </section>
+
+  <!-- 9 · Einwände -->
+  <section class="section" aria-labelledby="faq-titel">
+    <div class="inner">
+      <Akkordeon fragen={einwaende} titel="Bevor du" betont="fragst" titelId="faq-titel" rahmen />
+    </div>
+  </section>
+
+  <!-- 10 · Abschluss mit Gratis-Check -->
+  <section class="section bg-papier linien" id="check" aria-labelledby="check-titel">
+    <div class="inner raster-zwei">
+      <SektionKopf kicker="Gratis-Check" titel="Heute eine Sache erledigen," betont="den Rest im Blick haben." id="check-titel">
+        Ziel und Abflugdatum eingeben, dann bekommst du sofort die wichtigsten Punkte per Mail, sortiert nach Frist.
+      </SektionKopf>
+      <GratisCheck id="lp" />
+    </div>
+  </section>
+</Site>
+
+<style>
+  .linien{border-top:var(--kontur);border-bottom:var(--kontur)}
+  .cta-zeile{margin-top:var(--s-6);display:flex;justify-content:center}
+  .zwei{display:grid;gap:var(--s-3)}
+  .raster-zwei{display:grid;gap:var(--s-6)}
+  @media (min-width:900px){.zwei{grid-template-columns:1fr 1fr;gap:var(--s-4)}}
+  @media (min-width:1024px){.raster-zwei{grid-template-columns:5fr 7fr;gap:var(--s-7);align-items:start}}
+</style>
