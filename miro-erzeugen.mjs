@@ -121,6 +121,7 @@ const md = [
   ['website-job.md', 'website-job', 'Website-Job (Übung 1)', 'Planung', 'Der eine Job der Website'],
   ['sitemap.md', 'sitemap', 'Sitemap (Übung 2)', 'Planung', 'Alle Seiten mit Aufgabe'],
   ['fundament.md', 'fundament', 'Strategisches Fundament', 'Planung', 'Kurzfassung der Strategie für die Website'],
+  ['kommerzialisierung.md', 'kommerzialisierung', 'Kommerzialisierung (Woche 3, Tag 1)', 'Strategie', 'Customer Journey, Sales Cycle und Funnel, Product Ladder, Kommerz-Map (07.12.2026)'],
   ['BRIEF.md', 'brief', 'BRIEF.md', 'Planung', 'Was auf die Website kommt'],
   ['keyword-detektiv.md', 'keyword-detektiv', 'Keyword-Detektiv', 'Planung', 'Wettbewerber, Keywords und SEO-Tags'],
   ['DESIGN.md', 'design', 'DESIGN.md', 'Design', 'Wie die Website aussieht, mit Bausteinen'],
@@ -168,17 +169,20 @@ karten.Branding.push({ titel: 'Brand Guidelines (Canva)', text: '10 Folien in Ca
 karten.Design.push({ titel: 'Designkonzept v1', text: 'Startseite und Dashboard als Entwurf', html: '../konzept/designkonzept-v1.html' });
 karten.Design.push({ titel: 'Moodboard', text: 'Weite, Licht und Ruhe: fünf Fotos', html: '../moodboard/moodboard.html' });
 karten.Planung.unshift({ titel: 'Übungen 1 und 2', text: 'Website-Job und Sitemap auf einer Seite', html: '../uebungen.html' });
-// Alle fertigen Seiten (Stand 04.12.2026, alle aus Bausteinen)
+// Alle fertigen Seiten (Stand 07.12.2026, alle aus Bausteinen)
 karten.Website.push({ titel: 'Homepage', text: 'Hero, Agenten, Ablauf, Reiseziele, FAQ', html: '../website/' });
-karten.Website.push({ titel: "So funktioniert's", text: 'App-Einblick, Vor · Während · Danach, Preise, FAQ', html: '../website/angebot/' });
+karten.Website.push({ titel: "So funktioniert's", text: 'App-Einblick, Vor · Während · Danach, Testwoche jetzt oder Wunschtermin, Preise nach der Product Ladder, FAQ', html: '../website/angebot/' });
+karten.Website.push({ titel: 'Testwoche (auf So funktioniert\x27s)', text: 'Zwei Karten Sofort und Später, Klick zeigt den Ablauf 01–03 (07.12.2026)', html: '../website/angebot/#testwoche' });
+karten.Website.push({ titel: 'Welcher Typ bist du?', text: 'Frühplaner und Last-Minute auf einer Seite (07.12.2026)', html: '../website/welcher-typ/' });
 karten.Website.push({ titel: 'Über uns', text: 'Geschichte mit Mauritius, Werte, KI-Agenten', html: '../website/ueber-uns/' });
 karten.Website.push({ titel: 'Kontakt', text: 'Formular, Mail, was danach passiert', html: '../website/kontakt/' });
 karten.Website.push({ titel: 'Länder-Check', text: 'Die 15 Startländer', html: '../website/reiseziele/' });
 karten.Website.push({ titel: 'Länderseite (Beispiel Thailand)', text: 'Vorlage für alle 15, Angaben pro Land noch in Prüfung', html: '../website/reiseziele/thailand/' });
 karten.Website.push({ titel: 'Gratis-Check', text: 'Formular: Ziel, Abflugdatum, Mail', html: '../website/gratis-check/' });
-karten.Website.push({ titel: 'Danke', text: 'Nach dem Gratis-Check (versteckt)', html: '../website/danke/' });
+karten.Website.push({ titel: 'Danke', text: 'Nach dem Gratis-Check, Testwoche jetzt oder Wunschtermin (versteckt)', html: '../website/danke/' });
 karten.Website.push({ titel: 'Landingpage Last-Minute', text: 'Für Tim, aus Anzeigen (versteckt)', html: '../website/lp/last-minute/' });
 karten.Website.push({ titel: 'Landingpage Frühplaner', text: 'Für Mara, aus Anzeigen und Newsletter (versteckt)', html: '../website/lp/fruehplaner/' });
+karten.Website.push({ titel: 'AGB', text: 'Gratis-Check, Testwoche, Pass und Varianten (Entwurf, 07.12.2026)', html: '../website/agb/' });
 karten.Website.push({ titel: 'Stil-Board', text: 'Alle Bausteine aus DESIGN.md Punkt 8', html: '../website/bausteine/' });
 
 const namen = { Strategie: 'Strategie', Branding: 'Branding', Planung: 'Website-Planung', Design: 'Design', Texte: 'Website-Texte', Website: 'Website' };
