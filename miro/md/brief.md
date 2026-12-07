@@ -109,6 +109,7 @@ Geprüft gegen das Default-Setup: Home, Angebot (`/angebot`), Über uns, Kontakt
 | Danke | `/danke` | versteckt, noindex | Bestätigt den Gratis-Check und nennt den nächsten Schritt. |
 | LP Frühplaner | `/lp/fruehplaner` | versteckt, noindex, verlinkt von `/welcher-typ` | Für Mara aus Ads und Newsletter (Woche 3). |
 | LP Last-Minute | `/lp/last-minute` | versteckt, noindex, verlinkt von `/welcher-typ` | Für Tim aus Ads (Woche 3). |
+| Kommerzialisierung | `/kommerzialisierung` | versteckt, noindex | Arbeitsseite: die vier Schritte vom Strategy Day W3 T1 (Inhalt aus `kommerzialisierung.md`). |
 | Stil-Board | `/bausteine` | versteckt, noindex | Zeigt alle Bausteine (DESIGN.md Punkt 8), nur zum Arbeiten. |
 | 404 | `/404` | versteckt | Führt zurück zu Home und Länder-Check. |
 
