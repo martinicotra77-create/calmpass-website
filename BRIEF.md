@@ -181,7 +181,7 @@ Texte ✅ (02.12.2026): `texte/ueber-uns.md`.
   - Double-Opt-in ✅
 - **Kontaktformular:** Name, E-Mail, Nachricht, Datenschutz-Einwilligung. Antwortzeit 2 Werktage, Mail hallo@calmpass.de (ausgedacht fürs Capstone) ✅ · Text: `texte/kontakt.md`
 - **Terminbuchung:** offen
-- **Danke-Seite:** `/danke`, bestätigt den Gratis-Check und nennt den nächsten Schritt. Text ✅: `texte/danke.md` (Button „Testwoche starten“ führt im Capstone auf `/angebot`)
+- **Danke-Seite:** `/danke`, bestätigt den Gratis-Check und nennt den nächsten Schritt. Text ✅ 1.1: `texte/danke.md`, Testwoche „jetzt“ oder „Wunschtermin“ (beide Karten führen im Capstone auf `/angebot`)
 - **CRM/Mail-Tool:** offen (Woche 3). Muss können: Double-Opt-in, zwei Mail-Strecken A und B, Felder E-Mail, Reiseziel, Abflugdatum, Cluster A/B, Quelle (Seite/LP).
 
 ---
@@ -394,7 +394,7 @@ Aus Strategy Day Kommerzialisierung, Teil 1. Preise sind Spannen, gerechnet wird
 
 ### Door Opener
 
-**Testwoche mit Startzeitpunkt nach Wahl:** 7 Tage alles testen (Pass Plus), direkt oder zu einem Wunschtermin. Die App schlägt zum Beispiel 8 Wochen vor Abflug vor. Die Testwoche endet spätestens 14 Tage vor Abflug, bis zum Start bleibt der Gratis-Check. Nächster Schritt: `/danke` und die Mail nach dem Gratis-Check bieten „Testwoche starten: jetzt oder Wunschtermin“ an.
+**Testwoche mit Startzeitpunkt nach Wahl:** 7 Tage alles testen (Pass Plus), direkt oder zu einem Wunschtermin. Die App schlägt zum Beispiel 8 Wochen vor Abflug vor. Die Testwoche endet spätestens 14 Tage vor Abflug, bis zum Start bleibt der Gratis-Check. Nächster Schritt: `/danke` zeigt seit 07.12.2026 zwei Karten „Jetzt starten“ und „Wunschtermin wählen“ (Text 1.1), die Mail nach dem Gratis-Check folgt mit dem CRM.
 
 ### Übergabepunkt
 
@@ -410,4 +410,4 @@ Aus Besucher:in wird Kontakt, wenn sie im Gratis-Check Reiseziel, Reisedatum und
 | Retention | „Was, wenn sich bis April etwas ändert?“ · „Hab ich am Gate wirklich alles?“ | Pass im Einsatz · Upsell Pass Plus (14 Tage vor Abflug) · Cross-Sell eSIM, Versicherung | Push und Mail aus der App, Dokumenten-Tresor | Erstes To-do erledigt, Upgrade auf Plus | Aktivierung (erstes To-do in den ersten 7 Tagen), Anteil Upgrades |
 | Advocacy | „Die, die alles im Griff hat.“ · „Ohne Panik am Gate ✓“ | später: Freunde werben, Story-Vorlage, Jahres-Pass, Empfehlungen durch Partner | Rückblick-Mail, Story-Vorlage, Bewertung | Empfehlen, Pass für die nächste Reise | Empfehlungen, Wiederkäufe |
 
-**Sales Cycle:** Mara überlegter Kauf (Tage bis Wochen), Tim fast Impulskauf (eine Nacht, zahlt spätestens nach 7 Tagen). Mitentscheider:innen: offen. **Engpass:** vom Gratis-Check zum bezahlten Pass.
+**Sales Cycle:** Mara überlegter Kauf (Tage bis Wochen), Tim fast Impulskauf (eine Nacht, zahlt spätestens nach 7 Tagen). Mitentscheider:innen: Maras Partner entscheidet mit und kann blockieren (Antwort: Partner-Pass), Tim entscheidet allein, bei Gruppen zahlt eine Person, die anderen müssen mitmachen. **Engpass:** vom Gratis-Check zum bezahlten Pass.
