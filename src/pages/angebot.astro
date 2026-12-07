@@ -215,6 +215,12 @@ const faq = [
     k.setAttribute('aria-expanded', 'true');
     void ablauf.offsetWidth; // Animation startet bei jedem Wechsel neu
     ablauf.classList.add('offen');
+    // Ablauf ins Bild holen, damit man die Schritte hereinkommen sieht
+    const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(() => {
+      const unten = ablauf.getBoundingClientRect().top + ablauf.scrollHeight + 120;
+      if (unten > innerHeight) scrollBy({ top: unten - innerHeight, behavior: ruhig ? 'auto' : 'smooth' });
+    }, 80);
   };
   karten.forEach((k) => {
     k.addEventListener('click', () => waehle(k));
@@ -237,12 +243,17 @@ const faq = [
   :global(.js) .test-ablauf.offen{grid-template-rows:1fr;margin-top:var(--s-5)}
   .test-ablauf{margin-top:var(--s-5)}
   :global(.js) .test-ablauf:not(.offen){margin-top:0}
-  :global(.js) .test-ablauf :global(.schritt){opacity:0;transform:translateY(24px)}
-  :global(.js) .test-ablauf.offen :global(.schritt){animation:schritt-rein 500ms var(--ease) forwards}
-  .test-ablauf.offen :global(.schritt:nth-child(2)){animation-delay:150ms}
-  .test-ablauf.offen :global(.schritt:nth-child(3)){animation-delay:300ms}
+  :global(.js) .test-ablauf :global(.schritt){opacity:0;transform:translateY(40px) scale(.96)}
+  :global(.js) .test-ablauf.offen :global(.schritt){animation:schritt-rein 700ms var(--ease) 250ms forwards}
+  .test-ablauf.offen :global(.schritt:nth-child(2)){animation-delay:500ms}
+  .test-ablauf.offen :global(.schritt:nth-child(3)){animation-delay:750ms}
   @keyframes schritt-rein{to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion:reduce){:global(.js) .test-ablauf,:global(.js) .test-ablauf.offen :global(.schritt){transition:none;animation:none;opacity:1;transform:none}}
+  /* Weniger Bewegung eingestellt: kein Aufklappen und Hochgleiten, die Karten blenden nur nacheinander ein */
+  @media (prefers-reduced-motion:reduce){
+    :global(.js) .test-ablauf{transition:none}
+    :global(.js) .test-ablauf :global(.schritt){transform:none}
+    @keyframes schritt-rein{to{opacity:1}}
+  }
   .test-knoepfe{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s-2);margin-top:var(--s-6)}
   .partner-pass{margin-top:var(--s-4);padding:var(--s-3) var(--s-4);border-radius:var(--r-l);background:var(--c-weiss);border:var(--kontur);max-width:none}
   .zwei{display:grid;gap:var(--s-3)}
