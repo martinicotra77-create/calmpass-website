@@ -218,7 +218,8 @@ const faq = [
     // Ablauf ins Bild holen, damit man die Schritte hereinkommen sieht
     const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
     setTimeout(() => {
-      const unten = ablauf.getBoundingClientRect().top + ablauf.scrollHeight + 120;
+      const liste = ablauf.firstElementChild as HTMLElement | null; // volle Höhe der Schritte, auch während des Aufklappens
+      const unten = ablauf.getBoundingClientRect().top + (liste?.scrollHeight ?? 0) + 40;
       if (unten > innerHeight) scrollBy({ top: unten - innerHeight, behavior: ruhig ? 'auto' : 'smooth' });
     }, 80);
   };
