@@ -121,7 +121,7 @@ const md = [
   ['website-job.md', 'website-job', 'Website-Job (Übung 1)', 'Planung', 'Der eine Job der Website'],
   ['sitemap.md', 'sitemap', 'Sitemap (Übung 2)', 'Planung', 'Alle Seiten mit Aufgabe'],
   ['fundament.md', 'fundament', 'Strategisches Fundament', 'Planung', 'Kurzfassung der Strategie für die Website'],
-  ['kommerzialisierung.md', 'kommerzialisierung', 'Kommerzialisierung (Woche 3, Tag 1)', 'Strategie', 'Customer Journey, Sales Cycle und Funnel, Product Ladder, Kommerz-Map (07.12.2026)'],
+  ['kommerzialisierung.md', 'kommerzialisierung', 'Kommerzialisierung', 'Strategie', 'Woche 3, Tag 1 (07.12.2026): Customer Journey, Sales Cycle und Funnel, Product Ladder, Kommerz-Map'],
   ['BRIEF.md', 'brief', 'BRIEF.md', 'Planung', 'Was auf die Website kommt'],
   ['keyword-detektiv.md', 'keyword-detektiv', 'Keyword-Detektiv', 'Planung', 'Wettbewerber, Keywords und SEO-Tags'],
   ['DESIGN.md', 'design', 'DESIGN.md', 'Design', 'Wie die Website aussieht, mit Bausteinen'],
