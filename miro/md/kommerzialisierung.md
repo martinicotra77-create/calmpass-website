@@ -22,8 +22,8 @@
 
 | Phase | Frage (aus Schmerz, Wunsch, Zweifel) | Bedarf | Touchpoint | Lücke |
 | --- | --- | --- | --- | --- |
-| **Awareness** | „Stimmt meine Liste überhaupt noch?“ | Ein Moment, in dem sie merkt: Es gibt etwas Besseres als 34 Tabs | Sticker am Laptop gegenüber („Ich bete, dass du für deine nächste Fernreise nicht wieder 30 Tabs offen hast.“) | 🔴 Sticker gibt es noch nicht |
-| **Consideration** (Suche) | „Brauchen wir Visit Japan Web wirklich, und was hat sich sonst noch geändert?“ | Alles für Japan an einer Stelle, mit offizieller Quelle und Stand-Datum, am Handy in 2 Minuten, ohne Anmeldung | Google „einreise japan“ → Länderseite `/reiseziele/japan` · Home-Section „30 Tabs offen“ | 🟠 Länderseite Japan steht, Angaben noch „in Prüfung“ · 🟠 Ratgeber „Neue Einreiseregeln“ nur Idee |
+| **Awareness** | „Stimmt meine Liste überhaupt noch?“ | Ein Moment, in dem sie merkt: Es gibt etwas Besseres als 34 Tabs | Sie googelt „einreise japan“ und findet die Länderseite `/reiseziele/japan` mit Stand-Datum · Zweitweg später: Travel-Creator auf Instagram | 🟠 Länderseite muss bei Google gefunden werden (SEO-Titel steht, Angaben noch „in Prüfung“) · Instagram erst in Part 3 |
+| **Consideration** (Suche) | „Brauchen wir Visit Japan Web wirklich, und was hat sich sonst noch geändert?“ | Alles für Japan an einer Stelle, mit offizieller Quelle und Stand-Datum, am Handy in 2 Minuten, ohne Anmeldung | Länderseite `/reiseziele/japan` (Visit Japan Web mit Quelle und Stand-Datum) · Home-Section „30 Tabs offen“ | 🟠 Länderseite Japan steht, Angaben noch „in Prüfung“ · 🟠 Ratgeber „Neue Einreiseregeln“ nur Idee |
 | **Consideration** (Zweifel) | „Ich hab doch meine Excel-Liste. Stimmen eure Infos überhaupt? Noch eine App?“ | Beweis statt Versprechen: jede Regel mit Quelle und Prüfdatum, ihre eigene Liste in 2 Minuten sehen, Gesicht hinter Calmpass | Gratis-Check (Liste fürs Reisedatum per Mail) · `/lp/fruehplaner` · Über uns („auf einer Reise nach Mauritius entstanden“) · FAQ | 🔴 Ohne echte, geprüfte Japan-Angaben fehlt der Beweis · 🟠 Stimmen nur Platzhalter · 🟠 Texte Gratis-Check und Landingpage ungeprüft |
 | **Decision** | „Lohnen sich 10 € für eine Reise, die erst in 9 Monaten ist?“ | Testwoche erleben: erstes Wochen-To-do, Countdown, erster Änderungs-Hinweis. Klarer Preis, kein Abo. Klar, ob der Partner mit drauf ist | App: 7 Tage alles testen · Mail am Ende der Testwoche · Preiskarten auf `/angebot` · Kasse | 🔴 App und Testwoche gibt es nur als Website-Vorführung · 🔴 keine Mail-Strecke für die Testwoche · 🔴 kein Bezahlweg · ✅ Partner-Pass ca. 5 € als Order Bump · ✅ Testwoche mit Startzeitpunkt nach Wahl (2-product-ladder) |
 | **Retention** | „Was, wenn sich bis April etwas ändert, und ich merke es wieder nicht?“ | Jede Woche ein To-do, Änderungs-Alarm mit Quelle, Dokumente im Tresor (offline), unterwegs der Reise-Assistent, danach Rückblick | Push und Mail aus der App · Dokumenten-Tresor · Rückblick-Mail mit Empfehlung | 🔴 Kein Ablauf, wer Regeln prüft und den Alarm auslöst |
@@ -31,7 +31,7 @@
 
 ### Lücke markieren · unser Fokus
 
-1. **Einstieg sichtbar machen:** Instagram ist Maras Hauptweg, dort gibt es heute nichts. Für die Journey gewählt: Sticker und Google. Instagram (eigener Kanal oder Travel-Creator) bleibt die größte Lücke für Part 3.
+1. **Bei Google gefunden werden:** Maras Hauptweg ist Google, gesucht wird pro Land (Keyword-Detektiv). Die Länderseite Japan braucht echte Angaben und den SEO-Titel „Einreisebestimmungen Japan“. Instagram (Travel-Creator, später eigener Kanal) kommt in Part 3 als Zweitweg dazu.
 2. **Beweis liefern:** echte, geprüfte Angaben auf der Länderseite Japan, mit Quelle und Stand-Datum. Sie tragen Phase 2 und Phase 3 gleichzeitig.
 3. **Testwoche bauen:** Mail-Strecke über 7 Tage (erstes To-do, Countdown, Erinnerung am Ende) als einfacher Prototyp, bevor es die App gibt.
 
@@ -47,15 +47,15 @@
 | Phase | Frage (aus Schmerz, Wunsch, Zweifel) | Bedarf | Touchpoint | Lücke |
 | --- | --- | --- | --- | --- |
 | **Awareness** | „Brauche ich ein Visum? Impfungen? Reicht die Zeit überhaupt noch?“ | Sofort jemand, der ihm sagt, was zwingend ist, ohne dass er 30 Seiten lesen muss | Antwort der Freundin auf seine Story (kein Calmpass-Touchpoint, das Leben) | – |
-| **Consideration** (Suche) | „Was muss ich heute Nacht noch erledigen?“ | Eine Antwort dort, wo er gerade ist: in Instagram, am Handy, um 23 Uhr | Er scrollt weiter, das Reel „Fernreise in unter 6 Wochen? Das ist zwingend.“ von Calmpass oder einem Travel-Creator taucht auf · Kommentar „KENIA“ → automatische DM mit den 3 dringendsten Punkten und Link zu `/lp/last-minute` | 🔴 Kein Instagram-Kanal, keine Reels · 🔴 keine Creator-Kooperation, keine Anzeigen · 🔴 keine DM-Automatik |
-| **Consideration** (Zweifel) | „Googeln ist gratis. Und für eine App hab ich keine Zeit.“ | In 2 Minuten seine Liste, ohne Einarbeitung: nur das Zwingende, nach Frist sortiert, mit Ampel „Reicht die Zeit?“. Jede Regel mit offizieller Quelle | `/lp/last-minute` → Gratis-Check im Express-Modus · Story-Highlight „Quellen“ auf Instagram | 🔴 Express-Modus mit „Reicht die Zeit?“ ist nicht gebaut · 🟠 Länderseite Kenia noch „in Prüfung“ · 🟠 Text der Landingpage ungeprüft |
-| **Decision** | „Brauch ich das wirklich, oder reicht die Gratis-Liste?“ | Merkt in der Testwoche: Fristen und Erinnerungen kommen von selbst, Dokumente liegen sicher. Bezahlen mit einem Tipp am Handy. Test endet 14 Tage vor Abflug, also nach genau 7 Tagen | Mail mit der Gratis-Liste → 7 Tage alles testen → Erinnerung „Noch 14 Tage, Test endet heute“ → Calmpass-Pass ca. 10 € | 🔴 App und Testwoche gibt es nur als Website-Vorführung · 🔴 kein Bezahlweg · 🔴 keine Mail am Testende |
+| **Consideration** (Suche) | „Was muss ich heute Nacht noch erledigen?“ | Sofort eine Antwort, am Handy, um 23 Uhr | Er googelt „kenia einreise“ → Länderseite `/reiseziele/kenia` mit Hinweis „Abflug in unter 6 Wochen?“ → `/lp/last-minute` · Zweitweg später: Reel und DM per Stichwort auf Instagram | 🟠 Länderseite Kenia noch „in Prüfung“ · 🟠 Hinweis für Last-Minute auf den Länderseiten fehlt · Instagram erst in Part 3 |
+| **Consideration** (Zweifel) | „Googeln ist gratis. Und für eine App hab ich keine Zeit.“ | In 2 Minuten seine Liste, ohne Einarbeitung: nur das Zwingende, nach Frist sortiert, mit Ampel „Reicht die Zeit?“. Jede Regel mit offizieller Quelle | `/lp/last-minute` → Gratis-Check im Express-Modus · Quelle und Prüfdatum bei jedem Punkt | 🔴 Express-Modus mit „Reicht die Zeit?“ ist nicht gebaut · 🟠 Länderseite Kenia noch „in Prüfung“ · 🟠 Text der Landingpage ungeprüft |
+| **Decision** | „Brauch ich das wirklich, oder reicht die Gratis-Liste?“ | Merkt in der Testwoche: Fristen und Erinnerungen kommen von selbst, Dokumente liegen sicher. Bezahlen mit einem Tipp am Handy. Test endet 14 Tage vor Abflug, also nach genau 7 Tagen | Mail mit der Gratis-Liste → 7 Tage alles testen → Erinnerung „Noch 14 Tage, Test endet heute“ → Calmpass-Pass ca. 10–12 € | 🔴 App und Testwoche gibt es nur als Website-Vorführung · 🔴 kein Bezahlweg · 🔴 keine Mail am Testende |
 | **Retention** | „Hab ich morgen am Gate wirklich alles dabei?“ | Tägliche Express-Erinnerung, Dokumente offline am Gate, danach Rückblick. Will zeigen, dass er kein Chaot ist | Push und Mail aus der App · Dokumenten-Tresor offline · nach der Reise Story-Vorlage „Ohne Panik am Gate ✓ @calmpass“ zum Teilen | 🔴 Kein Rückblick |
 | **Advocacy** | „Ohne Panik am Gate ✓, das zeig ich allen.“ | Eine fertige Vorlage, mit der er zeigt, dass er kein Chaot ist | Story-Vorlage „Ohne Panik am Gate ✓ @calmpass“ zum Teilen | 🔴 Keine Teilen-Funktion, keine Story-Vorlage. Hier schließt sich der Kreis: Seine Story ist der Auslöser für die nächste Person |
 
 ### Lücke markieren · unser Fokus
 
-1. **Instagram aufbauen:** eigener Kanal mit Reels pro Land („Kenia in 3 Wochen: das ist zwingend“), dazu die DM-Automatik per Stichwort. Holt Tim nachts genau dort ab, wo die Panik entsteht.
+1. **Bei Google gefunden werden:** Länderseite Kenia (und alle 15) mit echten Angaben und dem Hinweis „Abflug in unter 6 Wochen?“ mit Link zu `/lp/last-minute`. Instagram (Reels pro Land, DM per Stichwort) folgt in Part 3 als Zweitweg.
 2. **Express-Modus:** Gratis-Check auf `/lp/last-minute` mit Ampel „Reicht die Zeit?“ und nur den 3 dringendsten Punkten zuerst.
 3. **Story-Vorlage nach der Reise:** Tim teilt „Ohne Panik am Gate“. Aus einem Kunden wird der Auslöser für den nächsten (Instagram-Kreislauf).
 
@@ -63,10 +63,10 @@
 
 | | Mara | Tim |
 | --- | --- | --- |
-| Einstieg | Sticker und Google | Instagram (Story, Reel, DM) |
+| Einstieg | Google (Zweitweg später Instagram) | Auslöser aus Instagram, Suche bei Google (Reels später) |
 | Tempo | Monate, ein To-do pro Woche | Eine Nacht, dann 3 Wochen |
 | Größter Zweifel | „Hab doch Excel.“ | „Googeln ist gratis.“ |
-| Größte Lücke | Echte Japan-Angaben als Beweis | Instagram-Kanal und Express-Modus |
+| Größte Lücke | Echte Japan-Angaben als Beweis | Express-Modus und echte Kenia-Angaben |
 
 ## Schritt 2 · Sales Cycle und *Funnel*
 
@@ -85,8 +85,8 @@
 
 | Journey-Phase | Mara | Tim | Sales Cycle | Funnel | CRM-Stufe |
 | --- | --- | --- | --- | --- | --- |
-| **Awareness** | Sticker, Google „einreise japan“ | Reel nachts im Feed | noch kein Kontakt | Upper | – |
-| **Consideration** | Länderseite Japan, FAQ, Gratis-Check | DM per Stichwort, `/lp/last-minute`, Gratis-Check (Express) | Lead gewinnen + qualifizieren | Mid | Lead |
+| **Awareness** | Google „einreise japan“ (später Instagram) | Google „kenia einreise“ nachts (später Reel) | noch kein Kontakt | Upper | – |
+| **Consideration** | Länderseite Japan, FAQ, Gratis-Check | Länderseite Kenia, `/lp/last-minute`, Gratis-Check (Express) | Lead gewinnen + qualifizieren | Mid | Lead |
 | **Decision** | Testwoche nach Wahl (z. B. 8 Wochen vor Abflug), Pass ca. 10–12 € | 7 Tage testen ab sofort, Erinnerung 14 Tage vor Abflug, Pass ca. 10–12 € | Demo (= Testwoche), Angebot, Abschluss | Lower | Opportunity → Customer |
 | **Retention** | Ein To-do pro Woche, Änderungs-Alarm, Tresor | Tägliche Express-Erinnerung, Tresor offline am Gate | Onboarding | Loyalty | Customer |
 | **Advocacy** | Rückblick-Mail, Empfehlung, Pass für die nächste Reise | Story-Vorlage „Ohne Panik am Gate“ | Ausbau und Empfehlung | Loyalty | Evangelist |
@@ -102,7 +102,15 @@ Qualifizieren passiert automatisch: Mit Reiseziel und Datum aus dem Gratis-Check
 **Vom Gratis-Check zum bezahlten Pass (Mid → Lower).** Die Gratis-Liste löst das dringendste Problem schon, deshalb denken viele: „Das reicht mir.“ Tim sagt genau das („Googeln ist gratis“). Mara soll nach 7 Testtagen zahlen, obwohl ihre Reise erst in Monaten ist und sie den Änderungs-Alarm noch nie erlebt hat.
 
 - **Kennzahl:** Anteil der Testwochen, die mit einem gekauften Pass enden. Dazu als Vorstufe: Anteil der Gratis-Checks, nach denen jemand die Testwoche startet.
-- **Davor (Part 3):** Heute fehlt noch jeder Verkehr im Upper Funnel: kein Instagram, keine Reels, kein Sticker. Das ist ein Problem der Reichweite, kein Engpass im Funnel.
+- **Davor (Part 3):** Hauptweg ist Google. Die 15 Länderseiten brauchen echte Angaben, damit sie gefunden werden und überzeugen. Instagram kommt in Part 3 dazu. Das ist eine Frage der Reichweite, kein Engpass im Funnel.
+
+### Kanäle (entschieden 07.12.2026)
+
+- **Hauptweg für Mara und Tim:** Google → Länderseite. Gesucht wird pro Land („einreise japan“, „visum thailand“, Keyword-Detektiv 04.12.2026), die 15 Länderseiten passen genau darauf.
+- **Zweitweg:** Instagram (Travel-Creator, Reels pro Land, DM per Stichwort), aufgebaut in Part 3.
+- **Später:** Partner empfehlen Calmpass direkt nach der Buchung (Creator, Reisebüros, Airlines).
+- **Gestrichen:** Sticker als Touchpoint, erreicht zu wenige Menschen.
+- **Vor Part 3 prüfen:** 5 Leute aus der Zielgruppe fragen: „Wo hast du bei deiner letzten Fernreise nach Einreise-Infos gesucht?“
 
 ## Schritt 3 · Product *Ladder*
 
@@ -160,13 +168,13 @@ Qualifizieren passiert automatisch: Mit Reiseziel und Datum aus dem Gratis-Check
 
 | Phase | Frage im Kopf (Mara · Tim) | Angebot (Ladder) | Touchpoint / Seite | Nächster Schritt | Funnel-KPI |
 | --- | --- | --- | --- | --- | --- |
-| Awareness | „Stimmt meine Liste überhaupt noch?“ · „Visum? Impfungen? Reicht die Zeit?“ | Länder-Check (offen, gratis) · später Instagram-DM | Sticker, Google → `/reiseziele/[land]`, Home-Hero · später Reel | Länder-Check lesen | Besuche der Länderseiten |
+| Awareness | „Stimmt meine Liste überhaupt noch?“ · „Visum? Impfungen? Reicht die Zeit?“ | Länder-Check (offen, gratis) · später Instagram-DM | Google → `/reiseziele/[land]` (Hauptweg für Mara und Tim), Home-Hero · später Instagram (Reels, DM), Partner | Länder-Check lesen | Besuche der Länderseiten |
 | Consideration | „Stimmen eure Infos? Noch eine App?“ · „Googeln ist gratis.“ | Gratis-Check (Freebie, Übergabepunkt) | `/gratis-check`, `/lp/fruehplaner`, `/lp/last-minute`, `/angebot`, FAQ, Über uns | Liste anfordern | Leads (Gratis-Checks) |
 | Decision | „Lohnen sich 10 € für eine Reise in 9 Monaten?“ · „Reicht nicht die Gratis-Liste?“ | Testwoche nach Wahl → Pass, Partner-Pass, Pass Plus, Gruppen-Pass Plus | `/danke`, Mail-Strecke A/B, Preise auf `/angebot`, Kasse in der App | Testwoche starten → Pass kaufen | Anteil Check → Testwoche · Testwoche → Pass (Engpass) |
 | Retention | „Was, wenn sich bis April etwas ändert?“ · „Hab ich am Gate wirklich alles?“ | Pass im Einsatz · Upsell Pass Plus (14 Tage vor Abflug) · Cross-Sell eSIM, Versicherung | Push und Mail aus der App, Dokumenten-Tresor | Erstes To-do erledigt, Upgrade auf Plus | Aktivierung (erstes To-do in den ersten 7 Tagen), Anteil Upgrades |
 | Advocacy | „Die, die alles im Griff hat.“ · „Ohne Panik am Gate ✓“ | später: Freunde werben, Story-Vorlage, Jahres-Pass, Empfehlungen durch Partner | Rückblick-Mail, Story-Vorlage, Bewertung | Empfehlen, Pass für die nächste Reise | Empfehlungen, Wiederkäufe |
 
-**Sales Cycle:** Mara überlegter Kauf (Tage bis Wochen), Tim fast Impulskauf (eine Nacht, zahlt spätestens nach 7 Tagen). Mitentscheider:innen: Maras Partner entscheidet mit und kann blockieren (Antwort: Partner-Pass), Tim entscheidet allein, bei Gruppen zahlt eine Person, die anderen müssen mitmachen. **Engpass:** vom Gratis-Check zum bezahlten Pass.
+**Sales Cycle:** Mara überlegter Kauf (Tage bis Wochen), Tim fast Impulskauf (eine Nacht, zahlt spätestens nach 7 Tagen). Mitentscheider:innen: Maras Partner entscheidet mit und kann blockieren (Antwort: Partner-Pass), Tim entscheidet allein, bei Gruppen zahlt eine Person, die anderen müssen mitmachen. **Engpass:** vom Gratis-Check zum bezahlten Pass. **Kanäle (07.12.2026):** Hauptweg Google → Länderseite für beide, Instagram Zweitweg (Part 3), Partner später, Sticker gestrichen.
 
 ## Was daraus *auf der Website* steht (07.12.2026)
 
@@ -179,6 +187,7 @@ Qualifizieren passiert automatisch: Mit Reiseziel und Datum aus dem Gratis-Check
 
 ## Nächste *Schritte*
 
+- Vor Part 3: 5 Leute aus der Zielgruppe fragen, wo sie nach Einreise-Infos suchen (prüft den Hauptweg Google)
 - Mittwoch Pricing: feste Preise in `src/data/preise.mjs`, danach Pitch, Value Proposition, Marktrecherche, Notion
 - Mail nach dem Gratis-Check mit „Testwoche starten: jetzt oder Wunschtermin“ (mit dem CRM/Mail-Tool)
 - Strategy Day Teil 2 (Umsatzlogik, Kennzahlen, Vertrauen, Kaufhürden): vorerst zurückgestellt
