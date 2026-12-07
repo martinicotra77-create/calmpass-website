@@ -249,12 +249,15 @@ const faq = [
   .test-ablauf.offen :global(.schritt:nth-child(2)){animation-delay:500ms}
   .test-ablauf.offen :global(.schritt:nth-child(3)){animation-delay:750ms}
   @keyframes schritt-rein{to{opacity:1;transform:none}}
-  /* Weniger Bewegung eingestellt: kein Aufklappen und Hochgleiten, die Karten blenden nur nacheinander ein */
+  /* Weniger Bewegung eingestellt (z. B. Windows „Animationseffekte“ aus): tokens.css schaltet sonst alle Animationen ab,
+     dann blieben die Schritte unsichtbar. Hier kein Hochgleiten, nur sanftes Einblenden nacheinander (!important gegen tokens.css). */
   @media (prefers-reduced-motion:reduce){
-    :global(.js) .test-ablauf{transition:none}
     :global(.js) .test-ablauf :global(.schritt){transform:none}
-    @keyframes schritt-rein{to{opacity:1}}
+    :global(.js) .test-ablauf.offen :global(.schritt){animation:schritt-blende 500ms ease 100ms forwards !important}
+    :global(.js) .test-ablauf.offen :global(.schritt:nth-child(2)){animation:schritt-blende 500ms ease 350ms forwards !important}
+    :global(.js) .test-ablauf.offen :global(.schritt:nth-child(3)){animation:schritt-blende 500ms ease 600ms forwards !important}
   }
+  @keyframes schritt-blende{to{opacity:1}}
   .test-knoepfe{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s-2);margin-top:var(--s-6)}
   .partner-pass{margin-top:var(--s-4);padding:var(--s-3) var(--s-4);border-radius:var(--r-l);background:var(--c-weiss);border:var(--kontur);max-width:none}
   .zwei{display:grid;gap:var(--s-3)}
