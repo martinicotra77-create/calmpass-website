@@ -6,11 +6,10 @@
 // Esc, „Schließen“ oder Klick daneben schließen. Ohne JavaScript stehen die Links als Pillen unter dem Logo.
 // Startseite: Kopf liegt durchsichtig über dem Hero-Foto, Button auf Navy-Glas.
 import Icon from '../Icon.astro';
-import { nav, cta, menueExtra } from '../../data/pages.mjs';
+import { cta, menue } from '../../data/pages.mjs';
 interface Props { aktuell?: string }
 const { aktuell } = Astro.props as Props;
 const start = aktuell === '/';
-const menue = [...nav.filter((p) => p.url !== '/'), ...menueExtra];
 const istAktiv = (p: { url: string }) => aktuell === p.url || (p.url !== '/' && aktuell?.startsWith(p.url + '/'));
 ---
 <header class:list={['kopf', { 'kopf-hero': start }]}>
@@ -23,7 +22,6 @@ const istAktiv = (p: { url: string }) => aktuell === p.url || (p.url !== '/' && 
     <nav class="menue" aria-label="Hauptnavigation">
       <ul role="list">
         {menue.map((p) => <li><a href={p.url} aria-current={istAktiv(p) ? 'page' : undefined}>{p.titel}</a></li>)}
-        <li><a href={cta.url}>Länder-Check starten</a></li>
       </ul>
     </nav>
 

@@ -31,6 +31,8 @@ export const pages = [
     job: 'Erklärt in Sekunden, was Calmpass ist, und führt zum Länder-Check.' },
   { titel: "So funktioniert's", url: '/angebot', bereich: 'nav',
     job: 'Zeigt, wie die App beim Planen hilft: Timeline, Erinnerungen, Änderungs-Alarm, Dokumenten-Tresor, Gruppenreisen, Preis.' },
+  { titel: 'Welcher Typ bist du?', url: '/welcher-typ', bereich: 'nav',
+    job: 'Hilft dir zu sehen, ob du Frühplaner:in oder Last-Minute bist, und zeigt, wie Calmpass für deinen Typ arbeitet.' },
   { titel: 'Über uns', url: '/ueber-uns', bereich: 'nav',
     job: 'Schafft Vertrauen: wer dahintersteht und woher die Infos kommen.' },
   { titel: 'Kontakt', url: '/kontakt', bereich: 'nav',
@@ -48,7 +50,7 @@ export const pages = [
   { titel: 'Datenschutz', url: '/datenschutz', bereich: 'footer',
     job: 'Datenschutzerklärung nach DSGVO, auch für das Formular.' },
   { titel: 'AGB', url: '/agb', bereich: 'footer',
-    job: 'Regeln für Testwoche und Calmpass-Pass (nötig, sobald verkauft wird).' },
+    job: 'Regeln für Gratis-Check, Testwoche und Calmpass-Pass (Vorlage, vor dem Livegang prüfen lassen).' },
 
   { titel: 'Danke', url: '/danke', bereich: 'versteckt',
     job: 'Bestätigt den Gratis-Check und nennt den nächsten Schritt.' },
@@ -63,18 +65,18 @@ export const pages = [
 ];
 
 export const nav = pages.filter((p) => p.bereich === 'nav');
-// Zusätzlich im Menü und im Footer (Wunsch 04.12.2026): Reiseziele, Gratis-Check und beide Landingpages.
-// Die Landingpages bleiben noindex, sind aber jetzt verlinkt.
-export const menueExtra = [
-  { titel: 'Reiseziele', url: '/reiseziele' },
-  { titel: 'Gratis-Check', url: '/gratis-check' },
-  { titel: 'Last-Minute', url: '/lp/last-minute' },
-  { titel: 'Frühplaner', url: '/lp/fruehplaner' },
-];
 // Haupt-CTA. Fehlt er, bricht der Build mit klarer Meldung ab (und TypeScript weiß: cta ist immer da).
 const ctaSeite = pages.find((p) => p.bereich === 'cta');
 if (!ctaSeite) throw new Error('pages.mjs: Es fehlt eine Seite mit bereich "cta".');
 export const cta = ctaSeite;
+// Reihenfolge im Menü und im Footer (Wunsch 07.12.2026): Home, So funktioniert's, Welcher Typ bist du?, Länder-Check,
+// Gratis-Check, Über uns, Kontakt. Die beiden Landingpages stehen nicht mehr im Menü, sie hängen an /welcher-typ.
+const menueUrls = ['/angebot', '/welcher-typ', '/reiseziele', '/gratis-check', '/ueber-uns', '/kontakt'];
+export const menue = menueUrls.map((url) => {
+  const p = pages.find((s) => s.url === url);
+  if (!p) throw new Error('pages.mjs: Menü-Seite fehlt: ' + url);
+  return p;
+});
 export const footer = pages.filter((p) => p.bereich === 'footer');
 export const versteckt = pages.filter((p) => p.bereich === 'versteckt');
 export const byUrl = (url) => pages.find((p) => p.url === url);

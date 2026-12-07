@@ -1,0 +1,80 @@
+---
+// /welcher-typ im Look 2.0, nur aus Bausteinen (07.12.2026). Führt Frühplaner (Mara, mehr als 6 Wochen) und
+// Last-Minute (Tim, 6 Wochen oder weniger) auf einer Seite zusammen. Die beiden Landingpages bleiben (noindex)
+// und hängen hier als Karten dran. Faustregel 6 Wochen wie auf /danke und in den Strecken A und B.
+// Keine erfundenen Zahlen, Preise oder Stimmen.
+import Site from '../layouts/Site.astro';
+import FotoKopf from '../components/bausteine/FotoKopf.astro';
+import SektionKopf from '../components/bausteine/SektionKopf.astro';
+import ChipKarte from '../components/bausteine/ChipKarte.astro';
+import DreiKarten from '../components/bausteine/DreiKarten.astro';
+import GratisCheck from '../components/bausteine/GratisCheck.astro';
+import Knopf from '../components/bausteine/Knopf.astro';
+
+const gleich = [
+  { icon: 'shield-check', titel: 'Offizielle Quellen', text: 'Auswärtiges Amt, RKI/STIKO und Botschaften. Bei jedem Punkt siehst du den Link zur Quelle und das Prüfdatum.' },
+  { icon: 'glocke', titel: 'Änderungs-Alarm', text: 'Ändert sich eine Regel für dein Ziel, bekommst du eine Nachricht mit dem, was neu ist.' },
+  { icon: 'pass', titel: 'Kein Abo', text: 'Der Gratis-Check kostet nichts. Den Calmpass-Pass zahlst du einmal pro Reise.' },
+];
+---
+<Site url="/welcher-typ" seoTitel="Welcher Typ bist du? Frühplaner oder Last-Minute · Calmpass" beschreibung="Du planst deine Fernreise Monate im Voraus oder fliegst in wenigen Wochen? Finde deinen Typ und sieh, wie Calmpass dir hilft.">
+
+  <!-- 1 · Kopf -->
+  <FotoKopf bild="/bilder/strand.jpg" kicker="Welcher Typ bist du?" titel="9 Monate oder 9 Tage vor Abflug?" betont="Calmpass passt zu beiden."
+    text="Manche planen ihre Fernreise ein Jahr im Voraus, andere buchen und fliegen ein paar Wochen später. Finde deinen Typ und sieh, wie Calmpass dir hilft.">
+    <Knopf href="#typen">Meinen Typ finden</Knopf>
+  </FotoKopf>
+
+  <!-- 2 · Die zwei Typen -->
+  <section class="section" id="typen" aria-labelledby="typen-titel">
+    <div class="inner">
+      <SektionKopf kicker="Die Faustregel" titel="Zähl die Wochen" betont="bis zum Abflug" id="typen-titel">
+        Mehr als 6 Wochen? Dann bist du Frühplaner:in. 6 Wochen oder weniger? Dann bist du Last-Minute. Die Infos sind für beide dieselben, nur das Tempo ist anders.
+      </SektionKopf>
+      <div class="zwei rein">
+        <ChipKarte chip={{ icon: 'kalender', text: 'Mehr als 6 Wochen', art: 'info' }} titel="Frühplaner:in"
+          punkte={[
+            { text: 'Jede Woche nur das nächste To-do per Mail' },
+            { text: 'Bescheid, wenn sich eine Regel für dein Ziel ändert' },
+            { text: 'Testwoche zum Wunschtermin, zum Beispiel 8 Wochen vor Abflug' },
+          ]}
+          plus="Du planst entspannt Schritt für Schritt und bist trotzdem auf dem neuesten Stand."
+          href="/lp/fruehplaner" mehr="So hilft Calmpass Frühplaner:innen" />
+        <ChipKarte chip={{ icon: 'uhr', text: '6 Wochen oder weniger', art: 'warn' }} titel="Last-Minute"
+          punkte={[
+            { text: 'Sofort sehen, was zwingend ist' },
+            { text: 'Alle Punkte sortiert nach Frist' },
+            { text: 'Testwoche ab heute' },
+          ]}
+          plus="Du weißt schnell, was du heute erledigen musst, und verlierst keine Zeit mit Suchen."
+          href="/lp/last-minute" mehr="So hilft Calmpass bei Last-Minute" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Was für beide gleich ist -->
+  <section class="section linien" aria-labelledby="gleich-titel">
+    <div class="inner">
+      <SektionKopf kicker="Für beide gleich" titel="Egal, wann du anfängst:" betont="darauf kannst du dich verlassen" id="gleich-titel" />
+      <DreiKarten karten={gleich} />
+    </div>
+  </section>
+
+  <!-- 4 · Gratis-Check -->
+  <section class="section bg-papier linien" id="check" aria-labelledby="check-titel">
+    <div class="inner raster-zwei">
+      <SektionKopf kicker="Gratis-Check" titel="Dein Typ steht im Datum." betont="Den Rest machen wir." id="check-titel">
+        Gib Ziel und Abflugdatum ein. Am Datum sehen wir, welcher Typ du bist, und schicken dir die passende Liste per Mail.
+      </SektionKopf>
+      <GratisCheck id="typ" />
+    </div>
+  </section>
+</Site>
+
+<style>
+  .linien{border-top:var(--kontur);border-bottom:var(--kontur)}
+  .zwei{display:grid;gap:var(--s-3)}
+  .raster-zwei{display:grid;gap:var(--s-6)}
+  @media (min-width:900px){.zwei{grid-template-columns:1fr 1fr;gap:var(--s-4)}}
+  @media (min-width:1024px){.raster-zwei{grid-template-columns:5fr 7fr;gap:var(--s-7);align-items:start}}
+</style>

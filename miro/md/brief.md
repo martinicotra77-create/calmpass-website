@@ -97,6 +97,7 @@ Geprüft gegen das Default-Setup: Home, Angebot (`/angebot`), Über uns, Kontakt
 | --- | --- | --- | --- |
 | Home | `/` | Hauptnavigation | Erklärt in Sekunden, was Calmpass ist, und führt zum Länder-Check. |
 | So funktioniert's | `/angebot` | Hauptnavigation | Zeigt, wie die App beim Planen hilft, und was es kostet. |
+| Welcher Typ bist du? | `/welcher-typ` | Hauptnavigation | Frühplaner und Last-Minute auf einer Seite: Faustregel 6 Wochen, je eine Karte zur Landingpage, Gratis-Check. |
 | Über uns | `/ueber-uns` | Hauptnavigation | Schafft Vertrauen: wer dahintersteht und woher die Infos kommen. |
 | Kontakt | `/kontakt` | Hauptnavigation | Macht Fragen leicht: Formular, Mail, Antwortzeit. |
 | **Länder-Check** | `/reiseziele` | **Button oben rechts (Haupt-CTA)** | Reiseziel wählen und sehen, was du wann brauchst. |
@@ -104,12 +105,14 @@ Geprüft gegen das Default-Setup: Home, Angebot (`/angebot`), Über uns, Kontakt
 | Gratis-Check | `/gratis-check` | Unterseite | Persönliche Liste für dein Reisedatum per Mail. |
 | Impressum | `/impressum` | Footer | Pflichtangaben nach § 5 DDG. |
 | Datenschutz | `/datenschutz` | Footer | Datenschutzerklärung nach DSGVO, auch für die Formulare. |
-| AGB | `/agb` | Footer | Regeln für Testwoche und Calmpass-Pass. |
+| AGB | `/agb` | Footer | Regeln für Gratis-Check, Testwoche und Calmpass-Pass (Entwurf vom 07.12.2026, vor dem Livegang prüfen lassen). |
 | Danke | `/danke` | versteckt, noindex | Bestätigt den Gratis-Check und nennt den nächsten Schritt. |
-| LP Frühplaner | `/lp/fruehplaner` | versteckt, noindex | Für Mara aus Ads und Newsletter (Woche 3). |
-| LP Last-Minute | `/lp/last-minute` | versteckt, noindex | Für Tim aus Ads (Woche 3). |
+| LP Frühplaner | `/lp/fruehplaner` | versteckt, noindex, verlinkt von `/welcher-typ` | Für Mara aus Ads und Newsletter (Woche 3). |
+| LP Last-Minute | `/lp/last-minute` | versteckt, noindex, verlinkt von `/welcher-typ` | Für Tim aus Ads (Woche 3). |
 | Stil-Board | `/bausteine` | versteckt, noindex | Zeigt alle Bausteine (DESIGN.md Punkt 8), nur zum Arbeiten. |
 | 404 | `/404` | versteckt | Führt zurück zu Home und Länder-Check. |
+
+**Menü und Footer (seit 07.12.2026):** Home, So funktioniert's, Welcher Typ bist du?, Länder-Check, Gratis-Check, Über uns, Kontakt. Dazu der Button „Länder-Check starten“. Reihenfolge in `pages.mjs` (`menue`).
 
 **Die 15 Länder:** Thailand, Japan, USA, Malediven, Mexiko, Kenia, Dominikanische Republik, Sri Lanka, Vietnam, Indonesien (Bali), Tansania (Sansibar), Südafrika, Australien, Indien, Peru. Einzige Datenquelle im Code: `src/data/pages.mjs`.
 
@@ -194,7 +197,7 @@ Hier steht nur, was noch offen ist. Erledigtes ist oben in den Abschnitten mit �
 
 | Punkt | Status | Wann |
 | --- | --- | --- |
-| Impressum, Datenschutz, AGB und 404 im Design (alle anderen Seiten stehen seit 04.12.2026, aus Bausteinen) | offen | vor dem Livegang |
+| Impressum, Datenschutz und 404 im Design (AGB steht seit 07.12.2026) (alle anderen Seiten stehen seit 04.12.2026, aus Bausteinen) | offen | vor dem Livegang |
 | Text Beweise um die KI-Agenten ergänzen | offen | bald |
 | Echte Stimmen statt Platzhalter (Section „Stimmen“) | offen | nach der Testphase |
 | Brand Guidelines in Canva (Version 4.1): Titel auf Instrument Serif, von Hand (Konnektor kann keine Schriftart wechseln) | offen | bald |
@@ -210,7 +213,7 @@ Hier steht nur, was noch offen ist. Erledigtes ist oben in den Abschnitten mit �
 | Preise final | offen | Woche 3 |
 | Landingpages Frühplaner und Last-Minute | offen | Woche 3 |
 | Domain | offen | vor dem Livegang |
-| Impressum, Datenschutz, AGB per Generator, Einwilligung Gesundheitsdaten (Impfpass im Tresor) | offen | vor dem Livegang |
+| Impressum, Datenschutz per Generator, AGB-Entwurf prüfen lassen, Einwilligung Gesundheitsdaten (Impfpass im Tresor) | offen | vor dem Livegang |
 
 ---
 

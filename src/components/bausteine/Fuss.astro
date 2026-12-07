@@ -3,8 +3,7 @@
 // Links Logo, Satz und Quellen, Mitte große nummerierte Hauptlinks, rechts Rechtliches in Großbuchstaben,
 // Hinweis und Kontakt. Am Handy untereinander.
 // Auf jeder Seite gleich (auch Landingpages). Das Logo führt zur Startseite (04.12.2026).
-import { nav, cta, footer, menueExtra } from '../../data/pages.mjs';
-const menue = nav.filter((p) => p.url !== '/');
+import { footer, menue } from '../../data/pages.mjs';
 ---
 <footer class="fuss">
   <div class="inner">
@@ -19,7 +18,7 @@ const menue = nav.filter((p) => p.url !== '/');
 
       <nav class="fuss-haupt" aria-label="Footer">
         <ol role="list">
-          {[...menue, cta, ...menueExtra.filter((p) => p.url !== cta.url)].map((p, i) => <li><a href={p.url}>{p.titel}<span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span></a></li>)}
+          {menue.map((p, i) => <li><a href={p.url}>{p.titel}<span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span></a></li>)}
         </ol>
       </nav>
 
