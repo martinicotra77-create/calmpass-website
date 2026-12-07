@@ -1,15 +1,19 @@
 ---
-// /danke (versteckt, noindex) im Look 2.0, nur aus Bausteinen (04.12.2026). Texte aus texte/danke.md (1.0).
+// /danke (versteckt, noindex) im Look 2.0, nur aus Bausteinen (04.12.2026). Texte aus texte/danke.md (1.1).
+// 07.12.2026: Door Opener „Testwoche nach Wahl“ (Kommerz-Map, BRIEF.md Teil B): jetzt oder Wunschtermin.
 // Erscheint nach dem Gratis-Check (Double-Opt-in, Strecke A/B nach Abflugdatum). Pfeile aus dem Text als Karten.
 import Site from '../layouts/Site.astro';
 import FotoKopf from '../components/bausteine/FotoKopf.astro';
 import SektionKopf from '../components/bausteine/SektionKopf.astro';
 import Karte from '../components/bausteine/Karte.astro';
-import CtaBand from '../components/bausteine/CtaBand.astro';
 
 const wege = [
   { icon: 'kalender', titel: 'Abflug in mehr als 6 Wochen', text: 'Du bekommst jede Woche ein To-do per Mail, ganz entspannt.' },
   { icon: 'uhr', titel: 'Abflug in 6 Wochen oder weniger', text: 'Du bekommst sofort die wichtigsten Punkte, sortiert nach Frist.' },
+];
+const testwoche = [
+  { icon: 'funken', titel: 'Jetzt starten', text: 'Du testest ab heute 7 Tage lang alles.', mehr: 'Jetzt testen' },
+  { icon: 'kalender', titel: 'Wunschtermin wählen', text: 'Du bestimmst, wann deine 7 Tage starten. Unser Vorschlag: 8 Wochen vor Abflug. Bis dahin kommt deine Liste per Mail.', mehr: 'Termin wählen' },
 ];
 ---
 <Site url="/danke" seoTitel="Fast geschafft! · Calmpass">
@@ -30,7 +34,9 @@ const wege = [
   <!-- 3 · Nächster Schritt -->
   <section class="section" aria-labelledby="weiter-titel">
     <div class="inner">
-      <CtaBand id="weiter-titel" titel="Willst du alles" betont="auf einmal sehen?" text="Mit Erinnerungen und Dokumenten-Tresor: Dann teste Calmpass 7 Tage lang kostenlos." knopf="Testwoche starten" href="/angebot" />
+      <SektionKopf kicker="Nächster Schritt" titel="Teste Calmpass," betont="wann es dir passt" id="weiter-titel">Willst du alles auf einmal sehen, mit Erinnerungen und Dokumenten-Tresor? Dann teste Calmpass 7 Tage lang kostenlos, jetzt oder später.</SektionKopf>
+      <div class="zwei rein">{testwoche.map((t) => <Karte {...t} href="/angebot" />)}</div>
+      <p class="klein leise spam">Die Testwoche endet spätestens 14 Tage vor deinem Abflug. Danach entscheidest du, ob du den Calmpass-Pass willst. Kein Abo.</p>
     </div>
   </section>
 </Site>
