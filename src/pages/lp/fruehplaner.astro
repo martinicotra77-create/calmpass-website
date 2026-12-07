@@ -15,7 +15,7 @@ import PreisKarten from '../../components/bausteine/PreisKarten.astro';
 import Akkordeon from '../../components/bausteine/Akkordeon.astro';
 import GratisCheck from '../../components/bausteine/GratisCheck.astro';
 import Knopf from '../../components/bausteine/Knopf.astro';
-import { preise } from '../../data/preise.mjs';
+import { preise, partnerPass } from '../../data/preise.mjs';
 
 const kennst = [
   { icon: 'liste', titel: 'Die Liste von vor 3 Monaten', text: 'Alles drin, sauber sortiert. Aber stimmt das alles noch?' },
@@ -105,6 +105,7 @@ const einwaende = [
     <div class="inner">
       <SektionKopf kicker="Das Angebot" titel="Erst gratis," betont="dann ohne Abo" id="preis-titel">Der Gratis-Check schickt dir jede Woche ein To-do. Willst du alles auf einmal sehen, teste Calmpass 7 Tage.</SektionKopf>
       <PreisKarten karten={preise} />
+      <p class="partner-pass" set:html={partnerPass} />
     </div>
   </section>
 
@@ -128,6 +129,7 @@ const einwaende = [
 
 <style>
   .linien{border-top:var(--kontur);border-bottom:var(--kontur)}
+  .partner-pass{margin-top:var(--s-4);padding:var(--s-3) var(--s-4);border-radius:var(--r-l);background:var(--c-weiss);border:var(--kontur);max-width:none}
   .cta-zeile{margin-top:var(--s-6);display:flex;justify-content:center}
   .zwei{display:grid;gap:var(--s-3)}
   .raster-zwei{display:grid;gap:var(--s-6)}

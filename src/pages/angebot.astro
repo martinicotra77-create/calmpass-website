@@ -20,8 +20,16 @@ import PreisKarten from '../components/bausteine/PreisKarten.astro';
 import Akkordeon from '../components/bausteine/Akkordeon.astro';
 import Schluss from '../components/bausteine/Schluss.astro';
 import Beweis from '../components/bausteine/Beweis.astro';
+import Schritte from '../components/bausteine/Schritte.astro';
 import { laender, cta } from '../data/pages.mjs';
-import { preise } from '../data/preise.mjs';
+import { preise, partnerPass } from '../data/preise.mjs';
+
+// 07.12.2026: Testwoche mit Startzeitpunkt nach Wahl (Door Opener, Product Ladder). Ziel der Buttons auf /danke.
+const testSchritte = [
+  { titel: 'Gratis-Check machen', text: 'Ziel und Abflugdatum eingeben, deine Liste kommt per Mail.' },
+  { titel: 'Start wählen', text: 'Gleich danach entscheidest du: Testwoche jetzt starten oder zu deinem Wunschtermin.' },
+  { titel: 'Nach 7 Tagen entscheiden', text: 'Die Testwoche endet von selbst. Willst du weitermachen, nimmst du einen Pass, sonst passiert nichts.' },
+];
 
 const nutzen = [
   { icon: 'kalender', titel: 'Deine Reise-To-do-Liste', text: 'Alles, was du für deine Reise brauchst, in der richtigen Reihenfolge, von Visum über Impfungen bis Reisepass. Bei jedem Punkt stehen die Frist, der Link zur offiziellen Stelle und das Prüfdatum, also der Tag, an dem wir es zuletzt geprüft haben.' },
@@ -32,13 +40,13 @@ const nutzen = [
 
 const faq = [
   { frage: 'Gibt es eine App, die mir sagt, was ich vor der Fernreise wann erledigen muss?', antwort: 'Ja, Calmpass sortiert Visum, Impfungen und Dokumente nach Frist und zeigt dir immer das nächste To-do.' },
-  { frage: 'Was kostet Calmpass?', antwort: 'Der Länder-Check ist gratis, 7 Tage kannst du alles testen. Danach kostet ein Calmpass-Pass ca. 10 € pro Reise, ohne Abo.' },
+  { frage: 'Was kostet Calmpass?', antwort: 'Der Länder-Check ist gratis, 7 Tage kannst du alles testen. Danach kostet ein Calmpass-Pass ca. 10–12 € pro Reise, ohne Abo. Der Pass Plus mit Dokumenten-Tresor und Reise-Assistent kostet ca. 19–24 €.' },
   { frage: 'Bekomme ich Bescheid, wenn sich Einreisebestimmungen ändern?', antwort: 'Ja, mit dem Calmpass-Pass meldet sich die App, wenn sich eine Regel für dein Ziel ändert, mit Link zur Quelle.' },
   { frage: 'Ist das ein Abo?', antwort: 'Nein. Du zahlst einmal pro Reise, danach ist Schluss.' },
   { frage: 'Was passiert nach den 7 Tagen?', antwort: 'Nichts, außer du willst weitermachen. Es verlängert sich nichts automatisch.' },
 ];
 ---
-<Site url="/angebot" seoTitel="Reiseplanung für Fernreisen: So funktioniert's · Calmpass" beschreibung="Reiseplanung für deine Fernreise: Calmpass sortiert Visum, Impfungen und Dokumente nach Frist und zeigt dir das nächste To-do. Check gratis, danach ca. 10 € pro Reise.">
+<Site url="/angebot" seoTitel="Reiseplanung für Fernreisen: So funktioniert's · Calmpass" beschreibung="Reiseplanung für deine Fernreise: Calmpass sortiert Visum, Impfungen und Dokumente nach Frist und zeigt dir das nächste To-do. Check gratis, danach ab ca. 10 € pro Reise.">
 
   <!-- Kopf -->
   <FotoKopf
@@ -145,12 +153,34 @@ const faq = [
     </div>
   </section>
 
-  <!-- 7 · Preise -->
+  <!-- 7 · Testwoche nach Wahl (07.12.2026, Ziel der Buttons auf /danke) -->
+  <section class="section bg-papier linien" id="testwoche" aria-labelledby="test-titel">
+    <div class="inner">
+      <SektionKopf kicker="7 Tage testen" titel="Teste Calmpass," betont="wann es dir passt" id="test-titel">Nach dem Gratis-Check kannst du Calmpass 7 Tage lang kostenlos testen, mit allem, was der Pass Plus kann. Du entscheidest, wann deine 7 Tage starten.</SektionKopf>
+      <div class="zwei rein">
+        <ChipKarte chip={{ icon: 'funken', text: 'Sofort', art: 'ok' }} titel="Jetzt starten" punkte={[
+          { text: 'Deine 7 Tage starten heute' },
+          { text: 'Gut, wenn dein Abflug bald ist' },
+        ]} />
+        <ChipKarte chip={{ icon: 'kalender', text: 'Später', art: 'info' }} titel="Wunschtermin wählen" punkte={[
+          { text: 'Du bestimmst, wann deine 7 Tage starten' },
+          { text: 'Unser Vorschlag: 8 Wochen vor Abflug' },
+          { text: 'Bis dahin kommt deine Liste per Mail' },
+        ]} />
+      </div>
+      <Schritte schritte={testSchritte} class="test-schritte" />
+      <p class="klein leise kleingedruckt">Die Testwoche endet spätestens 14 Tage vor deinem Abflug, damit du rechtzeitig weißt, ob du den Pass willst. Kein Abo, du musst nichts kündigen.</p>
+      <div class="test-knoepfe"><Knopf href="/gratis-check">Gratis-Check starten</Knopf><Knopf art="zweit" href="#preise" data-zu-preisen>Was es danach kostet</Knopf></div>
+    </div>
+  </section>
+
+  <!-- 8 · Preise -->
   <section class="section" id="preise" aria-labelledby="preis-titel">
     <div class="inner">
       <SektionKopf kicker="Was es kostet" titel="Was Calmpass kostet:" betont="fair und ohne Abo" id="preis-titel" />
       <PreisKarten karten={preise} />
-      <p class="klein leise kleingedruckt">Die Testphase endet spätestens 14 Tage vor deinem Abflug, damit du rechtzeitig weißt, ob du den Pass willst. Manche Links führen zu Partnern, zum Beispiel für Versicherungen. Die markieren wir immer als „Werbung“.</p>
+      <p class="partner-pass" set:html={partnerPass} />
+      <p class="klein leise kleingedruckt">Alle Preise sind noch ungefähr („ca.“), die festen Preise stehen hier vor dem Start. Manche Links führen zu Partnern, zum Beispiel für Versicherungen. Die markieren wir immer als „Werbung“.</p>
     </div>
   </section>
 
@@ -169,6 +199,9 @@ const faq = [
   .einblick-sek{padding-top:var(--s-6)}
   .linien{border-top:var(--kontur);border-bottom:var(--kontur)}
   .kleingedruckt{margin-top:var(--s-4)}
+  .test-schritte{margin-top:var(--s-6)}
+  .test-knoepfe{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-5)}
+  .partner-pass{margin-top:var(--s-4);padding:var(--s-3) var(--s-4);border-radius:var(--r-l);background:var(--c-weiss);border:var(--kontur);max-width:none}
   .zwei{display:grid;gap:var(--s-3)}
   @media (min-width:900px){.zwei{grid-template-columns:1fr 1fr;gap:var(--s-4)}}
   :global(.wunsch){margin-top:var(--s-4)}

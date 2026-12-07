@@ -1,5 +1,5 @@
 ---
-// Baustein „Preiskarten“ (04.12.2026, aus /angebot „Was es kostet“): drei weiße Karten mit Chip, H3, Betrag in
+// Baustein „Preiskarten“ (04.12.2026, aus /angebot „Was es kostet“): weiße Karten mit Chip (seit 07.12.2026 vier: 2 × 2, ab 1280 px nebeneinander), H3, Betrag in
 // Instrument Serif und Checkliste. In Ruhe ganz weiß ohne Rand.
 // Maus drüber oder antippen: Rand Petrol mit heller Aura, Karte hebt sich 6 px.
 // Ein Link mit data-zu-preisen und href="#<id der Section>" scrollt sanft hierher, dann leuchten die Ränder nacheinander auf.
@@ -52,7 +52,8 @@ const { karten, class: extra, ...rest } = Astro.props as Props;
 
 <style>
   .preise{display:grid;gap:var(--s-3)}
-  @media (min-width:900px){.preise{grid-template-columns:repeat(3,1fr);gap:var(--s-4)}}
+  @media (min-width:900px){.preise{grid-template-columns:repeat(2,1fr);gap:var(--s-4)}}
+  @media (min-width:1280px){.preise{grid-template-columns:repeat(4,1fr)}}
 
   .preis{display:flex;flex-direction:column;padding:28px;border-color:transparent;transition:transform var(--t-normal) var(--ease),border-color var(--t-schnell) var(--ease),box-shadow var(--t-normal) var(--ease)}
   /* Maus drüber oder antippen: Rand wird Petrol mit Aura, Karte hebt sich 6 px, Schatten größer */
