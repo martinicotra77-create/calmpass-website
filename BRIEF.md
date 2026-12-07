@@ -153,10 +153,10 @@ Gebaut am 03.12.2026 im Look 2.0 (`src/pages/angebot.astro`, Texte aus `texte/an
 6. Wie es läuft und was es kostet
 7. FAQ und CTA Länder-Check
 
-**Preise (stehen im Fundament):** Gratis-Check immer gratis · 7 Tage alles testen (endet spätestens 14 Tage vor Abflug) · Calmpass-Pass ca. 10 € pro Reise, kein Abo · Calmpass-Gruppen-Pass ca. 20 €. Feinschliff der Preise: Woche 3.
+**Preise (seit 07.12.2026 nach der Product Ladder, Teil B):** Gratis-Check immer gratis · 7 Tage alles testen, jetzt oder zum Wunschtermin (endet spätestens 14 Tage vor Abflug) · Calmpass-Pass ca. 10–12 € pro Reise · Pass Plus ca. 19–24 € · Gruppen-Pass Plus ca. 39–49 € (bis 6 Personen) · Partner-Pass ca. 5 € als Zusatz · kein Abo. Auf `/angebot` und den Landingpages aus `src/data/preise.mjs`. Feste Preise nach dem Pricing (Mittwoch).
 **Partner-Links:** immer als „Werbung“ gekennzeichnet.
 
-Texte ✅ (02.12.2026): `texte/angebot.md`. Noch offen: Preise ohne „ca.“ (Woche 3) und prüfen, ob die Testphase von allein endet (kein automatischer Pass).
+Texte ✅ (02.12.2026): `texte/angebot.md`. Noch offen: Preise ohne „ca.“ (nach dem Pricing). Die Testphase endet von allein (AGB § 4). Seit 07.12.2026 auf `/angebot` der Abschnitt „Teste Calmpass, wann es dir passt“ (`#testwoche`): zwei Karten Sofort/Später als Schalter, Klick klappt den Ablauf 01–03 auf; die Buttons auf `/danke` führen dorthin.
 
 ## 9. Über uns
 
@@ -371,7 +371,7 @@ Angebot: Gratis-Check mit einem To-do pro Woche per Mail · Keyword: fernreise p
 
 ## Teil B · Angebot und Kommerz-Map (Kurs Woche 3, Tag 1 · 07.12.2026)
 
-Aus Strategy Day Kommerzialisierung, Teil 1. Preise sind Spannen, gerechnet wird am Mittwoch (Pricing). Ausführlich im Cockpit Part 2. Die Preise in Abschnitt 8 und in der Sales-Page-Skizze (ca. 10 €, Gruppen-Pass ca. 20 €) werden danach angepasst.
+Aus Strategy Day Kommerzialisierung, Teil 1. Preise sind Spannen, gerechnet wird am Mittwoch (Pricing). Ausführlich im Cockpit Part 2. Die Stufen stehen seit 07.12.2026 mit Spannen auf der Website (`src/data/preise.mjs`), nach dem Pricing nur dort die festen Preise eintragen.
 
 ### Commercial Motion
 

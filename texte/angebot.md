@@ -126,5 +126,5 @@ Dein Ziel ist nicht dabei? [Sag uns, wohin du willst](/kontakt), dann wissen wir
 
 ## Offen
 
-- **Preise:** „ca. 10 €“ und „ca. 20 €“ bleiben, bis ich die Preise in Woche 3 festlege. Dann „ca.“ streichen.
+- **Preise:** Seit 07.12.2026 stehen auf der Website die Stufen aus der Product Ladder (Pass ca. 10–12 €, Pass Plus ca. 19–24 €, Gruppen-Pass Plus ca. 39–49 €, Partner-Pass ca. 5 €), Quelle `src/data/preise.mjs`. Die Preise oben in diesem Text sind der alte Stand. Nach dem Pricing „ca.“ streichen.
 - **Testphase:** prüfen, ob die 7 Tage wirklich von allein enden, ohne automatische Umwandlung in einen bezahlten Pass (Abschnitt 8 und FAQ 5).
