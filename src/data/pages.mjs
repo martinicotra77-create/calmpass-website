@@ -58,6 +58,8 @@ export const pages = [
     job: 'Für Mara aus Ads und Newsletter: jede Woche nur das nächste To-do.' },
   { titel: 'Landingpage Last-Minute', url: '/lp/last-minute', bereich: 'versteckt',
     job: 'Für Tim aus Ads: sofort wissen, was zwingend ist und ob die Zeit reicht.' },
+  { titel: 'Kommerzialisierung', url: '/kommerzialisierung', bereich: 'versteckt',
+    job: 'Arbeitsseite (Kurs Woche 3, Tag 1): Customer Journey, Sales Cycle und Funnel, Product Ladder und Kommerz-Map. Nicht im Menü, noindex.' },
   { titel: 'Stil-Board', url: '/bausteine', bereich: 'versteckt',
     job: 'Zeigt alle Bausteine aus DESIGN.md Punkt 8 (Kurs Tag 4), nur zum Arbeiten.' },
   { titel: '404', url: '/404', bereich: 'versteckt',

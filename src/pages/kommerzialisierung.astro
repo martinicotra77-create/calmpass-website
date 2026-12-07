@@ -1,0 +1,70 @@
+---
+// /kommerzialisierung (versteckt, noindex), Arbeitsseite vom 07.12.2026: die vier Schritte aus dem Strategy Day
+// Kommerzialisierung (Kurs Woche 3, Tag 1). Inhalt kommt aus kommerzialisierung.md im Website-Ordner, eine Quelle
+// für diese Seite und die Dokumenten-Übersicht (miro/). Bei Änderungen nur die MD-Datei anpassen.
+import Site from '../layouts/Site.astro';
+import FotoKopf from '../components/bausteine/FotoKopf.astro';
+import SektionKopf from '../components/bausteine/SektionKopf.astro';
+import Karte from '../components/bausteine/Karte.astro';
+import Knopf from '../components/bausteine/Knopf.astro';
+import { Content, getHeadings } from '../../kommerzialisierung.md';
+
+const h2 = getHeadings().filter((h) => h.depth === 2);
+const finde = (wort: string) => h2.find((h) => h.text.includes(wort))?.slug ?? '';
+const schritte = [
+  { icon: 'route', titel: '1 · Customer Journey', text: 'Mara und Tim in fünf Phasen, von Awareness bis Advocacy, mit Lücken.', href: '#' + finde('Journey'), mehr: 'Zur Journey' },
+  { icon: 'liste', titel: '2 · Sales Cycle und Funnel', text: 'Übergabepunkt Gratis-Check, Engpass von der Testwoche zum Pass.', href: '#' + finde('Sales'), mehr: 'Zum Funnel' },
+  { icon: 'pass', titel: '3 · Product Ladder', text: 'Pass ca. 10–12 €, Pass Plus ca. 19–24 €, Door Opener „Testwoche nach Wahl“.', href: '#' + finde('Ladder'), mehr: 'Zur Ladder' },
+  { icon: 'karte', titel: '4 · Kommerz-Map', text: 'Jede Phase mit Frage, Angebot, Seite, nächstem Schritt und Kennzahl.', href: '#' + finde('Map'), mehr: 'Zur Map' },
+];
+---
+<Site url="/kommerzialisierung" seoTitel="Kommerzialisierung · Strategy Day Woche 3 · Calmpass">
+
+  <!-- 1 · Kopf -->
+  <FotoKopf bild="/bilder/markt.jpg" kicker="Strategy Day · Woche 3, Tag 1" titel="Vom Interesse" betont="zum Kauf."
+    text="Die vier Schritte vom 07.12.2026, gemeinsam erarbeitet: wie Mara und Tim zu Calmpass kommen, wo aus Besucher:innen Kontakte werden, was man kaufen kann und was auf welcher Seite passiert.">
+    <Knopf href="#schritte">Zu den vier Schritten</Knopf>
+    <p class="hinweis" slot="unter">Erste Version · Preise sind Spannen, gerechnet wird am Mittwoch.</p>
+  </FotoKopf>
+
+  <!-- 2 · Die vier Schritte -->
+  <section class="section" id="schritte" aria-labelledby="schritte-titel">
+    <div class="inner">
+      <SektionKopf kicker="Die vier Schritte" titel="Vom ersten Klick" betont="bis zur Empfehlung" id="schritte-titel" />
+      <ul role="list" class="vier rein">{schritte.map((s) => <li><Karte {...s} /></li>)}</ul>
+    </div>
+  </section>
+
+  <!-- 3 · Ergebnisse aus kommerzialisierung.md -->
+  <section class="section linien">
+    <div class="inner prosa">
+      <Content />
+    </div>
+  </section>
+</Site>
+
+<style>
+  .linien{border-top:var(--kontur);border-bottom:var(--kontur)}
+  .vier{display:grid;gap:var(--s-3);list-style:none;padding:0;margin:0}
+  .vier li{display:grid}
+  @media (min-width:700px){.vier{grid-template-columns:1fr 1fr}}
+  @media (min-width:1200px){.vier{grid-template-columns:repeat(4,1fr)}}
+
+  /* Text aus der MD-Datei: H1 und Einleitung stehen schon im Kopf */
+  .prosa{max-width:1100px}
+  .prosa :global(h1){display:none}
+  .prosa :global(h2){font-family:var(--serif);font-weight:400;font-size:var(--fs-h2, clamp(2rem,1.6rem + 1.6vw,3rem));line-height:1.05;margin:var(--s-7) 0 var(--s-4);padding-top:var(--s-6);border-top:var(--kontur);scroll-margin-top:var(--s-4)}
+  .prosa :global(h2:first-of-type){margin-top:var(--s-6)}
+  .prosa :global(h2 em){color:var(--c-petrol)}
+  .prosa :global(h3){font-size:1.2rem;font-weight:600;margin:var(--s-5) 0 var(--s-2)}
+  .prosa :global(p),.prosa :global(li){max-width:75ch;color:var(--c-text-2)}
+  .prosa :global(p + p){margin-top:var(--s-2)}
+  .prosa :global(strong){color:var(--c-text)}
+  .prosa :global(ul),.prosa :global(ol){padding-left:1.3em;display:grid;gap:6px;margin:var(--s-2) 0}
+  .prosa :global(blockquote){margin:var(--s-3) 0;padding:var(--s-3) var(--s-4);border-left:4px solid var(--c-petrol);background:var(--c-weiss);border-radius:var(--r-s)}
+  .prosa :global(table){display:block;overflow-x:auto;border-collapse:collapse;margin:var(--s-3) 0;font-size:.95rem;background:var(--c-weiss);border-radius:var(--r-m, 16px);border:var(--kontur)}
+  .prosa :global(th),.prosa :global(td){padding:12px 14px;text-align:left;vertical-align:top;border-bottom:var(--kontur);min-width:140px}
+  .prosa :global(th){background:var(--c-f-navy);color:var(--c-navy);font-weight:600}
+  .prosa :global(tr:last-child td){border-bottom:0}
+  .prosa :global(code){font-size:.9em;background:var(--c-f-navy);padding:1px 6px;border-radius:6px}
+</style>
