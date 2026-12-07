@@ -363,3 +363,51 @@ Angebot: Gratis-Check mit einem To-do pro Woche per Mail · Keyword: fernreise p
 8. **Das Angebot:** Gratis-Check, 7 Tage testen, Calmpass-Pass ca. 10 € (**offen**).
 9. **Einwände:** Hab doch Excel. · Stimmen die Infos? · Noch eine App? · Wann muss ich das Visum beantragen? · Ist das ein Abo?
 10. **Abschluss:** „Ein To-do pro Woche. Der Rest ist Vorfreude.“ Button, Mini-Footer.
+
+---
+
+## Teil B · Angebot und Kommerz-Map (Kurs Woche 3, Tag 1 · 07.12.2026)
+
+Aus Strategy Day Kommerzialisierung, Teil 1. Preise sind Spannen, gerechnet wird am Mittwoch (Pricing). Ausführlich im Cockpit Part 2. Die Preise in Abschnitt 8 und in der Sales-Page-Skizze (ca. 10 €, Gruppen-Pass ca. 20 €) werden danach angepasst.
+
+### Commercial Motion
+
+**App zuerst:** Man nutzt Calmpass erst selbst (Gratis-Check, dann Testwoche) und kauft den Pass, wenn man den Nutzen erlebt hat. **Später:** Partner (Travel-Creator, Reisebüros, Airlines) empfehlen Calmpass direkt nach der Buchung.
+
+### Signature Offer
+
+**Der Calmpass-Pass:** Wer selbst eine Fernreise plant, bekommt für genau diese Reise in der App zwei KI-Agenten. Sie recherchieren die Einreiseregeln mit offizieller Quelle und behalten alle Fristen im Blick, dazu kommt der Änderungs-Alarm. **Ca. 10–12 € pro Reise, kein Abo.** Wer auch Dokumente und Begleitung unterwegs will, nimmt den **Pass Plus für ca. 19–24 €** (zusätzlich Dokumenten-Agent und Tresor, Reise-Assistent unterwegs, Rückblick).
+
+### Product Ladder v1
+
+| Stufe | Angebot | Preis / Spanne | Status |
+| --- | --- | --- | --- |
+| Freebie | Gratis-Check (= Übergabepunkt) | 0 € | jetzt |
+| Tripwire | keine, die Testwoche übernimmt diese Rolle | – | nicht nötig |
+| Door Opener | Testwoche mit Startzeitpunkt nach Wahl | 0 € | jetzt |
+| Signature | Calmpass-Pass | ca. 10–12 € pro Reise | jetzt |
+| Order Bump | Partner-Pass für die Begleitung | ca. 5 € | jetzt |
+| Upsell | Pass Plus | ca. 19–24 € | jetzt |
+| Flagship | Gruppen-Pass Plus, bis 6 Personen | ca. 39–49 € | jetzt |
+| Cross-Sell | eSIM, Reiseversicherung über Partner-Links (als „Werbung“ gekennzeichnet) | offen | jetzt |
+| später | Instagram-DM per Stichwort, Jahres-Pass (ca. 49–69 € pro Jahr), Freunde werben, Empfehlungen durch Partner | – | später |
+
+### Door Opener
+
+**Testwoche mit Startzeitpunkt nach Wahl:** 7 Tage alles testen (Pass Plus), direkt oder zu einem Wunschtermin. Die App schlägt zum Beispiel 8 Wochen vor Abflug vor. Die Testwoche endet spätestens 14 Tage vor Abflug, bis zum Start bleibt der Gratis-Check. Nächster Schritt: `/danke` und die Mail nach dem Gratis-Check bieten „Testwoche starten: jetzt oder Wunschtermin“ an.
+
+### Übergabepunkt
+
+Aus Besucher:in wird Kontakt, wenn sie im Gratis-Check Reiseziel, Reisedatum und E-Mail eingibt und ihre Liste per Mail bekommt.
+
+### Kommerz-Map
+
+| Phase | Frage im Kopf (Mara · Tim) | Angebot (Ladder) | Touchpoint / Seite | Nächster Schritt | Funnel-KPI |
+| --- | --- | --- | --- | --- | --- |
+| Awareness | „Stimmt meine Liste überhaupt noch?“ · „Visum? Impfungen? Reicht die Zeit?“ | Länder-Check (offen, gratis) · später Instagram-DM | Sticker, Google → `/reiseziele/[land]`, Home-Hero · später Reel | Länder-Check lesen | Besuche der Länderseiten |
+| Consideration | „Stimmen eure Infos? Noch eine App?“ · „Googeln ist gratis.“ | Gratis-Check (Freebie, Übergabepunkt) | `/gratis-check`, `/lp/fruehplaner`, `/lp/last-minute`, `/angebot`, FAQ, Über uns | Liste anfordern | Leads (Gratis-Checks) |
+| Decision | „Lohnen sich 10 € für eine Reise in 9 Monaten?“ · „Reicht nicht die Gratis-Liste?“ | Testwoche nach Wahl → Pass, Partner-Pass, Pass Plus, Gruppen-Pass Plus | `/danke`, Mail-Strecke A/B, Preise auf `/angebot`, Kasse in der App | Testwoche starten → Pass kaufen | Anteil Check → Testwoche · Testwoche → Pass (Engpass) |
+| Retention | „Was, wenn sich bis April etwas ändert?“ · „Hab ich am Gate wirklich alles?“ | Pass im Einsatz · Upsell Pass Plus (14 Tage vor Abflug) · Cross-Sell eSIM, Versicherung | Push und Mail aus der App, Dokumenten-Tresor | Erstes To-do erledigt, Upgrade auf Plus | Aktivierung (erstes To-do in den ersten 7 Tagen), Anteil Upgrades |
+| Advocacy | „Die, die alles im Griff hat.“ · „Ohne Panik am Gate ✓“ | später: Freunde werben, Story-Vorlage, Jahres-Pass, Empfehlungen durch Partner | Rückblick-Mail, Story-Vorlage, Bewertung | Empfehlen, Pass für die nächste Reise | Empfehlungen, Wiederkäufe |
+
+**Sales Cycle:** Mara überlegter Kauf (Tage bis Wochen), Tim fast Impulskauf (eine Nacht, zahlt spätestens nach 7 Tagen). Mitentscheider:innen: offen. **Engpass:** vom Gratis-Check zum bezahlten Pass.
