@@ -28,7 +28,7 @@ import { preise, partnerPass } from '../data/preise.mjs';
 const testSchritte = [
   { titel: 'Gratis-Check machen', text: 'Ziel und Abflugdatum eingeben, deine Liste kommt per Mail.' },
   { titel: 'Start wählen', text: 'Gleich danach entscheidest du: Testwoche jetzt starten oder zu deinem Wunschtermin.' },
-  { titel: 'Nach 7 Tagen entscheiden', text: 'Die Testwoche endet von selbst. Willst du weitermachen, nimmst du einen Pass, sonst passiert nichts.' },
+  { titel: 'Nach 7 Tagen entscheiden', text: 'Die Testwoche endet von selbst, spätestens 14 Tage vor Abflug. Willst du weitermachen, nimmst du einen Pass. Kein Abo.' },
 ];
 
 const nutzen = [
@@ -156,20 +156,24 @@ const faq = [
   <!-- 7 · Testwoche nach Wahl (07.12.2026, Ziel der Buttons auf /danke) -->
   <section class="section bg-papier linien" id="testwoche" aria-labelledby="test-titel">
     <div class="inner">
-      <SektionKopf kicker="7 Tage testen" titel="Teste Calmpass," betont="wann es dir passt" id="test-titel">Nach dem Gratis-Check kannst du Calmpass 7 Tage lang kostenlos testen, mit allem, was der Pass Plus kann. Du entscheidest, wann deine 7 Tage starten.</SektionKopf>
-      <div class="zwei rein">
-        <ChipKarte chip={{ icon: 'funken', text: 'Sofort', art: 'ok' }} titel="Jetzt starten" punkte={[
-          { text: 'Deine 7 Tage starten heute' },
-          { text: 'Gut, wenn dein Abflug bald ist' },
-        ]} />
-        <ChipKarte chip={{ icon: 'kalender', text: 'Später', art: 'info' }} titel="Wunschtermin wählen" punkte={[
-          { text: 'Du bestimmst, wann deine 7 Tage starten' },
-          { text: 'Unser Vorschlag: 8 Wochen vor Abflug' },
-          { text: 'Bis dahin kommt deine Liste per Mail' },
-        ]} />
+      <SektionKopf kicker="7 Tage testen" titel="Teste Calmpass," betont="wann es dir passt" id="test-titel">Nach dem Gratis-Check kannst du Calmpass 7 Tage lang kostenlos testen, mit allem, was der Pass Plus kann. Tipp auf eine Karte, dann siehst du, wie es abläuft.</SektionKopf>
+      <!-- Die zwei Karten sind Schalter: Klick oder Enter klappt den Ablauf 01–03 darunter auf (Karten nacheinander). -->
+      <div class="zwei rein test-wahl">
+        <div class="wahl" role="button" tabindex="0" aria-expanded="false" aria-controls="test-ablauf" data-wahl="jetzt" data-schritt2="Deine 7 Tage starten gleich nach dem Gratis-Check. Gut, wenn dein Abflug bald ist.">
+          <ChipKarte chip={{ icon: 'funken', text: 'Sofort', art: 'ok' }} titel="Jetzt starten" punkte={[
+            { text: 'Deine 7 Tage starten heute' },
+            { text: 'Gut, wenn dein Abflug bald ist' },
+          ]} />
+        </div>
+        <div class="wahl" role="button" tabindex="0" aria-expanded="false" aria-controls="test-ablauf" data-wahl="spaeter" data-schritt2="Du wählst deinen Wunschtermin, zum Beispiel 8 Wochen vor Abflug. Bis dahin kommt deine Liste per Mail.">
+          <ChipKarte chip={{ icon: 'kalender', text: 'Später', art: 'info' }} titel="Wunschtermin wählen" punkte={[
+            { text: 'Du bestimmst, wann deine 7 Tage starten' },
+            { text: 'Unser Vorschlag: 8 Wochen vor Abflug' },
+            { text: 'Bis dahin kommt deine Liste per Mail' },
+          ]} />
+        </div>
       </div>
-      <div class="test-schritte"><Schritte schritte={testSchritte} /></div>
-      <p class="klein leise kleingedruckt">Die Testwoche endet spätestens 14 Tage vor deinem Abflug, damit du rechtzeitig weißt, ob du den Pass willst. Kein Abo, du musst nichts kündigen.</p>
+      <div class="test-ablauf" id="test-ablauf" aria-live="polite"><Schritte schritte={testSchritte} /></div>
       <div class="test-knoepfe"><Knopf href="/gratis-check">Gratis-Check starten</Knopf><Knopf art="zweit" href="#preise" data-zu-preisen>Was es danach kostet</Knopf></div>
     </div>
   </section>
@@ -195,12 +199,50 @@ const faq = [
   </section>
 </Site>
 
+<script>
+  // Testwoche: Klick oder Enter/Leertaste auf eine Karte klappt den Ablauf 01–03 auf und passt Schritt 02 an.
+  // Nochmal auf dieselbe Karte: zu.
+  const ablauf = document.querySelector<HTMLElement>('#test-ablauf');
+  const karten = [...document.querySelectorAll<HTMLElement>('.wahl')];
+  const text2 = ablauf?.querySelector<HTMLElement>('.schritt:nth-child(2) p:not(.schritt-nr)');
+  const waehle = (k: HTMLElement) => {
+    if (!ablauf) return;
+    const war = k.getAttribute('aria-expanded') === 'true';
+    karten.forEach((x) => x.setAttribute('aria-expanded', 'false'));
+    ablauf.classList.remove('offen');
+    if (war) return;
+    if (text2 && k.dataset.schritt2) text2.textContent = k.dataset.schritt2;
+    k.setAttribute('aria-expanded', 'true');
+    void ablauf.offsetWidth; // Animation startet bei jedem Wechsel neu
+    ablauf.classList.add('offen');
+  };
+  karten.forEach((k) => {
+    k.addEventListener('click', () => waehle(k));
+    k.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); waehle(k); } });
+  });
+</script>
+
 <style>
   .einblick-sek{padding-top:var(--s-6)}
   .linien{border-top:var(--kontur);border-bottom:var(--kontur)}
   .kleingedruckt{margin-top:var(--s-4)}
-  :global(.test-schritte){margin-top:var(--s-6)}
-  .test-knoepfe{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-5)}
+  /* Testwoche: Karten als Schalter, Ablauf klappt auf, Buttons mittig */
+  .wahl{display:grid;border-radius:var(--r-l);cursor:pointer;transition:transform var(--t-normal) var(--ease)}
+  .wahl :global(.chip-karte){height:100%;border:1px solid transparent;transition:border-color var(--t-schnell) var(--ease),box-shadow var(--t-normal) var(--ease)}
+  @media (hover:hover){.wahl:hover{transform:translateY(-4px)}.wahl:hover :global(.chip-karte){box-shadow:var(--sh-2)}}
+  .wahl:focus-visible{outline:3px solid var(--c-petrol);outline-offset:4px}
+  .wahl[aria-expanded="true"] :global(.chip-karte){border-color:var(--c-petrol);box-shadow:0 0 0 3px var(--c-f-petrol),var(--sh-2)}
+  :global(.js) .test-ablauf{display:grid;grid-template-rows:0fr;transition:grid-template-rows 500ms var(--ease)}
+  :global(.js) .test-ablauf > :global(*){overflow:hidden;min-height:0}
+  :global(.js) .test-ablauf.offen{grid-template-rows:1fr}
+  .test-ablauf :global(.schritte){padding-top:var(--s-5)}
+  :global(.js) .test-ablauf :global(.schritt){opacity:0;transform:translateY(24px)}
+  :global(.js) .test-ablauf.offen :global(.schritt){animation:schritt-rein 500ms var(--ease) forwards}
+  .test-ablauf.offen :global(.schritt:nth-child(2)){animation-delay:150ms}
+  .test-ablauf.offen :global(.schritt:nth-child(3)){animation-delay:300ms}
+  @keyframes schritt-rein{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){:global(.js) .test-ablauf,:global(.js) .test-ablauf.offen :global(.schritt){transition:none;animation:none;opacity:1;transform:none}}
+  .test-knoepfe{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s-2);margin-top:var(--s-6)}
   .partner-pass{margin-top:var(--s-4);padding:var(--s-3) var(--s-4);border-radius:var(--r-l);background:var(--c-weiss);border:var(--kontur);max-width:none}
   .zwei{display:grid;gap:var(--s-3)}
   @media (min-width:900px){.zwei{grid-template-columns:1fr 1fr;gap:var(--s-4)}}
