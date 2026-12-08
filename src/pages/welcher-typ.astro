@@ -11,6 +11,7 @@ import DreiKarten from '../components/bausteine/DreiKarten.astro';
 import GratisCheck from '../components/bausteine/GratisCheck.astro';
 import Knopf from '../components/bausteine/Knopf.astro';
 import Ratgeber from '../components/bausteine/Ratgeber.astro';
+import Akkordeon from '../components/bausteine/Akkordeon.astro';
 import { seoTexte } from '../data/seo-texte.mjs';
 const seo = seoTexte['/welcher-typ']; // Ratgeber, Fragen, Titel und Meta aus seo-texte.md (08.12.2026)
 
@@ -64,7 +65,7 @@ const gleich = [
   </section>
 
   <!-- Ratgeber: SEO-Text aus seo-texte.md -->
-  <Ratgeber seite="/welcher-typ" ohne={['Die Faustregel: 6 Wochen', 'Welcher Weg passt zu dir?']} />
+  <Ratgeber seite="/welcher-typ" ohne={['Die Faustregel: 6 Wochen', 'Welcher Weg passt zu dir?']} fragen={false} />
 
   <!-- 4 · Gratis-Check -->
   <section class="section bg-papier linien" id="check" aria-labelledby="check-titel">
@@ -73,6 +74,13 @@ const gleich = [
         Gib Ziel und Abflugdatum ein. Am Datum sehen wir, welcher Typ du bist, und schicken dir die passende Liste per Mail.
       </SektionKopf>
       <GratisCheck id="typ" />
+    </div>
+  </section>
+
+  <!-- 5 · FAQ zuletzt vor dem Footer (Fragen aus seo-texte.md) -->
+  <section class="section" aria-labelledby="faq-titel">
+    <div class="inner">
+      <Akkordeon fragen={seo.fragen} titel="Häufige" betont="Fragen" titelId="faq-titel" rahmen schema />
     </div>
   </section>
 </Site>

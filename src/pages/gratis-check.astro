@@ -8,6 +8,7 @@ import GratisCheck from '../components/bausteine/GratisCheck.astro';
 import Checkliste from '../components/bausteine/Checkliste.astro';
 import Akkordeon from '../components/bausteine/Akkordeon.astro';
 import Ratgeber from '../components/bausteine/Ratgeber.astro';
+import Schluss from '../components/bausteine/Schluss.astro';
 import { seoTexte } from '../data/seo-texte.mjs';
 const seo = seoTexte['/gratis-check']; // Ratgeber, Fragen, Titel und Meta aus seo-texte.md (08.12.2026)
 
@@ -46,6 +47,9 @@ const faq = [
 
   <!-- Ratgeber: SEO-Text aus seo-texte.md -->
   <Ratgeber seite="/gratis-check" ohne={['So funktioniert der Gratis-Check']} fragen={false} />
+
+  <!-- Schluss-Band zwischen Ratgeber und FAQ (08.12.2026) -->
+  <Schluss />
 
   <!-- 3 · FAQ zuletzt vor dem Footer -->
   <section class="section linien" aria-labelledby="faq-titel">

@@ -17,6 +17,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { angaben } from '../../data/laender-angaben.mjs';
 import Ratgeber from '../../components/bausteine/Ratgeber.astro';
+import Akkordeon from '../../components/bausteine/Akkordeon.astro';
 import { seoTexte } from '../../data/seo-texte.mjs';
 
 export function getStaticPaths() {
@@ -97,7 +98,7 @@ const hilfe = [
   </section>
 
   <!-- 5 · Ratgeber (nur wenn es einen SEO-Text gibt) -->
-  {seo && <Ratgeber seite={`/reiseziele/${land.slug}`} titel={`Einreise ${kurz}`} betont="im Detail" ohneEinleitung={false} />}
+  {seo && <Ratgeber seite={`/reiseziele/${land.slug}`} titel={`Einreise ${kurz}`} betont="im Detail" ohneEinleitung={false} fragen={false} />}
 
   <!-- 6 · Andere Länder -->
   <section class="section bg-papier linien" aria-labelledby="andere-titel">
@@ -106,6 +107,15 @@ const hilfe = [
       <Auswahl text="Land wählen" zusatz="15 Fernziele" eintraege={laender.map((l) => ({ name: l.name, href: `/reiseziele/${l.slug}` }))} />
     </div>
   </section>
+
+  <!-- 7 · FAQ zuletzt vor dem Footer (nur mit SEO-Text, Fragen aus seo-texte.md) -->
+  {seo && seo.fragen.length > 0 && (
+    <section class="section" aria-labelledby="faq-titel">
+      <div class="inner">
+        <Akkordeon fragen={seo.fragen} titel="Häufige" betont="Fragen" titelId="faq-titel" rahmen schema />
+      </div>
+    </section>
+  )}
 </Site>
 
 <style>
