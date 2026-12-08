@@ -53,6 +53,7 @@ function markdown(md) {
     }
     const p = [];
     while (i < zeilen.length && zeilen[i].trim() && !/^(#{1,6}\s|```|>|\|)/.test(zeilen[i]) && !/^\s*([-*+]|\d+[.)])\s+/.test(zeilen[i])) p.push(zeilen[i++].trim());
+    if (!p.length) p.push(zeilen[i++].trim()); // Schutz: Zeile passt zu keinem Muster (z. B. „|“ ohne Tabelle), sonst Endlosschleife
     out.push(`<p>${inline(p.join(' '))}</p>`);
   }
   return out.join('\n');
