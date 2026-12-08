@@ -20,7 +20,7 @@ Woche 2: Übung 1 (Website-Job) und Übung 2 (Sitemap), danach BRIEF.md (v1.9), 
 | `fundament.md` | Kurzfassung des Strategischen Fundaments für die Website |
 | `BRIEF.md` | Briefing für die Website, Version 1.9 (mit Keyword-Map, Regeln für Texte und Sales-Page-Skizze am Ende) |
 | `DESIGN.md` | Look der Website, Version 2.10: Farben, Schrift, Abstände, Formen, Bilder, Bewegung, Gestaltungsregeln mit Abschluss-Check, Punkt 8 Bausteine, Länder-Clips mit Links |
-| **`moodboard/moodboard.html`** | Doppelklick: Bildwelt „Weite, Licht und Ruhe“ (5 Fotos, So ja / So nicht, Farben). `moodboard/leitbild-prompt.md`: Prompt fürs Hero-Bild (Nano Banana oder Canva, 16:9) |
+| **`moodboard/moodboard.html`** | Doppelklick: Bildwelt „Weite, Licht und Ruhe“ (5 Fotos, So ja / So nicht, Farben). `moodboard/leitbild-prompt.md`: Prompt fürs Hero-Bild. `moodboard/bildset-prompts.md`: Prompts für alle KI-Bilder (Welle 1 und 2 eingebaut, Rohfassungen in `bilder-roh/`, nicht im Repo) |
 | **`konzept/designkonzept-v1.html`** | Doppelklick: Designkonzept Startseite + KI-Reiseplaner-Dashboard (Umschalter unten). Bilder in `konzept/bilder/`, Schrift in `konzept/schriften/` |
 | `referenzen/` | Die vier gültigen Referenzbilder für den Look 2.0 (DESIGN.md Punkt 7) |
 | `public/clips/` | Stumme Länder-Clips (mp4 + Standbild jpg) für die Länderköpfe, Herkunft in `src/data/bildnachweis.mjs` und DESIGN.md „Länder-Clips“ |

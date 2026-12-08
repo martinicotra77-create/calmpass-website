@@ -2,6 +2,8 @@
 
 Kurs Woche 3, Tag 2, Schritt 3 „Bildwelt“ (08.12.2026). Regel in DESIGN.md Punkt 5: KI-Bilder und Clips sind erlaubt, wenn sie wie echte Fotos wirken und zum Look passen.
 
+> **Stand 08.12.2026:** Welle 1 und 2 sind generiert und eingebaut (Liste in DESIGN.md Punkt 5 „KI-Bilder“). Welle 3 entfällt, die Länderseiten haben Pexels-Clips. Kein Hero-Clip, der Hero bleibt Standbild.
+
 **So gehst du vor:**
 
 1. **Bilder in Nano Banana** (Gemini-App, „Bild erstellen“). Prompt auf Englisch einfügen = **Stil-Block + Motiv** + Negativ-Block. Format wie angegeben, **höchste Auflösung, die das Tool anbietet** (Ziel mind. 2560 px breit).
@@ -92,5 +94,5 @@ Thailand, Japan, Sri Lanka, Vietnam, Indonesien und Malediven haben schon ein Bi
 
 - Alles in `capstone-website/bilder-roh/` legen und mir sagen, welche Welle fertig ist.
 - Ich prüfe jedes Bild gegen Leitbild und DESIGN.md, schneide auf die Formate zu, mache Web-Fassungen (WebP + JPEG, Köpfe 2560 px, Handy-Fassung 1200 px) und baue sie ein.
-- Danach Schritt 4 „Motion“: Hero-Clip stumm in Schleife, Standbild als Vorschau, unter 3 MB, am Handy und bei „Bewegung reduzieren“ nur das Standbild.
+
 - Credits im Tool prüfen und ein Ausgabenlimit setzen.
