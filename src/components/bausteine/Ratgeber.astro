@@ -4,6 +4,8 @@
 // darunter lugt die nächste hervor. Pfeile hoch/runter, Klick auf die nächste Karte oder Pfeiltasten schieben die Karten
 // weich nach oben bzw. unten. Kein Autoplay. Bei „Bewegung reduzieren“ wechselt die Karte ohne Gleiten.
 // 08.12.2026: Titelliste links entfernt (Wunsch Martina), nur noch das Karussell, mittig mit max. 880 px Breite.
+// 08.12.2026: alle Karten gleich hoch (die längste zählt), die Seite springt beim Blättern nicht mehr. Kopf mittig.
+// Abstand zu normalen Sections oben und unten je einmal --section-y (CSS unten).
 // Ohne JavaScript stehen alle Karten untereinander (Google liest den ganzen Text).
 // Die Einleitung ist die erste Karte „Worum es geht“. Darüber ein Section-Kopf (Kicker „Ratgeber“), darunter auf Wunsch
 // die Fragen als Akkordeon mit FAQ-Auszeichnung für Google.
@@ -37,7 +39,7 @@ const karten = [
 ---
 <section class="section ratgeber" aria-labelledby={id}>
   <div class="inner">
-    <SektionKopf kicker={kicker} titel={titel} betont={betont} id={id} />
+    <SektionKopf kicker={kicker} titel={titel} betont={betont} id={id} art="mitte" />
     <div class="karussell" data-karussell role="region" aria-roledescription="Karussell" aria-label={`Ratgeber: ${titel}${betont ? ' ' + betont : ''}`}>
       <div class="buehne">
         <div class="fenster" data-fenster>
@@ -79,13 +81,20 @@ const karten = [
     k.querySelector<HTMLElement>("[data-steuerung]")!.hidden = false;
     k.classList.add("aktiv");
     let jetzt = 0;
+    // 08.12.2026: alle Karten so hoch wie die längste, das Fenster bleibt gleich hoch, die Seite springt beim Blättern nicht
+    let hoehe = 0;
+    const messen = () => {
+      karten.forEach((c) => (c.style.minHeight = ""));
+      hoehe = Math.max(...karten.map((c) => c.offsetHeight));
+      karten.forEach((c) => (c.style.minHeight = `${hoehe}px`));
+      fenster.style.height = `${hoehe + VORSCHAU}px`;
+    };
     const zeige = (i: number, sofort = false) => {
       jetzt = Math.max(0, Math.min(karten.length - 1, i));
       const karte = karten[jetzt];
       const letzte = jetzt === karten.length - 1;
       k.classList.toggle("ohne-gleiten", sofort || ruhig.matches);
       spur.style.transform = `translateY(${-karte.offsetTop}px)`;
-      fenster.style.height = `${karte.offsetHeight + (letzte ? 0 : VORSCHAU)}px`;
       karten.forEach((c, n) => { c.classList.toggle("ist-aktiv", n === jetzt); c.toggleAttribute("inert", n !== jetzt); });
       zaehler.textContent = `${jetzt + 1} / ${karten.length}`;
       zurueck.disabled = jetzt === 0;
@@ -99,8 +108,16 @@ const karten = [
       if (e.key === "ArrowDown") { e.preventDefault(); zeige(jetzt + 1); }
       if (e.key === "ArrowUp") { e.preventDefault(); zeige(jetzt - 1); }
     });
-    new ResizeObserver(() => zeige(jetzt, true)).observe(fenster.parentElement!);
-    zeige(0, true);
+    // Nur bei geänderter Breite neu messen (Höhe ändert sich sonst durch das Messen selbst)
+    let breite = 0;
+    new ResizeObserver(() => {
+      const b = fenster.clientWidth;
+      if (b === breite) return;
+      breite = b;
+      messen();
+      zeige(jetzt, true);
+    }).observe(fenster);
+    document.fonts?.ready.then(() => { messen(); zeige(jetzt, true); });
   });
 </script>
 
@@ -136,6 +153,10 @@ const karten = [
   .zaehler{min-width:5ch;text-align:center;font-variant-numeric:tabular-nums;color:var(--c-text-2)}
 
   .ratgeber :global(.ratgeber-fragen){margin-top:var(--s-8)}
+  /* Abstände (08.12.2026): zu normalen Sections ohne Hintergrund oben und unten je einmal --section-y statt doppelt,
+     zu Foto-Bändern bleibt es wie gehabt. So ist der Ratgeber oben und unten gleich weit weg. */
+  :global(.section:not(.bg-papier):has(+ .ratgeber)){padding-bottom:0}
+  :global(.ratgeber + .section:not(.bg-papier)),:global(.ratgeber + script + .section:not(.bg-papier)){padding-top:0}
 
   @media (min-width:1024px){
     .karte{padding:36px 40px}

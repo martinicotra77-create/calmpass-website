@@ -43,7 +43,7 @@ a{color:var(--c-petrol);text-decoration:underline;text-underline-offset:.18em;te
 @media (min-width:1024px){.sek-kopf.sek-kopf-stapel{grid-template-columns:minmax(0,1fr);gap:var(--s-3);align-items:start}}
 .sek-kopf-stapel p:not(.kicker){max-width:560px}
 .sek-kopf-mitte{justify-items:center;text-align:center}
-.sek-kopf-mitte h2{margin-inline:auto}
+.sek-kopf-mitte h2,.sek-kopf-mitte .kicker{margin-inline:auto} /* Kicker auch mittig (08.12.2026) */
 .link-pfeil{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:var(--s-2);font-weight:600;color:var(--c-petrol);text-decoration:none;transition:gap var(--t-schnell) var(--ease)}
 .link-pfeil{text-decoration-line:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:5px;transition:color var(--t-schnell) var(--ease),text-decoration-color var(--t-schnell) var(--ease)}
 @media (hover:hover){.link-pfeil:hover{color:var(--c-petrol-hover);text-decoration-color:currentColor}}
