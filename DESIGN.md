@@ -143,7 +143,7 @@ Die Quellen-Leiste nach dem Hero ist seit 03.12.2026 weg, die Quellen stehen im 
 
 ### Länder-Clips (08.12.2026)
 
-Alle 15 Länderseiten zeigen im Kopf einen **echten, stummen Clip in Schleife** statt eines Fotos. Quelle: **Pexels** (frei nutzbar, kein Wasserzeichen), Urheber:innen stehen im Impressum. Dateien: `public/clips/<land>.mp4` (1600 × 900, 7–21 s, ohne Ton, höchstens 3,3 MB) und `<land>.jpg` (Standbild). Australien zeigt die Zwölf Apostel statt Uluru (auf Pexels gibt es keinen ruhigen Uluru-Clip im Querformat).
+Alle 15 Länderseiten zeigen im Kopf einen **echten, stummen Clip in Schleife** statt eines Fotos. Quelle: **Pexels** (frei nutzbar, kein Wasserzeichen), Urheber:innen stehen im Impressum. Dateien: `public/clips/<land>.mp4` (1600 × 900, 7–21 s, ohne Ton, höchstens 3,3 MB) und `<land>.jpg` (Standbild). Australien zeigt seit dem 08.12.2026 den Uluru (vorher kurz die Zwölf Apostel).
 
 **Zum Anschauen:** „Seite“ öffnet die Länderseite online (Clip läuft am Desktop), „Original“ das Video bei Pexels. Lokal liegen alle Clips in `public/clips/`.
 
@@ -163,7 +163,7 @@ Alle 15 Länderseiten zeigen im Kopf einen **echten, stummen Clip in Schleife** 
 | Südafrika | Tafelberg im rosa Morgenlicht, vorne Felsen und Wellen | Jean van der Meulen | 3,2 MB | 20 s | [Seite](https://martinicotra77-create.github.io/calmpass-website/website/reiseziele/suedafrika/) | [Pexels](https://www.pexels.com/video/view-of-table-mountain-from-a-rocky-beach-at-sunrise-11254215/) |
 | Indien | Taj Mahal als Silhouette im orangen Morgendunst | Sahil Singh Raahee | 0,2 MB | 10 s | [Seite](https://martinicotra77-create.github.io/calmpass-website/website/reiseziele/indien/) | [Pexels](https://www.pexels.com/video/taj-mahal-silhouette-at-sunrise-38264084/) |
 | Peru | Machu Picchu von oben, Wolken um den Huayna Picchu | Lost Souls NV | 1,2 MB | 7 s | [Seite](https://martinicotra77-create.github.io/calmpass-website/website/reiseziele/peru/) | [Pexels](https://www.pexels.com/video/aerial-view-of-machu-picchu-in-cloudy-weather-29604765/) |
-| Australien | Zwölf Apostel an der Great Ocean Road, blaues Meer und Brandung | Balwinder Singh | 1,3 MB | 10 s | [Seite](https://martinicotra77-create.github.io/calmpass-website/website/reiseziele/australien/) | [Pexels](https://www.pexels.com/video/the-twelve-apostles-great-ocean-road-australia-28195610/) |
+| Australien | Uluru in der roten Wüste, davor die Straße mit einem kleinen Campervan, von oben | Tim Probst | 2,6 MB | 16 s | [Seite](https://martinicotra77-create.github.io/calmpass-website/website/reiseziele/australien/) | [Pexels](https://www.pexels.com/video/aerial-view-of-uluru-with-van-journeying-40452575/) |
 
 **Zu beachten:** Bei Malediven, Kenia und Tansania nennt Pexels den Ort nicht sicher (Malediven nur „beach resort“). USA und Südafrika zeigen Brandung, also etwas mehr Bewegung als „ruhiges Wasser“. Sri Lanka, Vietnam und Indonesien sind bedeckt statt goldener Stunde.
 
