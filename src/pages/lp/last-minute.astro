@@ -2,7 +2,9 @@
 // Landingpage B · Last-Minute (/lp/last-minute, versteckt, noindex) im Look 2.0, nur aus Bausteinen (04.12.2026).
 // Aufbau nach der Sales-Page-Skizze in BRIEF.md (10 Abschnitte). Kopf und Footer wie auf allen Seiten, ein CTA
 // „Meine Liste anfordern“ (springt zum Gratis-Check unten), nach jedem zweiten Abschnitt wiederholt.
-// Keine erfundenen Zahlen, Preise oder Stimmen. Die Zeitachse ist ein Beispiel ohne feste Regeln.
+// Keine erfundenen Zahlen, Preise oder Stimmen. 08.12.2026: Texte überarbeitet (Skill copywriting), Beispiel-Zeitachse
+// mit echten Kenia-Angaben (Persona Tim) aus src/data/laender-angaben.mjs (Auswärtiges Amt, abgerufen 08.12.2026).
+// Texte in texte/lp-last-minute.md.
 import Site from '../../layouts/Site.astro';
 import FotoKopf from '../../components/bausteine/FotoKopf.astro';
 import SektionKopf from '../../components/bausteine/SektionKopf.astro';
@@ -24,15 +26,15 @@ const kennst = [
 ];
 
 const beispiel = [
-  { zeit: 'Heute', titel: 'Reisepass prüfen', text: 'Gültig genug für dein Ziel? Wenn nicht, gibt es beim Bürgeramt den Expressreisepass.', chip: 'Dringend', art: 'warn' as const },
-  { zeit: 'Diese Woche', titel: 'Einreisegenehmigung oder Visum', text: 'Ob du eins brauchst und wie lange es dauert, steht im Länder-Check, mit Link zur offiziellen Antragsseite.', chip: 'Bald', art: 'warn' as const },
-  { zeit: 'Diese Woche', titel: 'Reisemedizinische Beratung', text: 'Termin anfragen und klären, welche Impfungen du persönlich brauchst.', chip: 'Bald', art: 'warn' as const },
-  { zeit: 'Vor dem Abflug', titel: 'Einreiseformular und Dokumente', text: 'Falls dein Ziel ein Online-Formular will, erinnern wir dich rechtzeitig.', chip: 'Hat Zeit', art: 'ok' as const },
+  { zeit: 'Heute', titel: 'Reisepass prüfen', text: 'Für Kenia muss er noch sechs Monate über dein Reiseende hinaus gültig sein. Wenn nicht, gibt es beim Bürgeramt den Expressreisepass.', chip: 'Dringend', art: 'warn' as const },
+  { zeit: 'Diese Woche', titel: 'eTA beantragen', text: 'Spätestens 72 Stunden vor der Abreise, auf der offiziellen Seite. Dabei schließt du die kenianische Krankenversicherung ab, die beim Antrag Pflicht ist.', chip: 'Dringend', art: 'warn' as const },
+  { zeit: 'Diese Woche', titel: 'Reisemedizinische Beratung', text: 'Termin anfragen. Vorgeschrieben ist bei direkter Einreise aus Deutschland keine Impfung, was du persönlich brauchst, klärst du dort.', chip: 'Bald', art: 'warn' as const },
+  { zeit: 'Vor dem Abflug', titel: 'Rückflugticket griffbereit', text: 'Bei der Einreise musst du ein Rück- oder Weiterreiseticket zeigen können. Am besten liegt es im Tresor.', chip: 'Hat Zeit', art: 'ok' as const },
 ];
 
 const bekommst = [
   { icon: 'liste', text: '<strong>Deine Liste nach Frist,</strong> das Dringendste oben' },
-  { icon: 'funken', text: '<strong>Express-Modus:</strong> nur, was wirklich zählt' },
+  { icon: 'funken', text: '<strong>Express-Modus:</strong> nur, was bis zu deinem Abflug noch zählt' },
   { icon: 'external-link', text: '<strong>Link zur offiziellen Antragsseite,</strong> mit der offiziellen Gebühr' },
   { icon: 'glocke', text: '<strong>Erinnerungen</strong> bis zum Abflug' },
 ];
@@ -40,7 +42,7 @@ const bekommst = [
 const einwaende = [
   { frage: 'Googeln ist doch gratis?', antwort: 'Stimmt. Aber du musst selbst herausfinden, welche Seite offiziell ist und was zuerst kommt. Calmpass sortiert das für dich, mit Link zur Quelle. Und der Gratis-Check kostet auch nichts.' },
   { frage: 'Reicht die Zeit überhaupt noch?', antwort: 'Das hängt von deinem Ziel ab. Im Gratis-Check siehst du für dein Datum, was dringend ist und wo es eng wird.' },
-  { frage: 'Kann ich ein Visum kurzfristig beantragen?', antwort: 'Für manche Länder geht das online in wenigen Tagen, für andere nicht. Im Länder-Check siehst du, ob die Zeit für dein Ziel reicht.' },
+  { frage: 'Kann ich ein Visum kurzfristig beantragen?', antwort: 'Kommt aufs Land an. Das E-Visum für Indien geht bis spätestens vier Tage vor der Einreise, in Tansania dauert die Bearbeitung mindestens zehn Arbeitstage. Im <a href="/reiseziele">Länder-Check</a> siehst du die Frist für dein Ziel.' },
   { frage: 'Wie bekomme ich schnell einen Reisepass?', antwort: 'Beim Bürgeramt gibt es gegen Aufpreis den Expressreisepass, der meist in wenigen Werktagen fertig ist.' },
   { frage: 'Ist das ein Abo?', antwort: 'Nein. Der Gratis-Check kostet nichts, den Calmpass-Pass zahlst du einmal pro Reise.' },
 ];
@@ -66,7 +68,7 @@ const einwaende = [
   <section class="section linien" aria-labelledby="loesung-titel">
     <div class="inner">
       <SektionKopf kicker="Ohne Plan wird es hektisch" titel="Erst das Dringende," betont="dann der Rest" id="loesung-titel">
-        Manche Einreisegenehmigungen und Impfungen brauchen Vorlauf. Calmpass sortiert alles für dein Ziel nach Dringlichkeit und zeigt dir, ob die Zeit noch reicht. So könnte deine Liste aussehen:
+        Manche Einreisegenehmigungen und Impfungen brauchen Vorlauf. Calmpass sortiert alles für dein Ziel nach Dringlichkeit und zeigt dir, ob die Zeit noch reicht. So sieht das für Kenia aus, Abflug in 3 Wochen:
       </SektionKopf>
       <Zeitachse punkte={beispiel} />
       <div class="cta-zeile"><Knopf href="#check">Meine Liste anfordern</Knopf></div>

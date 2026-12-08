@@ -1,6 +1,6 @@
 ---
 // /gratis-check im Look 2.0, nur aus Bausteinen (04.12.2026). Inhalt aus BRIEF.md Punkt 11 (Formular, Strecken A/B,
-// Double-Opt-in, kein Konto, keine Gesundheitsdaten). Kein eigenes Text-Dokument, Texte im Ton von texte/home.md.
+// Double-Opt-in, kein Konto, keine Gesundheitsdaten). Texte in texte/gratis-check.md (08.12.2026, Skill copywriting).
 import Site from '../layouts/Site.astro';
 import FotoKopf from '../components/bausteine/FotoKopf.astro';
 import SektionKopf from '../components/bausteine/SektionKopf.astro';
@@ -10,7 +10,7 @@ import Akkordeon from '../components/bausteine/Akkordeon.astro';
 
 const punkte = [
   { icon: 'nutzer', text: '<strong>Kein Konto:</strong> nur Ziel, Datum und Mail' },
-  { icon: 'lock', text: '<strong>Keine Gesundheitsdaten:</strong> Impfungen zeigen wir dir, abfragen tun wir nichts' },
+  { icon: 'lock', text: '<strong>Keine Gesundheitsdaten:</strong> Welche Impfungen vorgeschrieben sind, steht in deiner Liste. Nach deiner Gesundheit fragen wir nicht.' },
   { icon: 'glocke', text: '<strong>Erst bestätigen:</strong> Du bekommst eine Mail mit Link, danach kommt deine Liste' },
   { icon: 'x', text: '<strong>Abmelden mit einem Klick,</strong> in jeder Mail' },
 ];
@@ -19,6 +19,7 @@ const faq = [
   { frage: 'Was muss ich eingeben, brauche ich ein Konto?', antwort: 'Nur dein Reiseziel, dein Abflugdatum und deine Mail-Adresse. Ein Konto brauchst du nicht.' },
   { frage: 'Was passiert mit meinen Daten?', antwort: 'Wir nutzen sie nur, um dir deine Liste zu schicken. Gesundheitsdaten fragen wir im Gratis-Check nicht ab. Mehr dazu steht im <a href="/datenschutz">Datenschutz</a>.' },
   { frage: 'Warum fragt ihr nach dem Abflugdatum?', antwort: 'Damit die Liste zu deiner Zeit passt. Bei mehr als 6 Wochen bekommst du jede Woche ein To-do, bei 6 Wochen oder weniger sofort die wichtigsten Punkte, sortiert nach Frist.' },
+  { frage: 'Woher kommen die Infos?', antwort: 'Aus den Reise- und Sicherheitshinweisen des Auswärtigen Amts und von den offiziellen Visa-Stellen. Bei jedem Punkt steht die Quelle und wann wir sie abgerufen haben. Maßgeblich ist immer die zuständige Stelle.' },
   { frage: 'Was kostet der Gratis-Check?', antwort: 'Nichts. Willst du später alles auf einmal sehen, kannst du Calmpass 7 Tage testen. Mehr auf <a href="/angebot">So funktioniert\'s</a>.' },
 ];
 ---
