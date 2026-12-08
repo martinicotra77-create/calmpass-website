@@ -252,6 +252,8 @@ Hier steht nur, was noch offen ist. Erledigtes ist oben in den Abschnitten mit �
 
 ## Keyword-Map (Kurs Woche 2, Tag 5, Schritt 1 · 04.12.2026)
 
+> **Neuer Stand (08.12.2026):** Keywordmapping für alle Seiten und 15 Länder in `seo-keywordmapping.md`, SEO-Texte in `seo-texte.md`.
+
 Recherche wie mit Ahrefs/Sistrix, erst mit Websuche, dann mit **Firecrawl** gegengelesen (Pflicht-Werkzeug, Gratis-Konto). Volumen nur aus **Google Trends** (Deutschland, 12 Monate), keine erfundenen Suchvolumen. Zahlen mit ≈ sind umgerechnet auf „urlaub checkliste“ = 1 (aus dem Breakout, `keyword-detektiv.md`). Werte ohne ≈ stammen aus einem eigenen Vergleich (0–100) und sind nicht auf diese Skala umgerechnet.
 
 ### Wettbewerbs-Check
