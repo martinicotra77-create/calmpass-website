@@ -12,6 +12,8 @@ import GratisCheck from '../../components/bausteine/GratisCheck.astro';
 import Auswahl from '../../components/bausteine/Auswahl.astro';
 import Knopf from '../../components/bausteine/Knopf.astro';
 import { laender, byUrl } from '../../data/pages.mjs';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { angaben } from '../../data/laender-angaben.mjs';
 
 export function getStaticPaths() {
@@ -23,7 +25,10 @@ const page = { ...vorlage, titel: `Länder-Check ${land.name}`, url: `/reiseziel
 
 // Foto pro Land, sonst Strand
 const fotos: Record<string, string> = { thailand: 'phuket', japan: 'kyoto', kenia: 'kenia', peru: 'peru', indonesien: 'bali', tansania: 'kenia' };
-const bild = `/bilder/${fotos[land.slug] ?? 'strand'}.jpg`;
+// Clip pro Land (08.12.2026, echte Videos von Pexels): public/clips/<slug>.mp4 + Standbild <slug>.jpg. Fehlt er, bleibt das Foto.
+const hatClip = existsSync(join(process.cwd(), 'public', 'clips', `${land.slug}.mp4`));
+const clip = hatClip ? `/clips/${land.slug}.mp4` : undefined;
+const bild = hatClip ? `/clips/${land.slug}.jpg` : `/bilder/${fotos[land.slug] ?? 'strand'}.jpg`;
 const kurz = land.name.replace(/ \(.*\)$/, ''); // „Indonesien (Bali)“ → „Indonesien“
 
 const pruefung = `Angaben für ${kurz} in Prüfung`;
@@ -51,7 +56,7 @@ const hilfe = [
   beschreibung={`Einreise ${kurz}: Was du für Visum, Impfungen und Dokumente wann brauchst, aus offiziellen Quellen mit Prüfdatum. Danach Gratis-Check für dein Reisedatum.`}
 >
   <!-- 1 · Kopf -->
-  <FotoKopf bild={bild} kicker={`Länder-Check · ${land.name}`} titel={`Einreise ${kurz}:`} betont="was du wann brauchst."
+  <FotoKopf bild={bild} clip={clip} kicker={`Länder-Check · ${land.name}`} titel={`Einreise ${kurz}:`} betont="was du wann brauchst."
     text={`Visum, Impfungen und Dokumente für ${kurz} auf einer Zeitachse, aus offiziellen Quellen mit Prüfdatum.`}>
     <Knopf href="#check">Liste für mein Datum</Knopf>
   </FotoKopf>

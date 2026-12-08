@@ -4,9 +4,12 @@
 // art: 'start' = Hero der Startseite (bildschirmhoch, Kopf liegt durchsichtig darüber, große Display-Schrift)
 //      'seite' = Kopf einer Unterseite (Karte mit runden Ecken unter dem hellen Kopf).
 // Slot „unter“: kleiner Hinweis unter den Buttons. Am Desktop Verlauf von links, rechts zeigt sich das Foto.
+// clip (08.12.2026): optionaler stummer Clip in Schleife (mp4). Nur ab 1024 px und ohne „Bewegung reduzieren“, sonst bleibt das Foto.
+//   Der Clip wird erst dann geladen. Knopf „Video anhalten“ unten rechts (WCAG 2.2.2).
 // Beispiel: <FotoKopf bild="/bilder/phuket.jpg" kicker="So funktioniert's" titel="So bringt dich Calmpass" betont="entspannt" danach="zum Gate." text="…"><Knopf …/></FotoKopf>
 interface Props {
   bild: string;
+  clip?: string;
   bildPos?: string;
   breite?: number;
   hoehe?: number;
@@ -18,10 +21,12 @@ interface Props {
   art?: 'start' | 'seite';
   id?: string;
 }
-const { bild, bildPos = '60% 50%', breite, hoehe, kicker, titel, betont, danach, text, art = 'seite', id = 'kopf-titel' } = Astro.props as Props;
+const { bild, clip, bildPos = '60% 50%', breite, hoehe, kicker, titel, betont, danach, text, art = 'seite', id = 'kopf-titel' } = Astro.props as Props;
 ---
 <section class:list={['fotokopf', `fotokopf-${art}`]} aria-labelledby={id}>
   <img class="fotokopf-bild" src={bild} alt="" width={breite} height={hoehe} fetchpriority="high" style={`object-position:${bildPos}`} />
+  {clip && <video class="fotokopf-bild fotokopf-clip" data-clip={clip} muted loop playsinline preload="none" aria-hidden="true" style={`object-position:${bildPos}`}></video>}
+  {clip && <button type="button" class="clip-knopf" aria-pressed="false" hidden>Video anhalten</button>}
   <div class="inner">
     <div class:list={['fotokopf-text', { 'hero-text': art === 'start' }]}>
       {kicker && <p class="kicker">{kicker}</p>}
@@ -33,10 +38,36 @@ const { bild, bildPos = '60% 50%', breite, hoehe, kicker, titel, betont, danach,
   </div>
 </section>
 
+<script>
+  // Clip nur am Desktop und ohne reduzierte Bewegung laden und abspielen
+  const gross = window.matchMedia("(min-width:1024px)");
+  const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)");
+  document.querySelectorAll<HTMLVideoElement>("video[data-clip]").forEach((v) => {
+    if (!gross.matches || ruhig.matches) return;
+    v.src = v.dataset.clip!;
+    v.addEventListener("playing", () => v.classList.add("laeuft"), { once: true });
+    v.play().catch(() => {});
+    const k = v.parentElement!.querySelector<HTMLButtonElement>(".clip-knopf");
+    if (!k) return;
+    k.hidden = false;
+    k.addEventListener("click", () => {
+      const an = v.paused;
+      if (an) v.play().catch(() => {}); else v.pause();
+      k.textContent = an ? "Video anhalten" : "Video abspielen";
+      k.setAttribute("aria-pressed", String(!an));
+    });
+  });
+</script>
+
 <style>
   .fotokopf{position:relative;isolation:isolate;overflow:hidden;background:var(--c-navy);color:var(--c-offwhite)}
   .fotokopf-bild{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
   /* Verlauf: am Handy von unten dunkel, damit der Text immer lesbar bleibt */
+  .fotokopf-clip{opacity:0;transition:opacity .8s ease}
+  .fotokopf-clip.laeuft{opacity:1}
+  .clip-knopf{position:absolute;right:var(--s-4);bottom:var(--s-4);z-index:1;min-height:36px;padding:0 14px;border:1px solid rgba(247,247,245,.5);border-radius:999px;background:rgba(14,47,78,.55);color:var(--c-offwhite);font:inherit;font-size:var(--fs-klein);cursor:pointer}
+  .clip-knopf:hover{background:rgba(14,47,78,.8)}
+  .clip-knopf:focus-visible{outline:2px solid var(--c-aqua);outline-offset:2px}
   .fotokopf::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(14,47,78,.94) 0%,rgba(14,47,78,.7) 50%,rgba(14,47,78,.4) 100%)}
   .fotokopf .kicker{color:var(--c-aqua)}
   .fotokopf h1{margin-top:var(--s-3);color:var(--c-offwhite);hyphens:manual}

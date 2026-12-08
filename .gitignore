@@ -3,3 +3,5 @@ dist/
 .astro/
 .env
 
+bilder-roh/*
+!bilder-roh/.gitkeep

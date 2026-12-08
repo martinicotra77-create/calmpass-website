@@ -414,3 +414,15 @@ Aus Besucher:in wird Kontakt, wenn sie im Gratis-Check Reiseziel, Reisedatum und
 | Advocacy | „Die, die alles im Griff hat.“ · „Ohne Panik am Gate ✓“ | später: Freunde werben, Story-Vorlage, Jahres-Pass, Empfehlungen durch Partner | Rückblick-Mail, Story-Vorlage, Bewertung | Empfehlen, Pass für die nächste Reise | Empfehlungen, Wiederkäufe |
 
 **Sales Cycle:** Mara überlegter Kauf (Tage bis Wochen), Tim fast Impulskauf (eine Nacht, zahlt spätestens nach 7 Tagen). Mitentscheider:innen: Maras Partner entscheidet mit und kann blockieren (Antwort: Partner-Pass), Tim entscheidet allein, bei Gruppen zahlt eine Person, die anderen müssen mitmachen. **Engpass:** vom Gratis-Check zum bezahlten Pass. **Kanäle (07.12.2026):** Hauptweg Google → Länderseite für beide, Instagram Zweitweg (Part 3), Partner später, Sticker gestrichen.
+
+### Lauffeuer (Kurs Woche 3, Tag 1 · 08.12.2026)
+
+Ausführlich in `kommerzialisierung.md`, Schritt 5.
+
+- **Nische:** Calmpass hilft Menschen aus Deutschland, die eine Fernreise gebucht haben, wenn sie nicht mehr sicher wissen, welche Einreiseregeln, Fristen und Dokumente für ihr Reiseziel gelten.
+- **Aha-Moment:** Nach 2 Minuten sehe ich meine Liste für mein Land und mein Datum, jeder Punkt mit Frist und offizieller Quelle (Gratis-Check).
+- **Harte Seite:** die geprüften Länderangaben. Calmpass prüft selbst, dazu Meldungen von Reisenden („So war es bei der Einreise“).
+- **Funke:** Japan zuerst, deutsche Japan-Reisende in Reddit-, Facebook- und Discord-Gruppen. Google bleibt Hauptweg für die Reichweite.
+- **Weitersagen im Produkt:** Begleitung einladen (Partner- und Gruppen-Pass), Story „Ohne Panik am Gate ✓“, Fortschritt „Reisebereit 7 von 9“, Meldung vom Gate. Einladung = eigene Gratis-Liste per Link teilen, ohne Rabatt.
+- **Gewohnheit:** mehr als 6 Wochen vor Abflug ein To-do pro Woche, darunter täglich, immer der Änderungs-Alarm.
+- **Kennzahlen:** erstes To-do nach 7 Tagen, aktiv oder gereist nach 30 Tagen, Anteil der Neuen über Einladungen.

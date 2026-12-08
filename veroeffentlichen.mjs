@@ -28,7 +28,7 @@ for (const datei of dateien(ziel)) {
   let text = readFileSync(datei, 'utf8');
   // href="/…", src="/…", action="/…", url(/…) und url("/…"), aber nicht „//“ (externe Adressen)
   text = text
-    .replace(/(href|src|action)="\/(?!\/)/g, `$1="${praefix}/`)
+    .replace(/(href|src|action|data-clip)="\/(?!\/)/g, `$1="${praefix}/`)
     .replace(/url\((["']?)\/(?!\/)/g, `url($1${praefix}/`);
   if (art === '.html') text = text.replace('<head>', '<head><meta name="robots" content="noindex">');
   writeFileSync(datei, text);

@@ -5,6 +5,11 @@
 import Site from '../layouts/Site.astro';
 import SektionKopf from '../components/bausteine/SektionKopf.astro';
 import Rechtstext from '../components/bausteine/Rechtstext.astro';
+import { clips } from '../data/bildnachweis.mjs';
+
+// Bildnachweis der Länder-Clips, sortiert nach Land
+const clipNachweis = [...clips].sort((a, b) => a.land.localeCompare(b.land, 'de'))
+  .map((c) => `${c.land}: <a href="${c.url}" target="_blank" rel="noopener">Video von ${c.urheber}</a>`).join(' · ');
 
 const stand = '08.12.2026';
 const mail = 'hallo@calmpass.de';
@@ -36,8 +41,10 @@ const abschnitte = [
   { titel: 'Streitbeilegung', id: 'streit', absaetze: [
     'Wir nehmen nicht an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teil. Hast du ein Problem, schreib uns. Wir finden gern eine Lösung.',
   ] },
-  { titel: 'Fotos, Icons und Schriften', id: 'bilder', absaetze: [
-    `Reisefotos: Unsplash (unsplash.com, Unsplash-Lizenz). Icons im Stil von Lucide (lucide.dev, ISC-Lizenz). Schriften: Instrument Serif und Lexend (SIL Open Font License), direkt von unserem Server geladen.`,
+  { titel: 'Fotos, Videos, Icons und Schriften', id: 'bilder', absaetze: [
+    `Reisefotos: Unsplash (unsplash.com, Unsplash-Lizenz).`,
+    `Videos auf den Länderseiten: Pexels (pexels.com, Pexels-Lizenz). ${clipNachweis}`,
+    `Icons im Stil von Lucide (lucide.dev, ISC-Lizenz). Schriften: Instrument Serif und Lexend (SIL Open Font License), direkt von unserem Server geladen.`,
   ] },
 ];
 ---
