@@ -14,6 +14,7 @@ Woche 2: Übung 1 (Website-Job) und Übung 2 (Sitemap), danach BRIEF.md (v1.9), 
 | `website-job.md` | Übung 1 als Text: drei Vorschläge und meine Entscheidung (Vorschlag 3, Vertrauen + Planen ohne Stress) |
 | `sitemap.md` | Übung 2 als Text: 10 Fragen, Variante A und B, Empfehlung, Mermaid-Diagramm, Checkliste |
 | `keyword-detektiv.md` | Breakout Keyword-Detektiv: drei Wettbewerber, Tabelle und Gap, Hauptkeyword „Einreisebestimmungen“, fünf Long-Tails, Google-Check, was auf der Website umgesetzt ist |
+| `seo-keywordmapping.md` | SEO (08.12.2026): Websitestruktur, Keywordrecherche (Trends + Google-Suchvorschläge), Primär- und Sekundärkeywords für jede Seite inkl. 15 Länderseiten, SEO-Text Thailand (833 Wörter) |
 | **`WERKZEUGE.md`** | Welches Werkzeug bei welchem Schritt (AI-Toolbox Part II): was eingerichtet ist, Landkarte bis Livegang, Prompt-Vorlage mit STOPP, Shot-Board Hero-Clip, Kosten und Rechte |
 | `fundament.md` | Kurzfassung des Strategischen Fundaments für die Website |
 | `BRIEF.md` | Briefing für die Website, Version 1.9 (mit Keyword-Map, Regeln für Texte und Sales-Page-Skizze am Ende) |
