@@ -206,4 +206,6 @@ Alle Punkte stammen aus den Reise- und Sicherheitshinweisen des **Auswärtigen A
 | Interne Links | Gratis-Check, Zeitachse mit offiziellen Links |
 | GEO (Antworten für KI-Suche) | FAQ mit kurzen, direkten Antworten im ersten Satz |
 
+**Texte für die übrigen Seiten:** `seo-texte.md`.
+
 **Nächster Schritt:** Text auf der Länderseite Thailand unter der Zeitachse einbauen (als eigener Abschnitt „Einreise Thailand im Detail“ plus FAQ mit Schema-Auszeichnung) und danach das Schema auf die anderen 14 Länder übertragen.
