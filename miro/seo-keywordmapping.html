@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>SEO: Keywordmapping · Calmpass</title>
+<link rel="icon" href="../public/logo/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Lexend";src:url("../public/fonts/lexend-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("../public/fonts/InstrumentSerif-Regular.ttf");font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("../public/fonts/InstrumentSerif-Italic.ttf");font-style:italic;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#F7F7F5;color:#0E2F4E;font-family:"Lexend",system-ui,sans-serif;font-size:16px;line-height:1.65}
+main{max-width:860px;margin:0 auto;padding:40px 24px 80px}
+.oben{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:32px;font-size:14px}
+.oben img{height:30px}
+a{color:#1F6B70;text-underline-offset:.18em;overflow-wrap:anywhere}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em}
+h1{font-size:clamp(2.5rem,2rem + 2.5vw,3.75rem);margin:0 0 16px}
+h2{font-size:clamp(1.75rem,1.5rem + 1vw,2.4rem);margin:48px 0 12px;padding-top:24px;border-top:1px solid rgba(14,47,78,.12)}
+h3{font-size:1.1rem;margin:28px 0 8px}
+h4,h5,h6{font-size:1rem;margin:20px 0 6px}
+h1 em,h2 em{color:#1F6B70}
+code{font-family:Consolas,monospace;font-size:.88em;background:#ECEFF2;padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre{background:#0E2F4E;color:#F7F7F5;padding:16px;border-radius:12px;overflow-x:auto}
+pre code{background:none;color:inherit}
+.tab{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{border:1px solid rgba(14,47,78,.14);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#E4F1F1}
+blockquote{margin:16px 0;padding:4px 18px;border-left:3px solid #85CED1;background:#fff;border-radius:0 12px 12px 0}
+hr{border:0;border-top:1px solid rgba(14,47,78,.12);margin:32px 0}
+img{max-width:100%}
+.knopf{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(14,47,78,.2);background:#fff;color:#0E2F4E;font-weight:600;text-decoration:none}
+.karten{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin:16px 0}
+.karte{display:flex;flex-direction:column;gap:6px;padding:18px 20px;background:#fff;border:1px solid rgba(14,47,78,.1);border-radius:18px}
+.karte b{font-size:1.05rem}
+.karte span{font-size:14px;color:rgba(14,47,78,.72)}
+.karte .links{display:flex;gap:14px;margin-top:auto;padding-top:6px;font-size:14px;font-weight:600}
+.leise{color:rgba(14,47,78,.72)}
+</style></head>
+<body><main>
+<div class="oben"><img src="../public/logo/calmpass-logo-kombi-hell.svg" alt="calmpass"><a class="knopf" href="./">Alle Dokumente</a></div>
+<h1>SEO · Websitestruktur, Keywordrecherche, Keywordmapping und SEO-Text</h1>
+<p>Stand 08.12.2026. Baut auf <code>sitemap.md</code>, <code>keyword-detektiv.md</code> und der Keyword-Map in <code>BRIEF.md</code> (04.12.2026) auf. Neu: Primär- und Sekundärkeywords für <strong>jede</strong> Seite, auch die 15 Länderseiten, dazu ein SEO-Text für die Länderseite Thailand.</p>
+<p><strong>Quellen der Keywords, nichts erfunden:</strong></p>
+<ul><li><strong>Google Trends</strong> (Deutschland, 12 Monate, 04.12.2026): relative Werte, umgerechnet auf „urlaub checkliste“ = 1 (≈). Absolute Suchvolumen haben wir nicht, dafür bräuchte es Ahrefs, Sistrix oder den Google Keyword Planner.</li><li><strong>Google-Suchvorschläge</strong> (Autocomplete, Deutschland, abgefragt am 08.12.2026): zeigen, was Menschen wirklich eintippen. Sie sagen nichts über die Menge, aber viel über die Fragen.</li><li><strong>Wettbewerber</strong> (TUI, weg.de, buch-dein-visum.de, iVisa), mit Firecrawl gelesen, siehe <code>BRIEF.md</code>.</li></ul>
+<hr>
+<h2>1 · Websitestruktur</h2>
+<p>Calmpass hat eine flache Struktur: Jede wichtige Seite ist von der Startseite mit einem Klick erreichbar, jede Länderseite mit zwei.</p>
+<pre><code>/                         Home (Startseite)
+├── /angebot              So funktioniert's (Preise, Testwoche)
+├── /welcher-typ          Welcher Typ bist du? (Frühplaner oder Last-Minute)
+├── /reiseziele           Länder-Check (Übersicht der 15 Länder)
+│   └── /reiseziele/[land]   15 Länderseiten: thailand, japan, usa, malediven, mexiko, kenia,
+│                            dominikanische-republik, sri-lanka, vietnam, indonesien (Bali),
+│                            tansania (Sansibar), suedafrika, australien, indien, peru
+├── /gratis-check         Gratis-Check (Formular: Ziel, Abflugdatum, Mail)
+├── /ueber-uns            Über uns
+├── /kontakt              Kontakt
+└── Footer: /impressum · /datenschutz · /agb
+
+Nicht in Google (noindex): /danke · /lp/fruehplaner · /lp/last-minute · /404 · /bausteine</code></pre>
+<p><strong>Was die Struktur für SEO leistet:</strong></p>
+<ul><li><strong>Die Länderseiten sind die Landingpages für Google.</strong> Gesucht wird pro Land („einreise thailand“), nicht nach „Reiseplanung“. Deshalb trägt jede Länderseite ihr eigenes Keyword und hat eine eigene URL.</li><li><strong>Die Startseite</strong> fängt die allgemeine Suche „Einreisebestimmungen“ und verteilt auf die Länder.</li><li><strong>Interne Links:</strong> Home → Länder-Check → Länderseite → Gratis-Check mit vorausgewähltem Land. Jede Länderseite verlinkt zurück zur Übersicht und zum Gratis-Check.</li><li><strong>Die zwei Sales-Pages</strong> (<code>/lp/…</code>) sind bewusst noindex. Sie bekommen Besuch über Anzeigen, Newsletter und <code>/welcher-typ</code>, nicht über Google. So nehmen sie den Länderseiten kein Keyword weg.</li></ul>
+<hr>
+<h2>2 · Keywordrecherche</h2>
+<h3>Was die Daten zeigen</h3>
+<div class="tab"><table><thead><tr><th>Keyword</th><th>Signal</th><th>Quelle</th><th>Was es bedeutet</th></tr></thead><tbody><tr><td>einreisebestimmungen</td><td>≈ 7,1</td><td>Trends</td><td>Das Wort, das Menschen benutzen. „Reisebestimmungen“ = 0.</td></tr><tr><td>esta usa</td><td>46,5*</td><td>Trends</td><td>Stärkstes Länder-Keyword. Gehört zur Länderseite USA.</td></tr><tr><td>visum japan</td><td>7,0*</td><td>Trends</td><td>Japan ist gefragt, passt zum Funken Japan aus dem Lauffeuer.</td></tr><tr><td>einreise thailand</td><td>≈ 4,1</td><td>Trends</td><td>Stärkstes gemessenes „einreise [land]“.</td></tr><tr><td>visum thailand</td><td>≈ 3,9</td><td>Trends</td><td>Fast so stark wie einreise thailand, gehört auf dieselbe Seite.</td></tr><tr><td>impfungen thailand</td><td>≈ 2,2</td><td>Trends</td><td>Dritte Säule jeder Länderseite.</td></tr><tr><td>reiseplanung app, fernreise planen, fernreise last minute</td><td>0</td><td>Trends</td><td>Kaum gesucht. Nicht als Google-Keyword verwenden, nur als Botschaft.</td></tr></tbody></table></div>
+<p>\* eigener Vergleich (0–100), nicht auf die ≈-Skala umgerechnet.</p>
+<h3>Muster aus den Google-Suchvorschlägen</h3>
+<p>Bei allen 15 Ländern tauchen dieselben Fragen auf. Daraus folgt der Aufbau jeder Länderseite:</p>
+<ol><li><strong>„… für deutsche“</strong> steht bei 14 von 15 Ländern ganz oben. → Jede Länderseite sagt im ersten Absatz, dass die Angaben für Reisende mit deutschem Pass gelten.</li><li><strong>„… formular / anmelden / arrival card / e-ticket / eta“</strong>: Menschen suchen das Online-Formular vor der Reise (Thailand TDAC, Vietnam, Indien, Dominikanische Republik, Kenia, Sri Lanka, Südafrika). → Formular mit offiziellem Link als eigener Punkt der Zeitachse.</li><li><strong>„… aktuell / was beachten“</strong> (Thailand, USA, Japan, Malediven, Australien): Angst, veraltete Infos zu lesen. → Prüfdatum und Quelle pro Punkt sichtbar, das hat sonst niemand.</li><li><strong>„impfungen … pflicht / empfohlen / wie lange vorher“</strong>: Unterschied Pflicht und Empfehlung, und das Timing. → Zeitachse „etwa 6–8 Wochen vorher“.</li><li><strong>„… visum kosten / beantragen / online“</strong>: offizielle Gebühr statt Agentur. → Link zur offiziellen Seite, Hinweis auf Servicegebühren von Agenturen.</li><li><strong>Landestypisches:</strong> Thailand „bargeld“, Australien „medikamente“, Sansibar „pflichtversicherung“, Kenia „krankenversicherung“, Peru „gelbfieberimpfung“, Mexiko „touristenkarte“. → Diese Punkte stehen je als „Besonderheit“ auf der Länderseite.</li></ol>
+<h3>Gap gegenüber den Wettbewerbern</h3>
+<p>Pflicht und überall vorhanden: Visum ja/nein, Passgültigkeit. <strong>Chance für Calmpass:</strong> Zeitachse „was bis wann“, Quelle und Prüfdatum pro Regel, offizielle Gebühr statt Servicegebühr, Benachrichtigung bei Änderungen, Gruppenreise.</p>
+<hr>
+<h2>3 · Keywordmapping (pro Landingpage)</h2>
+<p><strong>Regeln:</strong> Jedes Primärkeyword gehört genau einer Seite. Das Primärkeyword steht im SEO-Titel, in der H1 (oder sinngemäß), in der URL, in der Meta-Beschreibung und im ersten Absatz. Sekundärkeywords kommen in H2, FAQ und Fließtext, natürlich formuliert. <code>einreise / visum / impfungen [land]</code> gehören nur den Länderseiten.</p>
+<h3>Hauptseiten</h3>
+<div class="tab"><table><thead><tr><th>Seite</th><th>Primärkeyword</th><th>Sekundärkeywords</th><th>Suchabsicht</th></tr></thead><tbody><tr><td><strong>Home</strong> <code>/</code></td><td>einreisebestimmungen</td><td>einreisebestimmungen fernreise · einreisebestimmungen aktuell · einreisebestimmungen für deutsche · was brauche ich für eine fernreise · reisepass gültigkeit einreise</td><td>informieren</td></tr><tr><td><strong>Länder-Check</strong> <code>/reiseziele</code></td><td>einreisebestimmungen nach land</td><td>einreisebestimmungen länder übersicht · visum für deutsche welche länder · fernreiseziele einreise</td><td>informieren, auswählen</td></tr><tr><td><strong>So funktioniert's</strong> <code>/angebot</code></td><td>reiseplanung</td><td>reiseplanung mit ki · reiseplanung app · reise to do liste · reisedokumente digital speichern · gruppenreise planen</td><td>vergleichen</td></tr><tr><td><strong>Welcher Typ bist du?</strong> <code>/welcher-typ</code></td><td>fernreise vorbereiten</td><td>wann visum beantragen vor reise · wann impfen vor fernreise · fernreise kurzfristig</td><td>sich einordnen</td></tr><tr><td><strong>Gratis-Check</strong> <code>/gratis-check</code></td><td>checkliste fernreise</td><td>reise checkliste dokumente · einreise checkliste · was bis wann vor abflug</td><td>handeln</td></tr><tr><td><strong>Über uns</strong> <code>/ueber-uns</code></td><td>calmpass</td><td>calmpass erfahrungen · einreiseinfos offizielle quellen · ki reiseplaner seriös</td><td>vertrauen</td></tr><tr><td><strong>Kontakt</strong> <code>/kontakt</code></td><td>calmpass kontakt</td><td>calmpass support · calmpass hilfe</td><td>handeln</td></tr></tbody></table></div>
+<h3>Länderseiten <code>/reiseziele/[land]</code></h3>
+<p>Schema für alle: <strong>Primär = „einreise [land]“</strong>. SEO-Titel heute schon: „Einreise [Land]: Visum, Impfungen &amp; Fristen · Calmpass“. Sekundärkeywords aus den Google-Suchvorschlägen vom 08.12.2026:</p>
+<div class="tab"><table><thead><tr><th>Länderseite</th><th>Primärkeyword</th><th>Sekundärkeywords</th></tr></thead><tbody><tr><td>Thailand</td><td>einreise thailand</td><td>einreise thailand für deutsche · thailand visum · einreise thailand formular (TDAC) · einreise thailand bargeld · impfungen thailand · einreise thailand aktuell</td></tr><tr><td>Japan</td><td>einreise japan</td><td>einreise japan für deutsche · japan visum · einreise japan formular / online (Visit Japan Web) · einreise japan was beachten · impfungen japan</td></tr><tr><td>USA</td><td>einreise usa</td><td>esta usa · einreise usa für deutsche · usa visum · einreise usa was beachten · impfungen usa</td></tr><tr><td>Malediven</td><td>einreise malediven</td><td>einreise malediven formular · malediven visum · einreise malediven medikamente · impfungen malediven</td></tr><tr><td>Mexiko</td><td>einreise mexiko</td><td>einreise mexiko für deutsche · einreise mexiko touristenkarte · mexiko visum · impfungen mexiko</td></tr><tr><td>Kenia</td><td>einreise kenia</td><td>einreise kenia eta · kenia visum kosten · einreise kenia für deutsche · impfungen kenia</td></tr><tr><td>Dominikanische Republik</td><td>einreise dominikanische republik</td><td>einreise dominikanische republik e-ticket · … formular · … medikamente · impfungen dominikanische republik</td></tr><tr><td>Sri Lanka</td><td>einreise sri lanka</td><td>einreise sri lanka eta · sri lanka visum offizielle seite · sri lanka visum kosten · impfungen sri lanka wie lange vorher</td></tr><tr><td>Vietnam</td><td>einreise vietnam</td><td>einreise vietnam arrival card · vietnam visum für deutsche · einreise vietnam formular · impfungen vietnam</td></tr><tr><td>Indonesien (Bali)</td><td>einreise bali</td><td>einreise bali für deutsche · bali visum on arrival · bali visum kosten · einreise bali dokumente · impfungen bali</td></tr><tr><td>Tansania (Sansibar)</td><td>einreise sansibar</td><td>einreise sansibar pflichtversicherung · sansibar visum online · einreise sansibar für deutsche · impfungen sansibar</td></tr><tr><td>Südafrika</td><td>einreise südafrika</td><td>einreise südafrika online formular · südafrika visum für deutsche · impfungen südafrika</td></tr><tr><td>Australien</td><td>einreise australien</td><td>einreise australien für deutsche · australien visum (eVisitor / ETA) · einreise australien medikamente · einreise australien was beachten · impfungen australien</td></tr><tr><td>Indien</td><td>einreise indien</td><td>indien visum beantragen (e-Visum) · einreise indien arrival card · indien visum kosten · impfungen indien</td></tr><tr><td>Peru</td><td>einreise peru</td><td>einreise peru für deutsche · einreise peru reisepass gültigkeit · einreise peru gelbfieberimpfung · impfungen peru</td></tr></tbody></table></div>
+<p><strong>Hinweis Bali und Sansibar:</strong> Gesucht wird nach der Insel, nicht nach dem Land. Die URL bleibt <code>/indonesien</code> bzw. <code>/tansania</code>, aber Titel und H1 sollten „Einreise Bali (Indonesien)“ und „Einreise Sansibar (Tansania)“ lauten.</p>
+<hr>
+<h2>4 · SEO-Text · Länderseite Thailand</h2>
+<p><strong>Warum Thailand:</strong> stärkstes gemessenes Länder-Keyword nach der USA, viele konkrete Fragen in den Suchvorschlägen (Bargeld, Formular, 30 statt 60 Tage), und die Regeln haben sich gerade geändert. Fakten aus dem Auswärtigen Amt (Stand 26.10.2026, abgerufen 08.12.2026).</p>
+<p>Der Text selbst steht in <code>seo-texte.md</code> (Abschnitt 8), zusammen mit den Texten aller anderen Seiten. Von dort liest ihn die Website.</p>
+<h3>SEO-Check des Textes</h3>
+<div class="tab"><table><thead><tr><th>Prüfpunkt</th><th>Erfüllt</th></tr></thead><tbody><tr><td>Primärkeyword „einreise thailand“ in Titel, H1, Meta, erstem Absatz und mehreren H2</td><td>ja (H1, mehrere H2, 7× im Text, natürlich formuliert)</td></tr><tr><td>Sekundärkeywords</td><td>für Deutsche, Thailand-Visum, Formular/TDAC, Bargeld, Impfungen, aktuell: alle in H2 oder Fließtext</td></tr><tr><td>Länge 300–1200 Wörter</td><td>833 Wörter</td></tr><tr><td>Suchabsicht „informieren“ beantwortet</td><td>ja, die sechs häufigsten Fragen aus den Suchvorschlägen</td></tr><tr><td>Gliederung</td><td>eine H1, H2 nach Zeitpunkt (passt zur Zeitachse der Seite), Liste, FAQ</td></tr><tr><td>Vertrauen (E-E-A-T)</td><td>Quelle, Stand und Abrufdatum, Hinweis „keine Behörde“, nichts versprochen</td></tr><tr><td>Interne Links</td><td>Gratis-Check, Zeitachse mit offiziellen Links</td></tr><tr><td>GEO (Antworten für KI-Suche)</td><td>FAQ mit kurzen, direkten Antworten im ersten Satz</td></tr></tbody></table></div>
+<p><strong>Texte für die übrigen Seiten:</strong> <code>seo-texte.md</code>.</p>
+<p><strong>Eingebaut (08.12.2026):</strong> auf der Länderseite Thailand als „Einreise Thailand im Detail“ mit FAQ-Auszeichnung. <strong>Nächster Schritt:</strong> Texte für die anderen 14 Länder in <code>seo-texte.md</code> ergänzen (Abschnitt „## N · Länderseite X <code>/reiseziele/slug</code>“), dann erscheinen sie automatisch.</p>
+</main></body></html>

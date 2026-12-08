@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>SEO-Texte (Ratgeber) · Calmpass</title>
+<link rel="icon" href="../public/logo/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Lexend";src:url("../public/fonts/lexend-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("../public/fonts/InstrumentSerif-Regular.ttf");font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("../public/fonts/InstrumentSerif-Italic.ttf");font-style:italic;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#F7F7F5;color:#0E2F4E;font-family:"Lexend",system-ui,sans-serif;font-size:16px;line-height:1.65}
+main{max-width:860px;margin:0 auto;padding:40px 24px 80px}
+.oben{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:32px;font-size:14px}
+.oben img{height:30px}
+a{color:#1F6B70;text-underline-offset:.18em;overflow-wrap:anywhere}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em}
+h1{font-size:clamp(2.5rem,2rem + 2.5vw,3.75rem);margin:0 0 16px}
+h2{font-size:clamp(1.75rem,1.5rem + 1vw,2.4rem);margin:48px 0 12px;padding-top:24px;border-top:1px solid rgba(14,47,78,.12)}
+h3{font-size:1.1rem;margin:28px 0 8px}
+h4,h5,h6{font-size:1rem;margin:20px 0 6px}
+h1 em,h2 em{color:#1F6B70}
+code{font-family:Consolas,monospace;font-size:.88em;background:#ECEFF2;padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre{background:#0E2F4E;color:#F7F7F5;padding:16px;border-radius:12px;overflow-x:auto}
+pre code{background:none;color:inherit}
+.tab{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{border:1px solid rgba(14,47,78,.14);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#E4F1F1}
+blockquote{margin:16px 0;padding:4px 18px;border-left:3px solid #85CED1;background:#fff;border-radius:0 12px 12px 0}
+hr{border:0;border-top:1px solid rgba(14,47,78,.12);margin:32px 0}
+img{max-width:100%}
+.knopf{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(14,47,78,.2);background:#fff;color:#0E2F4E;font-weight:600;text-decoration:none}
+.karten{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin:16px 0}
+.karte{display:flex;flex-direction:column;gap:6px;padding:18px 20px;background:#fff;border:1px solid rgba(14,47,78,.1);border-radius:18px}
+.karte b{font-size:1.05rem}
+.karte span{font-size:14px;color:rgba(14,47,78,.72)}
+.karte .links{display:flex;gap:14px;margin-top:auto;padding-top:6px;font-size:14px;font-weight:600}
+.leise{color:rgba(14,47,78,.72)}
+</style></head>
+<body><main>
+<div class="oben"><img src="../public/logo/calmpass-logo-kombi-hell.svg" alt="calmpass"><a class="knopf" href="./">Alle Dokumente</a></div>
+<h1>SEO-Texte · alle Seiten in Google</h1>
+<p>Stand 08.12.2026. Geschrieben nach dem Keywordmapping in <code>seo-keywordmapping.md</code> (Abschnitt 3). Hier stehen die Texte für alle Seiten, die Google zeigen soll, auch der für die Länderseite Thailand (Abschnitt 8). Doppelte Fragen, die schon in der FAQ einer Seite stehen, sind herausgenommen.</p>
+<p><strong>So sind die Texte gebaut:</strong></p>
+<ul><li>Je Seite: SEO-Titel, Meta-Beschreibung, H1, Fließtext mit H2, FAQ. Primärkeyword in Titel, H1, Meta und erstem Absatz, Sekundärkeywords in H2, FAQ und Text.</li><li>Ton wie in <code>texte/home.md</code>: du, einfache Sprache, nichts versprechen (kein „stressfrei“, „garantiert“, „nie“), höchstens zwei Stellen Humor pro Seite.</li><li>Nur Fakten, die es schon gibt: Länderangaben aus dem Auswärtigen Amt (<code>src/data/laender-angaben.mjs</code>), Preise aus <code>src/data/preise.mjs</code> (noch Spannen mit „ca.“), Faustregel 6 Wochen, Antwortzeit 2 Werktage.</li><li><strong>Eingebaut seit 08.12.2026:</strong> Die Website liest diese Datei beim Bauen (<code>src/data/seo-texte.mjs</code>) und zeigt den Text im Baustein <strong>Ratgeber</strong>, Titel und Meta kommen ebenfalls von hier (außer Über uns und Kontakt). Abschnitte, die schon auf der Seite stehen, sind dort ausgeblendet. Die Fragen hängen an der FAQ der Seite. <strong>Format beim Ändern einhalten</strong> (siehe Kommentar in <code>seo-texte.mjs</code>), dann <code>node veroeffentlichen.mjs</code>.</li></ul>
+<div class="tab"><table><thead><tr><th>Seite</th><th>Primärkeyword</th><th>Wörter (ab H1, nachgezählt)</th></tr></thead><tbody><tr><td>Home <code>/</code></td><td>einreisebestimmungen</td><td>549</td></tr><tr><td>So funktioniert's <code>/angebot</code></td><td>reiseplanung</td><td>480</td></tr><tr><td>Länder-Check <code>/reiseziele</code></td><td>einreisebestimmungen nach land</td><td>416</td></tr><tr><td>Welcher Typ bist du? <code>/welcher-typ</code></td><td>fernreise vorbereiten</td><td>438</td></tr><tr><td>Gratis-Check <code>/gratis-check</code></td><td>checkliste fernreise</td><td>336</td></tr><tr><td>Über uns <code>/ueber-uns</code></td><td>calmpass</td><td>329</td></tr><tr><td>Kontakt <code>/kontakt</code></td><td>calmpass kontakt</td><td>322</td></tr><tr><td>Länderseite Thailand <code>/reiseziele/thailand</code></td><td>einreise thailand</td><td>835</td></tr></tbody></table></div>
+<hr>
+<h2>1 · Home <code>/</code></h2>
+<p><strong>Primärkeyword:</strong> einreisebestimmungen <strong>Sekundärkeywords:</strong> einreisebestimmungen fernreise · einreisebestimmungen aktuell · einreisebestimmungen für deutsche · was brauche ich für eine fernreise · reisepass gültigkeit einreise</p>
+<p><strong>SEO-Titel:</strong> Einreisebestimmungen für deine Fernreise · Calmpass <strong>Meta:</strong> Einreisebestimmungen für 15 Fernziele: Visum, Impfungen und Fristen für Deutsche, nach Frist sortiert, mit Quelle und Prüfdatum. Der Länder-Check ist gratis.</p>
+<h3>Einreisebestimmungen für deine Fernreise, nach Frist sortiert</h3>
+<p>Du planst eine Fernreise und fragst dich, welche Einreisebestimmungen für dich gelten? Calmpass zeigt dir für 15 Fernziele, was du brauchst: Reisepass, Visum oder Einreisegenehmigung, Impfungen und Formulare. Alles steht auf einer Zeitachse, sortiert danach, wann du es erledigen musst. Die Angaben gelten für Reisende mit deutschem Pass und kommen vom Auswärtigen Amt. Bei jedem Punkt siehst du die Quelle und das Datum, an dem wir sie geprüft haben.</p>
+<h3>Was brauche ich für eine Fernreise?</h3>
+<p>Für die meisten Fernziele brauchst du drei Dinge im Blick:</p>
+<ul><li><strong>Einen gültigen Reisepass.</strong> Der Personalausweis reicht außerhalb Europas fast nie. Viele Länder verlangen, dass der Pass bei der Einreise noch sechs Monate gültig ist.</li><li><strong>Ein Visum oder eine Einreisegenehmigung.</strong> Manche Länder lassen dich ohne Visum einreisen, etwa Japan bis 90 Tage. Andere wollen vorher eine Online-Genehmigung, zum Beispiel die ESTA für die USA oder die eTA für Kenia. Für Indien brauchst du ein Visum schon vor der Reise.</li><li><strong>Impfungen und Gesundheitsnachweise.</strong> Bei direkter Einreise aus Deutschland ist oft nichts vorgeschrieben. Empfohlen sein kann trotzdem einiges, das klärst du in einer reisemedizinischen Beratung.</li></ul>
+<p>Dazu kommen Dinge, an die kaum jemand denkt: die digitale Einreisekarte TDAC für Thailand, Bargeld, das du bei der Einreise zeigen musst, oder eine Pflichtversicherung für Sansibar. Genau diese Punkte stehen bei Calmpass als „Besonderheit“ auf der Länderseite.</p>
+<h3>Reisepass: wie lange muss er gültig sein?</h3>
+<p>Das legt jedes Land selbst fest. Oft sind es sechs Monate über das Einreisedatum hinaus, manchmal reicht die Dauer des Aufenthalts. Weil ein neuer Reisepass in Deutschland mehrere Wochen dauern kann, steht die Passprüfung bei Calmpass immer ganz oben auf der Zeitachse: „Jetzt“.</p>
+<h3>Einreisebestimmungen aktuell halten</h3>
+<p>Einreisebestimmungen ändern sich, manchmal kurzfristig. <a href="/reiseziele/thailand">Thailand</a> zum Beispiel erlaubt seit dem 15. September 2026 nur noch 30 Tage ohne Visum. In Foren und älteren Blogartikeln steht oft noch der alte Stand. Calmpass schreibt deshalb bei jedem Punkt dazu, aus welcher Quelle er stammt und wann wir ihn geprüft haben. Mit dem Calmpass-Pass bekommst du außerdem eine Nachricht, wenn sich eine Regel für dein Ziel ändert. Verbindlich ist immer die zuständige Stelle, und den Link dorthin findest du direkt beim Punkt.</p>
+<h3>So hilft dir Calmpass</h3>
+<p>Spezialisierte KI-Agenten lesen offizielle Quellen und fassen sie für dich zusammen. Der eine kümmert sich um Visum und Einreise, ein anderer um Gesundheit und Impfungen, ein dritter um Fristen. Wir prüfen, was sie finden. Du siehst immer das nächste To-do und nicht zwanzig Dinge auf einmal. Den <a href="/reiseziele">Länder-Check</a> für dein Ziel liest du gratis und ohne Konto. Mit dem <a href="/gratis-check">Gratis-Check</a> bekommst du für dein Abflugdatum eine Liste per Mail.</p>
+<h3>15 Fernziele zum Start</h3>
+<p>Thailand, Japan, USA, Malediven, Mexiko, Kenia, Dominikanische Republik, Sri Lanka, Vietnam, Bali (Indonesien), Sansibar (Tansania), Südafrika, Australien, Indien und Peru. Weitere Länder kommen dazu, sobald wir sie genauso sorgfältig geprüft haben.</p>
+<h3>Häufige Fragen zu Einreisebestimmungen</h3>
+<p><strong>Wann sollte ich mich um die Einreise kümmern?</strong> Den Reisepass prüfst du am besten gleich beim Buchen. Für Impfungen planst du etwa sechs bis acht Wochen vor dem Abflug ein. Online-Formulare gehen oft erst wenige Tage vorher.</p>
+<p><strong>Ist Calmpass eine Behörde?</strong> Nein. Calmpass sortiert die offiziellen Angaben für dich. Anträge stellst du immer auf der offiziellen Seite, die wir verlinken.</p>
+<p><strong>Was kostet Calmpass?</strong> Der <a href="/reiseziele">Länder-Check</a> und der <a href="/gratis-check">Gratis-Check</a> kosten nichts. Den Calmpass-Pass zahlst du einmal pro Reise, ohne Abo.</p>
+<hr>
+<h2>2 · So funktioniert's <code>/angebot</code></h2>
+<p><strong>Primärkeyword:</strong> reiseplanung <strong>Sekundärkeywords:</strong> reiseplanung mit ki · reiseplanung app · reise to do liste · reisedokumente digital speichern · gruppenreise planen</p>
+<p><strong>SEO-Titel:</strong> Reiseplanung mit KI: So funktioniert Calmpass <strong>Meta:</strong> Reiseplanung für Fernreisen mit KI-Agenten: Einreise, Fristen und Dokumente in einer App. Gratis-Check, 7 Tage testen, dann einmal pro Reise zahlen.</p>
+<h3>Reiseplanung für Fernreisen, mit KI-Agenten</h3>
+<p>Bei der Reiseplanung für eine Fernreise geht es um mehr als Flug und Hotel. Visum, Impfungen, Formulare und Fristen haben jeweils ihren eigenen Zeitpunkt, und wer sie verpasst, steht im schlimmsten Fall am Gate und kommt nicht weiter. Calmpass ist eine App für genau diesen Teil der Reiseplanung. KI-Agenten sammeln die Einreisebestimmungen für dein Ziel aus offiziellen Quellen, rechnen die Fristen ab deinem Abflugdatum zurück und zeigen dir, was als Nächstes dran ist.</p>
+<h3>So läuft die Reiseplanung mit Calmpass</h3>
+<ol><li><strong>Ziel, Datum und Ticket:</strong> Du wählst eins von 15 Fernzielen, gibst dein Abflugdatum ein und lädst dein Flugticket hoch.</li><li><strong>Die Agenten prüfen:</strong> Visum, Gesundheit, Dokumente und Route, jeweils mit Quelle und Prüfdatum.</li><li><strong>Immer das nächste To-do:</strong> Du siehst, was jetzt fällig ist, und bekommst eine Erinnerung, bevor eine Frist abläuft.</li></ol>
+<h3>Reiseplanung mit KI: was die Agenten machen</h3>
+<p>Jeder Agent kennt ein Thema. Der <strong>Recherche-Agent</strong> liest die Einreiseregeln beim Auswärtigen Amt und bei den offiziellen Visa-Stellen. Der <strong>Fristen-Agent</strong> macht daraus eine Reise-To-do-Liste mit Countdown. Der <strong>Änderungs-Alarm</strong> meldet sich, wenn sich für dein Ziel etwas ändert. Unterwegs hilft dir der <strong>Reise-Assistent</strong>, nach der Reise gibt es einen <strong>Rückblick</strong>. Eine KI kann sich irren. Deshalb prüfen wir die Ergebnisse, kennzeichnen KI-Texte und verlinken bei jedem Punkt die Originalquelle.</p>
+<h3>Reise-To-do-Liste statt 30 Tabs</h3>
+<p>Die meisten planen eine Fernreise mit vielen offenen Tabs, einer Notiz-App und einer Excel-Liste. Das geht, solange sich nichts ändert. Calmpass sortiert alles nach Frist. Du siehst nur das, was jetzt dran ist. Den Rest hast du im Blick, ohne ständig daran denken zu müssen.</p>
+<h3>Reisedokumente digital speichern</h3>
+<p>Mit Pass Plus bekommst du den <strong>Dokumenten-Tresor</strong>: Reisepass, Impfpass, Tickets und Buchungen an einem Ort, verschlüsselt auf Servern in der EU und auch offline am Gate dabei. Impfdaten speichern wir nur mit deiner ausdrücklichen Einwilligung, die du jederzeit widerrufen kannst.</p>
+<h3>Gruppenreise planen</h3>
+<p>Reist ihr zu mehreren, zahlt mit dem Gruppen-Pass Plus eine Person für bis zu sechs. Jede:r bekommt trotzdem eine eigene Liste, denn wer zum Beispiel einen anderen Pass hat, braucht eventuell andere Dokumente. Zu zweit reicht der Partner-Pass als kleiner Zusatz zu deinem Pass.</p>
+<h3>Was kostet Calmpass?</h3>
+<ul><li><strong>Gratis-Check und 7 Tage testen:</strong> 0 €. Die Testwoche endet von allein, du musst nichts kündigen.</li><li><strong>Calmpass-Pass:</strong> ca. 10–12 € pro Reise. Recherche-Agent, Fristen-Agent, Änderungs-Alarm.</li><li><strong>Pass Plus:</strong> ca. 19–24 € pro Reise. Dazu Dokumenten-Tresor, Reise-Assistent, Rückblick.</li><li><strong>Gruppen-Pass Plus:</strong> ca. 39–49 € für bis zu 6 Personen.</li></ul>
+<p>Du zahlst einmal pro Reise, es gibt kein Abo. Die endgültigen Preise legen wir noch fest.</p>
+<h3>Fragen zur Reiseplanung mit Calmpass</h3>
+<p><strong>Ist Calmpass eine Reiseplanung-App wie viele andere?</strong> Calmpass kümmert sich vor allem um Einreise, Fristen und Dokumente. Route und Tagesplan gibt es auch, die passt du selbst an.</p>
+<p><strong>Brauche ich die App, wenn ich schon eine Liste habe?</strong> Deine Liste merkt nicht, wenn sich eine Einreiseregel ändert. Calmpass meldet sich dann, mit Quelle und Prüfdatum. 😄</p>
+<hr>
+<h2>3 · Länder-Check <code>/reiseziele</code></h2>
+<p><strong>Primärkeyword:</strong> einreisebestimmungen nach land <strong>Sekundärkeywords:</strong> einreisebestimmungen länder übersicht · visum für deutsche welche länder · fernreiseziele einreise</p>
+<p><strong>SEO-Titel:</strong> Einreisebestimmungen nach Land: 15 Fernziele im Überblick <strong>Meta:</strong> Einreisebestimmungen nach Land für Deutsche: Wo du ein Visum brauchst, wo eine Online-Genehmigung reicht und wo nichts. 15 Fernziele mit Quelle und Prüfdatum.</p>
+<h3>Einreisebestimmungen nach Land: 15 Fernziele im Überblick</h3>
+<p>Jedes Land hat seine eigenen Einreisebestimmungen. Hier findest du sie nach Land sortiert, für 15 beliebte Fernziele und für Reisende mit deutschem Pass. Jede Länderseite zeigt eine Zeitachse: was du jetzt erledigst, was beim Buchen, was einige Wochen vorher und was bei der Einreise. Die Angaben stammen aus den Reise- und Sicherheitshinweisen des Auswärtigen Amts, abgerufen am 08.12.2026.</p>
+<h3>Wo brauchen Deutsche ein Visum?</h3>
+<p>Die Übersicht zeigt, wie unterschiedlich die Regeln sind. Für einen Urlaub gilt laut Auswärtigem Amt (Stand Dezember 2026):</p>
+<p><strong>Ohne Visum, mit Höchstdauer:</strong></p>
+<ul><li><strong>Japan:</strong> bis 90 Tage ohne Visum</li><li><strong>Peru:</strong> bis 90 Tage pro Halbjahr, die genaue Dauer legt die Grenzkontrolle fest</li><li><strong>Südafrika:</strong> bis 90 Tage mit gültigem Rückflugticket</li><li><strong>Vietnam:</strong> bis 45 Tage, Ein- und Ausreisetag zählen mit</li><li><strong>Thailand:</strong> seit dem 15. September 2026 nur noch bis 30 Tage</li><li><strong>Dominikanische Republik:</strong> bis 30 Tage</li><li><strong>Mexiko:</strong> ohne Visum, die Aufenthaltsdauer legt die Grenzkontrolle bei der Einreise fest</li></ul>
+<p><strong>Online-Genehmigung vor der Reise:</strong></p>
+<ul><li><strong>USA:</strong> ESTA, kostet eine Gebühr und gilt zwei Jahre</li><li><strong>Kenia:</strong> eTA, mit kostenpflichtiger Versicherung beim Antrag</li><li><strong>Australien:</strong> eVisitor, kostenlos online, gilt zwölf Monate</li><li><strong>Sri Lanka:</strong> Visum online über das ETA-Portal, 30 Tage</li></ul>
+<p><strong>Visum vor oder bei der Einreise:</strong></p>
+<ul><li><strong>Indien:</strong> Visum vor der Reise, am einfachsten als E-Visum. Ein Visum bei Ankunft gibt es nicht.</li><li><strong>Sansibar (Tansania):</strong> Visum, am besten vorab als E-Visum</li><li><strong>Bali (Indonesien):</strong> Visum bei Einreise für bis zu 30 Tage, auch vorab online als e-VoA</li><li><strong>Malediven:</strong> Touristenvisum für bis zu 30 Tage kostenlos bei der Ankunft</li></ul>
+<p>Verbindlich sind immer die offiziellen Stellen. Den Link zur offiziellen Antragsseite findest du auf jeder Länderseite direkt beim Punkt.</p>
+<h3>Mehr als nur das Visum</h3>
+<p>Bei vielen Fernzielen steckt die Hürde woanders: in einem Online-Formular, das erst wenige Tage vor der Ankunft geht, in Bargeld, das du bei der Einreise zeigen musst, oder in einer Pflichtversicherung. Jede Länderseite hat dafür den Punkt „Besonderheiten“. Dazu kommen die Impfungen: Was vorgeschrieben ist, steht auf der Länderseite. Was für dich persönlich sinnvoll ist, klärst du in einer reisemedizinischen Beratung, etwa sechs bis acht Wochen vor dem Abflug.</p>
+<h3>So nutzt du den Länder-Check</h3>
+<ol><li>Wähle dein Fernziel.</li><li>Lies die Zeitachse von oben nach unten.</li><li>Willst du die Liste passend zu deinem Abflugdatum, starte den <a href="/gratis-check">Gratis-Check</a>. Das Land ist dort schon ausgewählt.</li></ol>
+<h3>Fragen zum Länder-Check</h3>
+<p><strong>Gelten die Angaben auch mit einem anderen Pass?</strong> Nein, sie gelten für den deutschen Reisepass. Mit einem anderen Pass können andere Regeln gelten.</p>
+<hr>
+<h2>4 · Welcher Typ bist du? <code>/welcher-typ</code></h2>
+<p><strong>Primärkeyword:</strong> fernreise vorbereiten <strong>Sekundärkeywords:</strong> wann visum beantragen vor reise · wann impfen vor fernreise · fernreise kurzfristig</p>
+<p><strong>SEO-Titel:</strong> Fernreise vorbereiten: früh planen oder Last-Minute? <strong>Meta:</strong> Fernreise vorbereiten mit der 6-Wochen-Regel: Wann du Visum, Impfungen und Formulare erledigst, ob du Monate vorher startest oder kurzfristig fliegst.</p>
+<h3>Fernreise vorbereiten: Wie viel Zeit hast du noch?</h3>
+<p>Wie du deine Fernreise vorbereitest, hängt vor allem von einer Zahl ab: den Wochen bis zum Abflug. Die einen buchen neun Monate vorher und wollen alles in Ruhe erledigen. Die anderen sehen ein gutes Angebot und sitzen neun Tage später im Flieger. Beides ist in Ordnung. Die Einreisebestimmungen sind für beide dieselben, nur das Tempo ist anders.</p>
+<h3>Die Faustregel: 6 Wochen</h3>
+<p><strong>Mehr als 6 Wochen bis zum Abflug?</strong> Dann bist du Frühplaner:in. Du hast Zeit für alles, auch für Impfungen, die mehrere Termine brauchen. Die Gefahr ist eher, dass du Dinge zu früh erledigst oder sie bis kurz vorher vergisst.</p>
+<p><strong>6 Wochen oder weniger?</strong> Dann bist du Last-Minute. Jetzt zählt die Reihenfolge: zuerst das, was am längsten dauert, und das, ohne das du nicht einreisen darfst.</p>
+<h3>Wann Visum beantragen vor der Reise?</h3>
+<p>Das hängt vom Land ab. Eine Online-Genehmigung wie die ESTA für die USA oder den eVisitor für Australien beantragst du am besten, sobald der Flug gebucht ist. Die Bearbeitung geht oft schnell, aber nicht immer. Bei einem E-Visum, etwa für Indien, solltest du mehr Zeit einplanen. Manche Formulare gehen erst kurz vorher, die TDAC für Thailand zum Beispiel frühestens drei Tage vor der Ankunft. Den passenden Zeitpunkt für dein Ziel findest du im <a href="/reiseziele">Länder-Check</a>.</p>
+<h3>Wann impfen vor einer Fernreise?</h3>
+<p>Plane die reisemedizinische Beratung etwa sechs bis acht Wochen vor dem Abflug ein. Manche Impfungen brauchen mehrere Termine oder wirken erst nach einiger Zeit. Fliegst du kurzfristig, lohnt sich die Beratung trotzdem: Oft gibt es auch dann noch sinnvolle Möglichkeiten. Was vorgeschrieben ist, steht auf der Länderseite. Was du persönlich brauchst, klärt die Ärztin oder der Arzt.</p>
+<h3>Fernreise kurzfristig: die Reihenfolge</h3>
+<ol><li><strong>Reisepass prüfen:</strong> lange genug gültig? Ein Express-Pass kostet extra, dauert aber deutlich kürzer.</li><li><strong>Visum oder Online-Genehmigung beantragen:</strong> sofort, auf der offiziellen Seite.</li><li><strong>Reisemedizinische Beratung:</strong> Termin so früh wie möglich.</li><li><strong>Formulare und Besonderheiten:</strong> Online-Einreisekarte, Bargeld, Versicherung, je nach Land.</li></ol>
+<h3>Welcher Weg passt zu dir?</h3>
+<p>Für Frühplaner:innen schickt der Gratis-Check jede Woche ein To-do per Mail, damit nichts liegen bleibt und du trotzdem nicht alles auf einmal machen musst. Für Last-Minute-Reisende kommen sofort die wichtigsten Punkte, sortiert nach Frist. In beiden Fällen stehen bei jedem Punkt die Quelle und der Link zur offiziellen Stelle.</p>
+<h3>Fragen zur Vorbereitung</h3>
+<p><strong>Ab wann sollte ich mit der Vorbereitung anfangen?</strong> Am besten beim Buchen, mit dem Blick in den Reisepass. Alles Weitere hängt vom Land und von deinem Abflugdatum ab.</p>
+<p><strong>Schaffe ich das noch in zwei Wochen?</strong> Bei vielen Ländern ja, wenn du die Reihenfolge einhältst. Bei Ländern mit Visumpflicht vor der Reise wird es eng. Prüfe dein Ziel im Länder-Check.</p>
+<hr>
+<h2>5 · Gratis-Check <code>/gratis-check</code></h2>
+<p><strong>Primärkeyword:</strong> checkliste fernreise <strong>Sekundärkeywords:</strong> reise checkliste dokumente · einreise checkliste · was bis wann vor abflug</p>
+<p><strong>SEO-Titel:</strong> Checkliste Fernreise: deine Liste für dein Reisedatum <strong>Meta:</strong> Gratis-Checkliste für deine Fernreise: Ziel und Abflugdatum eingeben, Liste per Mail bekommen. Was du bis wann erledigst, mit Link zur offiziellen Stelle.</p>
+<h3>Checkliste für deine Fernreise, passend zu deinem Reisedatum</h3>
+<p>Eine Checkliste für die Fernreise findest du überall. Die meisten haben aber zwei Schwächen: Sie gelten für alle Länder gleichzeitig, und sie sagen dir nicht, wann du was erledigen solltest. Der Gratis-Check von Calmpass macht dir eine Liste für <strong>dein</strong> Reiseziel und <strong>dein</strong> Abflugdatum. Darin steht, was du wann erledigst, mit Link zur offiziellen Stelle.</p>
+<h3>So funktioniert der Gratis-Check</h3>
+<p>Du gibst drei Dinge ein: dein Reiseziel, dein Abflugdatum und deine Mail-Adresse. Du bekommst eine Mail zum Bestätigen, danach kommt deine Liste. Ein Konto brauchst du nicht, und nach deiner Gesundheit fragen wir nicht.</p>
+<ul><li><strong>Mehr als 6 Wochen bis zum Abflug:</strong> Du bekommst jede Woche ein To-do per Mail. So verteilst du die Vorbereitung und vergisst nichts.</li><li><strong>6 Wochen oder weniger:</strong> Du bekommst sofort die wichtigsten Punkte, sortiert nach Frist.</li></ul>
+<h3>Was auf deiner Einreise-Checkliste steht</h3>
+<p>Je nach Land sind das zum Beispiel:</p>
+<ul><li><strong>Reisepass:</strong> Wie lange muss er bei der Einreise noch gültig sein?</li><li><strong>Visum oder Online-Genehmigung:</strong> Brauchst du eins, wo beantragst du es offiziell, und bis wann?</li><li><strong>Impfungen:</strong> Was ist vorgeschrieben, und wann ist der richtige Zeitpunkt für die reisemedizinische Beratung?</li><li><strong>Formulare:</strong> Online-Einreisekarten, die oft erst wenige Tage vorher gehen.</li><li><strong>Besonderheiten:</strong> Bargeld bei der Einreise, Pflichtversicherung oder Regeln für Medikamente.</li></ul>
+<h3>Reise-Checkliste für Dokumente</h3>
+<p>Packe neben dem Reisepass auch Kopien ein, digital und auf Papier: Pass, Visum oder Genehmigung, Flugtickets, Versicherung und Impfnachweise. Wenn du unterwegs etwas verlierst, hilft dir eine Kopie bei der Botschaft weiter.</p>
+<h3>Fragen zum Gratis-Check</h3>
+<p><strong>Kann ich mich wieder abmelden?</strong> Ja, mit einem Klick in jeder Mail.</p>
+<p><strong>Was bis wann vor dem Abflug?</strong> Als grobe Orientierung: den Reisepass gleich beim Buchen prüfen, Visum oder Online-Genehmigung bald danach beantragen, etwa sechs bis acht Wochen vorher zur reisemedizinischen Beratung, Online-Formulare in den letzten Tagen vor der Ankunft. Die genauen Zeitpunkte für dein Ziel stehen in deiner Liste.</p>
+<p><strong>Gilt die Liste für mehrere Personen?</strong> Die Angaben gelten für den deutschen Reisepass. Reist jemand mit einem anderen Pass mit, können andere Regeln gelten.</p>
+<hr>
+<h2>6 · Über uns <code>/ueber-uns</code></h2>
+<p><strong>Primärkeyword:</strong> calmpass <strong>Sekundärkeywords:</strong> calmpass erfahrungen · einreiseinfos offizielle quellen · ki reiseplaner seriös</p>
+<p><strong>SEO-Titel:</strong> Über Calmpass: wer dahintersteckt und woher die Infos kommen <strong>Meta:</strong> Calmpass ist auf einer Reise nach Mauritius entstanden. Wer dahintersteckt, woher die Einreise-Infos kommen und wie die KI-Agenten arbeiten.</p>
+<h3>Calmpass ist auf einer Reise nach Mauritius entstanden</h3>
+<p>Hi, ich bin Martina. Meine beste Freundin und ich reisen ständig zusammen, mal kurz, mal weit weg. Bei unserer Reise nach Mauritius ist mir klar geworden, wie unterschiedlich wir planen. Sie fängt Monate vorher an und kümmert sich um alles: Dokumente, Tickets, Impfungen. Dafür hat sie tausend Tabs, Listen und Folien. Ich helfe mit, aber nicht so, wie ich gern würde, weil mich das ganze Organisieren stresst und ich es vor mir herschiebe.</p>
+<p>Da kam mir die Frage: Warum gibt es nichts, das uns beiden hilft? Ihr, damit sie nicht alles allein recherchieren muss, und mir, damit ich entspannt mitplanen kann. Daraus ist Calmpass geworden.</p>
+<h3>Einreiseinfos aus offiziellen Quellen</h3>
+<p>Calmpass nimmt seine Infos von offiziellen Stellen: vom Auswärtigen Amt, von RKI und STIKO, von offiziellen Visa-Stellen und Botschaften. Foren und Erfahrungsberichte nutzen wir nicht als Quelle, weil sie schnell veralten. Bei jedem Punkt stehen der Link zur Quelle und das Datum, an dem wir sie geprüft haben. Ändert sich eine Quelle, prüfen wir den Punkt neu.</p>
+<h3>Ist ein KI-Reiseplaner seriös?</h3>
+<p>Die Frage ist berechtigt. Bei Calmpass arbeiten KI-Agenten, jeder mit einem Thema: Visum, Impfungen, Fristen, Sicherheit. Sie lesen nur offizielle Quellen und fassen sie zusammen. Wir prüfen das Ergebnis, bevor es auf der Website steht, und kennzeichnen Texte, bei denen eine KI geholfen hat. Eine KI kann sich irren, deshalb verlinken wir immer die Originalquelle. Verbindlich ist die zuständige Stelle, und das schreiben wir auch dazu.</p>
+<h3>Wofür wir stehen</h3>
+<ul><li><strong>Offizielle Quellen statt Foren:</strong> jede Angabe mit Link und Prüfdatum.</li><li><strong>Ehrlich über KI:</strong> Wir sagen, wo KI mitarbeitet, und prüfen, was sie schreibt.</li><li><strong>Klar, was verbindlich ist:</strong> Wir sagen dir, was zu tun ist und bis wann. Anträge stellst du auf der offiziellen Seite.</li></ul>
+<h3>Calmpass Erfahrungen</h3>
+<p>Calmpass ist neu. Echte Erfahrungen und Stimmen zeigen wir, sobald die Testphase läuft. Bis dahin kannst du dir selbst ein Bild machen: Der Länder-Check und der Gratis-Check kosten nichts und brauchen kein Konto.</p>
+<hr>
+<h2>7 · Kontakt <code>/kontakt</code></h2>
+<p><strong>Primärkeyword:</strong> calmpass kontakt <strong>Sekundärkeywords:</strong> calmpass support · calmpass hilfe</p>
+<p><strong>SEO-Titel:</strong> Kontakt · Calmpass <strong>Meta:</strong> Fragen zu deiner Reise oder zu Calmpass? Schreib uns über das Formular oder an hallo@calmpass.de. Wir antworten innerhalb von 2 Werktagen.</p>
+<h3>Kontakt zu Calmpass</h3>
+<p>Du hast eine Frage zu deiner Reise, zur App oder zum Preis? Schreib uns über das Kontaktformular oder per Mail an hallo@calmpass.de. Wir antworten innerhalb von zwei Werktagen. Auch kleine Fragen sind willkommen, zum Beispiel „Brauche ich für Japan wirklich einen Adapter?“ 😄</p>
+<h3>Calmpass Support: wobei wir helfen</h3>
+<ul><li><strong>Fragen zur App:</strong> Anmeldung, Testwoche, Pass, Dokumenten-Tresor.</li><li><strong>Fragen zum Gratis-Check:</strong> Die Liste ist nicht angekommen, oder du willst ein anderes Datum.</li><li><strong>Hinweise auf Fehler:</strong> Dir ist aufgefallen, dass sich eine Regel geändert hat oder ein Link nicht mehr stimmt? Sag uns Bescheid. Wir prüfen den Punkt und setzen ein neues Prüfdatum.</li><li><strong>Zusammenarbeit:</strong> Anfragen von Partnern, zum Beispiel für eSIM oder Reiseversicherung.</li></ul>
+<h3>Was wir nicht können</h3>
+<p>Calmpass ist keine Behörde und keine Rechtsberatung. Einen Visumantrag stellen oder eine Einreise zusagen können wir nicht. Dafür verlinken wir dir die zuständige Stelle. Bei Fragen zu deiner Gesundheit hilft dir die reisemedizinische Beratung.</p>
+<h3>So läuft es ab</h3>
+<ol><li>Du schreibst uns über das Formular oder per Mail.</li><li>Wir antworten innerhalb von zwei Werktagen per Mail.</li><li>Geht es um eine Regel in einem Land, schicken wir dir den Link zur offiziellen Quelle mit.</li></ol>
+<h3>Calmpass Hilfe: häufige Fragen</h3>
+<p><strong>Kann ich euch anrufen?</strong> Am schnellsten erreichst du uns über das Formular oder per Mail.</p>
+<p><strong>Was passiert mit meiner Nachricht?</strong> Wir nutzen deine Angaben nur, um dir zu antworten. Gesundheitsdaten brauchen wir dafür nicht, schreib sie bitte auch nicht ins Formular. Mehr dazu steht im <a href="/datenschutz">Datenschutz</a>.</p>
+<p><strong>Ich habe eine Regel gefunden, die bei euch anders steht. Was jetzt?</strong> Danke, dass du Bescheid sagst. Schick uns am besten den Link zur offiziellen Seite mit. Wir prüfen den Punkt, korrigieren ihn wenn nötig und setzen ein neues Prüfdatum. Bis dahin gilt: Verbindlich ist immer die zuständige Stelle.</p>
+<p><strong>Ich will Calmpass kündigen. Wie geht das?</strong> Ein Abo gibt es nicht. Du zahlst einmal pro Reise, und die Testwoche endet von allein. Kündigen musst du also nichts.</p>
+<hr>
+<h2>8 · Länderseite Thailand <code>/reiseziele/thailand</code></h2>
+<p><strong>Primärkeyword:</strong> einreise thailand <strong>Sekundärkeywords:</strong> einreise thailand für deutsche · thailand visum · einreise thailand formular / TDAC · einreise thailand bargeld · impfungen thailand · einreise thailand aktuell</p>
+<p><strong>SEO-Titel:</strong> Einreise Thailand 2026: Visum, TDAC, Bargeld &amp; Impfungen <strong>Meta:</strong> Einreise Thailand für Deutsche: seit 15.09.2026 nur 30 Tage visumfrei, TDAC online, 20.000 Baht Bargeld. Alles mit Quelle und Prüfdatum.</p>
+<h3>Einreise Thailand: Was du 2026 wirklich brauchst</h3>
+<p>Du fliegst nach Thailand und willst wissen, was du für die Einreise brauchst? Hier steht alles auf einer Seite: Reisepass, Visum, das Online-Formular TDAC, Bargeld und Impfungen, sortiert danach, wann du es erledigen musst. Die Angaben gelten für die <strong>Einreise nach Thailand für Deutsche</strong> mit deutschem Reisepass. Jeder Punkt kommt aus dem Auswärtigen Amt, mit Stand und Abrufdatum. Verbindlich ist immer die offizielle Stelle. Calmpass ist keine Behörde, wir sortieren für dich und zeigen dir, woher jede Angabe kommt.</p>
+<h3>Was hat sich geändert? Einreise Thailand aktuell</h3>
+<p>Die wichtigste Neuerung zuerst: <strong>Seit dem 15. September 2026 darfst du ohne Visum nur noch höchstens 30 Tage in Thailand bleiben.</strong> Falls du noch von 60 Tagen gelesen hast: Diese Regel gilt nicht mehr. Viele Blogs und Foren sind hier noch nicht auf dem neuen Stand. Planst du eine längere Reise, brauchst du ein Visum, das du vor der Abreise beantragst.</p>
+<h3>Jetzt: Reisepass prüfen</h3>
+<p>Dein <strong>Reisepass muss bei der Einreise noch mindestens sechs Monate gültig sein.</strong> Der Personalausweis reicht für Thailand nicht. Schau am besten heute nach, bis wann dein Pass gilt. Ein neuer Reisepass dauert in Deutschland oft mehrere Wochen, und ein Express-Pass kostet extra. Wer das früh prüft, spart sich Stress kurz vor dem Abflug.</p>
+<h3>Beim Buchen: Brauche ich ein Thailand-Visum?</h3>
+<p>Für einen Urlaub bis 30 Tage brauchst du <strong>kein Visum</strong>. Wichtig ist das Ticket: <strong>Ohne Rück- oder Weiterreiseticket brauchst du ein Visum</strong>, auch wenn du nur zwei Wochen bleibst. Buche also den Rückflug oder einen Weiterflug gleich mit, zum Beispiel nach Vietnam oder Bali.</p>
+<p>Bleibst du länger als 30 Tage, beantragst du ein <strong>Thailand-Visum</strong> vor der Reise. Achte darauf, ob du auf einer offiziellen Seite bist oder bei einer Agentur. Agenturen verlangen oft eine Servicegebühr zusätzlich zur offiziellen Gebühr, und das steht nicht immer deutlich da. Der Link zur offiziellen Stelle steht auf dieser Seite in der Zeitachse.</p>
+<h3>Etwa 6–8 Wochen vorher: Impfungen für Thailand</h3>
+<p>Fliegst du direkt aus Deutschland nach Thailand, sind <strong>keine Impfungen vorgeschrieben</strong>. Es gibt eine Ausnahme: Kommst du aus einem Gelbfiebergebiet oder warst du dort mehr als 12 Stunden im Transit, brauchst du einen Nachweis über die Gelbfieberimpfung. Das gilt ab einem Alter von neun Monaten. Wichtig wird das, wenn du vorher zum Beispiel in Südamerika oder Teilen Afrikas unterwegs bist.</p>
+<p>Vorgeschrieben ist also wenig. <strong>Empfohlen</strong> kann trotzdem einiges sein, je nachdem, wohin du in Thailand reist, wie lange und wie du unterwegs bist. Das klärst du in einer reisemedizinischen Beratung, bei deiner Hausarztpraxis oder einem Tropeninstitut. Plane dafür etwa <strong>sechs bis acht Wochen vor dem Abflug</strong> ein, weil manche Impfungen mehrere Termine brauchen.</p>
+<h3>Frühestens 3 Tage vorher: Formular TDAC ausfüllen</h3>
+<p>Für die Einreise nach Thailand füllst du online die <strong>Thailand Digital Arrival Card (TDAC)</strong> aus. Die Einreisekarte aus Papier gibt es nicht mehr. Das Formular ist <strong>kostenlos</strong> und geht frühestens drei Tage vor der Ankunft. Früher klappt es nicht, deshalb lohnt sich eine Erinnerung im Kalender.</p>
+<p>Vorsicht bei Seiten, die für die TDAC Geld verlangen. Die offizielle Seite der thailändischen Einwanderungsbehörde ist kostenlos. Den direkten Link findest du in der Zeitachse oben auf dieser Seite.</p>
+<h3>Bei der Einreise: Bargeld und Rückflug zeigen</h3>
+<p>Bei der Einreise nach Thailand kann man dich nach zwei Dingen fragen:</p>
+<ul><li><strong>Bargeld:</strong> mindestens <strong>20.000 Baht</strong> pro Person, das sind etwa 550 Euro. Als Familie sind es 40.000 Baht. Du kannst das Geld auch in Euro oder US-Dollar dabeihaben.</li><li><strong>Rück- oder Weiterreiseticket:</strong> am besten ausgedruckt oder offline auf dem Handy.</li></ul>
+<p>Nicht jede Person wird kontrolliert. Wenn doch, und das Geld oder das Ticket fehlt, kann die Einreise verweigert werden. Plane das Bargeld deshalb fest ein, auch wenn du sonst nur mit Karte zahlst.</p>
+<h3>Deine Checkliste für die Einreise nach Thailand</h3>
+<ol><li><strong>Jetzt:</strong> Reisepass mindestens sechs Monate über das Einreisedatum hinaus gültig? Wenn nicht, neuen Pass beantragen.</li><li><strong>Beim Buchen:</strong> Rück- oder Weiterflug buchen. Länger als 30 Tage? Visum beantragen.</li><li><strong>6–8 Wochen vorher:</strong> Termin für die reisemedizinische Beratung.</li><li><strong>Frühestens 3 Tage vorher:</strong> TDAC auf der offiziellen Seite ausfüllen, kostenlos.</li><li><strong>Vor dem Abflug:</strong> 20.000 Baht oder den Gegenwert in bar einpacken, Ticket griffbereit.</li></ol>
+<h3>Häufige Fragen zur Einreise nach Thailand</h3>
+<p><strong>Wie lange darf ich ohne Visum in Thailand bleiben?</strong> Seit dem 15. September 2026 höchstens 30 Tage, wenn du ein Rück- oder Weiterreiseticket hast.</p>
+<p><strong>Reicht der Personalausweis für Thailand?</strong> Nein. Du brauchst einen Reisepass, der bei der Einreise noch mindestens sechs Monate gültig ist.</p>
+<p><strong>Kostet die TDAC etwas?</strong> Nein, auf der offiziellen Seite ist sie kostenlos. Ausfüllen kannst du sie frühestens drei Tage vor der Ankunft.</p>
+<p><strong>Muss ich mich für Thailand impfen lassen?</strong> Bei direkter Einreise aus Deutschland ist keine Impfung vorgeschrieben. Welche Impfungen für dich sinnvoll sind, klärst du in einer reisemedizinischen Beratung.</p>
+<h3>Woher die Angaben stammen</h3>
+<p>Alle Punkte stammen aus den Reise- und Sicherheitshinweisen des <strong>Auswärtigen Amts</strong> zu Thailand (Stand 26.10.2026, von uns abgerufen am 08.12.2026). Regeln können sich kurzfristig ändern. Prüfe deshalb kurz vor der Reise noch einmal die offizielle Seite. Mit dem <strong><a href="/gratis-check">Gratis-Check</a></strong> bekommst du für dein Abflugdatum eine Liste, was du bis wann erledigen musst.</p>
+</main></body></html>

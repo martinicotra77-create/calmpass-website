@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Bildset: KI-Bilder · Calmpass</title>
+<link rel="icon" href="../public/logo/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Lexend";src:url("../public/fonts/lexend-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("../public/fonts/InstrumentSerif-Regular.ttf");font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("../public/fonts/InstrumentSerif-Italic.ttf");font-style:italic;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#F7F7F5;color:#0E2F4E;font-family:"Lexend",system-ui,sans-serif;font-size:16px;line-height:1.65}
+main{max-width:860px;margin:0 auto;padding:40px 24px 80px}
+.oben{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:32px;font-size:14px}
+.oben img{height:30px}
+a{color:#1F6B70;text-underline-offset:.18em;overflow-wrap:anywhere}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em}
+h1{font-size:clamp(2.5rem,2rem + 2.5vw,3.75rem);margin:0 0 16px}
+h2{font-size:clamp(1.75rem,1.5rem + 1vw,2.4rem);margin:48px 0 12px;padding-top:24px;border-top:1px solid rgba(14,47,78,.12)}
+h3{font-size:1.1rem;margin:28px 0 8px}
+h4,h5,h6{font-size:1rem;margin:20px 0 6px}
+h1 em,h2 em{color:#1F6B70}
+code{font-family:Consolas,monospace;font-size:.88em;background:#ECEFF2;padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre{background:#0E2F4E;color:#F7F7F5;padding:16px;border-radius:12px;overflow-x:auto}
+pre code{background:none;color:inherit}
+.tab{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{border:1px solid rgba(14,47,78,.14);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#E4F1F1}
+blockquote{margin:16px 0;padding:4px 18px;border-left:3px solid #85CED1;background:#fff;border-radius:0 12px 12px 0}
+hr{border:0;border-top:1px solid rgba(14,47,78,.12);margin:32px 0}
+img{max-width:100%}
+.knopf{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(14,47,78,.2);background:#fff;color:#0E2F4E;font-weight:600;text-decoration:none}
+.karten{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin:16px 0}
+.karte{display:flex;flex-direction:column;gap:6px;padding:18px 20px;background:#fff;border:1px solid rgba(14,47,78,.1);border-radius:18px}
+.karte b{font-size:1.05rem}
+.karte span{font-size:14px;color:rgba(14,47,78,.72)}
+.karte .links{display:flex;gap:14px;margin-top:auto;padding-top:6px;font-size:14px;font-weight:600}
+.leise{color:rgba(14,47,78,.72)}
+</style></head>
+<body><main>
+<div class="oben"><img src="../public/logo/calmpass-logo-kombi-hell.svg" alt="calmpass"><a class="knopf" href="./">Alle Dokumente</a></div>
+<h1>Bildset · KI-Bilder und Clips für die Calmpass-Website</h1>
+<p>Kurs Woche 3, Tag 2, Schritt 3 „Bildwelt“ (08.12.2026). Regel in DESIGN.md Punkt 5: KI-Bilder und Clips sind erlaubt, wenn sie wie echte Fotos wirken und zum Look passen.</p>
+<blockquote><p><strong>Stand 08.12.2026:</strong> Welle 1 und 2 sind generiert und eingebaut (Liste in DESIGN.md Punkt 5 „KI-Bilder“). Welle 3 entfällt, die Länderseiten haben Pexels-Clips. Kein Hero-Clip, der Hero bleibt Standbild.</p></blockquote>
+<p><strong>So gehst du vor:</strong></p>
+<ol><li><strong>Bilder in Nano Banana</strong> (Gemini-App, „Bild erstellen“). Prompt auf Englisch einfügen = <strong>Stil-Block + Motiv</strong> + Negativ-Block. Format wie angegeben, <strong>höchste Auflösung, die das Tool anbietet</strong> (Ziel mind. 2560 px breit).</li><li><strong>Erst das Leitbild (Nr. 1)</strong>. Gefällt es dir, hängst du es bei allen weiteren Bildern als Referenzbild an und schreibst dazu: <em>„Match the light, colors and mood of the attached image.“</em> So sieht alles aus einem Guss aus.</li><li><strong>Check nach jedem Bild:</strong> Wirkt es wie ein echtes Foto? Ist links Platz für Text? Kein Text, kein Logo, keine Gesichter? Keine verbogenen Gebäude? Wenn nicht, einfach neu generieren.</li><li><strong>Speichern</strong> mit genau dem Dateinamen aus der Tabelle in <code>capstone-website/bilder-roh/</code> (Ordner liegt schon da). Ich prüfe, schneide zu, komprimiere fürs Web und baue sie ein.</li><li><strong>Clip in Kling</strong> (oder Runway): Bild-zu-Video mit dem fertigen Bild, Prompt unten.</li></ol>
+<h2>Stil-Block (bei jedem Bild vorne einfügen)</h2>
+<pre><code>Cinematic travel photograph that looks completely real, shot on a full-frame
+camera with a 35 mm lens at eye level. Soft golden-hour or early-morning light,
+a little haze in the air, calm and spacious mood: the feeling of having
+arrived, relaxed, not rushed. True-to-life colors with deep navy and petrol-blue
+shadows, soft aqua tones in water and sky, and one warm golden accent in the
+light. Fine natural film grain, gentle contrast, not oversaturated.
+Composition: the main subject sits in the right third, the left half stays calm
+and empty (sky, water, mist) so white text can be placed there.
+No people in the foreground.</code></pre>
+<h2>Negativ-Block (bei jedem Bild hinten einfügen)</h2>
+<pre><code>Avoid: stock-photo look, AI look, plastic textures, glowing edges, HDR,
+oversaturated colors, text, letters, signs, logos, watermarks, brand names,
+recognizable faces, crowds, tourists, selfies, distorted architecture,
+warped horizons, fantasy elements, extra objects floating in the sky.</code></pre>
+<h2>Welle 1 · Leitbild, Clip und die großen Flächen</h2>
+<div class="tab"><table><thead><tr><th>Nr.</th><th>Datei</th><th>Format</th><th>Wo auf der Website</th><th>Motiv (nach dem Stil-Block einfügen)</th></tr></thead><tbody><tr><td>1</td><td><code>hero-bangkok.png</code></td><td>16:9</td><td><strong>Leitbild.</strong> Hero Startseite, Vorschaubild beim Teilen</td><td><code>A calm river at golden hour in Bangkok, the silhouette of a temple spire in Wat Arun style on the far bank, small and placed in the right third. Still water with soft reflections, one empty traditional long-tail boat drifting near the bank. Sky fading from warm orange and rosé at the horizon into deep blue at the top.</code></td></tr><tr><td>2</td><td><code>fotoband-malediven.png</code></td><td>21:9</td><td>Foto-Band Startseite („Weniger Tabs. Mehr Vorfreude.“), Schluss-Band aller Seiten, 404</td><td><code>A long wooden jetty leading out over perfectly still turquoise lagoon water in the Maldives at sunrise, the jetty starts at the bottom right and runs toward the horizon. Pale golden sky, soft mist on the water, vast empty space on the left.</code></td></tr><tr><td>3</td><td><code>kopf-phuket.png</code></td><td>16:9</td><td>Kopf „So funktioniert's“ (/angebot), Landingpage Last-Minute, Länderseite Thailand</td><td><code>A quiet bay near Phuket in the early morning, two empty long-tail boats anchored in calm emerald water in the right third, limestone karst islands softly fading into the haze behind them. Soft warm morning light.</code></td></tr><tr><td>4</td><td><code>app-hintergrund.png</code></td><td>3:4 (hoch)</td><td>Hintergrund im Handy-Einblick auf /angebot</td><td><code>Vertical view of the same Bangkok river scene at golden hour: temple spire silhouette in the upper third, still water with long reflections below, a lot of calm sky. Simple and quiet, works as a phone wallpaper.</code></td></tr></tbody></table></div>
+<h3>Clip zum Hero (Kling oder Runway, Bild-zu-Video)</h3>
+<p><strong>Erst entscheiden:</strong> Clip oder Standbild? Meine Empfehlung: <strong>Clip</strong>. Das Wasser und das Licht im Leitbild leben von leiser Bewegung, und der Text bleibt auf dem Navy-Verlauf gut lesbar. Am Handy und bei „Bewegung reduzieren“ zeigen wir sowieso das Standbild.</p>
+<ul><li><strong>Startbild:</strong> <code>hero-bangkok.png</code>. Falls Kling ein <strong>End-Bild</strong> anbietet, dasselbe Bild nehmen, dann ist das Ende gleich dem Anfang und der Clip läuft ohne Sprung in Schleife.</li><li><strong>Länge:</strong> 6–8 Sekunden (in Kling 5 oder 10 s, dann nehmen wir 10 s und kürzen). Auflösung 1080p.</li><li><strong>Speichern als:</strong> <code>hero-bangkok-clip.mp4</code> in <code>bilder-roh/</code>. Ich verkleinere ihn auf unter 3 MB, ohne Ton.</li></ul>
+<pre><code>Static camera, locked-off tripod shot, no zoom, no pan. Only one gentle motion:
+the river water shimmers and flows slowly, soft reflections ripple, the empty
+long-tail boat rocks very slightly. Light haze drifts slowly. The temple
+silhouette, sky and horizon stay completely still. Golden-hour light stays
+constant, calm and realistic. The last frame matches the first frame for a
+seamless loop. No people, no text, no logo, no camera shake.</code></pre>
+<p>Optional zweiter Clip für das Foto-Band: Startbild <code>fotoband-malediven.png</code>, gleicher Prompt, aber <em>„the lagoon water ripples gently, mist drifts slowly over the water, the jetty stays still“</em>. Speichern als <code>fotoband-malediven-clip.mp4</code>.</p>
+<h2>Welle 2 · Köpfe der Unterseiten</h2>
+<div class="tab"><table><thead><tr><th>Nr.</th><th>Datei</th><th>Format</th><th>Wo</th><th>Motiv</th></tr></thead><tbody><tr><td>5</td><td><code>kopf-fuji.png</code></td><td>16:9</td><td>Länder-Check-Übersicht, Landingpage Frühplaner, Länderseite Japan</td><td><code>Mount Fuji at dawn seen across a perfectly still lake, the snow-capped cone in the right third, pale pink and blue sky, light mist over the water, a few bare branches in the far right corner.</code></td></tr><tr><td>6</td><td><code>kopf-teefelder.png</code></td><td>16:9</td><td>Gratis-Check, Länderseite Sri Lanka</td><td><code>Rolling green tea plantation hills in Sri Lanka at sunrise, soft mist lying in the valleys, rows of tea bushes leading into the right third, a single shade tree on a hill, warm light touching the hilltops.</code></td></tr><tr><td>7</td><td><code>kopf-halong.png</code></td><td>16:9</td><td>Kontakt, Länderseite Vietnam</td><td><code>Ha Long Bay in Vietnam in the early morning, limestone islands rising from calm jade water in the right third, one traditional junk boat with folded sails far away, layers of soft haze.</code></td></tr><tr><td>8</td><td><code>kopf-reisterrassen.png</code></td><td>16:9</td><td>Danke-Seite, Länderseite Indonesien (Bali)</td><td><code>Bali rice terraces at sunrise, curved green terraces filled with still water reflecting the sky, palm trees in the right third, soft morning mist in the valley.</code></td></tr><tr><td>9</td><td><code>kopf-mauritius.png</code></td><td>16:9</td><td>Über uns (Calmpass ist auf einer Reise nach Mauritius entstanden)</td><td><code>The Le Morne mountain in Mauritius seen across a calm turquoise lagoon at golden hour, the mountain in the right third, white sand edge at the bottom, gentle clouds.</code></td></tr><tr><td>10</td><td><code>kopf-gate.png</code></td><td>16:9</td><td>Welcher Typ bist du?</td><td><code>View through a large airport window at dawn, an airplane parked on the apron in the right third, soft orange sunrise on the horizon, empty quiet gate area, clean modern architecture softly out of focus in the foreground.</code></td></tr></tbody></table></div>
+<h2>Welle 3 · Länderseiten (je 16:9)</h2>
+<p>Thailand, Japan, Sri Lanka, Vietnam, Indonesien und Malediven haben schon ein Bild aus Welle 1 oder 2.</p>
+<div class="tab"><table><thead><tr><th>Nr.</th><th>Datei</th><th>Land</th><th>Motiv</th></tr></thead><tbody><tr><td>11</td><td><code>land-usa.png</code></td><td>USA</td><td><code>The Pacific coastline at Big Sur, California, at golden hour, a winding coastal road and cliffs in the right third, calm ocean and soft sea fog.</code></td></tr><tr><td>12</td><td><code>land-mexiko.png</code></td><td>Mexiko</td><td><code>Ancient Maya ruins of Tulum on a cliff above a calm turquoise Caribbean sea at sunrise, ruins in the right third, empty beach below.</code></td></tr><tr><td>13</td><td><code>land-kenia.png</code></td><td>Kenia</td><td><code>The Maasai Mara savanna at golden hour, a single acacia tree in the right third, a few elephants far in the distance, warm grass and wide sky.</code></td></tr><tr><td>14</td><td><code>land-dominikanische-republik.png</code></td><td>Dominikanische Republik</td><td><code>A quiet Caribbean beach in the Dominican Republic in the early morning, leaning coconut palms in the right third, calm turquoise water, soft light.</code></td></tr><tr><td>15</td><td><code>land-tansania.png</code></td><td>Tansania (Sansibar)</td><td><code>A traditional wooden dhow sailing boat on calm water off Zanzibar at sunset, the boat in the right third, warm sky reflected on the sea.</code></td></tr><tr><td>16</td><td><code>land-suedafrika.png</code></td><td>Südafrika</td><td><code>Table Mountain in Cape Town seen from Bloubergstrand across calm water at dawn, flat-topped mountain in the right third, soft pink sky.</code></td></tr><tr><td>17</td><td><code>land-australien.png</code></td><td>Australien</td><td><code>Uluru in the Australian outback at dusk, the red rock in the right third, wide desert plain with low shrubs, deep blue evening sky.</code></td></tr><tr><td>18</td><td><code>land-indien.png</code></td><td>Indien</td><td><code>The Taj Mahal at dawn seen from across the Yamuna river, soft mist over the water, the monument small in the right third, pale golden light.</code></td></tr><tr><td>19</td><td><code>land-peru.png</code></td><td>Peru</td><td><code>Machu Picchu in the early morning with clouds drifting around the mountain peaks, the ruins and Huayna Picchu in the right third, soft light.</code></td></tr></tbody></table></div>
+<h2>Nach dem Generieren</h2>
+<ul><li>Alles in <code>capstone-website/bilder-roh/</code> legen und mir sagen, welche Welle fertig ist.</li><li>Ich prüfe jedes Bild gegen Leitbild und DESIGN.md, schneide auf die Formate zu, mache Web-Fassungen (WebP + JPEG, Köpfe 2560 px, Handy-Fassung 1200 px) und baue sie ein.</li></ul>
+<ul><li>Credits im Tool prüfen und ein Ausgabenlimit setzen.</li></ul>
+</main></body></html>
