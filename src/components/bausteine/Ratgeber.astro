@@ -1,9 +1,11 @@
 ---
 // Baustein „Ratgeber“ (08.12.2026): langer SEO-Text einer Seite aus seo-texte.md (über src/data/seo-texte.mjs).
-// Aufbau (seit 08.12.2026 zugeklappt): Jeder Abschnitt ist eine Zeile wie im Akkordeon, der Text erscheint erst beim
-// Anklicken (<details>, geht ohne JavaScript; Google liest den Text trotzdem). Die Einleitung ist die Zeile
-// „Worum es geht“. Darüber ein Section-Kopf (Kicker „Ratgeber“), darunter auf Wunsch die Fragen als Akkordeon
-// mit FAQ-Auszeichnung für Google.
+// Aufbau (seit 08.12.2026 als vertikales Karussell): Jeder Abschnitt ist eine Karte. Immer eine Karte ist groß im Blick,
+// darunter lugt die nächste hervor. Pfeile hoch/runter, Klick auf einen Titel links oder Pfeiltasten schieben die Karten
+// weich nach oben bzw. unten. Kein Autoplay. Bei „Bewegung reduzieren“ wechselt die Karte ohne Gleiten.
+// Ohne JavaScript stehen alle Karten untereinander (Google liest den ganzen Text).
+// Die Einleitung ist die erste Karte „Worum es geht“. Darüber ein Section-Kopf (Kicker „Ratgeber“), darunter auf Wunsch
+// die Fragen als Akkordeon mit FAQ-Auszeichnung für Google.
 // seite: Pfad wie in seo-texte.md, z. B. "/" oder "/reiseziele/thailand".
 // ohne: Abschnitte, die schon an anderer Stelle der Seite stehen (Titel wie in seo-texte.md), werden weggelassen.
 // titel/betont: eigene Überschrift statt der ersten ### aus seo-texte.md. ohneEinleitung: Einleitung weglassen.
@@ -27,24 +29,38 @@ const t = seoTexte[seite];
 if (!t) throw new Error(`Kein SEO-Text für ${seite} in seo-texte.md`);
 const titel = Astro.props.titel ?? t.titel;
 const betont = Astro.props.titel ? Astro.props.betont : t.betont;
-const abschnitte = t.abschnitte.filter((a) => !ohne.includes(a.titel));
+const karten = [
+  ...(!ohneEinleitung && t.einleitung ? [{ titel: 'Worum es geht', id: 'r0', html: t.einleitung }] : []),
+  ...t.abschnitte.filter((a) => !ohne.includes(a.titel)),
+];
 ---
 <section class="section ratgeber" aria-labelledby={id}>
   <div class="inner">
     <SektionKopf kicker={kicker} titel={titel} betont={betont} id={id} />
-    <div class="akkordeon ratgeber-zeilen">
-      {!ohneEinleitung && t.einleitung && (
-        <details>
-          <summary>Worum es geht<Icon name="chevron-down" /></summary>
-          <div class="zeile-text" set:html={t.einleitung} />
-        </details>
-      )}
-      {abschnitte.map((a) => (
-        <details id={a.id}>
-          <summary><h3>{a.titel}</h3><Icon name="chevron-down" /></summary>
-          <div class="zeile-text" set:html={a.html} />
-        </details>
-      ))}
+    <div class="karussell" data-karussell role="region" aria-roledescription="Karussell" aria-label={`Ratgeber: ${titel}${betont ? ' ' + betont : ''}`}>
+      <ol class="titel-liste" aria-label="Abschnitte">
+        {karten.map((k, i) => (
+          <li><button type="button" data-gehe={i} aria-current={i === 0 ? 'true' : undefined}><span class="nr">{String(i + 1).padStart(2, '0')}</span>{k.titel}</button></li>
+        ))}
+      </ol>
+      <div class="buehne">
+        <div class="fenster" data-fenster>
+          <div class="spur" data-spur>
+            {karten.map((k, i) => (
+              <article class="karte" id={k.id} role="group" aria-roledescription="Karte" aria-label={`${i + 1} von ${karten.length}: ${k.titel}`} data-karte>
+                <p class="karte-nr">{String(i + 1).padStart(2, '0')} / {String(karten.length).padStart(2, '0')}</p>
+                <h3>{k.titel}</h3>
+                <div class="karte-text" set:html={k.html} />
+              </article>
+            ))}
+          </div>
+        </div>
+        <div class="steuerung" hidden data-steuerung>
+          <button type="button" class="pfeil hoch" data-zurueck aria-label="Vorherige Karte"><Icon name="chevron-down" /></button>
+          <p class="zaehler" aria-live="polite" data-zaehler>1 / {karten.length}</p>
+          <button type="button" class="pfeil" data-weiter aria-label="Nächste Karte"><Icon name="chevron-down" /></button>
+        </div>
+      </div>
     </div>
     {fragen && t.fragen.length > 0 && (
       <Akkordeon fragen={t.fragen} titel="Häufige" betont="Fragen" titelId={`${id}-fragen`} rahmen schema class="ratgeber-fragen" />
@@ -52,15 +68,92 @@ const abschnitte = t.abschnitte.filter((a) => !ohne.includes(a.titel));
   </div>
 </section>
 
+<script>
+  // Vertikales Karussell: die Spur rückt per translateY zur aktiven Karte, das Fenster passt seine Höhe an
+  // (aktive Karte + ein Stück der nächsten). Inaktive Karten sind inert (nicht fokussierbar, für Screenreader still).
+  const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const VORSCHAU = 72; // px, so viel von der nächsten Karte lugt hervor
+  document.querySelectorAll<HTMLElement>("[data-karussell]").forEach((k) => {
+    const fenster = k.querySelector<HTMLElement>("[data-fenster]")!;
+    const spur = k.querySelector<HTMLElement>("[data-spur]")!;
+    const karten = [...k.querySelectorAll<HTMLElement>("[data-karte]")];
+    const titel = [...k.querySelectorAll<HTMLButtonElement>("[data-gehe]")];
+    const zaehler = k.querySelector<HTMLElement>("[data-zaehler]")!;
+    const zurueck = k.querySelector<HTMLButtonElement>("[data-zurueck]")!;
+    const weiter = k.querySelector<HTMLButtonElement>("[data-weiter]")!;
+    k.querySelector<HTMLElement>("[data-steuerung]")!.hidden = false;
+    k.classList.add("aktiv");
+    let jetzt = 0;
+    const zeige = (i: number, sofort = false) => {
+      jetzt = Math.max(0, Math.min(karten.length - 1, i));
+      const karte = karten[jetzt];
+      const letzte = jetzt === karten.length - 1;
+      k.classList.toggle("ohne-gleiten", sofort || ruhig.matches);
+      spur.style.transform = `translateY(${-karte.offsetTop}px)`;
+      fenster.style.height = `${karte.offsetHeight + (letzte ? 0 : VORSCHAU)}px`;
+      karten.forEach((c, n) => { c.classList.toggle("ist-aktiv", n === jetzt); c.toggleAttribute("inert", n !== jetzt); });
+      titel.forEach((b, n) => (n === jetzt ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
+      zaehler.textContent = `${jetzt + 1} / ${karten.length}`;
+      zurueck.disabled = jetzt === 0;
+      weiter.disabled = letzte;
+    };
+    titel.forEach((b) => b.addEventListener("click", () => zeige(Number(b.dataset.gehe))));
+    zurueck.addEventListener("click", () => zeige(jetzt - 1));
+    weiter.addEventListener("click", () => zeige(jetzt + 1));
+    // Klick auf die hervorlugende nächste Karte blättert weiter
+    karten.forEach((c, n) => c.addEventListener("click", () => { if (n === jetzt + 1) zeige(n); }));
+    k.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") { e.preventDefault(); zeige(jetzt + 1); }
+      if (e.key === "ArrowUp") { e.preventDefault(); zeige(jetzt - 1); }
+    });
+    new ResizeObserver(() => zeige(jetzt, true)).observe(fenster.parentElement!);
+    zeige(0, true);
+  });
+</script>
+
 <style>
-  .ratgeber-zeilen{max-width:880px;margin-top:var(--s-6)}
-  .ratgeber-zeilen summary h3{font:inherit;margin:0}
-  .zeile-text{padding:0 20px 20px;color:var(--c-text-2);max-width:68ch}
-  .zeile-text :global(p){padding:0}
-  .zeile-text :global(p + p),.zeile-text :global(ul + p),.zeile-text :global(ol + p),.zeile-text :global(p + ul),.zeile-text :global(p + ol){margin-top:var(--s-3)}
-  .zeile-text :global(ul),.zeile-text :global(ol){padding-left:1.2em;display:grid;gap:var(--s-2)}
-  .zeile-text :global(a){color:var(--c-petrol);text-decoration:underline;text-underline-offset:3px}
-  .zeile-text :global(strong){color:var(--c-text)}
+  .karussell{display:grid;gap:var(--s-5);margin-top:var(--s-6)}
+  /* Titel-Liste: am Handy ausgeblendet, dort reichen die Pfeile */
+  .titel-liste{display:none;list-style:none;margin:0;padding:0}
+  .titel-liste button{display:flex;gap:12px;width:100%;padding:10px 14px;border:0;border-radius:var(--r-s);background:none;color:var(--c-text-2);font:inherit;text-align:left;line-height:1.35;cursor:pointer;transition:background-color var(--t-schnell) var(--ease),color var(--t-schnell) var(--ease)}
+  .titel-liste .nr{flex:none;color:var(--c-petrol);font-variant-numeric:tabular-nums;font-size:var(--fs-klein);padding-top:2px}
+  .titel-liste button[aria-current="true"]{background:var(--c-weiss);color:var(--c-text);font-weight:600;box-shadow:var(--sh-1)}
+  @media (hover:hover){.titel-liste button:hover{color:var(--c-text)}}
+  .titel-liste button:focus-visible,.pfeil:focus-visible{outline:2px solid var(--c-petrol);outline-offset:2px}
+
+  .fenster{position:relative}
+  .spur{display:grid;gap:var(--s-4)}
+  .karte{padding:28px;border:var(--kontur);border-radius:var(--r-l);background:var(--c-weiss);box-shadow:var(--sh-1)}
+  .karte-nr{font-size:var(--fs-klein);color:var(--c-petrol);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+  .karte h3{margin-top:var(--s-2);font-family:var(--serif);font-weight:400;font-size:clamp(1.4rem,1.25rem + .7vw,1.85rem);line-height:1.15}
+  .karte-text{margin-top:var(--s-3);color:var(--c-text-2);max-width:68ch}
+  .karte-text :global(p + p),.karte-text :global(ul + p),.karte-text :global(ol + p),.karte-text :global(p + ul),.karte-text :global(p + ol){margin-top:var(--s-3)}
+  .karte-text :global(ul),.karte-text :global(ol){padding-left:1.2em;display:grid;gap:var(--s-2)}
+  .karte-text :global(a){color:var(--c-petrol);text-decoration:underline;text-underline-offset:3px}
+  .karte-text :global(strong){color:var(--c-text)}
+
+  /* Mit JavaScript: Fenster mit fester Höhe, Spur gleitet vertikal */
+  .aktiv .fenster{overflow:hidden;transition:height 600ms var(--ease);-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 72px),rgba(0,0,0,.6) 100%);mask-image:linear-gradient(to bottom,#000 calc(100% - 72px),rgba(0,0,0,.6) 100%)}
+  .aktiv .spur{transition:transform 600ms var(--ease);will-change:transform}
+  .aktiv .karte{transition:opacity 600ms var(--ease),transform 600ms var(--ease);opacity:.6;transform:scale(.97);transform-origin:top center}
+  .aktiv .karte.ist-aktiv{opacity:1;transform:none}
+  .aktiv .karte:not(.ist-aktiv){cursor:pointer}
+  .ohne-gleiten .fenster,.ohne-gleiten .spur,.ohne-gleiten .karte{transition:none}
+
+  .steuerung{display:flex;align-items:center;justify-content:center;gap:var(--s-3);margin-top:var(--s-4)}
+  .steuerung[hidden]{display:none}
+  .pfeil{display:grid;place-items:center;width:48px;height:48px;border:var(--kontur);border-radius:var(--r-rund);background:var(--c-weiss);color:var(--c-petrol);cursor:pointer;transition:background-color var(--t-schnell) var(--ease),transform var(--t-schnell) var(--ease)}
+  .pfeil.hoch :global(svg){transform:rotate(180deg)}
+  @media (hover:hover){.pfeil:not(:disabled):hover{background:var(--c-f-petrol);transform:translateY(-2px)}}
+  .pfeil:disabled{opacity:.35;cursor:default}
+  .zaehler{min-width:5ch;text-align:center;font-variant-numeric:tabular-nums;color:var(--c-text-2)}
+
   .ratgeber :global(.ratgeber-fragen){margin-top:var(--s-8)}
-  @media (min-width:1024px){.zeile-text{padding:0 var(--s-4) var(--s-4)}}
+
+  @media (min-width:1024px){
+    .karussell.aktiv{grid-template-columns:4fr 8fr;gap:var(--s-7);align-items:start}
+    .aktiv .titel-liste{display:grid;gap:4px;position:sticky;top:var(--s-4)}
+    .karte{padding:36px 40px}
+  }
+  @media (prefers-reduced-motion: reduce){.fenster,.spur,.karte{transition:none !important}}
 </style>
