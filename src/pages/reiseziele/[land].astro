@@ -2,7 +2,8 @@
 // Länderseite /reiseziele/[land] im Look 2.0, nur aus Bausteinen (04.12.2026), Vorlage aus BRIEF.md A3:
 // Kurz → Zeitachse → Quelle und Prüfdatum → So hilft die App → Gratis-Check (Land vorausgewählt) → andere Länder.
 // Angaben pro Land (Pass, Visum, Formulare, Impfpflicht) kommen aus src/data/laender-angaben.mjs (Quelle Auswärtiges Amt,
-// seit 08.12.2026). Fehlt ein Land dort, zeigt die Zeitachse den allgemeinen Ablauf und sagt ehrlich „in Prüfung“. Keine Regeln erfinden.
+// seit 08.12.2026). Ratgeber (08.12.2026): Steht das Land in seo-texte.md, kommt der lange SEO-Text vor „Woanders hin?“
+// und Titel/Meta kommen von dort. Fehlt ein Land dort, zeigt die Zeitachse den allgemeinen Ablauf und sagt ehrlich „in Prüfung“. Keine Regeln erfinden.
 import Site from '../../layouts/Site.astro';
 import FotoKopf from '../../components/bausteine/FotoKopf.astro';
 import SektionKopf from '../../components/bausteine/SektionKopf.astro';
@@ -15,6 +16,8 @@ import { laender, byUrl } from '../../data/pages.mjs';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { angaben } from '../../data/laender-angaben.mjs';
+import Ratgeber from '../../components/bausteine/Ratgeber.astro';
+import { seoTexte } from '../../data/seo-texte.mjs';
 
 export function getStaticPaths() {
   return laender.map((l) => ({ params: { land: l.slug }, props: { land: l } }));
@@ -30,6 +33,7 @@ const hatClip = existsSync(join(process.cwd(), 'public', 'clips', `${land.slug}.
 const clip = hatClip ? `/clips/${land.slug}.mp4` : undefined;
 const bild = hatClip ? `/clips/${land.slug}.jpg` : `/bilder/${fotos[land.slug] ?? 'strand'}.jpg`;
 const kurz = land.name.replace(/ \(.*\)$/, ''); // „Indonesien (Bali)“ → „Indonesien“
+const seo = seoTexte[`/reiseziele/${land.slug}`];
 
 const pruefung = `Angaben für ${kurz} in Prüfung`;
 const geprueft = angaben[land.slug];
@@ -52,8 +56,8 @@ const hilfe = [
 ---
 <Site
   page={page}
-  seoTitel={`Einreise ${kurz}: Visum, Impfungen & Fristen · Calmpass`}
-  beschreibung={`Einreise ${kurz}: Was du für Visum, Impfungen und Dokumente wann brauchst, aus offiziellen Quellen mit Prüfdatum. Danach Gratis-Check für dein Reisedatum.`}
+  seoTitel={seo?.seoTitel ?? `Einreise ${kurz}: Visum, Impfungen & Fristen · Calmpass`}
+  beschreibung={seo?.meta ?? `Einreise ${kurz}: Was du für Visum, Impfungen und Dokumente wann brauchst, aus offiziellen Quellen mit Prüfdatum. Danach Gratis-Check für dein Reisedatum.`}
 >
   <!-- 1 · Kopf -->
   <FotoKopf bild={bild} clip={clip} kicker={`Länder-Check · ${land.name}`} titel={`Einreise ${kurz}:`} betont="was du wann brauchst."
@@ -92,7 +96,10 @@ const hilfe = [
     </div>
   </section>
 
-  <!-- 5 · Andere Länder -->
+  <!-- 5 · Ratgeber (nur wenn es einen SEO-Text gibt) -->
+  {seo && <Ratgeber seite={`/reiseziele/${land.slug}`} titel={`Einreise ${kurz}`} betont="im Detail" ohneEinleitung={false} />}
+
+  <!-- 6 · Andere Länder -->
   <section class="section bg-papier linien" aria-labelledby="andere-titel">
     <div class="inner">
       <SektionKopf kicker="Die Startländer" titel="Woanders" betont="hin?" id="andere-titel" art="mitte" />

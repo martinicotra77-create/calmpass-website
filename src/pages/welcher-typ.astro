@@ -10,6 +10,9 @@ import ChipKarte from '../components/bausteine/ChipKarte.astro';
 import DreiKarten from '../components/bausteine/DreiKarten.astro';
 import GratisCheck from '../components/bausteine/GratisCheck.astro';
 import Knopf from '../components/bausteine/Knopf.astro';
+import Ratgeber from '../components/bausteine/Ratgeber.astro';
+import { seoTexte } from '../data/seo-texte.mjs';
+const seo = seoTexte['/welcher-typ']; // Ratgeber, Fragen, Titel und Meta aus seo-texte.md (08.12.2026)
 
 const gleich = [
   { icon: 'shield-check', titel: 'Offizielle Quellen', text: 'Auswärtiges Amt, RKI/STIKO und Botschaften. Bei jedem Punkt siehst du den Link zur Quelle und das Prüfdatum.' },
@@ -17,7 +20,7 @@ const gleich = [
   { icon: 'pass', titel: 'Kein Abo', text: 'Der Gratis-Check kostet nichts. Den Calmpass-Pass zahlst du einmal pro Reise.' },
 ];
 ---
-<Site url="/welcher-typ" seoTitel="Welcher Typ bist du? Frühplaner oder Last-Minute · Calmpass" beschreibung="Du planst deine Fernreise Monate im Voraus oder fliegst in wenigen Wochen? Finde deinen Typ und sieh, wie Calmpass dir hilft.">
+<Site url="/welcher-typ" seoTitel={seo.seoTitel} beschreibung={seo.meta}>
 
   <!-- 1 · Kopf -->
   <FotoKopf bild="/bilder/strand.jpg" kicker="Welcher Typ bist du?" titel="9 Monate oder 9 Tage vor Abflug?" betont="Calmpass passt zu beiden."
@@ -59,6 +62,9 @@ const gleich = [
       <DreiKarten karten={gleich} />
     </div>
   </section>
+
+  <!-- Ratgeber: SEO-Text aus seo-texte.md -->
+  <Ratgeber seite="/welcher-typ" ohne={['Die Faustregel: 6 Wochen', 'Welcher Weg passt zu dir?']} />
 
   <!-- 4 · Gratis-Check -->
   <section class="section bg-papier linien" id="check" aria-labelledby="check-titel">

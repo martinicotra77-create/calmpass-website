@@ -4,6 +4,7 @@
 // 04.12.2026: finale Fragen aus texte/home.md (Abschnitt 7) eingebaut, H2 „Was du vorher wissen willst.“
 // Keine Frage ist offen. Fragen aus BRIEF.md Punkt 7. Antworten aus texte/angebot.md (FAQ), texte/beweise.md und BRIEF.md Punkt 2, 3, 6.
 import Akkordeon from '../bausteine/Akkordeon.astro';
+import { seoTexte } from '../../data/seo-texte.mjs';
 
 const fragen = [
   { frage: 'Wo finde ich die aktuellen Einreisebestimmungen für meine Fernreise?', antwort: 'Beim Auswärtigen Amt und bei den Botschaften deines Reiselands. Calmpass fasst sie für 15 Fernziele zusammen, nach Frist sortiert, mit Link zur Quelle und Prüfdatum.' },
@@ -17,10 +18,11 @@ const fragen = [
   { frage: 'Ist das ein Abo?', antwort: 'Nein. Du zahlst einmal pro Reise, danach ist Schluss. Wie es genau läuft, steht unter <a href="/angebot">So funktioniert\'s</a>.' },
   { frage: 'Brauche ich ein Visum für Thailand?', antwort: 'Das hängt von deinem Pass, der Aufenthaltsdauer und dem Reisezweck ab, und die Regeln ändern sich. Den aktuellen Stand findest du im <a href="/reiseziele/thailand">Länder-Check Thailand</a>.' },
   { frage: 'Gibt es mein Reiseziel?', antwort: 'Wir starten mit 15 Ländern. Weitere kommen dazu, sobald wir sie genauso sorgfältig geprüft haben.' },
+  ...seoTexte['/'].fragen, // 08.12.2026: Fragen aus dem SEO-Text (seo-texte.md)
 ];
 ---
 <section class="section" aria-labelledby="faq-titel">
   <div class="inner">
-    <Akkordeon fragen={fragen} titel="Was du vorher" betont="wissen willst." titelId="faq-titel" rahmen suche />
+    <Akkordeon fragen={fragen} titel="Was du vorher" betont="wissen willst." titelId="faq-titel" rahmen suche schema />
   </div>
 </section>

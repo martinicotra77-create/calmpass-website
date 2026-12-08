@@ -9,8 +9,11 @@ import Stimmen from '../components/home/Stimmen.astro';
 import Reiseziele from '../components/home/Reiseziele.astro';
 import Faq from '../components/home/Faq.astro';
 import FotoBand from '../components/home/FotoBand.astro';
+import Ratgeber from '../components/bausteine/Ratgeber.astro';
+import { seoTexte } from '../data/seo-texte.mjs';
+const seo = seoTexte['/']; // Titel, Meta und Ratgeber aus seo-texte.md (08.12.2026)
 ---
-<Site url="/" seoTitel="Einreisebestimmungen für deine Fernreise · Calmpass" beschreibung="Visum, Impfungen, Fristen: Calmpass zeigt dir die Einreisebestimmungen für dein Fernziel, nach Frist sortiert und mit Prüfdatum. Der Länder-Check ist gratis.">
+<Site url="/" seoTitel={seo.seoTitel} beschreibung={seo.meta}>
   <Hero />
   <Problem />
   <Agenten />
@@ -18,5 +21,6 @@ import FotoBand from '../components/home/FotoBand.astro';
   <Stimmen />
   <Reiseziele />
   <FotoBand />
+  <Ratgeber seite="/" fragen={false} />
   <Faq />
 </Site>

@@ -7,6 +7,9 @@ import SektionKopf from '../components/bausteine/SektionKopf.astro';
 import GratisCheck from '../components/bausteine/GratisCheck.astro';
 import Checkliste from '../components/bausteine/Checkliste.astro';
 import Akkordeon from '../components/bausteine/Akkordeon.astro';
+import Ratgeber from '../components/bausteine/Ratgeber.astro';
+import { seoTexte } from '../data/seo-texte.mjs';
+const seo = seoTexte['/gratis-check']; // Ratgeber, Fragen, Titel und Meta aus seo-texte.md (08.12.2026)
 
 const punkte = [
   { icon: 'nutzer', text: '<strong>Kein Konto:</strong> nur Ziel, Datum und Mail' },
@@ -21,9 +24,10 @@ const faq = [
   { frage: 'Warum fragt ihr nach dem Abflugdatum?', antwort: 'Damit die Liste zu deiner Zeit passt. Bei mehr als 6 Wochen bekommst du jede Woche ein To-do, bei 6 Wochen oder weniger sofort die wichtigsten Punkte, sortiert nach Frist.' },
   { frage: 'Woher kommen die Infos?', antwort: 'Aus den Reise- und Sicherheitshinweisen des Auswärtigen Amts und von den offiziellen Visa-Stellen. Bei jedem Punkt steht die Quelle und wann wir sie abgerufen haben. Maßgeblich ist immer die zuständige Stelle.' },
   { frage: 'Was kostet der Gratis-Check?', antwort: 'Nichts. Willst du später alles auf einmal sehen, kannst du Calmpass 7 Tage testen. Mehr auf <a href="/angebot">So funktioniert\'s</a>.' },
+  ...seo.fragen, // Fragen aus dem SEO-Text
 ];
 ---
-<Site url="/gratis-check" seoTitel="Gratis-Check: deine Reise-Liste per Mail · Calmpass" beschreibung="Ziel und Abflugdatum eingeben, Liste per Mail bekommen: was du für deine Fernreise wann brauchst, aus offiziellen Quellen. Gratis, ohne Konto.">
+<Site url="/gratis-check" seoTitel={seo.seoTitel} beschreibung={seo.meta}>
 
   <!-- 1 · Kopf -->
   <FotoKopf bild="/bilder/chiangmai.jpg" kicker="Gratis-Check" titel="Deine Liste" betont="für dein Reisedatum."
@@ -40,10 +44,13 @@ const faq = [
     </div>
   </section>
 
+  <!-- Ratgeber: SEO-Text aus seo-texte.md -->
+  <Ratgeber seite="/gratis-check" ohne={['So funktioniert der Gratis-Check']} fragen={false} />
+
   <!-- 3 · FAQ zuletzt vor dem Footer -->
   <section class="section linien" aria-labelledby="faq-titel">
     <div class="inner">
-      <Akkordeon fragen={faq} titel="Fragen zum" betont="Gratis-Check" titelId="faq-titel" rahmen />
+      <Akkordeon fragen={faq} titel="Fragen zum" betont="Gratis-Check" titelId="faq-titel" rahmen schema />
       <p class="klein leise kleingedruckt">Maßgeblich ist immer die zuständige Stelle. Calmpass ist keine Behörde und keine Rechtsberatung.</p>
     </div>
   </section>

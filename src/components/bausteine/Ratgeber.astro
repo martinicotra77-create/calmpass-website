@@ -1,0 +1,75 @@
+---
+// Baustein „Ratgeber“ (08.12.2026): langer SEO-Text einer Seite aus seo-texte.md (über src/data/seo-texte.mjs).
+// Aufbau wie der Rechtstext: links ein Inhaltsverzeichnis (am Desktop bleibt es stehen), rechts gut lesbarer Text
+// mit H3-Abschnitten. Darüber ein Section-Kopf (Kicker „Ratgeber“), darunter auf Wunsch die Fragen als Akkordeon
+// mit FAQ-Auszeichnung für Google.
+// seite: Pfad wie in seo-texte.md, z. B. "/" oder "/reiseziele/thailand".
+// ohne: Abschnitte, die schon an anderer Stelle der Seite stehen (Titel wie in seo-texte.md), werden weggelassen.
+// titel/betont: eigene Überschrift statt der ersten ### aus seo-texte.md. ohneEinleitung: Einleitung weglassen.
+// fragen: false = keine Fragen hier (die Seite hängt sie an ihre eigene FAQ, siehe seoTexte[…].fragen).
+import SektionKopf from './SektionKopf.astro';
+import Akkordeon from './Akkordeon.astro';
+import { seoTexte } from '../../data/seo-texte.mjs';
+interface Props {
+  seite: string;
+  kicker?: string;
+  titel?: string;
+  betont?: string;
+  ohne?: string[];
+  ohneEinleitung?: boolean;
+  fragen?: boolean;
+  id?: string;
+}
+const { seite, kicker = 'Ratgeber', ohne = [], ohneEinleitung = false, fragen = true, id = 'ratgeber-titel' } = Astro.props as Props;
+const t = seoTexte[seite];
+if (!t) throw new Error(`Kein SEO-Text für ${seite} in seo-texte.md`);
+const titel = Astro.props.titel ?? t.titel;
+const betont = Astro.props.titel ? Astro.props.betont : t.betont;
+const abschnitte = t.abschnitte.filter((a) => !ohne.includes(a.titel));
+---
+<section class="section ratgeber" aria-labelledby={id}>
+  <div class="inner">
+    <SektionKopf kicker={kicker} titel={titel} betont={betont} id={id} />
+    {!ohneEinleitung && t.einleitung && <div class="einleitung" set:html={t.einleitung} />}
+    <div class="ratgeber-raster">
+      <nav class="inhalt rein" aria-label="Inhalt des Ratgebers">
+        <p class="inhalt-titel">Inhalt</p>
+        <ol>{abschnitte.map((a) => <li><a href={`#${a.id}`}>{a.titel}</a></li>)}</ol>
+      </nav>
+      <div class="text">
+        {abschnitte.map((a) => (
+          <article id={a.id} class="abschnitt">
+            <h3>{a.titel}</h3>
+            <Fragment set:html={a.html} />
+          </article>
+        ))}
+      </div>
+    </div>
+    {fragen && t.fragen.length > 0 && (
+      <Akkordeon fragen={t.fragen} titel="Häufige" betont="Fragen" titelId={`${id}-fragen`} rahmen schema class="ratgeber-fragen" />
+    )}
+  </div>
+</section>
+
+<style>
+  .einleitung{max-width:68ch;margin-top:var(--s-4);color:var(--c-text-2)}
+  .einleitung :global(p + p){margin-top:var(--s-3)}
+  .ratgeber-raster{display:grid;gap:var(--s-6);margin-top:var(--s-6)}
+  .inhalt{padding:24px;border-radius:var(--r-l);background:var(--c-weiss);border:var(--kontur)}
+  .inhalt-titel{font-weight:600;margin-bottom:var(--s-2)}
+  .inhalt ol{margin:0;padding-left:1.4em;display:grid;gap:6px}
+  .inhalt a{color:var(--c-text-2);text-decoration:none}
+  @media (hover:hover){.inhalt a:hover{color:var(--c-petrol);text-decoration:underline}}
+  .text{max-width:68ch}
+  .abschnitt{scroll-margin-top:var(--s-6)}
+  .abschnitt + .abschnitt{margin-top:var(--s-6);padding-top:var(--s-6);border-top:var(--kontur)}
+  .abschnitt h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.4rem,1.25rem + .7vw,1.85rem);line-height:1.15;margin-bottom:var(--s-3)}
+  .abschnitt :global(p + p),.abschnitt :global(ul + p),.abschnitt :global(ol + p),.abschnitt :global(p + ul),.abschnitt :global(p + ol){margin-top:var(--s-3)}
+  .abschnitt :global(ul),.abschnitt :global(ol){padding-left:1.2em;display:grid;gap:var(--s-2)}
+  .ratgeber :global(.text a),.einleitung :global(a){color:var(--c-petrol);text-decoration:underline;text-underline-offset:3px}
+  .ratgeber :global(.ratgeber-fragen){margin-top:var(--s-8)}
+  @media (min-width:1024px){
+    .ratgeber-raster{grid-template-columns:4fr 8fr;gap:var(--s-7);align-items:start}
+    .inhalt{position:sticky;top:var(--s-4)}
+  }
+</style>

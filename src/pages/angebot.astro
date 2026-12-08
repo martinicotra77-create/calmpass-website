@@ -23,6 +23,9 @@ import Beweis from '../components/bausteine/Beweis.astro';
 import Schritte from '../components/bausteine/Schritte.astro';
 import { laender, cta } from '../data/pages.mjs';
 import { preise, partnerPass } from '../data/preise.mjs';
+import Ratgeber from '../components/bausteine/Ratgeber.astro';
+import { seoTexte } from '../data/seo-texte.mjs';
+const seo = seoTexte['/angebot']; // Ratgeber, Fragen, Titel und Meta aus seo-texte.md (08.12.2026)
 
 // 07.12.2026: Testwoche mit Startzeitpunkt nach Wahl (Door Opener, Product Ladder). Ziel der Buttons auf /danke.
 const testSchritte = [
@@ -44,9 +47,10 @@ const faq = [
   { frage: 'Bekomme ich Bescheid, wenn sich Einreisebestimmungen ändern?', antwort: 'Ja, mit dem Calmpass-Pass meldet sich die App, wenn sich eine Regel für dein Ziel ändert, mit Link zur Quelle.' },
   { frage: 'Ist das ein Abo?', antwort: 'Nein. Du zahlst einmal pro Reise, danach ist Schluss.' },
   { frage: 'Was passiert nach den 7 Tagen?', antwort: 'Nichts, außer du willst weitermachen. Es verlängert sich nichts automatisch.' },
+  ...seo.fragen, // Fragen aus dem SEO-Text
 ];
 ---
-<Site url="/angebot" seoTitel="Reiseplanung für Fernreisen: So funktioniert's · Calmpass" beschreibung="Reiseplanung für deine Fernreise: Calmpass sortiert Visum, Impfungen und Dokumente nach Frist und zeigt dir das nächste To-do. Check gratis, danach ab ca. 10 € pro Reise.">
+<Site url="/angebot" seoTitel={seo.seoTitel} beschreibung={seo.meta}>
 
   <!-- Kopf -->
   <FotoKopf
@@ -188,13 +192,16 @@ const faq = [
     </div>
   </section>
 
+  <!-- Ratgeber: SEO-Text aus seo-texte.md -->
+  <Ratgeber seite="/angebot" ohne={['So läuft die Reiseplanung mit Calmpass', 'Was kostet Calmpass?']} fragen={false} />
+
   <!-- 8 · Schluss-Band -->
   <Schluss />
 
   <!-- 9 · FAQ zuletzt vor dem Footer, wie auf der Startseite (Akkordeon mit Rahmen und Suche) -->
   <section class="section" aria-labelledby="faq-titel">
     <div class="inner">
-      <Akkordeon fragen={faq} titel="Häufige Fragen" betont="zur Reiseplanung" titelId="faq-titel" rahmen suche />
+      <Akkordeon fragen={faq} titel="Häufige Fragen" betont="zur Reiseplanung" titelId="faq-titel" rahmen suche schema />
     </div>
   </section>
 </Site>

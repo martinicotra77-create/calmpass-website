@@ -10,6 +10,9 @@ import Knopf from '../components/bausteine/Knopf.astro';
 import Toast from '../components/bausteine/Toast.astro';
 import Schritte from '../components/bausteine/Schritte.astro';
 import Akkordeon from '../components/bausteine/Akkordeon.astro';
+import Ratgeber from '../components/bausteine/Ratgeber.astro';
+import { seoTexte } from '../data/seo-texte.mjs';
+const seo = seoTexte['/kontakt']; // Ratgeber, Fragen aus seo-texte.md (08.12.2026)
 
 const mail = 'hallo@calmpass.de';
 
@@ -24,6 +27,7 @@ const faq = [
   { frage: 'Wie schnell antwortet ihr?', antwort: 'Innerhalb von 2 Werktagen.' },
   { frage: 'Ist eure Antwort verbindlich?', antwort: 'Nein, verbindlich ist nur die zuständige Botschaft oder Behörde. Wir helfen dir, die richtige Stelle zu finden.' },
   { frage: 'Wo finde ich Hilfe in der App?', antwort: 'Das Hilfe-Center kommt mit der App. Bis dahin schreib uns einfach.' },
+  ...seo.fragen, // Fragen aus dem SEO-Text
 ];
 ---
 <Site url="/kontakt" seoTitel="Calmpass Kontakt: Frag uns einfach" beschreibung="Fragen zu deiner Reise oder zu Calmpass? Schreib uns über das Formular oder an hallo@calmpass.de. Wir antworten innerhalb von 2 Werktagen.">
@@ -60,10 +64,13 @@ const faq = [
     </div>
   </section>
 
+  <!-- Ratgeber: SEO-Text aus seo-texte.md -->
+  <Ratgeber seite="/kontakt" titel="Wobei wir" betont="dir helfen" ohneEinleitung ohne={['So läuft es ab']} fragen={false} />
+
   <!-- 4 · Kurz-FAQ zuletzt vor dem Footer -->
   <section class="section" aria-labelledby="faq-titel">
     <div class="inner">
-      <Akkordeon fragen={faq} titel="Kurz" betont="vorab" titelId="faq-titel" rahmen />
+      <Akkordeon fragen={faq} titel="Kurz" betont="vorab" titelId="faq-titel" rahmen schema />
       <p class="klein leise kleingedruckt">Wir geben keine Rechtsberatung und keine medizinische Beratung. Bei Fragen zu Visum oder Impfungen verweisen wir dich auf die offizielle Stelle.</p>
     </div>
   </section>

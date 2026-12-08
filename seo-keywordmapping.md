@@ -114,84 +114,9 @@ Schema für alle: **Primär = „einreise [land]“**. SEO-Titel heute schon: �
 
 ## 4 · SEO-Text · Länderseite Thailand
 
-**Warum Thailand:** stärkstes gemessenes Länder-Keyword nach der USA, viele konkrete Fragen in den Suchvorschlägen (Bargeld, Formular, 30 statt 60 Tage), und die Regeln haben sich gerade geändert. Fakten aus dem Auswärtigen Amt (Stand 26.10.2026, abgerufen 08.12.2026), wie auf der Länderseite.
+**Warum Thailand:** stärkstes gemessenes Länder-Keyword nach der USA, viele konkrete Fragen in den Suchvorschlägen (Bargeld, Formular, 30 statt 60 Tage), und die Regeln haben sich gerade geändert. Fakten aus dem Auswärtigen Amt (Stand 26.10.2026, abgerufen 08.12.2026).
 
-**Primärkeyword:** einreise thailand
-**Sekundärkeywords:** einreise thailand für deutsche · thailand visum · einreise thailand formular / TDAC · einreise thailand bargeld · impfungen thailand · einreise thailand aktuell
-
-**SEO-Titel (max. ca. 60 Zeichen):** Einreise Thailand 2026: Visum, TDAC, Bargeld & Impfungen
-**Meta-Beschreibung (max. ca. 155 Zeichen):** Einreise Thailand für Deutsche: seit 15.09.2026 nur 30 Tage visumfrei, TDAC online, 20.000 Baht Bargeld. Alles mit Quelle und Prüfdatum.
-**URL:** `/reiseziele/thailand`
-**Umfang:** 833 Wörter
-
----
-
-### Einreise Thailand: Was du 2026 wirklich brauchst
-
-Du fliegst nach Thailand und willst wissen, was du für die Einreise brauchst? Hier steht alles auf einer Seite: Reisepass, Visum, das Online-Formular TDAC, Bargeld und Impfungen, sortiert danach, wann du es erledigen musst. Die Angaben gelten für die **Einreise nach Thailand für Deutsche** mit deutschem Reisepass. Jeder Punkt kommt aus dem Auswärtigen Amt, mit Stand und Abrufdatum. Verbindlich ist immer die offizielle Stelle. Calmpass ist keine Behörde, wir sortieren für dich und zeigen dir, woher jede Angabe kommt.
-
-### Was hat sich geändert? Einreise Thailand aktuell
-
-Die wichtigste Neuerung zuerst: **Seit dem 15. September 2026 darfst du ohne Visum nur noch höchstens 30 Tage in Thailand bleiben.** Falls du noch von 60 Tagen gelesen hast: Diese Regel gilt nicht mehr. Viele Blogs und Foren sind hier noch nicht auf dem neuen Stand. Planst du eine längere Reise, brauchst du ein Visum, das du vor der Abreise beantragst.
-
-### Jetzt: Reisepass prüfen
-
-Dein **Reisepass muss bei der Einreise noch mindestens sechs Monate gültig sein.** Der Personalausweis reicht für Thailand nicht. Schau am besten heute nach, bis wann dein Pass gilt. Ein neuer Reisepass dauert in Deutschland oft mehrere Wochen, und ein Express-Pass kostet extra. Wer das früh prüft, spart sich Stress kurz vor dem Abflug.
-
-### Beim Buchen: Brauche ich ein Thailand-Visum?
-
-Für einen Urlaub bis 30 Tage brauchst du **kein Visum**. Wichtig ist das Ticket: **Ohne Rück- oder Weiterreiseticket brauchst du ein Visum**, auch wenn du nur zwei Wochen bleibst. Buche also den Rückflug oder einen Weiterflug gleich mit, zum Beispiel nach Vietnam oder Bali.
-
-Bleibst du länger als 30 Tage, beantragst du ein **Thailand-Visum** vor der Reise. Achte darauf, ob du auf einer offiziellen Seite bist oder bei einer Agentur. Agenturen verlangen oft eine Servicegebühr zusätzlich zur offiziellen Gebühr, und das steht nicht immer deutlich da. Der Link zur offiziellen Stelle steht auf dieser Seite in der Zeitachse.
-
-### Etwa 6–8 Wochen vorher: Impfungen für Thailand
-
-Fliegst du direkt aus Deutschland nach Thailand, sind **keine Impfungen vorgeschrieben**. Es gibt eine Ausnahme: Kommst du aus einem Gelbfiebergebiet oder warst du dort mehr als 12 Stunden im Transit, brauchst du einen Nachweis über die Gelbfieberimpfung. Das gilt ab einem Alter von neun Monaten. Wichtig wird das, wenn du vorher zum Beispiel in Südamerika oder Teilen Afrikas unterwegs bist.
-
-Vorgeschrieben ist also wenig. **Empfohlen** kann trotzdem einiges sein, je nachdem, wohin du in Thailand reist, wie lange und wie du unterwegs bist. Das klärst du in einer reisemedizinischen Beratung, bei deiner Hausarztpraxis oder einem Tropeninstitut. Plane dafür etwa **sechs bis acht Wochen vor dem Abflug** ein, weil manche Impfungen mehrere Termine brauchen.
-
-### Frühestens 3 Tage vorher: Formular TDAC ausfüllen
-
-Für die Einreise nach Thailand füllst du online die **Thailand Digital Arrival Card (TDAC)** aus. Die Einreisekarte aus Papier gibt es nicht mehr. Das Formular ist **kostenlos** und geht frühestens drei Tage vor der Ankunft. Früher klappt es nicht, deshalb lohnt sich eine Erinnerung im Kalender.
-
-Vorsicht bei Seiten, die für die TDAC Geld verlangen. Die offizielle Seite der thailändischen Einwanderungsbehörde ist kostenlos. Den direkten Link findest du in der Zeitachse oben auf dieser Seite.
-
-### Bei der Einreise: Bargeld und Rückflug zeigen
-
-Bei der Einreise nach Thailand kann man dich nach zwei Dingen fragen:
-
-- **Bargeld:** mindestens **20.000 Baht** pro Person, das sind etwa 550 Euro. Als Familie sind es 40.000 Baht. Du kannst das Geld auch in Euro oder US-Dollar dabeihaben.
-- **Rück- oder Weiterreiseticket:** am besten ausgedruckt oder offline auf dem Handy.
-
-Nicht jede Person wird kontrolliert. Wenn doch, und das Geld oder das Ticket fehlt, kann die Einreise verweigert werden. Plane das Bargeld deshalb fest ein, auch wenn du sonst nur mit Karte zahlst.
-
-### Deine Checkliste für die Einreise nach Thailand
-
-1. **Jetzt:** Reisepass mindestens sechs Monate über das Einreisedatum hinaus gültig? Wenn nicht, neuen Pass beantragen.
-2. **Beim Buchen:** Rück- oder Weiterflug buchen. Länger als 30 Tage? Visum beantragen.
-3. **6–8 Wochen vorher:** Termin für die reisemedizinische Beratung.
-4. **Frühestens 3 Tage vorher:** TDAC auf der offiziellen Seite ausfüllen, kostenlos.
-5. **Vor dem Abflug:** 20.000 Baht oder den Gegenwert in bar einpacken, Ticket griffbereit.
-
-### Häufige Fragen zur Einreise nach Thailand
-
-**Wie lange darf ich ohne Visum in Thailand bleiben?**
-Seit dem 15. September 2026 höchstens 30 Tage, wenn du ein Rück- oder Weiterreiseticket hast.
-
-**Reicht der Personalausweis für Thailand?**
-Nein. Du brauchst einen Reisepass, der bei der Einreise noch mindestens sechs Monate gültig ist.
-
-**Kostet die TDAC etwas?**
-Nein, auf der offiziellen Seite ist sie kostenlos. Ausfüllen kannst du sie frühestens drei Tage vor der Ankunft.
-
-**Muss ich mich für Thailand impfen lassen?**
-Bei direkter Einreise aus Deutschland ist keine Impfung vorgeschrieben. Welche Impfungen für dich sinnvoll sind, klärst du in einer reisemedizinischen Beratung.
-
-### Woher die Angaben stammen
-
-Alle Punkte stammen aus den Reise- und Sicherheitshinweisen des **Auswärtigen Amts** zu Thailand (Stand 26.10.2026, von uns abgerufen am 08.12.2026). Regeln können sich kurzfristig ändern. Prüfe deshalb kurz vor der Reise noch einmal die offizielle Seite. Mit dem **Gratis-Check** bekommst du für dein Abflugdatum eine Liste, was du bis wann erledigen musst.
-
----
+Der Text selbst steht in `seo-texte.md` (Abschnitt 8), zusammen mit den Texten aller anderen Seiten. Von dort liest ihn die Website.
 
 ### SEO-Check des Textes
 
@@ -208,4 +133,4 @@ Alle Punkte stammen aus den Reise- und Sicherheitshinweisen des **Auswärtigen A
 
 **Texte für die übrigen Seiten:** `seo-texte.md`.
 
-**Nächster Schritt:** Text auf der Länderseite Thailand unter der Zeitachse einbauen (als eigener Abschnitt „Einreise Thailand im Detail“ plus FAQ mit Schema-Auszeichnung) und danach das Schema auf die anderen 14 Länder übertragen.
+**Eingebaut (08.12.2026):** auf der Länderseite Thailand als „Einreise Thailand im Detail“ mit FAQ-Auszeichnung. **Nächster Schritt:** Texte für die anderen 14 Länder in `seo-texte.md` ergänzen (Abschnitt „## N · Länderseite X `/reiseziele/slug`“), dann erscheinen sie automatisch.

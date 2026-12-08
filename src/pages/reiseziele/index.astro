@@ -9,6 +9,9 @@ import Beweis from '../../components/bausteine/Beweis.astro';
 import CtaBand from '../../components/bausteine/CtaBand.astro';
 import Akkordeon from '../../components/bausteine/Akkordeon.astro';
 import { laender } from '../../data/pages.mjs';
+import Ratgeber from '../../components/bausteine/Ratgeber.astro';
+import { seoTexte } from '../../data/seo-texte.mjs';
+const seo = seoTexte['/reiseziele']; // Ratgeber, Fragen, Titel und Meta aus seo-texte.md (08.12.2026)
 
 const karten = laender.map((l) => ({ icon: 'map-pin', titel: l.name, href: `/reiseziele/${l.slug}` }));
 
@@ -16,9 +19,10 @@ const faq = [
   { frage: 'Gibt es den Länder-Check für mein Reiseziel?', antwort: 'Zum Start für 15 Fernziele. Dein Ziel ist nicht dabei? <a href="/kontakt">Schreib uns</a>, dann wissen wir, welches Land als Nächstes kommt.' },
   { frage: 'Stimmen die Infos?', antwort: 'Sie kommen aus offiziellen Quellen wie dem Auswärtigen Amt, mit Link und Prüfdatum. Maßgeblich ist immer die zuständige Stelle.' },
   { frage: 'Was kostet der Länder-Check?', antwort: 'Nichts. Die Liste für dein Reisedatum bekommst du mit dem <a href="/gratis-check">Gratis-Check</a> per Mail.' },
+  ...seo.fragen, // Fragen aus dem SEO-Text
 ];
 ---
-<Site url="/reiseziele" seoTitel="Länder-Check: Einreisebestimmungen für 15 Fernziele · Calmpass" beschreibung="Wähl dein Fernziel und sieh, was du für Visum, Impfungen und Dokumente wann brauchst, aus offiziellen Quellen mit Prüfdatum. Gratis.">
+<Site url="/reiseziele" seoTitel={seo.seoTitel} beschreibung={seo.meta}>
 
   <!-- 1 · Kopf -->
   <FotoKopf bild="/bilder/kyoto.jpg" kicker="Länder-Check" titel="Wohin" betont="fliegst du?"
@@ -46,10 +50,13 @@ const faq = [
     </div>
   </section>
 
+  <!-- Ratgeber: SEO-Text aus seo-texte.md -->
+  <Ratgeber seite="/reiseziele" fragen={false} />
+
   <!-- 5 · FAQ zuletzt vor dem Footer -->
   <section class="section" aria-labelledby="faq-titel">
     <div class="inner">
-      <Akkordeon fragen={faq} titel="Fragen zum" betont="Länder-Check" titelId="faq-titel" rahmen />
+      <Akkordeon fragen={faq} titel="Fragen zum" betont="Länder-Check" titelId="faq-titel" rahmen schema />
     </div>
   </section>
 </Site>

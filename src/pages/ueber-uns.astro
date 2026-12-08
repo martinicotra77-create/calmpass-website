@@ -8,6 +8,9 @@ import SektionKopf from '../components/bausteine/SektionKopf.astro';
 import DreiKarten from '../components/bausteine/DreiKarten.astro';
 import Akkordeon from '../components/bausteine/Akkordeon.astro';
 import Schluss from '../components/bausteine/Schluss.astro';
+import Ratgeber from '../components/bausteine/Ratgeber.astro';
+import { seoTexte } from '../data/seo-texte.mjs';
+const seo = seoTexte['/ueber-uns']; // Ratgeber, Fragen aus seo-texte.md (08.12.2026)
 
 const werte = [
   { icon: 'file-check', titel: 'Offizielle Quellen statt Foren', text: 'Unsere Infos kommen vom Auswärtigen Amt, von offiziellen Visa-Stellen und von den Botschaften. Bei jedem Punkt stehen Link und Prüfdatum.' },
@@ -20,6 +23,7 @@ const faq = [
   { frage: 'Woher kommen die Infos?', antwort: 'Aus offiziellen Quellen wie Auswärtigem Amt, RKI/STIKO und Botschaften, jede mit Link und Prüfdatum.' },
   { frage: 'Ist Calmpass eine Behörde?', antwort: 'Nein, und auch keine Rechtsberatung. Anträge stellst du immer auf der offiziellen Seite, die wir verlinken.' },
   { frage: 'Gibt es schon Erfahrungen mit Calmpass?', antwort: 'Noch nicht, Calmpass ist neu. Echte Stimmen zeigen wir, sobald es sie gibt.' },
+  ...seo.fragen, // Fragen aus dem SEO-Text
 ];
 ---
 <Site url="/ueber-uns" seoTitel="Über Calmpass: wer dahintersteckt und woher die Infos kommen" beschreibung="Calmpass ist auf einer Reise nach Mauritius entstanden. Wer dahintersteckt, woher die Einreise-Infos kommen und wie die KI-Agenten arbeiten.">
@@ -55,13 +59,16 @@ const faq = [
     </div>
   </section>
 
+  <!-- Ratgeber: SEO-Text aus seo-texte.md -->
+  <Ratgeber seite="/ueber-uns" titel="Woher die Infos" betont="kommen" ohneEinleitung ohne={['Wofür wir stehen']} fragen={false} />
+
   <!-- 5 · Schluss-Band -->
   <Schluss bild="/bilder/kenia.jpg" vorher="Egal, ob du planst wie meine Freundin oder wie ich:" danach="😄" />
 
   <!-- 6 · FAQ zuletzt vor dem Footer -->
   <section class="section" aria-labelledby="faq-titel">
     <div class="inner">
-      <Akkordeon fragen={faq} titel="Fragen zu" betont="Calmpass" titelId="faq-titel" rahmen />
+      <Akkordeon fragen={faq} titel="Fragen zu" betont="Calmpass" titelId="faq-titel" rahmen schema />
     </div>
   </section>
 </Site>

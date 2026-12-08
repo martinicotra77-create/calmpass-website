@@ -5,6 +5,7 @@
 //   suche:  Suchfeld blendet Fragen aus, in denen das Wort nicht vorkommt, und klappt Treffer auf
 // betont: kursives Wort nach dem Titel (04.12.2026).
 // antwort darf einfaches HTML enthalten (z. B. einen Link).
+// schema (08.12.2026): gibt die Fragen zusätzlich als FAQPage für Google aus (JSON-LD), nur einmal pro Seite verwenden.
 import Icon from '../Icon.astro';
 interface Props {
   fragen: { frage: string; antwort: string; offen?: boolean }[];
@@ -13,12 +14,16 @@ interface Props {
   titelId?: string;
   rahmen?: boolean;
   suche?: boolean;
+  schema?: boolean;
   leer?: string;
   class?: string;
   style?: string;
 }
-const { fragen, titel, betont, titelId, rahmen = false, suche = false, leer = 'Keine passende Frage gefunden. Schreib uns gern über <a href="/kontakt">Kontakt</a>.', class: extra, ...rest } = Astro.props as Props;
+const { fragen, titel, betont, titelId, rahmen = false, suche = false, schema = false, leer = 'Keine passende Frage gefunden. Schreib uns gern über <a href="/kontakt">Kontakt</a>.', class: extra, ...rest } = Astro.props as Props;
+const ohneHtml = (s: string) => s.replace(/<[^>]+>/g, '');
+const faqSchema = schema ? JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: fragen.map((f) => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: ohneHtml(f.antwort) } })) }) : '';
 ---
+{schema && <script is:inline type="application/ld+json" set:html={faqSchema} />}
 <div class:list={['akk', { 'akk-rahmen': rahmen, rein: rahmen }, extra]} data-akk {...rest}>
   {(titel || suche) && (
     <div class="akk-kopf">
