@@ -159,7 +159,7 @@ Welle 1 und 2 aus `moodboard/bildset-prompts.md`, generiert in Nano Banana (Gemi
 | `kopf-gate.jpg` | 1536 × 864 | Kopf `/welcher-typ` |
 
 - Die Länderseiten behalten ihre Pexels-Clips (Standbild aus dem Clip am Handy). Welle 3 (Länderbilder) ist damit nicht nötig.
-- Noch offen: Hero-Clip in Kling (`hero-bangkok-clip.mp4`), Vorschaubild beim Teilen (`og:image`, braucht die echte Domain).
+- Kein Hero-Clip (Entscheidung 08.12.2026): der Hero bleibt ein Standbild. Noch offen: Vorschaubild beim Teilen (`og:image`, braucht die echte Domain).
 - Impressum nennt die KI-Herkunft unter „Fotos, Videos, Icons und Schriften“.
 
 ### Länder-Clips (08.12.2026)
