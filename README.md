@@ -34,8 +34,7 @@ Woche 2: Übung 1 (Website-Job) und Übung 2 (Sitemap), danach BRIEF.md (v1.9), 
 | `src/styles/global.css` | Grundstil und Bausteine: Überschriften, Section-Kopf, Raster, Buttons, Karten, Akkordeon, Zitat, Formularfeld, Mini-Pop-up, CTA-Band, Status-Punkte und Chips |
 | `src/styles/intro.css` | Intro mit Wortlogo beim Öffnen der Startseite (einmal pro Besuch, `?intro` zum Testen) |
 | `src/layouts/Site.astro` | Rahmen für alle Seiten: Schriften, Tokens, Intro, dazu die Bausteine Kopf und Fuß |
-| `src/components/bausteine/` | Die Bausteine aus DESIGN.md Punkt 8 als Komponenten: Kopf, Fuss, SektionKopf, Knopf, Karte, DreiKarten, Kartenstapel, Schritte, Auswahl, Akkordeon, Zitat, Laufband, Feld, Toast, TextBild, CtaBand. Alle Seiten nur daraus bauen |
-| `src/layouts/Base.astro` | Wireframe-Inhalt der Unterseiten (innerhalb von `Site`) |
+| `src/components/bausteine/` | Die Bausteine aus DESIGN.md Punkt 8 als Komponenten: Kopf, Fuss, SektionKopf, Knopf, Karte, DreiKarten, Kartenstapel, Schritte, Auswahl, Akkordeon, Zitat, Laufband, Feld, Toast, TextBild, CtaBand, FotoKopf, Checkliste, ChipKarte, PreisKarten, Schluss, GratisCheck, Zeitachse, Beweis, Rechtstext (AGB, Impressum, Datenschutz). Alle Seiten nur daraus bauen |
 | `src/components/home/` | Die 8 Sections der Homepage, gebaut aus den Bausteinen: Hero (Foto Wat Arun mit Navy-Verlauf), Problem, Agenten (Kartenstapel + HandyBeispiel daneben), Ablauf, Stimmen (Platzhalter mit Laufband), Reiseziele (Länder-Auswahl), FotoBand, Faq (mit Suche) |
 | `src/components/angebot/` | AppEinblick (Dashboard mit Karte, Tagesplan, Checkliste) und ReiseVorfuehrung (Handy Vor · Während · Danach) für `/angebot` |
 | `public/fonts/`, `public/logo/`, `public/bilder/` | Schriften, Logos, Reisefotos (Unsplash, freie Lizenz) |

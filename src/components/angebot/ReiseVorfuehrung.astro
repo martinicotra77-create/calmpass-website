@@ -4,7 +4,7 @@
 import Icon from '../Icon.astro';
 
 // Status: ok = erledigt, dringend, bald, offen. Immer mit Wort, nie nur Farbe.
-const status = { ok: ['chip-ok', 'Erledigt'], dringend: ['chip-rot', 'Dringend'], bald: ['chip-warn', 'Bald'], offen: ['chip-info', 'Offen'] };
+const status: Record<string, [string, string]> = { ok: ['chip-ok', 'Erledigt'], dringend: ['chip-rot', 'Dringend'], bald: ['chip-warn', 'Bald'], offen: ['chip-info', 'Offen'] };
 const phasen = [
   {
     knopf: 'Vor der Reise', icon: 'kalender',

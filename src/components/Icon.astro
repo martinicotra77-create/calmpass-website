@@ -1,7 +1,8 @@
 ---
 // Linien-Icons im Lucide-Stil (lucide.dev, ISC-Lizenz): 24 px, 1,75 px Strich, runde Enden, Farbe = Textfarbe.
-const { name, size = 24, label } = Astro.props;
-const icons = {
+interface Props { name: string; size?: number; label?: string }
+const { name, size = 24, label } = Astro.props as Props;
+const icons: Record<string, string> = {
   check: '<path d="M20 6 9 17l-5-5"/>',
   x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
   'chevron-down': '<path d="m6 9 6 6 6-6"/>',

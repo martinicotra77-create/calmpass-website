@@ -5,6 +5,7 @@
 import Site from '../layouts/Site.astro';
 import SektionKopf from '../components/bausteine/SektionKopf.astro';
 import DreiKarten from '../components/bausteine/DreiKarten.astro';
+import Rechtstext from '../components/bausteine/Rechtstext.astro';
 
 const stand = '07.12.2026';
 const mail = 'hallo@calmpass.de';
@@ -15,8 +16,7 @@ const kurz = [
   { icon: 'pass', titel: 'Einmal zahlen pro Reise', text: 'Der Calmpass-Pass gilt für eine Reise bis zur Rückkehr. Kein Abo.' },
 ];
 
-type Abschnitt = { titel: string; absaetze: string[]; liste?: string[] };
-const abschnitte: Abschnitt[] = [
+const abschnitte = [
   { titel: 'Geltungsbereich und Anbieter', absaetze: [
     'Diese AGB gelten für alle Angebote von Calmpass auf calmpass.de und in der Calmpass-App: den Gratis-Check, die Testwoche und den Calmpass-Pass in allen Varianten. Anbieter ist das im <a href="/impressum">Impressum</a> genannte Unternehmen.',
     'Abweichende Bedingungen gelten nur, wenn wir ihnen ausdrücklich zustimmen.',
@@ -77,52 +77,16 @@ const abschnitte: Abschnitt[] = [
       <SektionKopf kicker="AGB" titel="Allgemeine Geschäftsbedingungen," betont="kurz und klar" ebene="h1" id="agb-titel">
         Hier steht, was für den Gratis-Check, die Testwoche und den Calmpass-Pass gilt. Das Wichtigste zuerst:
       </SektionKopf>
+      <h2 class="sr-only">Das Wichtigste kurz</h2>
       <DreiKarten karten={kurz} />
       <p class="hinweis klein">Entwurf, Stand {stand}. Diese AGB sind eine Vorlage und keine Rechtsberatung. Vor dem Livegang lassen wir sie prüfen.</p>
     </div>
   </section>
 
   <!-- 2 · Die Regeln im Einzelnen -->
-  <section class="section linien" aria-labelledby="regeln-titel">
-    <div class="inner agb">
-      <nav class="inhalt rein" aria-labelledby="regeln-titel">
-        <h2 id="regeln-titel">Inhalt</h2>
-        <ol>{abschnitte.map((a, i) => <li><a href={`#p${i + 1}`}>{a.titel}</a></li>)}</ol>
-      </nav>
-      <div class="text">
-        {abschnitte.map((a, i) => (
-          <article id={`p${i + 1}`} class="paragraf">
-            <h2><span class="nr">§ {i + 1}</span> {a.titel}</h2>
-            {a.liste && <ul>{a.liste.map((l) => <li set:html={l} />)}</ul>}
-            {a.absaetze.map((t) => <p set:html={t} />)}
-          </article>
-        ))}
-        <p class="klein leise ende">Stand: {stand} · Fragen zu den AGB? Schreib uns an <a href={`mailto:${mail}`}>{mail}</a>.</p>
-      </div>
-    </div>
-  </section>
+  <Rechtstext abschnitte={abschnitte} nummer="§" stand={stand} mail={mail} frage="Fragen zu den AGB?" />
 </Site>
 
 <style>
-  .linien{border-top:var(--kontur);border-bottom:var(--kontur)}
   .hinweis{margin-top:var(--s-5);padding:var(--s-3);border-left:4px solid var(--c-petrol);background:var(--c-weiss);border-radius:var(--r-s);max-width:none}
-  .agb{display:grid;gap:var(--s-6)}
-  .inhalt{padding:24px;border-radius:var(--r-l);background:var(--c-weiss);border:var(--kontur)}
-  .inhalt h2{font-family:var(--font);font-size:1rem;font-weight:600;margin-bottom:var(--s-2)}
-  .inhalt ol{margin:0;padding-left:1.4em;display:grid;gap:6px}
-  .inhalt a{color:var(--c-text-2);text-decoration:none}
-  @media (hover:hover){.inhalt a:hover{color:var(--c-petrol);text-decoration:underline}}
-  .text{max-width:68ch}
-  .paragraf{scroll-margin-top:var(--s-6)}
-  .paragraf + .paragraf{margin-top:var(--s-6);padding-top:var(--s-6);border-top:var(--kontur)}
-  .paragraf h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,1.3rem + .8vw,2rem);line-height:1.15;margin-bottom:var(--s-3)}
-  .nr{color:var(--c-petrol)}
-  .paragraf p + p,.paragraf ul + p{margin-top:var(--s-3)}
-  .paragraf ul{padding-left:1.2em;display:grid;gap:var(--s-2)}
-  .paragraf :global(a),.ende a{color:var(--c-petrol);text-decoration:underline;text-underline-offset:3px}
-  .ende{margin-top:var(--s-6)}
-  @media (min-width:1024px){
-    .agb{grid-template-columns:4fr 8fr;gap:var(--s-7);align-items:start}
-    .inhalt{position:sticky;top:var(--s-4)}
-  }
 </style>

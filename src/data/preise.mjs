@@ -1,6 +1,7 @@
 // Preise, eine Quelle für /angebot und beide Landingpages.
 // 07.12.2026: neue Stufen aus der Product Ladder (Kurs Woche 3, Tag 1): Pass, Pass Plus, Gruppen-Pass Plus,
 // dazu der Partner-Pass als kleiner Zusatz. Preise sind noch Spannen mit „ca.“, feste Preise nach dem Pricing (Mittwoch).
+/** @type {{ titel: string; betrag: string; zusatz?: string; chip?: string; chipArt?: 'ok' | 'warn' | 'info'; punkte: { text: string; icon?: string }[] }[]} */
 export const preise = [
   { chip: 'Zum Start', titel: 'Gratis-Check und 7 Tage testen', betrag: '0 €', punkte: [
     { text: '<strong>Gratis-Check:</strong> deine wichtigsten To-dos per Mail, ohne Konto' },

@@ -24,6 +24,7 @@ import Schluss from '../components/bausteine/Schluss.astro';
 import GratisCheck from '../components/bausteine/GratisCheck.astro';
 import Zeitachse from '../components/bausteine/Zeitachse.astro';
 import Beweis from '../components/bausteine/Beweis.astro';
+import Rechtstext from '../components/bausteine/Rechtstext.astro';
 import { laender } from '../data/pages.mjs';
 const page = { titel: 'Bausteine', url: '/bausteine', bereich: 'versteckt' };
 
@@ -154,6 +155,16 @@ const fragen = [
       <h2 class="board-titel">Beweis <small>Beweis.astro</small></h2>
       <Beweis id="board-beweis">Section-Kopf links (Text als Slot), rechts die Beispielkarte mit Quelle und Prüfdatum.</Beweis>
 
+      <h2 class="board-titel">Rechtstext <small>Rechtstext.astro</small></h2>
+      <p class="leise board-text">Für AGB, Impressum und Datenschutz. Platzhalter vor dem Livegang gestrichelt umrandet.</p>
+    </div>
+  </section>
+  <Rechtstext id="board-recht" nummer="§" stand="08.12.2026" mail="hallo@calmpass.de" abschnitte={[
+    { titel: 'Erster Abschnitt', absaetze: ['Ein Absatz mit <a href="/agb">Link</a> und <strong>Betonung</strong>.'] },
+    { titel: 'Zweiter Abschnitt', liste: ['Punkt eins', 'Punkt zwei'], absaetze: ['Angabe: <span class="ph">[Platzhalter]</span>'] },
+  ]} />
+  <section class="section">
+    <div class="inner">
       <h2 class="board-titel">Testimonial <small>Zitat.astro · Laufband.astro</small></h2>
       <p class="leise board-text">Nur echte Stimmen. Bis dahin steht ein gekennzeichneter Platzhalter da.</p>
       <Zitat />

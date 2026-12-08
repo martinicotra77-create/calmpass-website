@@ -23,7 +23,7 @@ const tage = [
   { tag: 'So', nr: 18, plan: [['10:00', 'Lumphini Park', 'Ruhiger Morgen', 'tempel'], ['18:10', 'Nachtzug nach Chiang Mai', 'Bahnhof Krung Thep Aphiwat', 'route', 'chip-info', 'Platz 14 unten']] },
   { tag: 'Mo', nr: 19, plan: [['07:15', 'Ankunft Chiang Mai', 'Altstadt, Check-in', 'chiangmai'], ['16:00', 'Wat Phra That Doi Suthep', 'Tempel auf dem Berg', 'chiangmai']] },
 ];
-const istIcon = (b) => ['plane', 'sonne', 'tempel', 'route'].includes(b);
+const istIcon = (b: string) => ['plane', 'sonne', 'tempel', 'route'].includes(b);
 
 const liste = [
   ['Reisepass noch 6 Monate gültig', true, 'chip-ok', 'Pflicht'],

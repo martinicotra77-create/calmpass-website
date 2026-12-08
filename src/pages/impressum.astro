@@ -1,5 +1,62 @@
 ---
-import Base from '../layouts/Base.astro';
-const sections = [['Impressum per Generator (§ 5 DDG)', '']];
+// /impressum im Look 2.0, aus Bausteinen (08.12.2026). Vorlage nach § 5 DDG und § 18 Abs. 2 MStV.
+// Die echten Angaben (Name, Anschrift, ggf. USt-IdNr.) kommen erst vor dem Livegang hinein, am besten per
+// Impressum-Generator geprüft. Platzhalter sind gestrichelt umrandet (Baustein Rechtstext).
+import Site from '../layouts/Site.astro';
+import SektionKopf from '../components/bausteine/SektionKopf.astro';
+import Rechtstext from '../components/bausteine/Rechtstext.astro';
+
+const stand = '08.12.2026';
+const mail = 'hallo@calmpass.de';
+const ph = (t: string) => `<span class="ph">[${t}]</span>`;
+
+const abschnitte = [
+  { titel: 'Anbieter', id: 'anbieter', absaetze: [
+    `Calmpass<br>${ph('Vor- und Nachname bzw. Firma mit Rechtsform')}<br>${ph('Straße und Hausnummer')}<br>${ph('PLZ und Ort')}<br>Deutschland`,
+  ] },
+  { titel: 'Kontakt', id: 'kontakt', absaetze: [
+    `Mail: <a href="mailto:${mail}">${mail}</a><br>Telefon: ${ph('Telefonnummer')}`,
+    'Am schnellsten erreichst du uns über das <a href="/kontakt">Kontaktformular</a>. Wir antworten innerhalb von 2 Werktagen.',
+  ] },
+  { titel: 'Register und Umsatzsteuer', id: 'register', absaetze: [
+    `Umsatzsteuer-Identifikationsnummer nach § 27a UStG: ${ph('USt-IdNr., falls vorhanden')}`,
+    `${ph('Nur bei einer Gesellschaft: Registergericht, Registernummer und vertretungsberechtigte Person')}`,
+  ] },
+  { titel: 'Verantwortlich für den Inhalt', id: 'verantwortlich', absaetze: [
+    `Verantwortlich nach § 18 Abs. 2 MStV: ${ph('Vor- und Nachname')}, Anschrift wie oben.`,
+  ] },
+  { titel: 'Hinweis zu unseren Inhalten', id: 'inhalte', absaetze: [
+    'Calmpass sammelt Einreisebestimmungen aus offiziellen Quellen wie dem Auswärtigen Amt, RKI/STIKO und den Botschaften. Bei jedem Punkt stehen die Quelle und das Prüfdatum. <strong>Maßgeblich ist immer die offizielle Stelle.</strong> Calmpass ist keine Rechtsberatung und keine medizinische Beratung.',
+    'Texte, bei denen KI-Agenten geholfen haben, sind als solche gekennzeichnet und von Menschen geprüft.',
+  ] },
+  { titel: 'Links und Werbung', id: 'links', absaetze: [
+    'Wir verlinken offizielle Seiten, zum Beispiel die Antragsseiten für Visa. Für deren Inhalte sind die jeweiligen Stellen verantwortlich. Fällt uns ein Fehler auf einer verlinkten Seite auf, entfernen wir den Link.',
+    'Links zu Partnern, etwa für eSIM oder Reiseversicherung, sind als „Werbung“ gekennzeichnet. Mehr dazu in den <a href="/agb#p9">AGB</a>.',
+  ] },
+  { titel: 'Streitbeilegung', id: 'streit', absaetze: [
+    'Wir nehmen nicht an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teil. Hast du ein Problem, schreib uns. Wir finden gern eine Lösung.',
+  ] },
+  { titel: 'Fotos, Icons und Schriften', id: 'bilder', absaetze: [
+    `Reisefotos: Unsplash (unsplash.com, Unsplash-Lizenz). Icons im Stil von Lucide (lucide.dev, ISC-Lizenz). Schriften: Instrument Serif und Lexend (SIL Open Font License), direkt von unserem Server geladen.`,
+  ] },
+];
 ---
-<Base url="/impressum" sections={sections} />
+<Site url="/impressum" seoTitel="Impressum · Calmpass" beschreibung="Wer hinter Calmpass steht und wie du uns erreichst.">
+
+  <!-- 1 · Kopf -->
+  <section class="section" aria-labelledby="impressum-titel">
+    <div class="inner">
+      <SektionKopf kicker="Impressum" titel="Wer hinter" betont="Calmpass steht" ebene="h1" id="impressum-titel">
+        Hier stehen alle Pflichtangaben und wie du uns am schnellsten erreichst.
+      </SektionKopf>
+      <p class="hinweis klein">Entwurf, Stand {stand}. Die gestrichelt umrandeten Angaben tragen wir vor dem Livegang ein.</p>
+    </div>
+  </section>
+
+  <!-- 2 · Angaben -->
+  <Rechtstext abschnitte={abschnitte} nummer="ohne" stand={stand} mail={mail} id="angaben-titel" />
+</Site>
+
+<style>
+  .hinweis{margin-top:var(--s-5);padding:var(--s-3);border-left:4px solid var(--c-petrol);background:var(--c-weiss);border-radius:var(--r-s);max-width:none}
+</style>

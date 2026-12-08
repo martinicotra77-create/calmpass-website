@@ -1,5 +1,32 @@
 ---
-import Base from '../layouts/Base.astro';
-const sections = [['Seite nicht gefunden · Links zu Home und Länder-Check', '']];
+// /404 (versteckt, noindex) im Look 2.0, aus Bausteinen (08.12.2026).
+// Job: tote Links abfangen und zurück zu Länder-Check und Startseite führen. Humor über die Situation, 1 Stelle.
+import Site from '../layouts/Site.astro';
+import FotoKopf from '../components/bausteine/FotoKopf.astro';
+import SektionKopf from '../components/bausteine/SektionKopf.astro';
+import DreiKarten from '../components/bausteine/DreiKarten.astro';
+import Knopf from '../components/bausteine/Knopf.astro';
+
+const weiter = [
+  { icon: 'liste', titel: "So funktioniert's", text: 'Was Calmpass für deine Reise macht und was es kostet.', href: '/angebot' },
+  { icon: 'kalender', titel: 'Gratis-Check', text: 'Deine persönliche Liste fürs Reisedatum, per Mail.', href: '/gratis-check' },
+  { icon: 'nutzer', titel: 'Kontakt', text: 'Du hast einen kaputten Link gefunden? Sag uns Bescheid.', href: '/kontakt' },
+];
 ---
-<Base url="/404" sections={sections} />
+<Site url="/404" seoTitel="Seite nicht gefunden · Calmpass">
+
+  <!-- 1 · Kopf -->
+  <FotoKopf bild="/bilder/strand.jpg" kicker="Fehler 404" titel="Diese Seite ist" betont="nicht eingereist."
+    text="Den Link gibt es nicht oder nicht mehr. Kein Stress, von hier kommst du schnell weiter.">
+    <Knopf href="/reiseziele">Länder-Check starten</Knopf>
+    <Knopf art="glas" href="/">Zur Startseite</Knopf>
+  </FotoKopf>
+
+  <!-- 2 · Weiter -->
+  <section class="section" aria-labelledby="weiter-titel">
+    <div class="inner">
+      <SektionKopf kicker="Weiter geht's" titel="Vielleicht suchst du" betont="das hier" id="weiter-titel" />
+      <DreiKarten karten={weiter} />
+    </div>
+  </section>
+</Site>

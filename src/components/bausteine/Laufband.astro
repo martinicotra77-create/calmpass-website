@@ -20,6 +20,14 @@ const inhalt = await Astro.slots.render('default');
 <button type="button" class="band-pause" aria-pressed="false" data-band-pause>Laufband anhalten</button>
 
 <script>
+  // Bei „weniger Bewegung“ scrollt man das Band seitlich: dann auch mit der Tastatur erreichbar (WCAG 2.1.1).
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-band]').forEach((b) => {
+      b.tabIndex = 0;
+      b.setAttribute('role', 'region');
+      b.setAttribute('aria-label', b.querySelector('ul[aria-label]')?.getAttribute('aria-label') ?? 'Laufband');
+    });
+  }
   document.querySelectorAll<HTMLButtonElement>('[data-band-pause]').forEach((knopf) => {
     const band = knopf.previousElementSibling as HTMLElement | null;
     knopf.addEventListener('click', () => {
@@ -41,5 +49,5 @@ const inhalt = await Astro.slots.render('default');
   }
   @keyframes laufen{to{transform:translateX(calc(-50% - 6px))}}
   .band-pause{margin-top:var(--s-3);min-height:44px;padding:0 18px;border:1px solid var(--c-linie-2);border-radius:var(--r-rund);background:var(--c-weiss);color:var(--c-navy);font:inherit;font-size:var(--fs-klein);font-weight:600;cursor:pointer}
-  @media (prefers-reduced-motion:reduce){.band-pause{display:none}.band{overflow-x:auto}}
+  @media (prefers-reduced-motion:reduce){.band-pause{display:none}.band{overflow-x:auto}.band:focus-visible{outline:2px solid var(--c-petrol);outline-offset:2px}}
 </style>

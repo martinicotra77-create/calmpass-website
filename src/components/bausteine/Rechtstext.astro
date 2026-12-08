@@ -1,0 +1,70 @@
+---
+// Baustein „Rechtstext“ (08.12.2026, aus /agb): links ein Inhaltsverzeichnis (am Desktop bleibt es stehen),
+// rechts die Abschnitte mit Nummer, Liste und Absätzen. Für AGB, Impressum und Datenschutz.
+// nummer: '§' = „§ 1“ (AGB), 'zahl' = „1.“ (Datenschutz), 'ohne' = nur Titel (Impressum).
+// Texte dürfen einfache Links und <strong> enthalten (set:html), darum nur eigene Texte hineingeben.
+// listeUnten: Liste nach den Absätzen statt davor.
+// Platzhalter für Angaben, die vor dem Livegang fehlen: <span class="ph">[…]</span> (gestrichelt umrandet).
+type Abschnitt = { titel: string; absaetze?: string[]; liste?: string[]; listeUnten?: boolean; id?: string };
+interface Props {
+  abschnitte: Abschnitt[];
+  nummer?: '§' | 'zahl' | 'ohne';
+  stand?: string;
+  mail?: string;
+  frage?: string;
+  id?: string;
+}
+const { abschnitte, nummer = '§', stand, mail, frage = 'Fragen?', id = 'regeln-titel' } = Astro.props as Props;
+const nr = (i: number) => (nummer === '§' ? `§ ${i + 1}` : nummer === 'zahl' ? `${i + 1}.` : '');
+const anker = (a: Abschnitt, i: number) => a.id ?? `p${i + 1}`;
+---
+<section class="section linien" aria-labelledby={id}>
+  <div class="inner rechtstext">
+    <nav class="inhalt rein" aria-labelledby={id}>
+      <h2 id={id}>Inhalt</h2>
+      <ol class:list={{ 'ohne-nr': nummer === 'ohne' }}>{abschnitte.map((a, i) => <li><a href={`#${anker(a, i)}`}>{a.titel}</a></li>)}</ol>
+    </nav>
+    <div class="text">
+      {abschnitte.map((a, i) => (
+        <article id={anker(a, i)} class="paragraf">
+          <h2>{nummer !== 'ohne' && <><span class="nr">{nr(i)}</span>{' '}</>}{a.titel}</h2>
+          {a.liste && !a.listeUnten && <ul>{a.liste.map((l) => <li set:html={l} />)}</ul>}
+          {a.absaetze?.map((t) => <p set:html={t} />)}
+          {a.liste && a.listeUnten && <ul>{a.liste.map((l) => <li set:html={l} />)}</ul>}
+        </article>
+      ))}
+      {(stand || mail) && (
+        <p class="klein leise ende">
+          {stand && <>Stand: {stand}</>}{stand && mail && ' · '}
+          {mail && <>{frage} Schreib uns an <a href={`mailto:${mail}`}>{mail}</a>.</>}
+        </p>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .linien{border-top:var(--kontur);border-bottom:var(--kontur)}
+  .rechtstext{display:grid;gap:var(--s-6)}
+  .inhalt{padding:24px;border-radius:var(--r-l);background:var(--c-weiss);border:var(--kontur)}
+  .inhalt h2{font-family:var(--font);font-size:1rem;font-weight:600;margin-bottom:var(--s-2)}
+  .inhalt ol{margin:0;padding-left:1.4em;display:grid;gap:6px}
+  .inhalt ol.ohne-nr{list-style:none;padding-left:0}
+  .inhalt a{color:var(--c-text-2);text-decoration:none}
+  @media (hover:hover){.inhalt a:hover{color:var(--c-petrol);text-decoration:underline}}
+  .text{max-width:68ch}
+  .paragraf{scroll-margin-top:var(--s-6)}
+  .paragraf + .paragraf{margin-top:var(--s-6);padding-top:var(--s-6);border-top:var(--kontur)}
+  .paragraf h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,1.3rem + .8vw,2rem);line-height:1.15;margin-bottom:var(--s-3)}
+  .nr{color:var(--c-petrol)}
+  .paragraf p + p,.paragraf ul + p,.paragraf p + ul{margin-top:var(--s-3)}
+  .paragraf ul{padding-left:1.2em;display:grid;gap:var(--s-2)}
+  .paragraf :global(a),.ende a{color:var(--c-petrol);text-decoration:underline;text-underline-offset:3px}
+  .ende{margin-top:var(--s-6)}
+  /* Platzhalter, die vor dem Livegang ersetzt werden: <span class="ph">[Name]</span> */
+  .paragraf :global(.ph){background:var(--c-weiss);border:1.5px dashed var(--c-petrol);border-radius:6px;padding:0 6px;font-size:.95em}
+  @media (min-width:1024px){
+    .rechtstext{grid-template-columns:4fr 8fr;gap:var(--s-7);align-items:start}
+    .inhalt{position:sticky;top:var(--s-4)}
+  }
+</style>
