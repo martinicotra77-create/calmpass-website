@@ -134,6 +134,9 @@ const md = [
   ['texte/beweise.md', 'text-beweise', 'Text: Beweise', 'Texte', 'Woher die Infos kommen'],
   ['texte/kontakt.md', 'text-kontakt', 'Text: Kontakt', 'Texte', 'Fragen und Antwortzeit'],
   ['texte/danke.md', 'text-danke', 'Text: Danke', 'Texte', 'Nach dem Gratis-Check'],
+  ['texte/gratis-check.md', 'text-gratis-check', 'Text: Gratis-Check', 'Texte', 'Formular, Liste per Mail'],
+  ['texte/lp-fruehplaner.md', 'text-lp-fruehplaner', 'Text: Landingpage Frühplaner', 'Texte', 'Für Mara, Beispiel Japan'],
+  ['texte/lp-last-minute.md', 'text-lp-last-minute', 'Text: Landingpage Last-Minute', 'Texte', 'Für Tim, Beispiel Kenia'],
 ];
 
 rmSync(ziel, { recursive: true, force: true });
