@@ -6,6 +6,8 @@
 // Slot „unter“: kleiner Hinweis unter den Buttons. Am Desktop Verlauf von links, rechts zeigt sich das Foto.
 // clip (08.12.2026): optionaler stummer Clip in Schleife (mp4). Nur ab 1024 px und ohne „Bewegung reduzieren“, sonst bleibt das Foto.
 //   Der Clip wird erst dann geladen. Knopf „Video anhalten“ unten rechts (WCAG 2.2.2).
+//   Ohne Stocken (08.12.2026): zwei Video-Ebenen mit derselben Datei wechseln sich ab. Kurz vor dem Ende startet
+//   die zweite von vorn und blendet in 1,5 s weich darüber, statt dass der Browser beim Neustart hängt.
 // Beispiel: <FotoKopf bild="/bilder/phuket.jpg" kicker="So funktioniert's" titel="So bringt dich Calmpass" betont="entspannt" danach="zum Gate." text="…"><Knopf …/></FotoKopf>
 interface Props {
   bild: string;
@@ -25,7 +27,10 @@ const { bild, clip, bildPos = '60% 50%', breite, hoehe, kicker, titel, betont, d
 ---
 <section class:list={['fotokopf', `fotokopf-${art}`]} aria-labelledby={id}>
   <img class="fotokopf-bild" src={bild} alt="" width={breite} height={hoehe} fetchpriority="high" style={`object-position:${bildPos}`} />
-  {clip && <video class="fotokopf-bild fotokopf-clip" data-clip={clip} muted loop playsinline preload="none" aria-hidden="true" style={`object-position:${bildPos}`}></video>}
+  {clip && <div class="clip-paar" data-clip={clip}>
+    <video class="fotokopf-bild fotokopf-clip" muted playsinline preload="none" aria-hidden="true" style={`object-position:${bildPos}`}></video>
+    <video class="fotokopf-bild fotokopf-clip" muted playsinline preload="none" aria-hidden="true" style={`object-position:${bildPos}`}></video>
+  </div>}
   {clip && <button type="button" class="clip-knopf" aria-pressed="false" hidden>Video anhalten</button>}
   <div class="inner">
     <div class:list={['fotokopf-text', { 'hero-text': art === 'start' }]}>
@@ -39,22 +44,42 @@ const { bild, clip, bildPos = '60% 50%', breite, hoehe, kicker, titel, betont, d
 </section>
 
 <script>
-  // Clip nur am Desktop und ohne reduzierte Bewegung laden und abspielen
+  // Clip nur am Desktop und ohne reduzierte Bewegung laden und abspielen.
+  // Zwei Ebenen (a, b) mit derselben Datei: Kurz vor dem Ende startet die andere von vorn und blendet darüber.
   const gross = window.matchMedia("(min-width:1024px)");
   const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)");
-  document.querySelectorAll<HTMLVideoElement>("video[data-clip]").forEach((v) => {
+  const BLENDE = 1.5; // Sekunden Überblendung (passt zur CSS-transition)
+  document.querySelectorAll<HTMLElement>(".clip-paar").forEach((paar) => {
     if (!gross.matches || ruhig.matches) return;
-    v.src = v.dataset.clip!;
-    v.addEventListener("playing", () => v.classList.add("laeuft"), { once: true });
-    v.play().catch(() => {});
-    const k = v.parentElement!.querySelector<HTMLButtonElement>(".clip-knopf");
+    const [a, b] = Array.from(paar.querySelectorAll("video"));
+    a.src = b.src = paar.dataset.clip!;
+    a.preload = b.preload = "auto";
+    let vorne = a, wechselt = false, angehalten = false;
+    const zeige = (v: HTMLVideoElement) => { v.classList.add("laeuft", "oben"); };
+    a.addEventListener("playing", () => zeige(a), { once: true });
+    a.play().catch(() => {});
+    const pruefe = () => {
+      if (!angehalten && !wechselt && vorne.duration && vorne.duration - vorne.currentTime <= BLENDE) {
+        wechselt = true;
+        const alt = vorne, neu = vorne === a ? b : a;
+        neu.currentTime = 0;
+        neu.play().catch(() => {});
+        alt.classList.remove("oben");
+        zeige(neu);
+        vorne = neu;
+        setTimeout(() => { alt.classList.remove("laeuft"); alt.pause(); wechselt = false; }, BLENDE * 1000 + 100);
+      }
+      requestAnimationFrame(pruefe);
+    };
+    requestAnimationFrame(pruefe);
+    const k = paar.parentElement!.querySelector<HTMLButtonElement>(".clip-knopf");
     if (!k) return;
     k.hidden = false;
     k.addEventListener("click", () => {
-      const an = v.paused;
-      if (an) v.play().catch(() => {}); else v.pause();
-      k.textContent = an ? "Video anhalten" : "Video abspielen";
-      k.setAttribute("aria-pressed", String(!an));
+      angehalten = !angehalten;
+      if (angehalten) { a.pause(); b.pause(); } else { vorne.play().catch(() => {}); }
+      k.textContent = angehalten ? "Video abspielen" : "Video anhalten";
+      k.setAttribute("aria-pressed", String(angehalten));
     });
   });
 </script>
@@ -63,8 +88,11 @@ const { bild, clip, bildPos = '60% 50%', breite, hoehe, kicker, titel, betont, d
   .fotokopf{position:relative;isolation:isolate;overflow:hidden;background:var(--c-navy);color:var(--c-offwhite)}
   .fotokopf-bild{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
   /* Verlauf: am Handy von unten dunkel, damit der Text immer lesbar bleibt */
-  .fotokopf-clip{opacity:0;transition:opacity .8s ease}
+  .clip-paar{position:absolute;inset:0;z-index:-2}
+  .clip-paar .fotokopf-bild{z-index:0}
+  .fotokopf-clip{opacity:0;transition:opacity 1.5s ease}
   .fotokopf-clip.laeuft{opacity:1}
+  .fotokopf-clip.oben{z-index:1}
   .clip-knopf{position:absolute;right:var(--s-4);bottom:var(--s-4);z-index:1;min-height:36px;padding:0 14px;border:1px solid rgba(247,247,245,.5);border-radius:999px;background:rgba(14,47,78,.55);color:var(--c-offwhite);font:inherit;font-size:var(--fs-klein);cursor:pointer}
   .clip-knopf:hover{background:rgba(14,47,78,.8)}
   .clip-knopf:focus-visible{outline:2px solid var(--c-aqua);outline-offset:2px}

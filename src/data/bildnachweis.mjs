@@ -16,4 +16,5 @@ export const clips = [
   { land: 'Südafrika', slug: 'suedafrika', urheber: 'Jean van der Meulen', url: 'https://www.pexels.com/video/view-of-table-mountain-from-a-rocky-beach-at-sunrise-11254215/' },
   { land: 'Indien', slug: 'indien', urheber: 'Sahil Singh Raahee', url: 'https://www.pexels.com/video/taj-mahal-silhouette-at-sunrise-38264084/' },
   { land: 'Peru', slug: 'peru', urheber: 'Lost Souls NV', url: 'https://www.pexels.com/video/aerial-view-of-machu-picchu-in-cloudy-weather-29604765/' },
+  { land: 'Australien', slug: 'australien', urheber: 'Balwinder Singh', url: 'https://www.pexels.com/video/the-twelve-apostles-great-ocean-road-australia-28195610/' },
 ];
