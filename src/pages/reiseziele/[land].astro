@@ -1,8 +1,8 @@
 ---
 // Länderseite /reiseziele/[land] im Look 2.0, nur aus Bausteinen (04.12.2026), Vorlage aus BRIEF.md A3:
 // Kurz → Zeitachse → Quelle und Prüfdatum → So hilft die App → Gratis-Check (Land vorausgewählt) → andere Länder.
-// WICHTIG: Die Angaben pro Land (Visum, Fristen, Impfungen) sind noch nicht recherchiert (eigene Sitzung, Quelle +
-// Prüfdatum). Bis dahin zeigt die Zeitachse nur den allgemeinen Ablauf und sagt ehrlich „in Prüfung“. Keine Regeln erfinden.
+// Angaben pro Land (Pass, Visum, Formulare, Impfpflicht) kommen aus src/data/laender-angaben.mjs (Quelle Auswärtiges Amt,
+// seit 08.12.2026). Fehlt ein Land dort, zeigt die Zeitachse den allgemeinen Ablauf und sagt ehrlich „in Prüfung“. Keine Regeln erfinden.
 import Site from '../../layouts/Site.astro';
 import FotoKopf from '../../components/bausteine/FotoKopf.astro';
 import SektionKopf from '../../components/bausteine/SektionKopf.astro';
@@ -12,6 +12,7 @@ import GratisCheck from '../../components/bausteine/GratisCheck.astro';
 import Auswahl from '../../components/bausteine/Auswahl.astro';
 import Knopf from '../../components/bausteine/Knopf.astro';
 import { laender, byUrl } from '../../data/pages.mjs';
+import { angaben } from '../../data/laender-angaben.mjs';
 
 export function getStaticPaths() {
   return laender.map((l) => ({ params: { land: l.slug }, props: { land: l } }));
@@ -26,12 +27,17 @@ const bild = `/bilder/${fotos[land.slug] ?? 'strand'}.jpg`;
 const kurz = land.name.replace(/ \(.*\)$/, ''); // „Indonesien (Bali)“ → „Indonesien“
 
 const pruefung = `Angaben für ${kurz} in Prüfung`;
-const zeitachse = [
+const geprueft = angaben[land.slug];
+const quelleText = geprueft && `Quelle: Auswärtiges Amt${geprueft.aaStand ? ` (gültig seit ${geprueft.aaStand})` : ''} · abgerufen am ${geprueft.abgerufen}`;
+const allgemein = [
   { zeit: 'Jetzt', titel: 'Reisepass prüfen', text: 'Ist dein Pass lange genug gültig, und hast du genug freie Seiten? Manche Länder verlangen eine Mindestgültigkeit über die Reise hinaus.', chip: pruefung },
   { zeit: 'Je nach Land', titel: 'Visum oder Einreisegenehmigung', text: 'Ob du eins brauchst und ab wann du es beantragen kannst, hängt vom Ziel ab. Beantragen kannst du nur auf der offiziellen Seite, wir verlinken sie.', chip: pruefung },
   { zeit: 'Etwa 6–8 Wochen vorher', titel: 'Reisemedizinische Beratung', text: 'Dort klärst du, welche Impfungen du persönlich brauchst. Manche brauchen mehrere Termine.', chip: pruefung },
   { zeit: 'Kurz vor dem Abflug', titel: 'Einreiseformular und Dokumente', text: 'Manche Länder wollen vorab ein Online-Formular. Dazu Tickets, Unterkunft und Versicherung griffbereit, am besten im Tresor.', chip: pruefung },
 ];
+const zeitachse = geprueft
+  ? geprueft.punkte.map((p) => ({ ...p, quelle: quelleText, quelleUrl: geprueft.quelle }))
+  : allgemein;
 
 const hilfe = [
   { icon: 'kalender', titel: 'Erinnerungen', text: 'Calmpass sagt dir, was als Nächstes dran ist, passend zu deinem Abflugdatum.' },
@@ -54,10 +60,12 @@ const hilfe = [
   <section class="section" aria-labelledby="zeit-titel">
     <div class="inner">
       <SektionKopf kicker="Was bis wann" titel={`Deine Reise nach ${kurz}`} betont="Schritt für Schritt" id="zeit-titel">
-        So läuft die Vorbereitung für eine Fernreise ab. Die geprüften Angaben für {kurz}, jede mit Quelle und Prüfdatum, ergänzen wir gerade.
+        {geprueft
+          ? `Das brauchst du als deutsche:r Staatsangehörige:r für eine Urlaubsreise nach ${kurz}. Jeder Punkt mit Quelle und Abrufdatum.`
+          : `So läuft die Vorbereitung für eine Fernreise ab. Die geprüften Angaben für ${kurz}, jede mit Quelle und Prüfdatum, ergänzen wir gerade.`}
       </SektionKopf>
       <Zeitachse punkte={zeitachse} />
-      <p class="klein leise hinweis">Maßgeblich ist immer die offizielle Stelle, zum Beispiel die <a href="https://www.auswaertiges-amt.de/de/reiseundsicherheit/reise-und-sicherheitshinweise" rel="noopener">Reise- und Sicherheitshinweise des Auswärtigen Amts</a>. Calmpass ist keine Behörde und keine Rechtsberatung.</p>
+      <p class="klein leise hinweis">Maßgeblich ist immer die offizielle Stelle, zum Beispiel die <a href="https://www.auswaertiges-amt.de/de/reiseundsicherheit/reise-und-sicherheitshinweise" rel="noopener">Reise- und Sicherheitshinweise des Auswärtigen Amts</a>. Calmpass ist keine Behörde und keine Rechtsberatung. Welche Impfungen du persönlich brauchst, klärst du in einer reisemedizinischen Beratung.</p>
     </div>
   </section>
 

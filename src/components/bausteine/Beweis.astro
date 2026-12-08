@@ -1,6 +1,6 @@
 ---
 // Baustein „Beweis“ (04.12.2026, aus /angebot, Text texte/beweise.md): links Section-Kopf, rechts die Beispielkarte
-// „So sieht ein Punkt bei uns aus“ (Thailand · Reisepass, vor dem Livegang beim Auswärtigen Amt prüfen).
+// „So sieht ein Punkt bei uns aus“ (Thailand · Reisepass, am 08.12.2026 beim Auswärtigen Amt abgeglichen, siehe data/laender-angaben.mjs).
 // Auf /angebot, /reiseziele und beiden Landingpages. Der Text kommt als Slot.
 import SektionKopf from './SektionKopf.astro';
 import Karte from './Karte.astro';
@@ -17,7 +17,7 @@ const { kicker = 'Quelle und Prüfdatum', titel = 'Woran du siehst, dass die Inf
   <div class="rein">
     <p class="kicker beispiel">So sieht ein Punkt bei uns aus</p>
     <Karte icon="check" titel="Thailand · Reisepass" text="Muss bei der Einreise noch mindestens 6 Monate gültig sein.">
-      <p class="quelle"><span class="chip chip-ok">Geprüft</span>Quelle: Auswärtiges Amt · geprüft am 01.12.2026</p>
+      <p class="quelle"><span class="chip chip-ok">Geprüft</span>Quelle: Auswärtiges Amt · abgerufen am 08.12.2026</p>
     </Karte>
   </div>
 </div>

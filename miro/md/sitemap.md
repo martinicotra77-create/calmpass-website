@@ -98,5 +98,5 @@ flowchart TB
 
 - Echte Domain statt Platzhalter `calmpass.de`
 - Impressum, Datenschutz, AGB per Generator seriöser Anbieter (keine Rechtsberatung)
-- Inhalte der 15 Länderseiten: Quelle Auswärtiges Amt, Prüfdatum, Hinweistexte aus dem Gesamtdokument (Anhang C)
+- Angaben der 15 Länderseiten gegenlesen (seit 08.12.2026 aus dem Auswärtigen Amt in `src/data/laender-angaben.mjs`, mit Quelle und Abrufdatum)
 - `/ratgeber` (z. B. „Neue Einreiseregeln“) als Idee für SEO in Woche 3

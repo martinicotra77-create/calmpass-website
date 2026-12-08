@@ -22,7 +22,7 @@ Woche 2: Übung 1 (Website-Job) und Übung 2 (Sitemap), danach BRIEF.md (v1.9), 
 | **`konzept/designkonzept-v1.html`** | Doppelklick: Designkonzept Startseite + KI-Reiseplaner-Dashboard (Umschalter unten). Bilder in `konzept/bilder/`, Schrift in `konzept/schriften/` |
 | `referenzen/` | Die vier gültigen Referenzbilder für den Look 2.0 (DESIGN.md Punkt 7) |
 | `miro/` | Alle Dokumente zum Teilen und für Miro: jede MD-Datei als lesbares HTML und als MD, Core Architecture, Brand Board, Übersicht `miro/index.html`. Online: https://martinicotra77-create.github.io/calmpass-website/miro/ · erzeugt von `miro-erzeugen.mjs` (läuft bei `veroeffentlichen.mjs` mit) |
-| `texte/` | Website-Texte: `home.md`, `angebot.md`, `ueber-uns.md`, `kontakt.md` (final seit 04.12.2026, Kurs Tag 5, noch nicht in die Seiten eingebaut), `beweise.md`, `danke.md`. Länderseiten folgen. |
+| `texte/` | Website-Texte: `home.md`, `angebot.md`, `ueber-uns.md`, `kontakt.md` (final seit 04.12.2026, Kurs Tag 5, noch nicht in die Seiten eingebaut), `beweise.md`, `danke.md`. Die Angaben der Länderseiten stehen in `src/data/laender-angaben.mjs`. |
 | Online | https://martinicotra77-create.github.io/calmpass-website/website/ (Website) · https://martinicotra77-create.github.io/calmpass-website/miro/ (alle Dokumente, für Miro) · https://martinicotra77-create.github.io/calmpass-website/website/bausteine/ (Stil-Board) |
 | Website | Im Ordner im Terminal: `npm run dev`, dann http://localhost:4321 öffnen. Homepage und `/angebot` im Look 2.0, übrige Unterseiten noch Wireframes. |
 
@@ -50,4 +50,4 @@ Hinweis: `uebungen.html` hat eigene Daten. Wenn du dort etwas änderst und es ü
 - `sitemap.md` mit Job, URL, Status und Mermaid-Diagramm
 - Astro-Gerüst mit leeren Routen für jede Seite
 - `sitemap.xml` über `@astrojs/sitemap`, versteckte Seiten (Danke, Landingpages, Stil-Board, 404) ausgelassen
-- 15 Länderseiten `/reiseziele/[land]` aus der Liste `laender` in `src/data/pages.mjs`
+- 15 Länderseiten `/reiseziele/[land]` aus der Liste `laender` in `src/data/pages.mjs`, die Einreise-Angaben (Pass, Visum, Formulare, Impfpflicht, mit offiziellem Antragslink, Quelle und Abrufdatum) aus `src/data/laender-angaben.mjs` (Auswärtiges Amt, abgerufen am 08.12.2026)

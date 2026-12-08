@@ -1,7 +1,8 @@
 ---
 // Baustein „Zeitachse“ (04.12.2026, BRIEF.md A3 Vorlage Länderseite): was bis wann, untereinander an einer Linie.
 // Pro Punkt: Zeit (Kicker), H3, ein Satz, optional Status-Chip und Quelle mit Prüfdatum. Auf Länderseiten und /lp/last-minute.
-interface Punkt { zeit: string; titel: string; text: string; chip?: string; art?: 'ok' | 'warn' | 'info'; quelle?: string }
+// 08.12.2026: optional link (offizielle Antragsseite, öffnet in neuem Tab) und quelleUrl (Quelle als Link).
+interface Punkt { zeit: string; titel: string; text: string; chip?: string; art?: 'ok' | 'warn' | 'info'; quelle?: string; quelleUrl?: string; link?: { href: string; text: string } }
 interface Props {
   punkte: Punkt[];
   class?: string;
@@ -15,7 +16,8 @@ const { punkte, class: extra } = Astro.props as Props;
       <div class="za-karte">
         <div class="za-kopf"><h3>{p.titel}</h3>{p.chip && <span class={`chip chip-${p.art ?? 'info'}`}>{p.chip}</span>}</div>
         <p>{p.text}</p>
-        {p.quelle && <p class="za-quelle">{p.quelle}</p>}
+        {p.link && <p class="za-link"><a href={p.link.href} target="_blank" rel="noopener">{p.link.text}<span class="sr-only"> (öffnet in neuem Tab)</span></a></p>}
+        {p.quelle && <p class="za-quelle">{p.quelleUrl ? <a href={p.quelleUrl} target="_blank" rel="noopener">{p.quelle}<span class="sr-only"> (öffnet in neuem Tab)</span></a> : p.quelle}</p>}
       </div>
     </li>
   ))}
@@ -31,6 +33,10 @@ const { punkte, class: extra } = Astro.props as Props;
   .za-kopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px}
   .za-karte > p{margin-top:8px;color:var(--c-text-2);font-size:.9375rem}
   .za-karte > p.za-quelle{margin-top:var(--s-3);padding-top:var(--s-3);border-top:var(--kontur);font-size:var(--fs-klein)}
+  .za-karte > p.za-link{margin-top:var(--s-2)}
+  .za-link a{color:var(--c-petrol);font-weight:600;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+  .za-quelle a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+  @media (hover:hover){.za-quelle a:hover{color:var(--c-petrol)}}
   @media (min-width:1024px){
     .zeitachse{padding-left:0;gap:var(--s-5)}
     .zeitachse::before{left:calc(200px + 7px)}

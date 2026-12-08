@@ -207,7 +207,7 @@ Hier steht nur, was noch offen ist. Erledigtes ist oben in den Abschnitten mit �
 | Name „Calmpass“ in TMview/DPMA prüfen (Marke „Calm“) | offen | vor einem echten Start |
 | Angebotsseite: prüfen, ob die 7-Tage-Testphase von allein endet (`texte/angebot.md`) | offen | vor Livegang |
 | Beweise: Thailand-Beispiel (6-Monats-Regel) beim Auswärtigen Amt prüfen; Stimmen und Zahlen (`texte/beweise.md`) | offen | vor Livegang, Stimmen später |
-| Inhalte der 15 Länderseiten (Auswärtiges Amt, Prüfdatum) | offen | eigene Sitzung (Recherche mit Quelle und Prüfdatum) |
+| Angaben der 15 Länderseiten gegenlesen (eingetragen am 08.12.2026 aus dem Auswärtigen Amt, `src/data/laender-angaben.mjs`) | von Martina prüfen | vor dem Livegang, danach regelmäßig neu abrufen |
 | Terminbuchung ja/nein | offen | Woche 3 |
 | CRM/Mail-Tool | offen | Woche 3 |
 | Preise final | offen | Woche 3 |
