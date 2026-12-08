@@ -5,7 +5,7 @@ Kurs Woche 2, Tag 4, Schritt 4 (03.12.2026). Generiert wird an Tag 5. Moodboard:
 **Werkzeug:** Nano Banana (Gemini) oder Canva „Magic Media“. Prompt auf Englisch, weil die Bild-Tools damit genauer arbeiten. Format **16:9** für den Hero.
 
 **Wichtig, vorher entscheiden:** DESIGN.md Punkt 5 sagt bisher „echte Reisefotografie, **keine KI-Bilder**“. Der Kurs will morgen ein Hero-Bild generieren. Möglichkeiten:
-1. Echte Fotos bleiben (Hero jetzt `hero-b.jpg`, Unsplash), KI nur zum Testen oder für Social Media.
+1. Seit 08.12.2026 sind KI-Bilder erlaubt (DESIGN.md Punkt 5): Hero ist `hero-bangkok.jpg` aus `bildset-prompts.md`.
 2. KI-Hero-Bild nutzen, dann Regel in DESIGN.md ändern und das Bild als KI-generiert kennzeichnen.
 
 ## Prompt

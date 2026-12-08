@@ -8,7 +8,7 @@ interface Props {
   danach?: string;
   id?: string;
 }
-const { bild = '/bilder/strand.jpg', vorher, danach, id = 'schluss-titel' } = Astro.props as Props;
+const { bild = '/bilder/fotoband-malediven.jpg', vorher, danach, id = 'schluss-titel' } = Astro.props as Props;
 ---
 <section class="schluss" aria-labelledby={id}>
   <img src={bild} alt="" loading="lazy" />

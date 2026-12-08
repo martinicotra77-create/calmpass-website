@@ -6,12 +6,13 @@
 // 04.12.2026: Hauptkeyword „Einreisebestimmungen“ in die Unterzeile (Keyword-Detektiv), Claim bleibt.
 // 04.12.2026: aus den Bausteinen FotoKopf (art „start“) und Knopf gebaut. Finale Texte aus texte/home.md eingebaut.
 // Kurs Tag 5 (03.12.2026) getestet: Hero ohne Foto. Entscheidung: echtes Foto bleibt.
+// 08.12.2026: KI-Leitbild hero-bangkok.jpg aus moodboard/bildset-prompts.md (statt Unsplash-Foto hero-b.jpg).
 import FotoKopf from '../bausteine/FotoKopf.astro';
 import Knopf from '../bausteine/Knopf.astro';
 import { cta } from '../../data/pages.mjs';
 ---
 <FotoKopf
-  art="start" id="hero-titel" bild="/bilder/hero-b.jpg" bildPos="60% 55%" breite={2000} hoehe={1333}
+  art="start" id="hero-titel" bild="/bilder/hero-bangkok.jpg" bildPos="72% 50%" breite={1536} hoehe={864}
   kicker="Dein KI-Reisebegleiter für Fernreisen"
   titel="Weit weg reisen." betont="Einreise­bestimmungen im Griff."
   text="Was brauchst du für deine Fernreise? KI-Agenten sammeln Visum, Impfungen und Fristen aus offiziellen Quellen und zeigen dir, was als Nächstes dran ist.">
