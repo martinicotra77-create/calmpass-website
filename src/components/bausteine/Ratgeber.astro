@@ -1,8 +1,9 @@
 ---
 // Baustein „Ratgeber“ (08.12.2026): langer SEO-Text einer Seite aus seo-texte.md (über src/data/seo-texte.mjs).
 // Aufbau (seit 08.12.2026 als vertikales Karussell): Jeder Abschnitt ist eine Karte. Immer eine Karte ist groß im Blick,
-// darunter lugt die nächste hervor. Pfeile hoch/runter, Klick auf einen Titel links oder Pfeiltasten schieben die Karten
+// darunter lugt die nächste hervor. Pfeile hoch/runter, Klick auf die nächste Karte oder Pfeiltasten schieben die Karten
 // weich nach oben bzw. unten. Kein Autoplay. Bei „Bewegung reduzieren“ wechselt die Karte ohne Gleiten.
+// 08.12.2026: Titelliste links entfernt (Wunsch Martina), nur noch das Karussell, mittig mit max. 880 px Breite.
 // Ohne JavaScript stehen alle Karten untereinander (Google liest den ganzen Text).
 // Die Einleitung ist die erste Karte „Worum es geht“. Darüber ein Section-Kopf (Kicker „Ratgeber“), darunter auf Wunsch
 // die Fragen als Akkordeon mit FAQ-Auszeichnung für Google.
@@ -38,11 +39,6 @@ const karten = [
   <div class="inner">
     <SektionKopf kicker={kicker} titel={titel} betont={betont} id={id} />
     <div class="karussell" data-karussell role="region" aria-roledescription="Karussell" aria-label={`Ratgeber: ${titel}${betont ? ' ' + betont : ''}`}>
-      <ol class="titel-liste" aria-label="Abschnitte">
-        {karten.map((k, i) => (
-          <li><button type="button" data-gehe={i} aria-current={i === 0 ? 'true' : undefined}><span class="nr">{String(i + 1).padStart(2, '0')}</span>{k.titel}</button></li>
-        ))}
-      </ol>
       <div class="buehne">
         <div class="fenster" data-fenster>
           <div class="spur" data-spur>
@@ -77,7 +73,6 @@ const karten = [
     const fenster = k.querySelector<HTMLElement>("[data-fenster]")!;
     const spur = k.querySelector<HTMLElement>("[data-spur]")!;
     const karten = [...k.querySelectorAll<HTMLElement>("[data-karte]")];
-    const titel = [...k.querySelectorAll<HTMLButtonElement>("[data-gehe]")];
     const zaehler = k.querySelector<HTMLElement>("[data-zaehler]")!;
     const zurueck = k.querySelector<HTMLButtonElement>("[data-zurueck]")!;
     const weiter = k.querySelector<HTMLButtonElement>("[data-weiter]")!;
@@ -92,12 +87,10 @@ const karten = [
       spur.style.transform = `translateY(${-karte.offsetTop}px)`;
       fenster.style.height = `${karte.offsetHeight + (letzte ? 0 : VORSCHAU)}px`;
       karten.forEach((c, n) => { c.classList.toggle("ist-aktiv", n === jetzt); c.toggleAttribute("inert", n !== jetzt); });
-      titel.forEach((b, n) => (n === jetzt ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
       zaehler.textContent = `${jetzt + 1} / ${karten.length}`;
       zurueck.disabled = jetzt === 0;
       weiter.disabled = letzte;
     };
-    titel.forEach((b) => b.addEventListener("click", () => zeige(Number(b.dataset.gehe))));
     zurueck.addEventListener("click", () => zeige(jetzt - 1));
     weiter.addEventListener("click", () => zeige(jetzt + 1));
     // Klick auf die hervorlugende nächste Karte blättert weiter
@@ -112,14 +105,8 @@ const karten = [
 </script>
 
 <style>
-  .karussell{display:grid;gap:var(--s-5);margin-top:var(--s-6)}
-  /* Titel-Liste: am Handy ausgeblendet, dort reichen die Pfeile */
-  .titel-liste{display:none;list-style:none;margin:0;padding:0}
-  .titel-liste button{display:flex;gap:12px;width:100%;padding:10px 14px;border:0;border-radius:var(--r-s);background:none;color:var(--c-text-2);font:inherit;text-align:left;line-height:1.35;cursor:pointer;transition:background-color var(--t-schnell) var(--ease),color var(--t-schnell) var(--ease)}
-  .titel-liste .nr{flex:none;color:var(--c-petrol);font-variant-numeric:tabular-nums;font-size:var(--fs-klein);padding-top:2px}
-  .titel-liste button[aria-current="true"]{background:var(--c-weiss);color:var(--c-text);font-weight:600;box-shadow:var(--sh-1)}
-  @media (hover:hover){.titel-liste button:hover{color:var(--c-text)}}
-  .titel-liste button:focus-visible,.pfeil:focus-visible{outline:2px solid var(--c-petrol);outline-offset:2px}
+  .karussell{max-width:880px;margin:var(--s-6) auto 0}
+  .pfeil:focus-visible{outline:2px solid var(--c-petrol);outline-offset:2px}
 
   .fenster{position:relative}
   .spur{display:grid;gap:var(--s-4)}
@@ -151,8 +138,6 @@ const karten = [
   .ratgeber :global(.ratgeber-fragen){margin-top:var(--s-8)}
 
   @media (min-width:1024px){
-    .karussell.aktiv{grid-template-columns:4fr 8fr;gap:var(--s-7);align-items:start}
-    .aktiv .titel-liste{display:grid;gap:4px;position:sticky;top:var(--s-4)}
     .karte{padding:36px 40px}
   }
   @media (prefers-reduced-motion: reduce){.fenster,.spur,.karte{transition:none !important}}
