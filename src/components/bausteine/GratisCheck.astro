@@ -1,8 +1,9 @@
 ---
 // Baustein „Gratis-Check-Formular“ (04.12.2026, BRIEF.md Punkt 11): Reiseziel (15), Abflugdatum, E-Mail, Einwilligung,
 // Button „Meine Liste anfordern“ → /danke. Weiße Karte wie das Kontaktformular. Auf /gratis-check, den Länderseiten
-// (Land vorausgewählt) und beiden Landingpages. Die Felder haben bewusst keinen name: Bis es ein Mail-Tool gibt
-// (Woche 3), wird nichts übertragen, auch nicht in der Adresszeile. Kein Konto, keine Gesundheitsdaten.
+// (Land vorausgewählt) und beiden Landingpages. Kein Konto, keine Gesundheitsdaten.
+// 09.12.2026 (W3 Tag 3): neu Vorname, Daten gehen über scripts/hubspot-senden.ts an HubSpot (Formular „Gratis-Check“),
+// danach /danke. Die Felder haben weiter kein name, nur data-hs: ohne JavaScript landet nichts in der Adresszeile.
 import Feld from './Feld.astro';
 import Knopf from './Knopf.astro';
 import { laender } from '../../data/pages.mjs';
@@ -14,16 +15,23 @@ interface Props {
 }
 const { land, id = 'gc', knopf = 'Meine Liste anfordern', class: extra } = Astro.props as Props;
 ---
-<form class:list={['gratis-check', 'rein', extra]} action="/danke">
-  <Feld id={`${id}-land`} label="Reiseziel" optionen={laender.map((l) => l.name)} platzhalter="Land wählen" gewaehlt={land} required />
-  <Feld id={`${id}-datum`} label="Abflugdatum" type="date" required hilfe="Mehr als 6 Wochen bis zum Abflug: jede Woche ein To-do. 6 Wochen oder weniger: sofort das Wichtigste." />
-  <Feld id={`${id}-mail`} label="E-Mail" type="email" autocomplete="email" placeholder="name@beispiel.de" required hilfe="Du bekommst erst eine Mail zum Bestätigen. Kein Konto nötig." />
+<form class:list={['gratis-check', 'rein', extra]} action="/danke" data-hubspot="gratisCheck">
+  <Feld id={`${id}-vorname`} label="Vorname" autocomplete="given-name" required data-hs="firstname" />
+  <Feld id={`${id}-land`} label="Reiseziel" optionen={laender.map((l) => l.name)} platzhalter="Land wählen" gewaehlt={land} required data-hs="reiseziel" />
+  <Feld id={`${id}-datum`} label="Abflugdatum" type="date" required data-hs="abflugdatum" hilfe="Mehr als 6 Wochen bis zum Abflug: jede Woche ein To-do. 6 Wochen oder weniger: sofort das Wichtigste." />
+  <Feld id={`${id}-mail`} label="E-Mail" type="email" autocomplete="email" placeholder="name@beispiel.de" required data-hs="email" hilfe="Du bekommst erst eine Mail zum Bestätigen. Kein Konto nötig." />
   <Feld id={`${id}-ok`} art="haken" label='Ich bin einverstanden, dass ihr mir meine Liste per Mail schickt. Abmelden geht jederzeit. (<a href="/datenschutz">Datenschutz</a>)' required />
+  <p class="hs-fehler" data-hs-fehler hidden role="alert">Das hat gerade nicht geklappt. Versuch es bitte gleich noch einmal oder schreib uns an hallo@calmpass.de.</p>
   <Knopf type="submit">{knopf}</Knopf>
 </form>
+
+<script>
+  import '../../scripts/hubspot-senden';
+</script>
 
 <style>
   .gratis-check{display:grid;gap:var(--s-3);padding:28px;border-radius:var(--r-l);background:var(--c-weiss);border:var(--kontur);box-shadow:var(--sh-1)}
   .gratis-check :global(.btn){justify-self:start;margin-top:var(--s-2)}
+  .hs-fehler{margin:0;font-size:var(--fs-klein);color:var(--c-dringend);font-weight:600}
   @media (min-width:1024px){.gratis-check{padding:40px}}
 </style>

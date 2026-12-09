@@ -1,7 +1,7 @@
 ---
 // /angebot „So funktioniert's“ im Look 2.0 (DESIGN.md). Texte aus texte/angebot.md (v1.0, von mir geprüft),
 // dazu der Einblick in die App (Dashboard aus Designkonzept v1) und die Handy-Vorführung Vor · Während · Danach.
-// Preis steht nur auf dieser Seite. Haupt-Button der Ansicht: Länder-Check starten.
+// Preis steht nur auf dieser Seite. Haupt-Button der Ansicht: Gratis-Check starten (seit 09.12.2026, CTA-Map in BRIEF.md „Conversion“).
 // 04.12.2026: aus Bausteinen gebaut (FotoKopf, SektionKopf, ChipKarte, DreiKarten, Checkliste, Auswahl, PreisKarten,
 // Akkordeon, Schluss, Knopf, Beweis). Nur Tresor und Gruppe sind eigene Teile dieser Seite.
 // 04.12.2026: finale Texte aus texte/angebot.md (1.2) eingebaut. Abweichend vom Text bleiben die Design-Entscheidungen
@@ -21,7 +21,7 @@ import Akkordeon from '../components/bausteine/Akkordeon.astro';
 import Schluss from '../components/bausteine/Schluss.astro';
 import Beweis from '../components/bausteine/Beweis.astro';
 import Schritte from '../components/bausteine/Schritte.astro';
-import { laender, cta } from '../data/pages.mjs';
+import { laender } from '../data/pages.mjs';
 import { preise, partnerPass } from '../data/preise.mjs';
 import Ratgeber from '../components/bausteine/Ratgeber.astro';
 import { seoTexte } from '../data/seo-texte.mjs';
@@ -57,7 +57,7 @@ const faq = [
     bild="/bilder/kopf-phuket.jpg" kicker="So funktioniert's"
     titel="Reiseplanung für Fernreisen:" betont="immer das nächste To-do."
     text="Du sagst uns Reiseziel und Abflugdatum. Wir machen daraus deine Liste: was du brauchst, bis wann, und woher wir das wissen.">
-    <Knopf href={cta.url}>Länder-Check starten</Knopf>
+    <Knopf href="/gratis-check">Gratis-Check starten</Knopf>
     <Knopf art="glas" href="#preise" data-zu-preisen>Was es kostet</Knopf>
   </FotoKopf>
 
@@ -196,7 +196,7 @@ const faq = [
   <Ratgeber seite="/angebot" ohne={['So läuft die Reiseplanung mit Calmpass', 'Was kostet Calmpass?']} fragen={false} />
 
   <!-- 8 · Schluss-Band -->
-  <Schluss />
+  <Schluss knopf="Gratis-Check starten" href="/gratis-check" />
 
   <!-- 9 · FAQ zuletzt vor dem Footer, wie auf der Startseite (Akkordeon mit Rahmen und Suche) -->
   <section class="section" aria-labelledby="faq-titel">

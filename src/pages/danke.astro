@@ -1,30 +1,44 @@
 ---
 // /danke (versteckt, noindex) im Look 2.0, nur aus Bausteinen (04.12.2026). Texte aus texte/danke.md (1.1).
-// 07.12.2026: Buttons führen zu /angebot#testwoche (dort ist die Testwoche nach Wahl erklärt).
 // 07.12.2026: Door Opener „Testwoche nach Wahl“ (Kommerz-Map, BRIEF.md Teil B): jetzt oder Wunschtermin.
-// Erscheint nach dem Gratis-Check (Double-Opt-in, Strecke A/B nach Abflugdatum). Pfeile aus dem Text als Karten.
+// 09.12.2026 (W3 Tag 3, BRIEF.md „Conversion“): zwei Varianten. Standard = nach dem Gratis-Check (Double-Opt-in,
+// Strecke A/B nach Abflugdatum). ?quelle=kontakt = nach dem Kontaktformular. Das kleine Skript im Kopf setzt
+// data-quelle auf <html>, bevor die Seite gezeichnet wird (kein Flackern). „Wunschtermin wählen“ führt zur
+// Terminbuchung #termin, sobald der Link in data/hubspot.mjs steht, sonst wie bisher zu /angebot#testwoche.
 import Site from '../layouts/Site.astro';
 import FotoKopf from '../components/bausteine/FotoKopf.astro';
 import SektionKopf from '../components/bausteine/SektionKopf.astro';
 import Karte from '../components/bausteine/Karte.astro';
+import { hubspot } from '../data/hubspot.mjs';
 
+const termin = hubspot.termin;
 const wege = [
   { icon: 'kalender', titel: 'Abflug in mehr als 6 Wochen', text: 'Du bekommst jede Woche ein To-do per Mail, ganz entspannt.' },
   { icon: 'uhr', titel: 'Abflug in 6 Wochen oder weniger', text: 'Du bekommst sofort die wichtigsten Punkte, sortiert nach Frist.' },
 ];
 const testwoche = [
-  { icon: 'funken', titel: 'Jetzt starten', text: 'Du testest ab heute 7 Tage lang alles.', mehr: 'Jetzt testen' },
-  { icon: 'kalender', titel: 'Wunschtermin wählen', text: 'Du bestimmst, wann deine 7 Tage starten. Unser Vorschlag: 8 Wochen vor Abflug. Bis dahin kommt deine Liste per Mail.', mehr: 'Termin wählen' },
+  { icon: 'funken', titel: 'Jetzt starten', text: 'Du testest ab heute 7 Tage lang alles.', mehr: 'Jetzt testen', href: '/angebot#testwoche' },
+  { icon: 'kalender', titel: 'Wunschtermin wählen', text: 'Du bestimmst, wann deine 7 Tage starten. Unser Vorschlag: 8 Wochen vor Abflug. Bis dahin kommt deine Liste per Mail.', mehr: 'Testwoche planen', href: termin ? '#termin' : '/angebot#testwoche' },
 ];
 ---
 <Site url="/danke" seoTitel="Fast geschafft! · Calmpass">
+  <script is:inline>
+    if (new URLSearchParams(location.search).get('quelle') === 'kontakt') document.documentElement.dataset.quelle = 'kontakt';
+  </script>
 
-  <!-- 1 · Kopf -->
-  <FotoKopf bild="/bilder/kopf-reisterrassen.jpg" kicker="Gratis-Check" titel="Fast" betont="geschafft! ✈️"
-    text="Check kurz dein Postfach und bestätige deine Mail-Adresse. Danach schicken wir dir deine Liste." />
+  <!-- 1 · Kopf: Gratis-Check (Standard) -->
+  <div data-variante="gratis">
+    <FotoKopf bild="/bilder/kopf-reisterrassen.jpg" kicker="Gratis-Check" titel="Fast" betont="geschafft! ✈️"
+      text="Check kurz dein Postfach und bestätige deine Mail-Adresse. Danach schicken wir dir deine Liste." />
+  </div>
+  <!-- 1 · Kopf: nach dem Kontaktformular -->
+  <div data-variante="kontakt">
+    <FotoKopf bild="/bilder/kopf-reisterrassen.jpg" kicker="Kontakt" titel="Danke, deine Nachricht" betont="ist bei uns. 💬"
+      text="Wir antworten innerhalb von 2 Werktagen. Wer sein Reisedatum schon kennt, plant die Testwoche gleich hier." />
+  </div>
 
-  <!-- 2 · Was dann passiert -->
-  <section class="section" aria-labelledby="danach-titel">
+  <!-- 2 · Was dann passiert (nur Gratis-Check) -->
+  <section class="section" aria-labelledby="danach-titel" data-variante="gratis">
     <div class="inner">
       <SektionKopf kicker="Was dann passiert" titel="Hängt von deinem" betont="Abflug ab" id="danach-titel" />
       <div class="zwei rein">{wege.map((w) => <Karte {...w} />)}</div>
@@ -36,15 +50,30 @@ const testwoche = [
   <section class="section" aria-labelledby="weiter-titel">
     <div class="inner">
       <SektionKopf kicker="Nächster Schritt" titel="Teste Calmpass," betont="wann es dir passt" id="weiter-titel">Willst du alles auf einmal sehen, mit Erinnerungen und Dokumenten-Tresor? Dann teste Calmpass 7 Tage lang kostenlos, jetzt oder später.</SektionKopf>
-      <div class="zwei rein">{testwoche.map((t) => <Karte {...t} href="/angebot#testwoche" />)}</div>
+      <div class="zwei rein">{testwoche.map((t) => <Karte {...t} />)}</div>
       <p class="klein leise spam">Die Testwoche endet spätestens 14 Tage vor deinem Abflug. Danach entscheidest du, ob du den Calmpass-Pass willst. Kein Abo.</p>
     </div>
   </section>
+
+  <!-- 4 · Terminbuchung „Calmpass Testwoche-Start“ (Schritt 4, erscheint erst mit Link in data/hubspot.mjs) -->
+  {termin && (
+    <section class="section" id="termin" aria-labelledby="termin-titel">
+      <div class="inner">
+        <SektionKopf kicker="Testwoche-Start" titel="Such dir" betont="deinen Termin aus" id="termin-titel">15 Minuten online: Wir zeigen dir die App und starten deine Testwoche zu deinem Wunschdatum.</SektionKopf>
+        <div class="meetings-iframe-container rein" data-src={`${termin}?embed=true`}></div>
+      </div>
+    </section>
+  )}
 </Site>
+
+{termin && <script is:inline src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>}
 
 <style>
   .zwei{display:grid;gap:var(--s-3)}
   .spam{margin-top:var(--s-4)}
   .spam a{color:var(--c-petrol);text-decoration:underline}
+  [data-variante="kontakt"]{display:none}
+  :global(html[data-quelle="kontakt"]) [data-variante="gratis"]{display:none}
+  :global(html[data-quelle="kontakt"]) [data-variante="kontakt"]{display:block}
   @media (min-width:900px){.zwei{grid-template-columns:1fr 1fr;gap:var(--s-4)}}
 </style>

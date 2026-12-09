@@ -1,13 +1,13 @@
 ---
 // /kontakt im Look 2.0 (DESIGN.md), nur aus Bausteinen (04.12.2026). Texte aus texte/kontakt.md (1.1).
-// Formular zeigt nur das Pop-up (Toast), verschickt wird noch nichts. Emojis wie im Text: 😄 im Kopf, 💬 im Pop-up.
+// 09.12.2026 (W3 Tag 3): Formular geht an HubSpot (Formular „Kontakt“), danach /danke?quelle=kontakt statt Pop-up.
+// Felder nach BRIEF.md „Conversion“: Vorname, E-Mail, Anliegen, Nachricht. Emoji 😄 im Kopf.
 // FAQ-Frage 4 (Hilfe-Center) ist im Text noch „offen“.
 import Site from '../layouts/Site.astro';
 import FotoKopf from '../components/bausteine/FotoKopf.astro';
 import SektionKopf from '../components/bausteine/SektionKopf.astro';
 import Feld from '../components/bausteine/Feld.astro';
 import Knopf from '../components/bausteine/Knopf.astro';
-import Toast from '../components/bausteine/Toast.astro';
 import Schritte from '../components/bausteine/Schritte.astro';
 import Akkordeon from '../components/bausteine/Akkordeon.astro';
 import Ratgeber from '../components/bausteine/Ratgeber.astro';
@@ -15,9 +15,10 @@ import { seoTexte } from '../data/seo-texte.mjs';
 const seo = seoTexte['/kontakt']; // Ratgeber, Fragen aus seo-texte.md (08.12.2026)
 
 const mail = 'hallo@calmpass.de';
+const anliegen = ['Frage zu meiner Reise', 'Calmpass und Preise', 'Gruppenreise', 'Partner oder Kooperation']; // wie Eigenschaft „Anliegen“ in HubSpot
 
 const schritte = [
-  { titel: 'Nachricht kommt an', text: 'Deine Nachricht kommt an, du siehst eine Bestätigung.' },
+  { titel: 'Nachricht kommt an', text: 'Deine Nachricht kommt an, du landest auf einer Bestätigungsseite.' },
   { titel: 'Wir antworten', text: 'Wir antworten innerhalb von 2 Werktagen per Mail.' },
   { titel: 'Link zur Stelle', text: 'Geht es um Visum oder Impfungen, schicken wir dir den Link zur zuständigen Stelle.' },
 ];
@@ -46,11 +47,14 @@ const faq = [
           <a href={`mailto:${mail}`}>{mail}</a>
         </div>
       </div>
-      <form class="formular rein" data-toast-form>
-        <Feld id="k-name" label="Name" autocomplete="name" required />
-        <Feld id="k-mail" label="E-Mail" type="email" autocomplete="email" placeholder="name@beispiel.de" required />
-        <Feld id="k-nachricht" label="Deine Nachricht" art="textarea" required />
+      <form class="formular rein" action="/danke" data-hubspot="kontakt">
+        <input type="hidden" name="quelle" value="kontakt" />
+        <Feld id="k-vorname" label="Vorname" autocomplete="given-name" required data-hs="firstname" />
+        <Feld id="k-mail" label="E-Mail" type="email" autocomplete="email" placeholder="name@beispiel.de" required data-hs="email" />
+        <Feld id="k-anliegen" label="Worum geht es?" optionen={anliegen} platzhalter="Bitte wählen" required data-hs="anliegen" />
+        <Feld id="k-nachricht" label="Deine Nachricht" art="textarea" required data-hs="message" />
         <Feld id="k-ok" art="haken" label='Ich bin einverstanden, dass ihr meine Angaben speichert, um mir zu antworten. (<a href="/datenschutz">Datenschutz</a>)' required />
+        <p class="hs-fehler" data-hs-fehler hidden role="alert">Das hat gerade nicht geklappt. Versuch es bitte gleich noch einmal oder schreib uns an {mail}.</p>
         <Knopf type="submit">Nachricht senden</Knopf>
       </form>
     </div>
@@ -75,8 +79,11 @@ const faq = [
     </div>
   </section>
 
-  <Toast text="Danke! Deine Nachricht ist bei uns. Wir melden uns innerhalb von 2 Werktagen 💬" />
 </Site>
+
+<script>
+  import '../scripts/hubspot-senden';
+</script>
 
 <style>
   .linien{border-top:var(--kontur);border-bottom:var(--kontur)}
@@ -84,6 +91,7 @@ const faq = [
   .mail{margin-top:var(--s-5)}
   .mail a{display:inline-block;margin-top:4px;font-family:var(--serif);font-size:clamp(1.5rem,1.2rem + 1vw,2rem);color:var(--c-petrol);text-decoration:underline;text-underline-offset:4px}
   .formular{display:grid;gap:var(--s-3);padding:28px;border-radius:var(--r-l);background:var(--c-weiss);border:var(--kontur);box-shadow:var(--sh-1)}
+  .hs-fehler{margin:0;font-size:var(--fs-klein);color:var(--c-dringend);font-weight:600}
   .formular :global(.btn){justify-self:start;margin-top:var(--s-2)}
   .kleingedruckt{margin-top:var(--s-4)}
   @media (min-width:1024px){.wege{grid-template-columns:5fr 7fr;gap:var(--s-7);align-items:start}.formular{padding:40px}}
