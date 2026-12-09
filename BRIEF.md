@@ -428,3 +428,70 @@ Ausführlich in `kommerzialisierung.md`, Schritt 5.
 - **Weitersagen im Produkt:** Begleitung einladen (Partner- und Gruppen-Pass), Story „Ohne Panik am Gate ✓“, Fortschritt „Reisebereit 7 von 9“, Meldung vom Gate. Einladung = eigene Gratis-Liste per Link teilen, ohne Rabatt.
 - **Gewohnheit:** mehr als 6 Wochen vor Abflug ein To-do pro Woche, darunter täglich, immer der Änderungs-Alarm.
 - **Kennzahlen:** erstes To-do nach 7 Tagen, aktiv oder gereist nach 30 Tagen, Anteil der Neuen über Einladungen.
+
+## Conversion (Kurs Woche 3, Tag 3 · 09.12.2026)
+
+Aus dem Leitfaden „Vom Schaufenster zur Kasse“, Schritt 1, Phase für Phase von mir geprüft. Weg: **Intermediate (HubSpot Free)**. Capstone-Typ: App (B2C), angepasst an die Kommerz-Map.
+
+### Die Conversion
+
+- **Hauptweg = Gratis-Check:** Reiseziel, Abflugdatum, E-Mail → Liste per Mail. Aus Besuch wird **Lead** im CRM (Übergabepunkt der Kommerz-Map).
+- **Dahinter der Door Opener „Testwoche nach Wahl“:** Auf `/danke` sofort starten oder per HubSpot Meetings einen Wunschtermin buchen („Testwoche-Start“). Wer bucht, bekommt einen **Deal** in der Pipeline.
+- **Nebenspur = Kontaktformular:** Fragen, Gruppenreisen, Partner. Legt ebenfalls einen Kontakt an (Quelle Kontakt).
+
+### CTA-Map
+
+| Seite | Button-Text | Ziel | Warum |
+| --- | --- | --- | --- |
+| Home `/` | Länder-Check starten | `/reiseziele` | Hero entschieden, Google-Besucher wollen zuerst ihr Land sehen |
+| Länder-Check `/reiseziele` | Land wählen | `/reiseziele/[land]` | Auswahl statt Button |
+| Länderseite `/reiseziele/[land]` | Liste für mein Datum | Gratis-Check auf der Seite → `/danke` | Hauptweg Google, hier entsteht die meiste Conversion |
+| So funktioniert's `/angebot` | Gratis-Check starten | `/gratis-check` | Consideration: wer Preise liest, ist bereit für den Lead (**neu**, vorher Länder-Check) |
+| Welcher Typ `/welcher-typ` | Meinen Typ finden | Karten → `/lp/fruehplaner` · `/lp/last-minute` | bleibt |
+| Gratis-Check `/gratis-check` | Meine Liste anfordern | HubSpot → `/danke` | Hauptformular |
+| Über uns `/ueber-uns` | Gratis-Check starten | `/gratis-check` | Vertrauen ist da, nächster Schritt ist der Lead (**neu**, vorher Länder-Check) |
+| Kontakt `/kontakt` | Nachricht senden | HubSpot → `/danke?quelle=kontakt` | statt Pop-up jetzt Danke-Seite (**neu**); zweite Option „Lieber direkt die Testwoche planen?“ mit Terminbuchung |
+| Danke `/danke` | Testwoche planen | HubSpot-Terminbuchung auf der Seite | statt Link auf `/angebot#testwoche` (**neu**), daneben bleibt „Jetzt starten“ |
+| Sales-Pages `/lp/fruehplaner`, `/lp/last-minute` | Meine Liste anfordern | Gratis-Check → `/danke` | einziger CTA, Kopf ohne Menü |
+
+Menü-Button oben rechts bleibt „Länder-Check starten“. Baustein `Schluss` bekommt Button-Text und Ziel als Einstellung (Homepage unverändert).
+
+### Formulare
+
+**Gratis-Check:** Vorname (Pflicht, **neu**) · E-Mail (Pflicht) · Reiseziel (Auswahl 15, Pflicht) · Abflugdatum (Pflicht) · Reisetyp (versteckt, rechnet die Seite: > 6 Wochen = Frühplaner, sonst Last-Minute). Button „Meine Liste anfordern“. Häkchen für die Einwilligung (Double-Opt-in) bleibt. Hinweis: „Wir nutzen deine Angaben nur, um dir deine Liste zu schicken. Mehr in der Datenschutzerklärung.“
+
+**Kontakt:** Vorname · E-Mail · Anliegen (Frage zu meiner Reise · Calmpass und Preise · Gruppenreise · Partner oder Kooperation) · Nachricht. Button „Nachricht senden“. Hinweis wie oben, mit „um dir zu antworten“.
+
+### Eigenschaften im CRM (Kontakt)
+
+- **Reiseziel:** Dropdown, die 15 Startländer (Schreibweise wie `src/data/laender-angaben.mjs`)
+- **Abflugdatum:** Datumsauswahl
+- dazu **Reisetyp** (Frühplaner / Last-Minute) und **Anliegen** (Werte wie im Kontaktformular), für die Mail-Strecken A/B in Woche 7
+
+### Pipeline „Calmpass“
+
+Ein Deal entsteht erst mit der gebuchten Testwoche. Gratis-Check allein = Lead ohne Deal.
+
+1. Testwoche geplant (Termin gebucht)
+2. Testwoche läuft
+3. Testwoche vorbei, Entscheidung offen
+4. Gewonnen: Pass gekauft (Pass, Pass Plus oder Gruppen-Pass Plus)
+5. Verloren: nicht gekauft
+
+Deal-Wert: **offen** (nach dem Pricing der Pass-Preis).
+
+### Danke-Seite
+
+- **Nach dem Gratis-Check:** Text 1.1 bleibt (`texte/danke.md`: Postfach prüfen, Adresse bestätigen, dann kommt die Liste). Darunter „Testwoche planen“ mit eingebetteter Terminbuchung, daneben „Jetzt starten“.
+- **Nach dem Kontaktformular:** „Danke, deine Nachricht ist bei uns.“ Wir antworten innerhalb von 2 Werktagen. Wer sein Reisedatum schon kennt, plant die Testwoche gleich hier. Darunter dieselbe Terminbuchung.
+
+### Termin
+
+**Calmpass Testwoche-Start** · 15 Min. · online (Video-Link) · „Wir zeigen dir die App und starten deine Testwoche zu deinem Wunschdatum.“ · Mo–Fr, mindestens 24 Std. Vorlauf, 10 Min. Puffer · Fragen: Vorname, Nachname, E-Mail, „Wohin geht deine Reise?“ (Reiseziel)
+
+### Offen
+
+- Deal-Wert (Pricing)
+- Double-Opt-in und Mail-Strecken A/B (Woche 7)
+- HubSpot-Tracking und Analytics mit Consent-Banner (Freitag)
+- Formular-, CRM- und Termin-Tool in der Datenschutzerklärung nennen (Freitag)
