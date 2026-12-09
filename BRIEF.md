@@ -183,7 +183,7 @@ Texte ✅ (02.12.2026): `texte/ueber-uns.md`.
   - Aus dem Abflugdatum: > 6 Wochen = A (jede Woche ein To-do per Mail), ≤ 6 Wochen = B (sofort die dringendsten Punkte) ✅
   - Double-Opt-in ✅
 - **Kontaktformular:** Vorname, E-Mail, Anliegen (Auswahl), Nachricht, Datenschutz-Einwilligung → HubSpot → `/danke?quelle=kontakt` (seit 09.12.2026). Antwortzeit 2 Werktage, Mail hallo@calmpass.de (ausgedacht fürs Capstone) ✅ · Text: `texte/kontakt.md`
-- **Terminbuchung:** HubSpot Meetings „Calmpass Testwoche-Start“, 15 Min. (seit 09.12.2026, Details im Abschnitt „Conversion“ am Ende; Link folgt)
+- **Terminbuchung:** HubSpot Meetings „Calmpass Testwoche-Start“, 15 Min. (seit 09.12.2026, Details im Abschnitt „Conversion“ am Ende; Link `meetings-eu1.hubspot.com/martina-nicotra`, eingebunden auf `/danke` und `/kontakt`)
 - **Danke-Seite:** `/danke`, bestätigt den Gratis-Check und nennt den nächsten Schritt. Text ✅ 1.1: `texte/danke.md`, Testwoche „jetzt“ oder „Wunschtermin“ („Jetzt starten“ → `/angebot#testwoche`, „Testwoche planen“ → Terminbuchung, sobald der Link steht). Seit 09.12.2026 eigene Variante nach dem Kontaktformular
 - **CRM/Mail-Tool:** HubSpot Free (seit 09.12.2026, Abschnitt „Conversion“ am Ende). Mail-Strecken und Double-Opt-in in Woche 7. Muss können: Double-Opt-in, zwei Mail-Strecken A und B, Felder E-Mail, Reiseziel, Abflugdatum, Cluster A/B, Quelle (Seite/LP).
 
@@ -208,7 +208,7 @@ Hier steht nur, was noch offen ist. Erledigtes ist oben in den Abschnitten mit �
 | Angebotsseite: prüfen, ob die 7-Tage-Testphase von allein endet (`texte/angebot.md`) | offen | vor Livegang |
 | Beweise: Thailand-Beispiel (6-Monats-Regel) beim Auswärtigen Amt prüfen; Stimmen und Zahlen (`texte/beweise.md`) | offen | vor Livegang, Stimmen später |
 | Angaben der 15 Länderseiten gegenlesen (eingetragen am 08.12.2026 aus dem Auswärtigen Amt, `src/data/laender-angaben.mjs`) | von Martina prüfen | vor dem Livegang, danach regelmäßig neu abrufen |
-| Terminbuchung ja/nein | offen | Woche 3 |
+| Terminbuchung ja/nein | ja: HubSpot Meetings, 15 Min. (09.12.2026) | Woche 3 |
 | CRM/Mail-Tool | offen | Woche 3 |
 | Preise final | offen | Woche 3 |
 | Landingpages Frühplaner und Last-Minute | offen | Woche 3 |
