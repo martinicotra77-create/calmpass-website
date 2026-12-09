@@ -1,0 +1,39 @@
+# Calmpass
+
+> Calmpass ist ein Reisebegleiter für Fernreisen. Du gibst Reiseziel und Abflugdatum ein und bekommst eine Reise-To-do-Liste: Einreisebestimmungen, Visum, Impfungen und Dokumente, sortiert nach Frist, jeweils mit Link zur offiziellen Stelle (Auswärtiges Amt, RKI, STIKO, Botschaften, Visa-Portale) und dem Datum der letzten Prüfung.
+
+Wichtig: Calmpass gibt keine Rechts- oder medizinische Beratung. Maßgeblich ist immer die zuständige offizielle Stelle.
+
+## Hauptseiten
+
+- [Startseite](https://calmpass.de/): Was Calmpass ist und für wen
+- [So funktioniert's](https://calmpass.de/angebot/): Funktionen, Testwoche, Preise (Pass pro Reise, kein Abo)
+- [Welcher Typ bist du?](https://calmpass.de/welcher-typ/): Frühplaner oder Last-Minute
+- [Gratis-Check](https://calmpass.de/gratis-check/): Checkliste für die Fernreise passend zum Reisedatum, per Mail
+- [Über uns](https://calmpass.de/ueber-uns/): Wer hinter Calmpass steht
+- [Kontakt](https://calmpass.de/kontakt/): Fragen zur Reise oder zu Calmpass, Testwoche planen
+
+## Länder-Check: Einreise, Visum und Impfungen
+
+- [Alle Reiseziele](https://calmpass.de/reiseziele/)
+- [Thailand](https://calmpass.de/reiseziele/thailand/)
+- [Japan](https://calmpass.de/reiseziele/japan/)
+- [USA](https://calmpass.de/reiseziele/usa/)
+- [Malediven](https://calmpass.de/reiseziele/malediven/)
+- [Mexiko](https://calmpass.de/reiseziele/mexiko/)
+- [Kenia](https://calmpass.de/reiseziele/kenia/)
+- [Dominikanische Republik](https://calmpass.de/reiseziele/dominikanische-republik/)
+- [Sri Lanka](https://calmpass.de/reiseziele/sri-lanka/)
+- [Vietnam](https://calmpass.de/reiseziele/vietnam/)
+- [Indonesien (Bali)](https://calmpass.de/reiseziele/indonesien/)
+- [Tansania (Sansibar)](https://calmpass.de/reiseziele/tansania/)
+- [Südafrika](https://calmpass.de/reiseziele/suedafrika/)
+- [Australien](https://calmpass.de/reiseziele/australien/)
+- [Indien](https://calmpass.de/reiseziele/indien/)
+- [Peru](https://calmpass.de/reiseziele/peru/)
+
+## Optional
+
+- [Impressum](https://calmpass.de/impressum/)
+- [Datenschutz](https://calmpass.de/datenschutz/)
+- [AGB](https://calmpass.de/agb/)

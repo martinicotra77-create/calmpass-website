@@ -49,8 +49,18 @@ const faq = [
   { frage: 'Was passiert nach den 7 Tagen?', antwort: 'Nichts, außer du willst weitermachen. Es verlängert sich nichts automatisch.' },
   ...seo.fragen, // Fragen aus dem SEO-Text
 ];
+// schema.org Produkt (09.12.2026, MVP-Checkliste 5). Ohne Preise, solange sie noch „ca.“ sind (Pricing offen).
+const produkt = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Calmpass',
+  applicationCategory: 'TravelApplication',
+  operatingSystem: 'iOS, Android, Web',
+  description: 'Reise-To-do-Liste für Fernreisen: Visum, Impfungen und Dokumente nach Frist sortiert, mit Link zur offiziellen Stelle und Prüfdatum. Gratis-Check und 7 Tage testen, danach ein Pass pro Reise, kein Abo.',
+  brand: { '@type': 'Brand', name: 'Calmpass' },
+};
 ---
-<Site url="/angebot" seoTitel={seo.seoTitel} beschreibung={seo.meta}>
+<Site url="/angebot" seoTitel={seo.seoTitel} beschreibung={seo.meta} schemaExtra={produkt}>
 
   <!-- Kopf -->
   <FotoKopf

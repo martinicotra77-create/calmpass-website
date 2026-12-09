@@ -54,3 +54,15 @@ Hinweis: `uebungen.html` hat eigene Daten. Wenn du dort etwas änderst und es ü
 - Astro-Gerüst mit leeren Routen für jede Seite
 - `sitemap.xml` über `@astrojs/sitemap`, versteckte Seiten (Danke, Landingpages, Stil-Board, 404) ausgelassen
 - 15 Länderseiten `/reiseziele/[land]` aus der Liste `laender` in `src/data/pages.mjs`, die Einreise-Angaben (Pass, Visum, Formulare, Impfpflicht, mit offiziellem Antragslink, Quelle und Abrufdatum) aus `src/data/laender-angaben.mjs` (Auswärtiges Amt, abgerufen am 08.12.2026)
+
+## Start-Prompt für jeden neuen Chat (Kurs W3 Tag 3, seit 09.12.2026)
+
+Zu Beginn jedes neuen Chats zur Website einfügen:
+
+```
+Hier sind BRIEF.md (mit Keyword-Map und Abschnitt „Conversion“) und
+DESIGN.md meiner Capstone-Website, dazu meine Seiten, Formular,
+Danke-Seite und Terminbuchung. Arbeite auf dieser Basis. Wenn etwas
+fehlt, widersprüchlich ist oder du etwas Neues vorschlägst: frag
+mich zuerst.
+```

@@ -15,6 +15,17 @@ const page = Astro.props.page ?? byUrl(url);
 const aktuell = page?.url ?? url;
 const start = aktuell === '/';
 const noindex = page?.bereich === 'versteckt';
+// schema.org (MVP-Checkliste 5 · GEO, 09.12.2026): Organisation auf jeder Seite, dazu was die Seite mitgibt (schemaExtra, z. B. Produkt auf /angebot).
+const organisation = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Calmpass',
+  url: Astro.site?.href,
+  logo: new URL('/logo/favicon.svg', Astro.site).href,
+  email: 'hallo@calmpass.de',
+  description: 'Calmpass ist ein Reisebegleiter für Fernreisen: Einreisebestimmungen, Visum, Impfungen und Fristen für dein Reiseziel, mit Quellen von offiziellen Stellen.',
+};
+const { schemaExtra } = Astro.props;
 ---
 <!doctype html>
 <html lang="de">
@@ -24,6 +35,8 @@ const noindex = page?.bereich === 'versteckt';
     <title>{seoTitel ?? (start ? 'Calmpass · Dein Reisebegleiter für Fernreisen, mit Quellen von offiziellen Stellen' : `${page?.titel} · Calmpass`)}</title>
     {beschreibung && <meta name="description" content={beschreibung} />}
     {noindex && <meta name="robots" content="noindex" />}
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(organisation)} />
+    {schemaExtra && <script is:inline type="application/ld+json" set:html={JSON.stringify(schemaExtra)} />}
     <link rel="icon" href="/logo/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin />
