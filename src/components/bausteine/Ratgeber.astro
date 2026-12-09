@@ -113,11 +113,11 @@ const karten = roh.flatMap((k) => {
         <div class="fenster" data-fenster>
           <div class="spur" data-spur>
             {karten.map((k, i) => (
-              <article class="karte" id={k.id} role="group" aria-roledescription="Karte" aria-label={`${i + 1} von ${karten.length}: ${k.titel}`} data-karte>
+              <div class="karte" id={k.id} role="group" aria-roledescription="Karte" aria-label={`${i + 1} von ${karten.length}: ${k.titel}`} data-karte>
                 <p class="karte-nr">{String(i + 1).padStart(2, '0')} / {String(karten.length).padStart(2, '0')}</p>
                 <h3>{k.titel}</h3>
                 <div class="karte-text" set:html={k.html} />
-              </article>
+              </div>
             ))}
           </div>
         </div>
