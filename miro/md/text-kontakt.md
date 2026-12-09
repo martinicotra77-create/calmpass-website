@@ -22,15 +22,16 @@ Du hast eine Frage zu deiner Reise, zu Calmpass oder zum Preis? Auch „Brauche 
 
 **H2:** Schreib uns oder schick eine Mail
 
-**Formular**
-- Name
+**Formular** (seit 09.12.2026, geht an HubSpot)
+- Vorname
 - E-Mail
+- Worum geht es? (Frage zu meiner Reise · Calmpass und Preise · Gruppenreise · Partner oder Kooperation)
 - Deine Nachricht
 - ☐ Ich bin einverstanden, dass ihr meine Angaben speichert, um mir zu antworten. ([Datenschutz](/datenschutz))
 
 **Button:** Nachricht senden
 
-**Nach dem Absenden:** Danke! Deine Nachricht ist bei uns. Wir melden uns innerhalb von 2 Werktagen 💬
+**Nach dem Absenden:** Danke-Seite `/danke?quelle=kontakt`: „Danke, deine Nachricht ist bei uns. 💬“ Wir antworten innerhalb von 2 Werktagen. Wer sein Reisedatum schon kennt, plant die Testwoche gleich hier.
 
 **Lieber per Mail?** hallo@calmpass.de
 

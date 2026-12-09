@@ -1,6 +1,6 @@
 # BRIEF.md · Calmpass Website
 
-**Version 1.9 · 04.12.2026** · Kurs Tag 5: Keyword-Map (Schritt 1) und Sales-Page-Skizze am Ende angehängt, finale Texte für Home, Angebot, Über uns, Kontakt in `texte/` (Schritt 2, noch nicht eingebaut), Regeln für Texte in Punkt 4, Produktname Calmpass-Pass. Version 1.8: Keyword-Detektiv: Hauptkeyword „Einreisebestimmungen“ in der Subline des Hero, neue FAQ-Frage „Brauche ich ein Visum für Thailand?“ (Details in `keyword-detektiv.md`). Version 1.7 (03.12.2026): Abgleich mit DESIGN.md 2.3: Homepage-Storyline (Punkt 7) nach den Vorlagen (Agenten als Kartenstapel, Stimmen mit Video und Laufband, Auswahl für die Reiseziele, FAQ mit Suche am Schluss), Quellen-Leiste entfernt (Quellen jetzt im Footer). 1.6: Abgleich mit DESIGN.md 2.2: Punkt 4 „Marke“ auf Look 2.0, Adjektiv „verlässlich“ statt „verspielt“, Section „Stimmen“ als Platzhalter, Sitemap mit `/bausteine`, Technik-Anhang aktualisiert. 1.5: Angebotsseite (Punkt 8) gebaut, mit App-Einblick und Handy-Vorführung. 1.4: Homepage-Storyline (Punkt 7) auf Look 2.0 mit KI-Agenten umgestellt. 1.3: Homepage als erstes Grid gebaut (Kurs Schritt 4), Hero-CTA ist nur noch ein Button. 1.2: Texte der Angebotsseite (Punkt 8) und Über uns (Punkt 9), Beweise (Punkt 10), Kontakt und Danke (Punkt 11) in `texte/`. Enthält auch Punkt 4 „Marke“ (Branding v4, seit Version 1.1). Teil C zeigt nur noch Offenes. Ältere Versionen gelöscht, sie stehen in der Git-Historie.
+**Version 1.10 · 09.12.2026** · Abschnitt „Conversion“ am Ende (Kurs W3 Tag 3: CTA-Map, Formulare, HubSpot-Pipeline, Danke-Seite, Termin). Version 1.9 · 04.12.2026: Kurs Tag 5: Keyword-Map (Schritt 1) und Sales-Page-Skizze am Ende angehängt, finale Texte für Home, Angebot, Über uns, Kontakt in `texte/` (Schritt 2, noch nicht eingebaut), Regeln für Texte in Punkt 4, Produktname Calmpass-Pass. Version 1.8: Keyword-Detektiv: Hauptkeyword „Einreisebestimmungen“ in der Subline des Hero, neue FAQ-Frage „Brauche ich ein Visum für Thailand?“ (Details in `keyword-detektiv.md`). Version 1.7 (03.12.2026): Abgleich mit DESIGN.md 2.3: Homepage-Storyline (Punkt 7) nach den Vorlagen (Agenten als Kartenstapel, Stimmen mit Video und Laufband, Auswahl für die Reiseziele, FAQ mit Suche am Schluss), Quellen-Leiste entfernt (Quellen jetzt im Footer). 1.6: Abgleich mit DESIGN.md 2.2: Punkt 4 „Marke“ auf Look 2.0, Adjektiv „verlässlich“ statt „verspielt“, Section „Stimmen“ als Platzhalter, Sitemap mit `/bausteine`, Technik-Anhang aktualisiert. 1.5: Angebotsseite (Punkt 8) gebaut, mit App-Einblick und Handy-Vorführung. 1.4: Homepage-Storyline (Punkt 7) auf Look 2.0 mit KI-Agenten umgestellt. 1.3: Homepage als erstes Grid gebaut (Kurs Schritt 4), Hero-CTA ist nur noch ein Button. 1.2: Texte der Angebotsseite (Punkt 8) und Über uns (Punkt 9), Beweise (Punkt 10), Kontakt und Danke (Punkt 11) in `texte/`. Enthält auch Punkt 4 „Marke“ (Branding v4, seit Version 1.1). Teil C zeigt nur noch Offenes. Ältere Versionen gelöscht, sie stehen in der Git-Historie.
 Abschluss Phase 1 (Briefing), Weg B (eigene Sitemap).
 Gliederung nach „BRIEF.md in 10 Minuten“ (Woche 2). Quellen: Cockpit Part 1 (`notizen/calmpass-cockpit/` im Second Brain), `fundament.md`, `website-job.md`, `sitemap.md`, `src/data/pages.mjs`, Wireframes in `src/pages/`, `../Calmpass_Core_Architecture.html` (Anhang C).
 
@@ -182,10 +182,10 @@ Texte ✅ (02.12.2026): `texte/ueber-uns.md`.
 - **Gratis-Check-Formular** ✅: Reiseziel (Auswahl 15), Abflugdatum, E-Mail, Einwilligung · Button „Meine Liste anfordern“ → `/danke`, Liste per Mail. Kein Konto, keine Gesundheitsdaten.
   - Aus dem Abflugdatum: > 6 Wochen = A (jede Woche ein To-do per Mail), ≤ 6 Wochen = B (sofort die dringendsten Punkte) ✅
   - Double-Opt-in ✅
-- **Kontaktformular:** Name, E-Mail, Nachricht, Datenschutz-Einwilligung. Antwortzeit 2 Werktage, Mail hallo@calmpass.de (ausgedacht fürs Capstone) ✅ · Text: `texte/kontakt.md`
-- **Terminbuchung:** offen
-- **Danke-Seite:** `/danke`, bestätigt den Gratis-Check und nennt den nächsten Schritt. Text ✅ 1.1: `texte/danke.md`, Testwoche „jetzt“ oder „Wunschtermin“ (beide Karten führen im Capstone auf `/angebot`)
-- **CRM/Mail-Tool:** offen (Woche 3). Muss können: Double-Opt-in, zwei Mail-Strecken A und B, Felder E-Mail, Reiseziel, Abflugdatum, Cluster A/B, Quelle (Seite/LP).
+- **Kontaktformular:** Vorname, E-Mail, Anliegen (Auswahl), Nachricht, Datenschutz-Einwilligung → HubSpot → `/danke?quelle=kontakt` (seit 09.12.2026). Antwortzeit 2 Werktage, Mail hallo@calmpass.de (ausgedacht fürs Capstone) ✅ · Text: `texte/kontakt.md`
+- **Terminbuchung:** HubSpot Meetings „Calmpass Testwoche-Start“, 15 Min. (seit 09.12.2026, Details im Abschnitt „Conversion“ am Ende; Link folgt)
+- **Danke-Seite:** `/danke`, bestätigt den Gratis-Check und nennt den nächsten Schritt. Text ✅ 1.1: `texte/danke.md`, Testwoche „jetzt“ oder „Wunschtermin“ („Jetzt starten“ → `/angebot#testwoche`, „Testwoche planen“ → Terminbuchung, sobald der Link steht). Seit 09.12.2026 eigene Variante nach dem Kontaktformular
+- **CRM/Mail-Tool:** HubSpot Free (seit 09.12.2026, Abschnitt „Conversion“ am Ende). Mail-Strecken und Double-Opt-in in Woche 7. Muss können: Double-Opt-in, zwei Mail-Strecken A und B, Felder E-Mail, Reiseziel, Abflugdatum, Cluster A/B, Quelle (Seite/LP).
 
 ---
 
@@ -428,3 +428,70 @@ Ausführlich in `kommerzialisierung.md`, Schritt 5.
 - **Weitersagen im Produkt:** Begleitung einladen (Partner- und Gruppen-Pass), Story „Ohne Panik am Gate ✓“, Fortschritt „Reisebereit 7 von 9“, Meldung vom Gate. Einladung = eigene Gratis-Liste per Link teilen, ohne Rabatt.
 - **Gewohnheit:** mehr als 6 Wochen vor Abflug ein To-do pro Woche, darunter täglich, immer der Änderungs-Alarm.
 - **Kennzahlen:** erstes To-do nach 7 Tagen, aktiv oder gereist nach 30 Tagen, Anteil der Neuen über Einladungen.
+
+## Conversion (Kurs Woche 3, Tag 3 · 09.12.2026)
+
+Aus dem Leitfaden „Vom Schaufenster zur Kasse“, Schritt 1, Phase für Phase von mir geprüft. Weg: **Intermediate (HubSpot Free)**. Capstone-Typ: App (B2C), angepasst an die Kommerz-Map.
+
+### Die Conversion
+
+- **Hauptweg = Gratis-Check:** Reiseziel, Abflugdatum, E-Mail → Liste per Mail. Aus Besuch wird **Lead** im CRM (Übergabepunkt der Kommerz-Map).
+- **Dahinter der Door Opener „Testwoche nach Wahl“:** Auf `/danke` sofort starten oder per HubSpot Meetings einen Wunschtermin buchen („Testwoche-Start“). Wer bucht, bekommt einen **Deal** in der Pipeline.
+- **Nebenspur = Kontaktformular:** Fragen, Gruppenreisen, Partner. Legt ebenfalls einen Kontakt an (Quelle Kontakt).
+
+### CTA-Map
+
+| Seite | Button-Text | Ziel | Warum |
+| --- | --- | --- | --- |
+| Home `/` | Länder-Check starten | `/reiseziele` | Hero entschieden, Google-Besucher wollen zuerst ihr Land sehen |
+| Länder-Check `/reiseziele` | Land wählen | `/reiseziele/[land]` | Auswahl statt Button |
+| Länderseite `/reiseziele/[land]` | Liste für mein Datum | Gratis-Check auf der Seite → `/danke` | Hauptweg Google, hier entsteht die meiste Conversion |
+| So funktioniert's `/angebot` | Gratis-Check starten | `/gratis-check` | Consideration: wer Preise liest, ist bereit für den Lead (**neu**, vorher Länder-Check) |
+| Welcher Typ `/welcher-typ` | Meinen Typ finden | Karten → `/lp/fruehplaner` · `/lp/last-minute` | bleibt |
+| Gratis-Check `/gratis-check` | Meine Liste anfordern | HubSpot → `/danke` | Hauptformular |
+| Über uns `/ueber-uns` | Gratis-Check starten | `/gratis-check` | Vertrauen ist da, nächster Schritt ist der Lead (**neu**, vorher Länder-Check) |
+| Kontakt `/kontakt` | Nachricht senden | HubSpot → `/danke?quelle=kontakt` | statt Pop-up jetzt Danke-Seite (**neu**); zweite Option „Lieber direkt die Testwoche planen?“ mit Terminbuchung |
+| Danke `/danke` | Testwoche planen | HubSpot-Terminbuchung auf der Seite | statt Link auf `/angebot#testwoche` (**neu**), daneben bleibt „Jetzt starten“ |
+| Sales-Pages `/lp/fruehplaner`, `/lp/last-minute` | Meine Liste anfordern | Gratis-Check → `/danke` | einziger CTA, Kopf ohne Menü |
+
+Menü-Button oben rechts bleibt „Länder-Check starten“. Baustein `Schluss` bekommt Button-Text und Ziel als Einstellung (Homepage unverändert).
+
+### Formulare
+
+**Gratis-Check:** Vorname (Pflicht, **neu**) · E-Mail (Pflicht) · Reiseziel (Auswahl 15, Pflicht) · Abflugdatum (Pflicht) · Reisetyp (versteckt, rechnet die Seite: > 6 Wochen = Frühplaner, sonst Last-Minute). Button „Meine Liste anfordern“. Häkchen für die Einwilligung (Double-Opt-in) bleibt. Hinweis: „Wir nutzen deine Angaben nur, um dir deine Liste zu schicken. Mehr in der Datenschutzerklärung.“
+
+**Kontakt:** Vorname · E-Mail · Anliegen (Frage zu meiner Reise · Calmpass und Preise · Gruppenreise · Partner oder Kooperation) · Nachricht. Button „Nachricht senden“. Hinweis wie oben, mit „um dir zu antworten“.
+
+### Eigenschaften im CRM (Kontakt)
+
+- **Reiseziel:** Dropdown, die 15 Startländer (Schreibweise wie `src/data/laender-angaben.mjs`)
+- **Abflugdatum:** Datumsauswahl
+- dazu **Reisetyp** (Frühplaner / Last-Minute) und **Anliegen** (Werte wie im Kontaktformular), für die Mail-Strecken A/B in Woche 7
+
+### Pipeline „Calmpass“
+
+Ein Deal entsteht erst mit der gebuchten Testwoche. Gratis-Check allein = Lead ohne Deal.
+
+1. Testwoche geplant (Termin gebucht)
+2. Testwoche läuft
+3. Testwoche vorbei, Entscheidung offen
+4. Gewonnen: Pass gekauft (Pass, Pass Plus oder Gruppen-Pass Plus)
+5. Verloren: nicht gekauft
+
+Deal-Wert: **offen** (nach dem Pricing der Pass-Preis).
+
+### Danke-Seite
+
+- **Nach dem Gratis-Check:** Text 1.1 bleibt (`texte/danke.md`: Postfach prüfen, Adresse bestätigen, dann kommt die Liste). Darunter „Testwoche planen“ mit eingebetteter Terminbuchung, daneben „Jetzt starten“.
+- **Nach dem Kontaktformular:** „Danke, deine Nachricht ist bei uns.“ Wir antworten innerhalb von 2 Werktagen. Wer sein Reisedatum schon kennt, plant die Testwoche gleich hier. Darunter dieselbe Terminbuchung.
+
+### Termin
+
+**Calmpass Testwoche-Start** · 15 Min. · online (Video-Link) · „Wir zeigen dir die App und starten deine Testwoche zu deinem Wunschdatum.“ · Mo–Fr, mindestens 24 Std. Vorlauf, 10 Min. Puffer · Fragen: Vorname, Nachname, E-Mail, „Wohin geht deine Reise?“ (Reiseziel)
+
+### Offen
+
+- Deal-Wert (Pricing)
+- Double-Opt-in und Mail-Strecken A/B (Woche 7)
+- HubSpot-Tracking und Analytics mit Consent-Banner (Freitag)
+- Formular-, CRM- und Termin-Tool in der Datenschutzerklärung nennen (Freitag)
