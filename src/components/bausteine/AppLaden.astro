@@ -1,0 +1,52 @@
+---
+// Baustein „App laden“ (09.12.2026): zwei Buttons für iOS und Android im Calmpass-Look (keine offiziellen Store-Badges).
+// Links aus src/data/app.mjs. Solange sie leer sind: „Bald im App Store“ / „Bald bei Google Play“, Ziel ist der Gratis-Check,
+// darunter ein kurzer ehrlicher Hinweis. art: 'hell' (auf hellem Grund, Standard) oder 'dunkel' (im Navy-Footer).
+import { app } from '../../data/app.mjs';
+interface Props { art?: 'hell' | 'dunkel'; hinweis?: boolean; class?: string }
+const { art = 'hell', hinweis = true, class: extra } = Astro.props;
+const bald = !app.ios && !app.android;
+const knoepfe = [
+  { id: 'ios', klein: app.ios ? 'Laden im' : 'Bald im', gross: 'App Store', href: app.ios || '/gratis-check' },
+  { id: 'android', klein: app.android ? 'Jetzt bei' : 'Bald bei', gross: 'Google Play', href: app.android || '/gratis-check' },
+];
+---
+<div class:list={['app-laden', `app-${art}`, extra]}>
+  <ul role="list">
+    {knoepfe.map((k) => (
+      <li>
+        <a class="app-knopf" href={k.href} {...(k.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
+          {k.id === 'ios' ? (
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.4-.9-2.4-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
+          ) : (
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4.2 2.4c-.3.3-.4.7-.4 1.2v16.8c0 .5.1.9.4 1.2l9.5-9.6-9.5-9.6zm10.6 10.7 2.7 2.7-11.2 6.4 8.5-9.1zm0-2.2L6.3 1.8l11.2 6.4-2.7 2.7zm3.9-1.9 2.9 1.7c.8.5.8 1.2 0 1.7l-2.9 1.7-2.9-2.6 2.9-2.5z"/></svg>
+          )}
+          <span><small>{k.klein}</small><b>{k.gross}</b></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  {bald && hinweis && <p class="app-hinweis">Die App kommt bald für iOS und Android. Bis dahin bekommst du deine Liste mit dem <a href="/gratis-check">Gratis-Check</a>.</p>}
+</div>
+
+<style>
+  .app-laden ul{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:0;padding:0;list-style:none}
+  .app-knopf{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:8px 18px 8px 14px;border-radius:14px;text-decoration:none;line-height:1.1;transition:transform var(--t-schnell) var(--ease),box-shadow var(--t-schnell) var(--ease),background-color var(--t-schnell) var(--ease)}
+  .app-knopf span{display:grid}
+  .app-knopf small{font-size:.6875rem;font-weight:500;letter-spacing:.02em;opacity:.85}
+  .app-knopf b{font-size:1.0625rem;font-weight:600;letter-spacing:-.01em}
+  .app-hell .app-knopf{background:var(--c-navy);color:var(--c-offwhite)}
+  .app-dunkel .app-knopf{background:rgba(247,247,245,.08);color:var(--c-offwhite);border:1px solid rgba(247,247,245,.35)}
+  @media (hover:hover){
+    .app-knopf:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(14,47,78,.18)}
+    .app-hell .app-knopf:hover{background:var(--c-navy-2)}
+    .app-dunkel .app-knopf:hover{border-color:var(--c-aqua);color:var(--c-aqua)}
+  }
+  .app-knopf:active{transform:translateY(0) scale(.97);box-shadow:none}
+  .app-hell .app-knopf:focus-visible{outline:var(--fokus);outline-offset:3px}
+  .app-dunkel .app-knopf:focus-visible{outline:2px solid var(--c-aqua);outline-offset:3px}
+  .app-hinweis{margin-top:var(--s-2);font-size:var(--fs-klein);line-height:1.5;color:var(--c-text-2);max-width:46ch}
+  .app-dunkel .app-hinweis{color:rgba(247,247,245,.72)}
+  .app-hinweis a{color:inherit;text-underline-offset:3px}
+  @media (prefers-reduced-motion:reduce){.app-knopf{transition:none}.app-knopf:hover{transform:none}}
+</style>

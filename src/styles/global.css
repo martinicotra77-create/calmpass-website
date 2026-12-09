@@ -27,6 +27,9 @@ a{color:var(--c-petrol);text-decoration:underline;text-underline-offset:.18em;te
 /* Raster */
 .inner{width:100%;max-width:calc(var(--max) + 2 * var(--rand));margin:0 auto;padding:0 var(--rand)}
 .section{padding:var(--section-y) 0}
+/* 09.12.2026: Zwei helle Sections direkt hintereinander bekommen nur einmal den Abstand (DESIGN.md Punkt 4: 120 px), nicht doppelt.
+   Sections mit eigener Fläche oder Linie (Papier, Linien, Ablauf) behalten ihren Innenabstand. Ratgeber regelt das selbst. */
+.section:not(.bg-papier):not(.linien):not(.ablauf):not(.ratgeber):has(+ .section:not(.bg-papier):not(.linien):not(.ablauf)){padding-bottom:0}
 .bg-offwhite{background:var(--c-offwhite)}
 .bg-papier{background:var(--c-papier)}
 .bg-weiss{background:var(--c-weiss)}
@@ -35,6 +38,10 @@ a{color:var(--c-petrol);text-decoration:underline;text-underline-offset:.18em;te
 
 /* Section-Kopf: links Titel, rechts Einleitung (Desktop), am Handy untereinander */
 .sek-kopf{display:grid;gap:var(--s-4);margin-bottom:var(--titel-abstand)}
+.sek-kopf:last-child{margin-bottom:0} /* steht der Kopf allein, kein Abstand nach unten (09.12.2026) */
+/* In zweispaltigen Rastern kommt der Abstand vom Raster, im Beweis 16 + 16 px = 32 px (09.12.2026) */
+.raster-zwei > .sek-kopf,.geschichte > .sek-kopf{margin-bottom:0}
+.beweis > .sek-kopf{margin-bottom:var(--s-3)}
 .sek-kopf h2{margin-top:14px}
 .sek-kopf p:not(.kicker){font-size:var(--fs-gross);color:var(--c-text-2);max-width:460px;text-wrap:balance}
 @media (min-width:1024px){.sek-kopf{grid-template-columns:1.1fr 1fr;gap:var(--s-7);align-items:end}}

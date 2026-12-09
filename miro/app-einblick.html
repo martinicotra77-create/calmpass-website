@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein Blick in die App · Calmpass</title>
+<link rel="icon" href="../website/logo/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Klickbarer Prototyp der Calmpass-App: Reise-To-do-Liste für Thailand, Agenten, Änderungs-Alarm und Dokumenten-Tresor.">
+<style>
+/* Schriften lokal, Pfade relativ zum Ordner neben website/ */
+@font-face{font-family:"Lexend";src:url("../website/fonts/lexend-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("../website/fonts/InstrumentSerif-Regular.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("../website/fonts/InstrumentSerif-Italic.ttf") format("truetype");font-style:italic;font-display:swap}
+
+:root{
+  --c-navy:#0E2F4E;--c-navy-2:#173D60;--c-petrol:#1F6B70;--c-petrol-hover:#185A5E;--c-petrol-aktiv:#12474A;
+  --c-aqua:#85CED1;--c-maize:#F2C14E;--c-dringend:#B54A2A;
+  --c-offwhite:#F7F7F5;--c-papier:#FCFCFB;--c-weiss:#FFFFFF;
+  --c-text:var(--c-navy);--c-text-2:#4a5a6a;
+  --c-linie:rgba(14,47,78,.10);--c-linie-2:rgba(14,47,78,.18);--c-rand-feld:rgba(14,47,78,.55);
+  --c-f-petrol:#E4F1F1;--c-f-maize:#FCF1D6;--c-f-navy:#ECEFF2;--c-f-rot:#F6E4DE;
+  --c-warn-dunkel:#6E4C03;--c-rot-dunkel:#8E3518;
+  --font:"Lexend",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --r-s:10px;--r-m:16px;--r-l:24px;--r-xl:32px;--r-rund:999px;
+  --kontur:1px solid var(--c-linie);
+  --sh-1:0 1px 2px rgba(14,47,78,.05),0 4px 16px rgba(14,47,78,.05);
+  --sh-2:0 2px 6px rgba(14,47,78,.06),0 18px 48px rgba(14,47,78,.12);
+  --t-schnell:200ms;--t-normal:300ms;--ease:cubic-bezier(.32,.94,.6,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);font-size:1rem;line-height:1.5;color:var(--c-text);background:var(--c-offwhite)}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--c-petrol)}
+:focus-visible{outline:2px solid var(--c-petrol);outline-offset:2px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+svg.i.k{width:16px;height:16px}
+
+/* ===== Seitenkopf ===== */
+.seiten-kopf{max-width:1240px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 8px;display:grid;gap:18px}
+.seiten-kopf .logo{height:32px;width:auto}
+.seiten-kopf h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.5rem,1.6rem + 3.6vw,4.25rem);line-height:1;letter-spacing:-.015em}
+.seiten-kopf h1 em{color:var(--c-petrol)}
+.seiten-kopf .lead{max-width:60ch;color:var(--c-text-2);font-size:1.0625rem}
+.umschalter{display:inline-flex;padding:4px;gap:4px;background:var(--c-weiss);border:var(--kontur);border-radius:var(--r-rund);box-shadow:var(--sh-1);justify-self:start;max-width:100%}
+.umschalter button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:var(--r-rund);background:transparent;font-size:.9375rem;font-weight:500;color:var(--c-text-2);transition:background-color var(--t-schnell) var(--ease),color var(--t-schnell) var(--ease)}
+.umschalter button[aria-pressed="true"]{background:var(--c-navy);color:var(--c-weiss)}
+@media (hover:hover){.umschalter button[aria-pressed="false"]:hover{background:var(--c-offwhite);color:var(--c-text)}}
+.kopf-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.kopf-zeile .hinweis{font-size:.8125rem;color:var(--c-text-2)}
+
+.buehne{max-width:1240px;margin:0 auto;padding:16px clamp(12px,3vw,40px) 40px}
+
+/* ===== Gemeinsame Bausteine ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:0;border-radius:var(--r-rund);background:var(--c-petrol);color:var(--c-weiss);font-weight:600;font-size:.9375rem;text-decoration:none;transition:background-color var(--t-schnell) var(--ease)}
+.btn:hover{background:var(--c-petrol-hover)}
+.btn:active{background:var(--c-petrol-aktiv)}
+.btn.zweit{background:var(--c-weiss);color:var(--c-navy);border:1px solid var(--c-linie-2)}
+.btn.zweit:hover{background:var(--c-offwhite)}
+.btn.klein{min-height:40px;padding:0 16px;font-size:.875rem}
+.link-btn{border:0;background:none;padding:0;color:var(--c-petrol);text-decoration:underline;text-underline-offset:3px;font-size:inherit}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--r-rund);font-size:.75rem;font-weight:600;line-height:1.4;white-space:nowrap}
+.chip-pflicht{background:var(--c-f-rot);color:var(--c-rot-dunkel)}
+.chip-ok{background:var(--c-f-petrol);color:var(--c-petrol)}
+.chip-info{background:var(--c-f-navy);color:var(--c-navy)}
+.chip-warn{background:var(--c-f-maize);color:var(--c-warn-dunkel)}
+.chip-navy{background:var(--c-navy);color:var(--c-weiss)}
+.karte{background:var(--c-weiss);border:var(--kontur);border-radius:var(--r-l);box-shadow:var(--sh-1)}
+.balken{height:8px;border-radius:99px;background:var(--c-offwhite);overflow:hidden}
+.balken i{display:block;height:100%;border-radius:99px;background:var(--c-petrol);transition:width var(--t-normal) var(--ease)}
+.ico-box{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--c-navy);color:var(--c-aqua)}
+.ico-box.hell{background:var(--c-f-petrol);color:var(--c-petrol)}
+
+/* ===== Bildschirm-Inhalt (Containerabfragen: gleiches Markup, Web breit, Handy schmal) ===== */
+.screen{container-type:inline-size;container-name:scr}
+.scr-kopf{display:grid;gap:8px;margin-bottom:20px}
+.scr-kopf h2{font-family:var(--serif);font-weight:400;font-size:2.25rem;line-height:1.02;letter-spacing:-.01em}
+.scr-kopf h2 em{color:var(--c-petrol)}
+.scr-kopf h2:focus{outline:none}
+.scr-kopf h2:focus-visible{outline:2px solid var(--c-petrol);outline-offset:4px;border-radius:4px}
+.scr-kopf .meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84375rem;color:var(--c-text-2)}
+.scr-kopf .meta span{display:inline-flex;align-items:center;gap:6px}
+.scr-kopf .unter{color:var(--c-text-2);font-size:.9375rem;max-width:60ch}
+.raster{display:grid;gap:14px}
+.k-titel{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 18px 0}
+.k-titel h3{font-size:1rem;font-weight:600}
+.k-titel .klein{font-size:.8125rem;color:var(--c-text-2)}
+.fein{font-size:.75rem;color:var(--c-text-2)}
+
+/* Start */
+.start{max-width:560px;margin:0 auto;padding:8px 0}
+.form-karte{padding:22px;display:grid;gap:16px}
+.feld{display:grid;gap:6px}
+.feld label{font-size:.875rem;font-weight:600}
+.feld select,.feld input{min-height:48px;padding:0 14px;border:1px solid var(--c-rand-feld);border-radius:12px;background:var(--c-weiss);font-size:1rem;width:100%}
+.feld .fehler{font-size:.8125rem;color:var(--c-rot-dunkel)}
+.feld-reihe{display:grid;gap:16px}
+@container scr (min-width:520px){.feld-reihe{grid-template-columns:1fr 1fr}}
+.beispiele{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.beispiele span{font-size:.8125rem;color:var(--c-text-2)}
+.pille{min-height:40px;padding:0 14px;border-radius:var(--r-rund);border:1px solid var(--c-linie-2);background:var(--c-papier);font-size:.8125rem;font-weight:500}
+.pille[aria-pressed="true"]{background:var(--c-f-petrol);border-color:var(--c-petrol);color:var(--c-petrol)}
+.pille:hover{border-color:var(--c-petrol)}
+.start-fuss{display:grid;gap:6px;margin-top:14px;font-size:.8125rem;color:var(--c-text-2);text-align:center}
+
+/* Laden */
+.laden{max-width:520px;margin:0 auto;padding:24px 0}
+.schritte{display:grid;gap:10px;margin-top:8px}
+.schritt{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--r-m);background:var(--c-weiss);border:var(--kontur);font-size:.9375rem;color:var(--c-text-2);transition:color var(--t-normal)}
+.schritt .stat{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--c-linie-2)}
+.schritt.aktiv{color:var(--c-text)}
+.schritt.aktiv .stat{border-color:var(--c-petrol);border-top-color:transparent;animation:dreh 900ms linear infinite}
+.schritt.fertig{color:var(--c-text)}
+.schritt.fertig .stat{background:var(--c-petrol);border-color:var(--c-petrol);color:var(--c-weiss)}
+.schritt.fertig .stat svg{width:14px;height:14px;stroke-width:2.5}
+@keyframes dreh{to{transform:rotate(360deg)}}
+
+/* Übersicht */
+.express{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:var(--r-m);background:var(--c-f-maize);color:var(--c-warn-dunkel);margin-bottom:14px;font-size:.875rem}
+.express b{color:var(--c-text)}
+.express .link-btn{color:var(--c-warn-dunkel);font-weight:600}
+.countdown{display:flex;align-items:center;gap:16px;padding:18px 20px;background:var(--c-navy);color:var(--c-offwhite);border-radius:var(--r-l);border:0}
+.countdown .zahl{font-family:var(--serif);font-size:3.25rem;line-height:.9}
+.countdown .txt{font-size:.8125rem;line-height:1.4;color:rgba(247,247,245,.82)}
+.countdown .txt b{color:var(--c-aqua);font-weight:500}
+.ring{width:56px;height:56px;margin-left:auto;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6;transition:stroke-dasharray var(--t-normal) var(--ease)}
+.naechstes{padding:18px 20px;display:grid;gap:10px;align-content:start}
+.naechstes small{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--c-petrol)}
+.naechstes .n-titel{font-family:var(--serif);font-size:1.75rem;line-height:1.05}
+.naechstes .n-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.84375rem;color:var(--c-text-2)}
+.naechstes .btn{justify-self:start}
+.fortschritt{display:flex;align-items:center;gap:14px;padding:12px 18px 6px;font-size:.8125rem;color:var(--c-text-2)}
+.fortschritt .balken{flex:1}
+.fortschritt b{color:var(--c-text)}
+.todos{padding:4px 18px 10px}
+.todo{border-bottom:var(--kontur)}
+.todo:last-child{border-bottom:0}
+.todo-zeile{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 12px;padding:12px 0;min-height:56px}
+.todo-zeile input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;border-radius:7px;border:1.5px solid var(--c-rand-feld);display:grid;place-items:center;background:var(--c-weiss);cursor:pointer;transition:background-color var(--t-schnell)}
+.todo-zeile input:checked{background:var(--c-petrol);border-color:var(--c-petrol)}
+.todo-zeile input:checked::after{content:"";width:11px;height:6px;border:2px solid var(--c-weiss);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.todo-text{display:grid;gap:4px;min-width:0}
+.todo-text label{font-size:.9375rem;font-weight:500;cursor:pointer}
+.todo.erledigt .todo-text label{color:var(--c-text-2);text-decoration:line-through;text-decoration-color:var(--c-linie-2)}
+.todo-info{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:.78125rem;color:var(--c-text-2)}
+.todo-info .frist{display:inline-flex;align-items:center;gap:5px}
+.todo-info .frist.dringend{color:var(--c-dringend);font-weight:600}
+.auf{width:44px;height:44px;border-radius:12px;border:0;background:transparent;display:grid;place-items:center;color:var(--c-text-2)}
+.auf:hover{background:var(--c-offwhite);color:var(--c-text)}
+.auf svg{transition:transform var(--t-schnell) var(--ease)}
+.auf[aria-expanded="true"] svg{transform:rotate(180deg)}
+.todo-det{margin:0 0 14px 36px;padding:14px 16px;border-radius:var(--r-m);background:var(--c-papier);border:var(--kontur);display:grid;gap:10px;font-size:.875rem}
+.quelle{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:.8125rem;color:var(--c-text-2)}
+.quelle a{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.quelle .geprueft{display:inline-flex;align-items:center;gap:6px}
+.quell-karte{padding:18px 20px;display:grid;gap:12px;align-content:start}
+.quell-karte h3{font-size:1rem;font-weight:600}
+.erinnerungen{display:grid;gap:8px}
+.erinnerungen li{display:flex;gap:10px;align-items:flex-start;font-size:.84375rem}
+.erinnerungen time{flex:none;min-width:52px;font-weight:600;color:var(--c-petrol)}
+.leer{font-size:.875rem;color:var(--c-text-2)}
+
+@container scr (min-width:720px){
+  .scr-kopf h2{font-size:2.75rem}
+  .ueb{grid-template-columns:repeat(12,1fr)}
+  .ueb .countdown{grid-column:span 5}
+  .ueb .naechstes{grid-column:span 7}
+  .ueb .liste-karte{grid-column:span 8}
+  .ueb .quell-karte{grid-column:span 4}
+}
+
+/* Agenten */
+.agenten{display:grid;gap:12px;grid-template-columns:1fr}
+.agent{padding:16px;border-radius:var(--r-m);display:grid;gap:10px;align-content:start}
+.agent-kopf{display:flex;align-items:center;gap:10px}
+.agent-kopf b{display:block;font-size:.90625rem;font-weight:600;line-height:1.2}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;color:var(--c-text-2)}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c-petrol)}
+.status.warn::before{background:var(--c-maize)}
+.agent p{font-size:.84375rem;color:var(--c-text-2);line-height:1.45}
+.chat{display:flex;flex-direction:column}
+.chat-log{display:grid;gap:10px;padding:14px 18px;min-height:120px}
+.blase{max-width:92%;padding:12px 14px;border-radius:18px;font-size:.875rem;line-height:1.5}
+.blase.du{justify-self:end;background:var(--c-navy);color:var(--c-weiss);border-bottom-right-radius:6px}
+.blase.agent-b{justify-self:start;background:var(--c-papier);border:var(--kontur);border-bottom-left-radius:6px;display:grid;gap:8px}
+.blase .quelle{font-size:.75rem}
+.tippt{display:inline-flex;gap:4px;padding:14px}
+.tippt i{width:6px;height:6px;border-radius:50%;background:var(--c-text-2);opacity:.5;animation:tipp 1s infinite}
+.tippt i:nth-child(2){animation-delay:.15s}.tippt i:nth-child(3){animation-delay:.3s}
+@keyframes tipp{50%{opacity:1;transform:translateY(-2px)}}
+.fragen{display:flex;flex-wrap:wrap;gap:8px;padding:4px 18px 18px;border-top:var(--kontur);padding-top:14px}
+.fragen p{width:100%;font-size:.8125rem;color:var(--c-text-2)}
+@container scr (min-width:560px){.agenten{grid-template-columns:repeat(2,1fr)}}
+@container scr (min-width:860px){
+  .ag-raster{grid-template-columns:3fr 2fr;align-items:start}
+  .agenten{grid-template-columns:repeat(2,1fr)}
+}
+
+/* Alarm */
+.alarm-raster{display:grid;gap:14px}
+.alarm-karte{padding:20px;display:grid;gap:14px;align-content:start}
+.beobachtet{display:grid;gap:8px}
+.beobachtet li{display:flex;gap:10px;align-items:center;font-size:.875rem}
+.meldung{padding:16px;border-radius:var(--r-m);border:1px solid var(--c-linie-2);background:var(--c-papier);display:grid;gap:8px;font-size:.875rem}
+.meldung b{font-size:.9375rem}
+.meldung .tun{padding:10px 12px;border-radius:12px;background:var(--c-f-petrol);color:var(--c-navy)}
+.bsp-label{display:inline-flex;align-self:start;justify-self:start;padding:2px 8px;border-radius:6px;background:var(--c-maize);color:var(--c-navy);font-size:.6875rem;font-weight:700;letter-spacing:.08em}
+@container scr (min-width:720px){.alarm-raster{grid-template-columns:1fr 1fr;align-items:start}}
+
+/* Tresor */
+.doks{display:grid;gap:12px;grid-template-columns:1fr}
+.dok{padding:16px;border-radius:var(--r-m);display:grid;gap:12px}
+.dok-kopf{display:flex;gap:12px;align-items:center}
+.dok-kopf b{display:block;font-weight:600;font-size:.9375rem}
+.dok-kopf span{font-size:.8125rem;color:var(--c-text-2)}
+.tresor-fuss{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--c-weiss);border:var(--kontur);font-size:.8125rem;color:var(--c-text-2)}
+.tresor-fuss svg{color:var(--c-petrol)}
+.tresor-aktion{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+@container scr (min-width:520px){.doks{grid-template-columns:repeat(2,1fr)}}
+@container scr (min-width:900px){.doks{grid-template-columns:repeat(4,1fr)}}
+
+/* Unterwegs */
+.unt-raster{display:grid;gap:14px}
+.tipps{display:grid;gap:10px;padding:8px 18px 18px}
+.tipp{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:var(--r-m);background:var(--c-papier);border:var(--kontur);font-size:.875rem}
+.tipp b{display:block;font-weight:600}
+.tipp span{color:var(--c-text-2)}
+.rueck{padding:20px;display:grid;gap:14px;align-content:start;background:var(--c-navy);color:var(--c-offwhite);border:0}
+.rueck h3{font-family:var(--serif);font-weight:400;font-size:1.75rem;line-height:1.05}
+.rueck h3 em{color:var(--c-aqua)}
+.rueck p{font-size:.875rem;color:rgba(247,247,245,.85)}
+.zahlen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.zahlen div{padding:12px;border-radius:14px;background:var(--c-navy-2);text-align:center}
+.zahlen b{display:block;font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1;color:var(--c-weiss)}
+.zahlen span{font-size:.71875rem;color:rgba(247,247,245,.8)}
+.bewertung{display:flex;flex-wrap:wrap;gap:8px}
+.bewertung button{min-height:44px;padding:0 16px;border-radius:var(--r-rund);border:1px solid rgba(247,247,245,.35);background:transparent;color:var(--c-offwhite);font-size:.875rem}
+.bewertung button[aria-pressed="true"]{background:var(--c-aqua);border-color:var(--c-aqua);color:var(--c-navy);font-weight:600}
+.bewertung button:hover{border-color:var(--c-aqua)}
+.rueck :focus-visible{outline-color:var(--c-aqua)}
+.rueck .btn.zweit{background:transparent;color:var(--c-offwhite);border-color:rgba(247,247,245,.35)}
+.rueck .btn.zweit:hover{border-color:var(--c-aqua);background:var(--c-navy-2)}
+@container scr (min-width:720px){.unt-raster{grid-template-columns:3fr 2fr;align-items:start}}
+
+/* ===== Web-Rahmen ===== */
+.web{border-radius:var(--r-l);overflow:hidden;background:var(--c-offwhite);border:1px solid var(--c-linie-2);box-shadow:var(--sh-2)}
+.browser-leiste{display:flex;align-items:center;gap:14px;height:44px;padding:0 16px;background:#E9ECEF;border-bottom:1px solid var(--c-linie)}
+.punkte{display:flex;gap:7px}
+.punkte i{width:11px;height:11px;border-radius:50%;background:rgba(14,47,78,.2)}
+.adresse{flex:1;max-width:420px;margin:0 auto;height:28px;border-radius:8px;background:var(--c-weiss);display:flex;align-items:center;justify-content:center;gap:6px;font-size:.75rem;color:var(--c-text-2)}
+.adresse svg{width:12px;height:12px}
+.web-app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:720px}
+.web-app > *{min-width:0}
+.seite{display:flex;flex-direction:column;gap:6px;padding:22px 14px 18px;background:var(--c-navy);color:var(--c-offwhite)}
+.seite-logo{display:flex;align-items:center;gap:10px;margin:0 0 22px 8px;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;color:var(--c-weiss)}
+.seite-logo img{width:auto;height:30px}
+.nav{display:grid;gap:2px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:rgba(247,247,245,.8);font-size:.875rem;font-weight:500;text-align:left}
+.nav button:hover{background:var(--c-navy-2);color:var(--c-weiss)}
+.nav button[aria-current="page"]{background:var(--c-petrol);color:var(--c-weiss)}
+.nav button:disabled{opacity:.45;cursor:not-allowed;background:transparent}
+.nav .punkt{margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--c-maize)}
+.seite :focus-visible{outline-color:var(--c-aqua)}
+.seite-unten{margin-top:auto;padding:14px;border-radius:var(--r-m);background:var(--c-navy-2);font-size:.75rem;color:rgba(247,247,245,.78);display:grid;gap:6px}
+.seite-unten b{color:var(--c-weiss);font-size:.8125rem;display:flex;align-items:center;gap:8px}
+.seite-unten svg{color:var(--c-aqua)}
+.web-haupt{min-width:0;padding:0 28px 32px}
+.web-leiste{display:flex;align-items:center;gap:12px;height:76px}
+.frag{flex:1;max-width:520px;display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;background:var(--c-weiss);border:var(--kontur);border-radius:var(--r-rund);color:var(--c-text-2);font-size:.875rem;text-align:left;overflow:hidden;white-space:nowrap}
+.frag svg{color:var(--c-petrol)}
+.frag:hover{border-color:var(--c-petrol)}
+.rund{margin-left:auto;position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--c-weiss);border:var(--kontur)}
+.rund .dot{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--c-dringend);border:2px solid var(--c-weiss)}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--c-petrol);color:var(--c-weiss);font-weight:600;font-size:.875rem;flex:none}
+.web .screen{padding-top:4px}
+
+@media (max-width:900px){
+  .web-app{grid-template-columns:minmax(0,1fr);min-height:0}
+  .seite{padding:12px;gap:10px}
+  .seite-logo{margin:0 0 0 4px}
+  .nav{display:flex;overflow-x:auto;gap:4px;scrollbar-width:thin;padding-bottom:2px}
+  .nav button{width:auto;flex:none;padding:0 12px}
+  .seite-unten{display:none}
+  .web-haupt{padding:0 16px 24px}
+  .web-leiste{height:68px}
+  .browser-leiste .punkte{display:none}
+}
+@media (max-width:520px){
+  .frag span{overflow:hidden;text-overflow:ellipsis}
+  .web-leiste .avatar{display:none}
+}
+
+/* ===== Handy-Rahmen ===== */
+.handy-wrap{display:flex;justify-content:center}
+.handy{position:relative;width:min(390px,100%);height:min(800px,calc(100svh - 32px));min-height:620px;border-radius:48px;background:var(--c-navy);padding:10px;box-shadow:var(--sh-2),0 0 0 1px rgba(14,47,78,.3)}
+.handy-innen{position:relative;height:100%;border-radius:38px;overflow:hidden;background:var(--c-offwhite);display:flex;flex-direction:column}
+.status-leiste{flex:none;display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 26px 0 30px;font-size:.8125rem;font-weight:600}
+.insel{position:absolute;top:10px;left:50%;width:96px;height:28px;margin-left:-48px;border-radius:20px;background:var(--c-navy)}
+.status-leiste .sym{display:flex;gap:6px;align-items:center}
+.status-leiste .sym i{display:block;width:22px;height:11px;border-radius:3px;border:1.5px solid var(--c-navy);position:relative}
+.status-leiste .sym i::after{content:"";position:absolute;inset:1px;right:5px;background:var(--c-navy);border-radius:1px}
+.app-kopf{flex:none;display:flex;align-items:center;justify-content:space-between;padding:4px 18px 8px}
+.app-kopf img{height:26px;width:auto}
+.app-kopf .rund{width:40px;height:40px;margin:0}
+.handy-inhalt{flex:1;overflow-y:auto;padding:6px 16px 24px;overscroll-behavior:contain}
+.handy .screen .karte{border-radius:20px}
+.tabs{flex:none;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px 14px;background:var(--c-weiss);border-top:var(--kontur)}
+.tabs button{display:grid;justify-items:center;gap:3px;min-height:54px;padding:6px 0;border:0;background:transparent;color:var(--c-text-2);font-size:.6875rem;font-weight:500;border-radius:12px;position:relative}
+.tabs button[aria-current="page"]{color:var(--c-petrol);font-weight:600}
+.tabs button[aria-current="page"] svg{stroke-width:2.2}
+.tabs button:hover{background:var(--c-offwhite)}
+.tabs .punkt{position:absolute;top:6px;left:calc(50% + 6px);width:8px;height:8px;border-radius:50%;background:var(--c-dringend)}
+.push{position:absolute;top:50px;left:10px;right:10px;z-index:5}
+.push-karte{display:grid;grid-template-columns:auto 1fr auto;gap:10px;padding:12px 12px 12px 12px;border-radius:20px;background:rgba(252,252,251,.97);box-shadow:0 10px 30px rgba(14,47,78,.25);border:var(--kontur);animation:fallen 420ms var(--ease)}
+@keyframes fallen{from{transform:translateY(-120%);opacity:0}to{transform:none;opacity:1}}
+.push-karte .ico-box{width:36px;height:36px;border-radius:10px}
+.push-karte .ico-box img{width:26px;height:26px}
+.push-text{display:grid;gap:4px;font-size:.8125rem;min-width:0}
+.push-text .oben{display:flex;justify-content:space-between;gap:8px;font-size:.6875rem;color:var(--c-text-2)}
+.push-text b{font-size:.875rem}
+.push-text .tun{color:var(--c-text)}
+.push-aktion{display:flex;gap:8px;margin-top:6px}
+.zu{width:32px;height:32px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;color:var(--c-text-2)}
+.zu:hover{background:var(--c-offwhite)}
+
+/* Web-Toast */
+.toast-bereich{position:fixed;right:20px;bottom:20px;z-index:20;display:grid;gap:10px;width:min(400px,calc(100vw - 32px))}
+.toast{display:grid;grid-template-columns:auto 1fr auto;gap:12px;padding:14px 14px 14px 16px;border-radius:var(--r-m);background:var(--c-weiss);border:var(--kontur);box-shadow:var(--sh-2);font-size:.875rem;animation:hoch 300ms var(--ease)}
+.toast.navy{background:var(--c-navy);color:var(--c-offwhite);border:0}
+.toast.navy .zu{color:var(--c-offwhite)}
+.toast.navy .zu:hover{background:var(--c-navy-2)}
+.toast.navy :focus-visible{outline-color:var(--c-aqua)}
+@keyframes hoch{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.toast .push-text .oben{color:inherit;opacity:.8}
+
+/* Kleine Meldung im Handy (nicht-Alarm) */
+.handy-toast{position:absolute;left:14px;right:14px;bottom:86px;z-index:6;padding:12px 14px;border-radius:14px;background:var(--c-navy);color:var(--c-weiss);font-size:.8125rem;box-shadow:var(--sh-2);animation:hoch 300ms var(--ease);display:flex;gap:10px;align-items:center}
+.handy-toast svg{color:var(--c-aqua)}
+
+/* Fuß */
+.seiten-fuss{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 40px;display:grid;gap:6px;font-size:.8125rem;color:var(--c-text-2)}
+.seiten-fuss b{color:var(--c-text);font-weight:600}
+
+@media (max-width:420px){
+  .handy{border-radius:40px;padding:8px;height:min(780px,calc(100svh - 24px))}
+  .handy-innen{border-radius:32px}
+  .buehne{padding-left:8px;padding-right:8px}
+  .umschalter button{padding:0 12px;font-size:.8125rem;white-space:nowrap;gap:6px}
+  .umschalter button svg{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header class="seiten-kopf">
+  <img class="logo" src="../website/logo/calmpass-logo-kombi-hell.svg" alt="calmpass" width="132" height="32">
+  <h1>Ein Blick in die <em>App</em></h1>
+  <p class="lead">Das ist ein klickbarer Prototyp. Er zeigt, wie Calmpass funktionieren soll. Die fertige App ist das noch nicht.</p>
+  <div class="kopf-zeile">
+    <div class="umschalter" role="group" aria-label="Ansicht wählen">
+      <button type="button" data-modus="web" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Web-App (Computer)</button>
+      <button type="button" data-modus="app" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>App (Handy)</button>
+    </div>
+    <p class="hinweis">Deine Häkchen bleiben beim Wechseln erhalten.</p>
+  </div>
+</header>
+
+<main class="buehne">
+  <!-- Web-App -->
+  <section class="web" id="rahmen-web" aria-label="Calmpass als Web-App im Browser">
+    <div class="browser-leiste" aria-hidden="true">
+      <div class="punkte"><i></i><i></i><i></i></div>
+      <div class="adresse"><svg class="i" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>app.calmpass.de</div>
+    </div>
+    <div class="web-app">
+      <aside class="seite">
+        <div class="seite-logo"><img src="../website/logo/calmpass-logo-kombi-dunkel.svg" alt="calmpass" width="124" height="30"></div>
+        <nav aria-label="App-Menü"><div class="nav" data-nav="web"></div></nav>
+        <div class="seite-unten">
+          <b><svg class="i k" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h.01"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><path d="M2 2l20 20"/><path d="M5 12.86a10 10 0 0 1 5.17-2.69"/><path d="M19 12.86a10 10 0 0 0-2-1.43"/></svg>Tresor offline</b>
+          Pass und Tickets auch ohne Netz, zum Beispiel am Gate.
+        </div>
+      </aside>
+      <div class="web-haupt">
+        <div class="web-leiste" data-leiste="web"></div>
+        <div class="screen" id="screen-web"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Handy-App -->
+  <div class="handy-wrap" id="rahmen-app" hidden>
+    <section class="handy" aria-label="Calmpass als App auf dem Handy">
+      <div class="handy-innen">
+        <div class="insel" aria-hidden="true"></div>
+        <div class="status-leiste" aria-hidden="true"><span>9:41</span><span class="sym"><svg class="i k" viewBox="0 0 24 24"><path d="M2 20h.01M7 20v-4M12 20v-8M17 20V8M22 4v16"/></svg><i></i></span></div>
+        <div class="push" id="push-app" aria-live="polite"></div>
+        <div class="app-kopf" data-leiste="app"></div>
+        <div class="handy-inhalt" id="handy-scroll">
+          <div class="screen" id="screen-app"></div>
+        </div>
+        <nav class="tabs" aria-label="App-Menü" data-nav="app"></nav>
+        <div id="handy-toast-ort" aria-live="polite"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="toast-bereich" id="toast-web" aria-live="polite"></div>
+
+<footer class="seiten-fuss">
+  <p><b>Gut zu wissen:</b> Calmpass ist keine Behörde und gibt keine Rechtsberatung. Maßgeblich ist immer die offizielle Stelle.</p>
+  <p>Regeln im Beispiel: Auswärtiges Amt, Thailand, Stand 26.10.2026, abgerufen am 08.12.2026. Heute ist im Prototyp der 09.12.2026.</p>
+  <p>Preise geplant: Gratis-Check und 7 Tage testen. Pass ca. 10–12 € pro Reise, Pass Plus ca. 19–24 €. Kein Abo.</p>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- Hilfen ---------- */
+var RUHIG = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var HEUTE = Date.UTC(2026, 11, 9);
+var TAG = 86400000;
+var QUELLE_URL = 'https://www.auswaertiges-amt.de/de/reiseundsicherheit/thailandsicherheit-201558';
+var GEPRUEFT = '08.12.2026';
+var LOGO = '../website/logo/calmpass-logo-kombi-hell.svg'; /* hell = für helle Flächen (navy Schrift) */
+var MARKE = '../website/logo/calmpass-bildmarke-navy.svg';
+
+var ICONS = {
+  haus:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+  funken:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/>',
+  glocke:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  tresor:'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><path d="M12 15v3"/>',
+  route:'<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+  kalender:'<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  uhr:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  chevron:'<path d="m6 9 6 6 6-6"/>',
+  extern:'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  schild:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  datei:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/>',
+  flug:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+  pass:'<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/>',
+  spritze:'<path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/>',
+  geld:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+  haus2:'<path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>',
+  wlanaus:'<path d="M12 20h.01"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><path d="M2 2l20 20"/><path d="M5 12.86a10 10 0 0 1 5.17-2.69"/><path d="M19 12.86a10 10 0 0 0-2-1.43"/>',
+  hoch:'<path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/>',
+  lupe:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  lock:'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  nutzer:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'
+};
+function ic(n, k){ return '<svg class="i' + (k ? ' k' : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[n] + '</svg>'; }
+function datum(ms){ var d = new Date(ms); return pad(d.getUTCDate()) + '.' + pad(d.getUTCMonth() + 1) + '.' + d.getUTCFullYear(); }
+function kurz(ms){ var d = new Date(ms); return pad(d.getUTCDate()) + '.' + pad(d.getUTCMonth() + 1) + '.'; }
+function pad(n){ return (n < 10 ? '0' : '') + n; }
+function isoZuMs(iso){ var p = (iso || '').split('-'); if (p.length !== 3) return NaN; return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+function msZuIso(ms){ var d = new Date(ms); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
+function warte(ms){ return new Promise(function(r){ setTimeout(r, RUHIG ? Math.min(ms, 250) : ms); }); }
+function $(s, r){ return (r || document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+/* ---------- Zustand (gilt für Web und App gleich) ---------- */
+var S = {
+  modus: 'web',
+  screen: 'start',
+  person: 'Mara',
+  ziel: 'thailand',
+  abflug: Date.UTC(2027, 2, 14),
+  erledigt: {},
+  offen: {},
+  alleZeigen: false,
+  alarm: false,
+  chat: [],
+  bewertung: null
+};
+function tageBis(){ return Math.round((S.abflug - HEUTE) / TAG); }
+function istExpress(){ return tageBis() <= 21; }
+
+/* ---------- To-dos (nur geprüfte Regeln, Quelle AA Thailand) ---------- */
+function todos(){
+  var A = S.abflug, T = HEUTE;
+  function nichtVorHeute(ms){ return Math.max(T, ms); }
+  var liste = [
+    { id:'pass', icon:'pass', titel:'Reisepass prüfen', chip:'Pflicht', art:'pflicht',
+      frist: nichtVorHeute(Math.min(T + 30 * TAG, A - 7 * TAG)), fristArt:'bis',
+      text:'Dein Reisepass muss bei der Einreise noch mindestens 6 Monate gültig sein. Schau jetzt nach. Ein neuer Pass braucht Zeit.' },
+    { id:'ticket', icon:'flug', titel:'Rück- oder Weiterreiseticket bereithalten', chip:'Pflicht', art:'pflicht',
+      frist: nichtVorHeute(Math.min(T + 45 * TAG, A - 14 * TAG)), fristArt:'bis',
+      text:'Bei der Einreise brauchst du ein Rück- oder Weiterreiseticket. Ohne dieses Ticket brauchst du ein Visum.' },
+    { id:'bargeld', icon:'geld', titel:'20.000 Baht Bargeld bereithalten', chip:'Pflicht', art:'pflicht',
+      frist: nichtVorHeute(A - 7 * TAG), fristArt:'bis',
+      text:'Bei der Einreise musst du mindestens 20.000 Baht bar zeigen können. Das sind ca. 550 €.' },
+    { id:'tdac', icon:'datei', titel:'Einreisekarte TDAC online ausfüllen', chip:'Pflicht', art:'pflicht',
+      frist: nichtVorHeute(A - 2 * TAG), fristArt:'ab',
+      text:'Die digitale Einreisekarte TDAC füllst du online aus. Sie ist kostenlos. Das geht frühestens 3 Tage vor deiner Ankunft. Wir rechnen mit Ankunft einen Tag nach Abflug.' },
+    { id:'visum', icon:'schild', titel:'Kein Visum bis 30 Tage', chip:'Visumfrei', art:'ok',
+      frist: A, fristArt:'abflug',
+      text:'Mit deutschem Pass brauchst du für bis zu 30 Tage kein Visum. Seit 15.09.2026 sind höchstens 30 Tage visumfrei. Ohne Rück- oder Weiterreiseticket brauchst du ein Visum. Plane deinen Aufenthalt danach.' },
+    { id:'impfung', icon:'spritze', titel:'Impfungen: keine Pflicht', chip:'Info', art:'info',
+      frist: null, fristArt:'keine',
+      text:'Für Thailand gibt es keine Pflichtimpfung. Einen Gelbfieber-Nachweis brauchst du nur, wenn du aus einem Gelbfiebergebiet einreist.' }
+  ];
+  liste.sort(function(a, b){ return (a.frist === null ? Infinity : a.frist) - (b.frist === null ? Infinity : b.frist); });
+  if (istExpress() && !S.alleZeigen) liste = liste.filter(function(t){ return t.art !== 'info'; });
+  return liste;
+}
+function fristText(t){
+  if (t.fristArt === 'keine') return 'keine Frist';
+  if (t.fristArt === 'abflug') return 'gilt ab Einreise';
+  if (t.frist <= HEUTE + TAG) return t.fristArt === 'ab' ? 'ab sofort möglich' : 'sofort erledigen';
+  var tage = Math.round((t.frist - HEUTE) / TAG);
+  return (t.fristArt === 'ab' ? 'ab ' : 'bis ') + kurz(t.frist) + ' · in ' + tage + ' Tagen';
+}
+function istDringend(t){ return t.frist !== null && t.fristArt === 'bis' && t.frist - HEUTE <= 7 * TAG; }
+function chipKlasse(art){ return art === 'pflicht' ? 'chip-pflicht' : art === 'ok' ? 'chip-ok' : 'chip-info'; }
+function quelleHtml(){
+  return '<p class="quelle"><a href="' + QUELLE_URL + '" target="_blank" rel="noopener">Quelle: Auswärtiges Amt ' + ic('extern', 1) + '<span class="sr-only">(öffnet neues Fenster)</span></a>' +
+    '<span class="geprueft">' + ic('check', 1) + 'geprüft am ' + GEPRUEFT + '</span></p>';
+}
+function zaehle(){
+  var l = todos(), n = 0;
+  l.forEach(function(t){ if (S.erledigt[t.id]) n++; });
+  return { n: n, gesamt: l.length, anteil: l.length ? Math.round(n / l.length * 100) : 0 };
+}
+
+/* ---------- Bildschirme ---------- */
+var NAV = [
+  { id:'uebersicht', name:'Übersicht', icon:'haus' },
+  { id:'agenten', name:'Agenten', icon:'funken' },
+  { id:'alarm', name:'Alarm', icon:'glocke' },
+  { id:'tresor', name:'Tresor', icon:'tresor' },
+  { id:'unterwegs', name:'Unterwegs', icon:'route' }
+];
+
+var SCREENS = {};
+
+SCREENS.start = function(p){
+  var iso = msZuIso(S.abflug);
+  return '<div class="start">' +
+    '<div class="scr-kopf"><span class="chip chip-ok" style="justify-self:start">Neue Reise</span>' +
+    '<h2 tabindex="-1">Wohin geht deine <em>Reise</em>?</h2>' +
+    '<p class="unter">Drei Angaben reichen. Dann prüfen deine Agenten die offiziellen Quellen.</p></div>' +
+    '<form class="karte form-karte" id="' + p + 'form" novalidate>' +
+      '<div class="feld"><label for="' + p + 'ziel">Reiseziel</label>' +
+        '<select id="' + p + 'ziel" name="ziel"><option value="thailand" selected>Thailand</option>' +
+        '<option disabled>Vietnam (bald)</option><option disabled>Japan (bald)</option><option disabled>Indonesien (bald)</option></select></div>' +
+      '<div class="feld-reihe">' +
+        '<div class="feld"><label for="' + p + 'datum">Abflugdatum</label>' +
+          '<input type="date" id="' + p + 'datum" name="datum" value="' + iso + '" min="2026-12-10" aria-describedby="' + p + 'fehler" required>' +
+          '<span class="fehler" id="' + p + 'fehler"></span></div>' +
+        '<div class="feld"><label for="' + p + 'pass">Reisepass</label>' +
+          '<select id="' + p + 'pass" name="pass"><option selected>Deutschland</option><option disabled>Österreich (bald)</option><option disabled>Schweiz (bald)</option></select></div>' +
+      '</div>' +
+      '<div class="beispiele" role="group" aria-label="Beispiel wählen"><span>Beispiel:</span>' +
+        '<button type="button" class="pille" data-person="Mara" aria-pressed="' + (S.person === 'Mara') + '">Mara plant früh</button>' +
+        '<button type="button" class="pille" data-person="Tim" aria-pressed="' + (S.person === 'Tim') + '">Tim fliegt in 12 Tagen</button></div>' +
+      '<button type="submit" class="btn">Meine Liste erstellen</button>' +
+    '</form>' +
+    '<div class="start-fuss"><p>Mit dem Gruppen-Pass bekommt jede Person ihre eigene Liste.</p><p>Maßgeblich ist immer die offizielle Stelle.</p></div>' +
+  '</div>';
+};
+
+SCREENS.laden = function(){
+  var s = ['Recherche-Agent liest das Auswärtige Amt', 'Fristen-Agent rechnet deine Termine', 'Prüfdatum wird an jede Regel gehängt'];
+  return '<div class="laden"><div class="scr-kopf"><h2 tabindex="-1">Deine Agenten prüfen <em>Quellen</em></h2>' +
+    '<p class="unter">Einen Moment. Jede Regel bekommt eine Quelle und ein Datum.</p></div>' +
+    '<ol class="schritte" aria-live="polite">' + s.map(function(t, i){
+      return '<li class="schritt" data-schritt="' + i + '"><span class="stat"></span><span>' + t + '</span><span class="sr-only" data-stand></span></li>';
+    }).join('') + '</ol></div>';
+};
+
+SCREENS.uebersicht = function(p){
+  var l = todos(), z = zaehle(), tage = tageBis();
+  var naechstes = l.filter(function(t){ return !S.erledigt[t.id]; })[0];
+  var html = '<div class="scr-kopf">' +
+    '<span class="chip ' + (istExpress() ? 'chip-warn' : 'chip-ok') + '" style="justify-self:start">' + (istExpress() ? 'Express-Modus' : 'Beispielreise von ' + S.person) + '</span>' +
+    '<h2 tabindex="-1">Deine <em>Thailand</em>-Reise</h2>' +
+    '<p class="meta"><span>' + ic('kalender', 1) + 'Abflug ' + datum(S.abflug) + '</span><span>' + ic('pass', 1) + 'Pass: Deutschland</span>' +
+    '<button type="button" class="link-btn" data-geh="start">Reise ändern</button></p></div>';
+  if (istExpress()) {
+    html += '<div class="express" role="note">' + ic('uhr') + '<div><b>Express-Modus:</b> Dein Abflug ist in ' + tage + ' Tagen. Du siehst nur, was jetzt zählt. ' +
+      '<button type="button" class="link-btn" data-alle>' + (S.alleZeigen ? 'Nur Wichtiges zeigen' : 'Alle Punkte zeigen') + '</button></div></div>';
+  }
+  html += '<div class="raster ueb">' +
+    '<section class="karte countdown" aria-label="Countdown"><div><div class="zahl">' + tage + '</div></div>' +
+      '<div class="txt">Tage bis zum Abflug<br><b data-zaehler>' + z.n + ' von ' + z.gesamt + ' erledigt</b></div>' +
+      '<svg class="ring" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" stroke="rgba(247,247,245,.15)"/><circle cx="30" cy="30" r="25" stroke="#85CED1" stroke-linecap="round" pathLength="100" stroke-dasharray="' + z.anteil + ' 100" data-ring/></svg></section>' +
+    '<section class="karte naechstes" aria-labelledby="' + p + 'n-t" data-naechstes>' + naechstesHtml(naechstes, p) + '</section>' +
+    '<section class="karte liste-karte" aria-labelledby="' + p + 'l-t">' +
+      '<div class="k-titel"><h3 id="' + p + 'l-t">Deine Reise-To-do-Liste</h3><span class="klein">nach Frist sortiert</span></div>' +
+      '<div class="fortschritt"><span><b data-anzahl>' + z.n + '</b> von ' + z.gesamt + ' erledigt</span>' +
+        '<div class="balken" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + z.anteil + '"><i data-balken style="width:' + z.anteil + '%"></i></div></div>' +
+      '<ul class="todos">' + l.map(function(t){ return todoHtml(t, p); }).join('') + '</ul>' +
+    '</section>' +
+    '<aside class="karte quell-karte" aria-labelledby="' + p + 'q-t">' +
+      '<h3 id="' + p + 'q-t">Quelle und Erinnerungen</h3>' +
+      '<p class="fein">Alle Regeln: Auswärtiges Amt, Thailand. Stand 26.10.2026. Geprüft am ' + GEPRUEFT + '.</p>' +
+      '<p style="font-size:.84375rem;font-weight:600">Der Fristen-Agent erinnert dich:</p>' +
+      '<ul class="erinnerungen" data-erinnerungen>' + erinnerungenHtml(l) + '</ul>' +
+      '<p class="fein">Maßgeblich ist immer die offizielle Stelle.</p>' +
+    '</aside>' +
+  '</div>';
+  return html;
+};
+function naechstesHtml(t, p){
+  if (!t) return '<small id="' + p + 'n-t">Dein nächstes To-do</small><p class="n-titel">Alles erledigt.</p><p class="n-meta">Gute Reise. Der Änderungs-Alarm passt weiter auf.</p>';
+  return '<small id="' + p + 'n-t">Dein nächstes To-do</small><p class="n-titel">' + t.titel + '</p>' +
+    '<p class="n-meta"><span class="chip ' + chipKlasse(t.art) + '">' + t.chip + '</span><span>' + fristText(t) + '</span></p>' +
+    '<button type="button" class="btn klein" data-zeige="' + t.id + '">Details ansehen</button>';
+}
+function todoHtml(t, p){
+  var id = p + 'todo-' + t.id, offen = !!S.offen[t.id], fertig = !!S.erledigt[t.id];
+  var alarmChip = (S.alarm && t.id === 'tdac') ? ' <span class="chip chip-warn">Beispiel-Änderung</span>' : '';
+  return '<li class="todo' + (fertig ? ' erledigt' : '') + '" data-todo="' + t.id + '">' +
+    '<div class="todo-zeile">' +
+      '<input type="checkbox" id="' + id + '" data-check="' + t.id + '"' + (fertig ? ' checked' : '') + '>' +
+      '<div class="todo-text"><label for="' + id + '">' + t.titel + '</label>' +
+        '<span class="todo-info"><span class="chip ' + chipKlasse(t.art) + '">' + t.chip + '</span>' + alarmChip +
+        '<span class="frist' + (istDringend(t) && !fertig ? ' dringend' : '') + '">' + ic('uhr', 1) + fristText(t) + '</span></span></div>' +
+      '<button type="button" class="auf" aria-expanded="' + offen + '" aria-controls="' + id + '-det" data-auf="' + t.id + '">' + ic('chevron') + '<span class="sr-only">Details zu ' + t.titel + '</span></button>' +
+    '</div>' +
+    '<div class="todo-det" id="' + id + '-det"' + (offen ? '' : ' hidden') + '><p>' + t.text + '</p>' + quelleHtml() + '</div>' +
+  '</li>';
+}
+function erinnerungenHtml(l){
+  var offen = l.filter(function(t){ return !S.erledigt[t.id] && t.frist !== null && t.fristArt !== 'abflug'; });
+  if (!offen.length) return '<li class="leer">Keine offenen Erinnerungen.</li>';
+  return offen.slice(0, 4).map(function(t){
+    var wann = t.frist <= HEUTE + TAG ? 'heute' : kurz(t.frist);
+    return '<li><time>' + wann + '</time><span>' + t.titel + '</span></li>';
+  }).join('');
+}
+
+/* Agenten */
+var ANTWORTEN = {
+  visum: { frage:'Brauche ich ein Visum?', antwort: function(){ return 'Für einen Aufenthalt bis 30 Tage brauchst du mit deutschem Pass kein Visum. Seit 15.09.2026 sind höchstens 30 Tage visumfrei. Ohne Rück- oder Weiterreiseticket brauchst du ein Visum.'; } },
+  tdac: { frage:'Wann muss ich die TDAC ausfüllen?', antwort: function(){ return 'Die digitale Einreisekarte TDAC füllst du online aus. Das geht frühestens 3 Tage vor deiner Ankunft. Sie ist kostenlos. Bei Abflug am ' + datum(S.abflug) + ' kannst du sie ab dem ' + datum(Math.max(HEUTE, S.abflug - 2 * TAG)) + ' ausfüllen. Ich erinnere dich daran.'; } },
+  bargeld: { frage:'Wie viel Bargeld brauche ich?', antwort: function(){ return 'Bei der Einreise musst du mindestens 20.000 Baht bar zeigen können. Das sind ca. 550 €. Halte auch dein Rück- oder Weiterreiseticket bereit.'; } }
+};
+SCREENS.agenten = function(p){
+  var agenten = [
+    { icon:'lupe', name:'Recherche-Agent', status:'Aktiv', text:'Liest die offiziellen Quellen. Jede Regel bekommt Quelle und Prüfdatum.' },
+    { icon:'kalender', name:'Fristen-Agent', status:'Aktiv', text:'Rechnet deine Fristen aus und erinnert dich rechtzeitig.' },
+    { icon:'glocke', name:'Änderungs-Alarm', status: S.alarm ? '1 Meldung' : 'Wacht', warn: S.alarm, text:'Meldet sich, wenn sich eine offizielle Regel ändert.' },
+    { icon:'tresor', name:'Dokumenten-Tresor', status:'4 Dokumente', text:'Pass, Tickets und Nachweise. Auch offline am Gate.' },
+    { icon:'route', name:'Reise-Assistent', status:'Ab Abflug', text:'Hilft dir unterwegs mit den Dingen, die gerade dran sind.' },
+    { icon:'uhr', name:'Express-Modus', status: istExpress() ? 'An' : 'Bei Bedarf', warn: istExpress(), text:'Für kurzfristige Reisen. Zeigt nur, was jetzt zählt.' }
+  ];
+  return '<div class="scr-kopf"><h2 tabindex="-1">Deine <em>Agenten</em></h2><p class="unter">Sie arbeiten für dich im Hintergrund. Du siehst immer, woher eine Regel kommt.</p></div>' +
+    '<div class="raster ag-raster">' +
+      '<ul class="agenten">' + agenten.map(function(a){
+        return '<li class="karte agent"><div class="agent-kopf"><span class="ico-box">' + ic(a.icon) + '</span><span><b>' + a.name + '</b><span class="status' + (a.warn ? ' warn' : '') + '">' + a.status + '</span></span></div><p>' + a.text + '</p></li>';
+      }).join('') + '</ul>' +
+      '<section class="karte chat" aria-labelledby="' + p + 'c-t">' +
+        '<div class="k-titel"><h3 id="' + p + 'c-t">Frag den Visa-Agenten</h3><span class="chip chip-info">Thailand</span></div>' +
+        '<div class="chat-log" role="log" aria-live="polite" data-log>' + chatHtml() + '</div>' +
+        '<div class="fragen"><p>Wähle eine Frage:</p>' + Object.keys(ANTWORTEN).map(function(k){
+          return '<button type="button" class="pille" data-frage="' + k + '">' + ANTWORTEN[k].frage + '</button>';
+        }).join('') + '</div>' +
+      '</section>' +
+    '</div>';
+};
+function chatHtml(){
+  var start = '<div class="blase agent-b"><span>Hallo ' + S.person + '. Ich beantworte Fragen zur Einreise nach Thailand. Ich nutze nur geprüfte Quellen.</span></div>';
+  return start + S.chat.map(function(m){
+    if (m.wer === 'du') return '<div class="blase du">' + m.text + '</div>';
+    if (m.wer === 'tippt') return '<div class="blase agent-b tippt" aria-label="Agent schreibt"><i></i><i></i><i></i></div>';
+    return '<div class="blase agent-b"><span>' + m.text + '</span>' + quelleHtml() + '</div>';
+  }).join('');
+}
+
+/* Alarm */
+var ALARM = {
+  titel:'Neue Regel für Thailand',
+  text:'Für die Einreisekarte TDAC brauchst du jetzt zusätzlich deine Hoteladresse.',
+  tun:'Was du jetzt tun solltest: Leg deine Hotelbuchung in den Tresor. Prüfe die Quelle, bevor du die TDAC ausfüllst.'
+};
+SCREENS.alarm = function(p){
+  return '<div class="scr-kopf"><h2 tabindex="-1">Änderungs-<em>Alarm</em></h2><p class="unter">Ändert sich eine offizielle Regel für deine Reise, sagen wir dir Bescheid. Mit Quelle und dem, was du jetzt tun solltest.</p></div>' +
+    '<div class="alarm-raster">' +
+      '<section class="karte alarm-karte" aria-labelledby="' + p + 'a-t"><h3 id="' + p + 'a-t" style="font-size:1rem;font-weight:600">Wir beobachten</h3>' +
+        '<ul class="beobachtet">' +
+          '<li><span class="ico-box hell">' + ic('schild') + '</span><span>Auswärtiges Amt, Thailand<br><span class="fein">Stand 26.10.2026, geprüft am ' + GEPRUEFT + '</span></span></li>' +
+          '<li><span class="ico-box hell">' + ic('datei') + '</span><span>Einreisekarte TDAC<br><span class="fein">Teil deiner Liste</span></span></li>' +
+        '</ul>' +
+        '<p class="fein">Im Prototyp kannst du eine Änderung ausprobieren. Sie ist nur ein Beispiel.</p>' +
+        '<button type="button" class="btn" data-simulieren style="justify-self:start">' + ic('glocke') + 'Änderung simulieren</button>' +
+      '</section>' +
+      '<section class="karte alarm-karte" aria-labelledby="' + p + 'm-t"><h3 id="' + p + 'm-t" style="font-size:1rem;font-weight:600">Meldungen</h3>' +
+        (S.alarm ? meldungHtml() : '<p class="leer">Keine Änderungen seit dem letzten Prüfdatum.</p>') +
+      '</section>' +
+    '</div>';
+};
+function meldungHtml(){
+  return '<div class="meldung"><span class="bsp-label">BEISPIEL</span><b>' + ALARM.titel + '</b><p>' + ALARM.text + '</p>' +
+    '<p class="tun">' + ALARM.tun + '</p><p class="fein">Diese Regel ist erfunden. Sie zeigt nur, wie eine Meldung aussieht.</p>' + quelleHtml() + '</div>';
+}
+
+/* Tresor */
+SCREENS.tresor = function(){
+  var doks = [
+    { icon:'pass', name:'Reisepass', meta:'gültig bis 2031' },
+    { icon:'flug', name:'Flugticket', meta:'Hin- und Rückflug' },
+    { icon:'haus2', name:'Hotel', meta:'Buchung Bangkok' },
+    { icon:'schild', name:'Versicherung', meta:'Police als PDF' }
+  ];
+  return '<div class="scr-kopf"><h2 tabindex="-1">Dein <em>Tresor</em></h2><p class="unter">Pass, Tickets und Nachweise an einem Ort. Auch ohne Netz am Gate.</p></div>' +
+    '<div class="tresor-aktion"><button type="button" class="btn" data-hochladen>' + ic('hoch') + 'Dokument hochladen</button><span class="fein">4 Dokumente gespeichert</span></div>' +
+    '<ul class="doks">' + doks.map(function(d){
+      return '<li class="karte dok"><div class="dok-kopf"><span class="ico-box hell">' + ic(d.icon) + '</span><span><b>' + d.name + '</b><span>' + d.meta + '</span></span></div>' +
+        '<span class="chip chip-ok" style="justify-self:start">' + ic('wlanaus', 1) + 'offline verfügbar</span></li>';
+    }).join('') + '</ul>' +
+    '<p class="tresor-fuss">' + ic('lock', 1) + 'Verschlüsselt gespeichert. Gesundheitsdaten nur mit deiner Zustimmung.</p>';
+};
+
+/* Unterwegs */
+SCREENS.unterwegs = function(p){
+  var z = zaehle();
+  var b = function(k, t){ return '<button type="button" data-bewertung="' + k + '" aria-pressed="' + (S.bewertung === k) + '">' + t + '</button>'; };
+  return '<div class="scr-kopf"><h2 tabindex="-1">Unterwegs und <em>danach</em></h2><p class="unter">Ab dem Abflug hilft dir der Reise-Assistent. Nach der Reise kommt dein Rückblick.</p></div>' +
+    '<div class="unt-raster">' +
+      '<section class="karte" aria-labelledby="' + p + 'u-t"><div class="k-titel"><h3 id="' + p + 'u-t">Reise-Assistent</h3><span class="klein">Beispiel für den Reisetag</span></div>' +
+        '<ul class="tipps">' +
+          '<li class="tipp"><span class="ico-box hell">' + ic('wlanaus') + '</span><span><b>Am Gate</b><span>Pass und Ticket liegen offline im Tresor. Du brauchst kein Netz.</span></span></li>' +
+          '<li class="tipp"><span class="ico-box hell">' + ic('geld') + '</span><span><b>Bei der Einreise</b><span>Halte 20.000 Baht Bargeld und dein Rück- oder Weiterreiseticket bereit.</span></span></li>' +
+          '<li class="tipp"><span class="ico-box hell">' + ic('datei') + '</span><span><b>TDAC</b><span>Deine Bestätigung liegt im Tresor. Du findest sie mit einem Tipp.</span></span></li>' +
+          '<li class="tipp"><span class="ico-box hell">' + ic('kalender') + '</span><span><b>Aufenthalt</b><span>Visumfrei sind höchstens 30 Tage. Wir zeigen dir, wie viele Tage noch bleiben.</span></span></li>' +
+        '</ul></section>' +
+      '<section class="karte rueck" aria-labelledby="' + p + 'r-t"><h3 id="' + p + 'r-t">Dein <em>Rückblick</em></h3>' +
+        '<p>So sieht der Rückblick nach der Reise aus.</p>' +
+        '<div class="zahlen"><div><b data-r-erledigt>' + z.n + '</b><span>To-dos erledigt</span></div><div><b>0</b><span>Fristen verpasst</span></div><div><b>' + (S.alarm ? 1 : 0) + '</b><span>Änderungen gemeldet</span></div></div>' +
+        '<p>Wie ruhig war deine Vorbereitung?</p>' +
+        '<div class="bewertung" role="group" aria-label="Bewertung">' + b('ruhig', 'Sehr ruhig') + b('ok', 'Ganz gut') + b('stress', 'Stressig') + '</div>' +
+        '<p data-danke aria-live="polite">' + (S.bewertung ? 'Danke. Das hilft uns, Calmpass besser zu machen.' : '') + '</p>' +
+        '<button type="button" class="btn zweit" data-vorlage style="justify-self:start">Liste als Vorlage speichern</button>' +
+      '</section>' +
+    '</div>';
+};
+
+/* ---------- Darstellung ---------- */
+function prefix(){ return S.modus === 'web' ? 'w-' : 'a-'; }
+function ziel(){ return S.modus === 'web' ? $('#screen-web') : $('#screen-app'); }
+function mitNav(){ return S.screen !== 'start' && S.screen !== 'laden'; }
+
+function renderNav(){
+  var aktiv = mitNav();
+  var punkt = function(id){ return id === 'alarm' && S.alarm ? '<span class="punkt" aria-hidden="true"></span><span class="sr-only">, neue Meldung</span>' : ''; };
+  $('[data-nav="web"]').innerHTML = NAV.map(function(n){
+    return '<button type="button" data-geh="' + n.id + '"' + (S.screen === n.id ? ' aria-current="page"' : '') + (aktiv ? '' : ' disabled') + '>' + ic(n.icon) + n.name + punkt(n.id) + '</button>';
+  }).join('');
+  var tabs = $('[data-nav="app"]');
+  tabs.hidden = !aktiv;
+  tabs.innerHTML = NAV.map(function(n){
+    return '<button type="button" data-geh="' + n.id + '"' + (S.screen === n.id ? ' aria-current="page"' : '') + '>' + ic(n.icon) + n.name + punkt(n.id) + '</button>';
+  }).join('');
+  var initial = S.person.charAt(0);
+  var glocke = '<button type="button" class="rund" data-geh="alarm" aria-label="Änderungs-Alarm' + (S.alarm ? ', neue Meldung' : '') + '"' + (aktiv ? '' : ' disabled') + '>' + ic('glocke') + (S.alarm ? '<span class="dot" aria-hidden="true"></span>' : '') + '</button>';
+  $('[data-leiste="web"]').innerHTML = aktiv ?
+    '<button type="button" class="frag" data-geh="agenten">' + ic('funken') + '<span>Frag deine Agenten: „Brauche ich ein Visum?“</span></button>' + glocke + '<span class="avatar" aria-hidden="true">' + initial + '</span>' :
+    '<span class="fein">Noch keine Reise angelegt</span>';
+  $('[data-leiste="app"]').innerHTML = '<img src="' + LOGO + '" alt="calmpass" width="108" height="26">' + (aktiv ? glocke : '');
+}
+
+function render(fokus){
+  var p = prefix();
+  // Der andere Rahmen wird geleert, damit keine IDs doppelt sind
+  $('#screen-web').innerHTML = '';
+  $('#screen-app').innerHTML = '';
+  ziel().innerHTML = SCREENS[S.screen](p);
+  renderNav();
+  if (S.modus === 'app') $('#handy-scroll').scrollTop = 0;
+  if (fokus) {
+    var h = $('h2', ziel());
+    if (h) h.focus({ preventScroll: S.modus === 'app' });
+  }
+}
+
+function geh(screen){
+  schliesseMeldungen();
+  S.screen = screen;
+  render(true);
+  if (screen === 'laden') ladeAblauf();
+}
+
+function ladeAblauf(){
+  var schritte = $$('[data-schritt]', ziel());
+  var i = 0;
+  function weiter(){
+    if (S.screen !== 'laden') return;
+    schritte = $$('[data-schritt]', ziel());
+    if (i > 0 && schritte[i - 1]) {
+      schritte[i - 1].className = 'schritt fertig';
+      schritte[i - 1].querySelector('.stat').innerHTML = ic('check');
+      schritte[i - 1].querySelector('[data-stand]').textContent = ' fertig';
+    }
+    if (i >= schritte.length) { warte(450).then(function(){ if (S.screen === 'laden') geh('uebersicht'); }); return; }
+    schritte[i].className = 'schritt aktiv';
+    i++;
+    warte(750).then(weiter);
+  }
+  weiter();
+}
+
+/* Teil-Update nach Häkchen, ohne neu zu zeichnen (Fokus bleibt) */
+function aktualisiereFortschritt(){
+  var r = ziel(), z = zaehle(), l = todos();
+  var a = $('[data-anzahl]', r); if (a) a.textContent = z.n;
+  var bar = $('[data-balken]', r); if (bar) { bar.style.width = z.anteil + '%'; bar.parentNode.setAttribute('aria-valuenow', z.anteil); }
+  var zz = $('[data-zaehler]', r); if (zz) zz.textContent = z.n + ' von ' + z.gesamt + ' erledigt';
+  var ring = $('[data-ring]', r); if (ring) ring.setAttribute('stroke-dasharray', z.anteil + ' 100');
+  var n = $('[data-naechstes]', r); if (n) n.innerHTML = naechstesHtml(l.filter(function(t){ return !S.erledigt[t.id]; })[0], prefix());
+  var e = $('[data-erinnerungen]', r); if (e) e.innerHTML = erinnerungenHtml(l);
+  $$('[data-todo]', r).forEach(function(li){
+    var id = li.getAttribute('data-todo'), fertig = !!S.erledigt[id];
+    li.classList.toggle('erledigt', fertig);
+    var f = $('.frist', li), t = l.filter(function(x){ return x.id === id; })[0];
+    if (f && t) f.classList.toggle('dringend', istDringend(t) && !fertig);
+  });
+}
+
+/* ---------- Meldungen ---------- */
+function toast(text){
+  if (S.modus === 'web') {
+    var ort = $('#toast-web');
+    var el = document.createElement('div');
+    el.className = 'toast navy';
+    el.innerHTML = ic('info') + '<div class="push-text"><span>' + text + '</span></div><button type="button" class="zu" aria-label="Meldung schließen">' + ic('x', 1) + '</button>';
+    ort.appendChild(el);
+    setTimeout(function(){ if (el.parentNode) el.remove(); }, 5000);
+  } else {
+    var o = $('#handy-toast-ort');
+    o.innerHTML = '<div class="handy-toast">' + ic('info') + '<span>' + text + '</span></div>';
+    setTimeout(function(){ o.innerHTML = ''; }, 3500);
+  }
+}
+function alarmMelden(){
+  S.alarm = true;
+  var inhalt = '<div class="push-text"><span class="oben"><span>CALMPASS · ÄNDERUNGS-ALARM</span><span>jetzt</span></span>' +
+    '<span class="bsp-label">BEISPIEL</span><b>' + ALARM.titel + '</b><span>' + ALARM.text + '</span><span class="tun">' + ALARM.tun + '</span>' +
+    '<span class="push-aktion"><button type="button" class="btn klein" data-geh="uebersicht" data-schliessen>Liste ansehen</button></span></div>';
+  if (S.modus === 'app') {
+    $('#push-app').innerHTML = '<div class="push-karte" role="alert"><span class="ico-box"><img src="' + MARKE + '" alt=""></span>' + inhalt +
+      '<button type="button" class="zu" data-schliessen aria-label="Meldung schließen">' + ic('x', 1) + '</button></div>';
+  } else {
+    var el = document.createElement('div');
+    el.className = 'toast';
+    el.setAttribute('role', 'alert');
+    el.innerHTML = '<span class="ico-box">' + ic('glocke') + '</span>' + inhalt + '<button type="button" class="zu" data-schliessen aria-label="Meldung schließen">' + ic('x', 1) + '</button>';
+    $('#toast-web').appendChild(el);
+  }
+  render(false);
+}
+function schliesseMeldungen(){ $('#push-app').innerHTML = ''; $$('#toast-web .toast[role="alert"]').forEach(function(e){ e.remove(); }); }
+
+/* ---------- Ereignisse ---------- */
+document.addEventListener('click', function(e){
+  var t = e.target.closest('button, [data-geh]');
+  if (!t) return;
+
+  if (t.hasAttribute('data-modus')) {
+    var m = t.getAttribute('data-modus');
+    if (m === S.modus) return;
+    S.modus = m;
+    $$('[data-modus]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-modus') === m)); });
+    $('#rahmen-web').hidden = m !== 'web';
+    $('#rahmen-app').hidden = m !== 'app';
+    schliesseMeldungen();
+    $('#toast-web').innerHTML = '';
+    render(false);
+    if (S.screen === 'laden') ladeAblauf();
+    return;
+  }
+  if (t.classList.contains('zu') && !t.hasAttribute('data-schliessen')) { var tt = t.closest('.toast'); if (tt) tt.remove(); return; }
+  if (t.hasAttribute('data-schliessen')) { schliesseMeldungen(); if (!t.hasAttribute('data-geh')) return; }
+  if (t.hasAttribute('data-geh')) {
+    if (t.disabled) return;
+    var ziel2 = t.getAttribute('data-geh');
+    if (ziel2 === 'start') S.alleZeigen = false;
+    geh(ziel2);
+    return;
+  }
+  if (t.hasAttribute('data-person')) {
+    S.person = t.getAttribute('data-person');
+    var inp = $('input[type="date"]', ziel());
+    if (inp) inp.value = S.person === 'Tim' ? msZuIso(HEUTE + 12 * TAG) : '2027-03-14';
+    $$('[data-person]', ziel()).forEach(function(b){ b.setAttribute('aria-pressed', String(b === t)); });
+    return;
+  }
+  if (t.hasAttribute('data-auf')) {
+    var id = t.getAttribute('data-auf');
+    S.offen[id] = !S.offen[id];
+    t.setAttribute('aria-expanded', String(S.offen[id]));
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !S.offen[id];
+    return;
+  }
+  if (t.hasAttribute('data-zeige')) {
+    var zid = t.getAttribute('data-zeige');
+    S.offen[zid] = true;
+    var li = $('[data-todo="' + zid + '"]', ziel());
+    if (li) {
+      var knopf = $('[data-auf]', li);
+      knopf.setAttribute('aria-expanded', 'true');
+      document.getElementById(knopf.getAttribute('aria-controls')).hidden = false;
+      li.scrollIntoView({ behavior: RUHIG ? 'auto' : 'smooth', block: 'center' });
+      $('input', li).focus({ preventScroll: true });
+    }
+    return;
+  }
+  if (t.hasAttribute('data-alle')) { S.alleZeigen = !S.alleZeigen; render(false); var b2 = $('[data-alle]', ziel()); if (b2) b2.focus(); return; }
+  if (t.hasAttribute('data-frage')) { frage(t.getAttribute('data-frage')); return; }
+  if (t.hasAttribute('data-simulieren')) { alarmMelden(); var s2 = $('[data-simulieren]', ziel()); if (s2) s2.focus({ preventScroll: true }); return; }
+  if (t.hasAttribute('data-hochladen')) { toast('Im Prototyp nicht aktiv.'); return; }
+  if (t.hasAttribute('data-vorlage')) { toast('Im Prototyp nicht aktiv.'); return; }
+  if (t.hasAttribute('data-bewertung')) {
+    S.bewertung = t.getAttribute('data-bewertung');
+    $$('[data-bewertung]', ziel()).forEach(function(b){ b.setAttribute('aria-pressed', String(b === t)); });
+    $('[data-danke]', ziel()).textContent = 'Danke. Das hilft uns, Calmpass besser zu machen.';
+    return;
+  }
+});
+
+document.addEventListener('change', function(e){
+  var c = e.target;
+  if (c.hasAttribute && c.hasAttribute('data-check')) {
+    S.erledigt[c.getAttribute('data-check')] = c.checked;
+    aktualisiereFortschritt();
+  }
+});
+
+document.addEventListener('submit', function(e){
+  e.preventDefault();
+  var f = e.target;
+  var inp = $('input[type="date"]', f), fehler = $('.fehler', f);
+  var ms = isoZuMs(inp.value);
+  if (isNaN(ms) || ms <= HEUTE) {
+    fehler.textContent = 'Bitte wähle ein Datum nach dem 09.12.2026.';
+    inp.setAttribute('aria-invalid', 'true');
+    inp.focus();
+    return;
+  }
+  S.abflug = ms;
+  S.alleZeigen = false;
+  if (tageBis() > 21 && S.person === 'Tim') S.person = 'Mara';
+  if (tageBis() <= 21 && S.person === 'Mara') S.person = 'Tim';
+  geh('laden');
+});
+
+var chatLaeuft = false;
+function frage(k){
+  if (chatLaeuft) return;
+  chatLaeuft = true;
+  S.chat.push({ wer:'du', text: ANTWORTEN[k].frage });
+  S.chat.push({ wer:'tippt' });
+  zeichneChat();
+  warte(900).then(function(){
+    S.chat.pop();
+    S.chat.push({ wer:'agent', text: ANTWORTEN[k].antwort() });
+    chatLaeuft = false;
+    zeichneChat();
+  });
+}
+function zeichneChat(){
+  var log = $('[data-log]', ziel());
+  if (!log) return;
+  log.innerHTML = chatHtml();
+  var letzte = log.lastElementChild;
+  if (letzte && letzte.scrollIntoView) letzte.scrollIntoView({ behavior: RUHIG ? 'auto' : 'smooth', block: 'nearest' });
+}
+
+render(false);
+})();
+</script>
+</body>
+</html>

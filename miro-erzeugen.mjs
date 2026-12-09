@@ -176,27 +176,109 @@ karten.Branding.push({ titel: 'Brand Guidelines (Canva)', text: '10 Folien in Ca
 karten.Design.push({ titel: 'Designkonzept v1', text: 'Startseite und Dashboard als Entwurf', html: '../konzept/designkonzept-v1.html' });
 karten.Design.push({ titel: 'Moodboard', text: 'Weite, Licht und Ruhe: fünf Fotos', html: '../moodboard/moodboard.html' });
 karten.Planung.unshift({ titel: 'Übungen 1 und 2', text: 'Website-Job und Sitemap auf einer Seite', html: '../uebungen.html' });
-// Alle fertigen Seiten (Stand 07.12.2026, alle aus Bausteinen)
+// Alle fertigen Seiten (Stand 09.12.2026, alle aus Bausteinen)
 karten.Website.push({ titel: 'Homepage', text: 'Hero, Agenten, Ablauf, Reiseziele, FAQ', html: '../website/' });
-karten.Website.push({ titel: "So funktioniert's", text: 'App-Einblick, Vor · Während · Danach, Testwoche jetzt oder Wunschtermin, Preise nach der Product Ladder, FAQ', html: '../website/angebot/' });
+karten.Website.push({ titel: "So funktioniert's", text: 'App-Einblick mit Buttons „App herunterladen“, Vor · Während · Danach, Testwoche, Preise nach der Product Ladder, FAQ', html: '../website/angebot/' });
 karten.Website.push({ titel: 'Testwoche (auf So funktioniert\x27s)', text: 'Zwei Karten Sofort und Später, Klick zeigt den Ablauf 01–03 (07.12.2026)', html: '../website/angebot/#testwoche' });
 karten.Website.push({ titel: 'Welcher Typ bist du?', text: 'Frühplaner und Last-Minute auf einer Seite (07.12.2026)', html: '../website/welcher-typ/' });
 karten.Website.push({ titel: 'Über uns', text: 'Geschichte mit Mauritius, Werte, KI-Agenten', html: '../website/ueber-uns/' });
-karten.Website.push({ titel: 'Kontakt', text: 'Formular, Mail, was danach passiert', html: '../website/kontakt/' });
+karten.Website.push({ titel: 'Kontakt', text: 'Formular an HubSpot, Terminbuchung „Testwoche-Start“, was danach passiert (09.12.2026)', html: '../website/kontakt/' });
+karten.Website.push({ titel: 'FAQ', text: 'Alle Fragen an einem Ort, nach Themen und mit Suche; die Seiten zeigen nur ihre 3 wichtigsten (09.12.2026)', html: '../website/faq/' });
 karten.Website.push({ titel: 'Länder-Check', text: 'Die 15 Startländer', html: '../website/reiseziele/' });
 karten.Website.push({ titel: 'Länderseite (Beispiel Thailand)', text: 'Vorlage für alle 15, Angaben pro Land noch in Prüfung', html: '../website/reiseziele/thailand/' });
-karten.Website.push({ titel: 'Gratis-Check', text: 'Formular: Ziel, Abflugdatum, Mail', html: '../website/gratis-check/' });
-karten.Website.push({ titel: 'Danke', text: 'Nach dem Gratis-Check, Testwoche jetzt oder Wunschtermin (versteckt)', html: '../website/danke/' });
+karten.Website.push({ titel: 'Gratis-Check', text: 'Formular: Vorname, Ziel, Abflugdatum, Mail, sendet an HubSpot (09.12.2026)', html: '../website/gratis-check/' });
+karten.Website.push({ titel: 'Danke', text: 'Nach dem Gratis-Check: Testwoche jetzt oder Wunschtermin, Terminbuchung eingebettet (versteckt)', html: '../website/danke/' });
 karten.Website.push({ titel: 'Landingpage Last-Minute', text: 'Für Tim, aus Anzeigen (versteckt)', html: '../website/lp/last-minute/' });
 karten.Website.push({ titel: 'Landingpage Frühplaner', text: 'Für Mara, aus Anzeigen und Newsletter (versteckt)', html: '../website/lp/fruehplaner/' });
 karten.Website.push({ titel: 'AGB', text: 'Gratis-Check, Testwoche, Pass und Varianten (Entwurf, 07.12.2026)', html: '../website/agb/' });
 karten.Website.push({ titel: 'Stil-Board', text: 'Alle Bausteine aus DESIGN.md Punkt 8', html: '../website/bausteine/' });
+
+// ---------- Drei Ansichten am Ende (09.12.2026): Website am Computer, Website am Handy, Ein Blick in die App ----------
+const seitenListe = [
+  ['Startseite', ''], ["So funktioniert's", 'angebot/'], ['Welcher Typ bist du?', 'welcher-typ/'], ['Länder-Check', 'reiseziele/'],
+  ['Länderseite Thailand', 'reiseziele/thailand/'], ['Länderseite Japan', 'reiseziele/japan/'], ['Gratis-Check', 'gratis-check/'],
+  ['Über uns', 'ueber-uns/'], ['Kontakt', 'kontakt/'], ['FAQ', 'faq/'], ['Danke (nach dem Gratis-Check)', 'danke/'],
+  ['Landingpage Frühplaner', 'lp/fruehplaner/'], ['Landingpage Last-Minute', 'lp/last-minute/'],
+  ['Impressum', 'impressum/'], ['Datenschutz', 'datenschutz/'], ['AGB', 'agb/'], ['404', '404.html'],
+];
+const ansicht = (art) => {
+  const handy = art === 'handy';
+  const w = handy ? 390 : 1440, hgt = handy ? 844 : 900;
+  return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Website am ${handy ? 'Handy' : 'Computer'} · Calmpass</title>
+<link rel="icon" href="../public/logo/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Lexend";src:url("../public/fonts/lexend-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:#E9ECEE;color:#0E2F4E;font-family:"Lexend",system-ui,sans-serif;display:flex;flex-direction:column}
+.leiste{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 16px;background:#0E2F4E;color:#F7F7F5;font-size:14px}
+.leiste b{font-weight:600}
+.leiste select{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid rgba(247,247,245,.4);background:#173D60;color:#F7F7F5;font:inherit}
+.leiste a{color:#85CED1;font-weight:600}
+.leiste :focus-visible{outline:2px solid #85CED1;outline-offset:2px}
+.buehne{flex:1;min-height:0;display:flex;justify-content:center;align-items:${handy ? 'center' : 'flex-start'};overflow:auto;padding:${handy ? '24px' : '0'}}
+${handy
+  ? '.rahmen{width:414px;height:868px;padding:12px;border-radius:52px;background:#0E2F4E;box-shadow:0 30px 60px rgba(14,47,78,.25);flex:none}.rahmen iframe{width:390px;height:844px;border:0;border-radius:40px;background:#fff;display:block}'
+  : '.skala{width:100%;height:100%;overflow:hidden;position:relative}.skala iframe{position:absolute;top:0;left:0;width:1440px;border:0;background:#fff;transform-origin:0 0}'}
+</style></head><body>
+<div class="leiste"><b>Calmpass · Website am ${handy ? 'Handy (390 px)' : 'Computer (1440 px)'}</b>
+<label>Seite: <select id="seite">${seitenListe.map(([t, u]) => `<option value="${u}">${t}</option>`).join('')}</select></label>
+<a id="neu" href="../website/" target="_blank" rel="noopener">In neuem Tab öffnen</a></div>
+<div class="buehne">${handy ? '<div class="rahmen"><iframe id="f" title="Calmpass Website am Handy" src="../website/"></iframe></div>' : '<div class="skala" id="s"><iframe id="f" title="Calmpass Website am Computer" src="../website/"></iframe></div>'}</div>
+<script>
+const f = document.getElementById('f'), sel = document.getElementById('seite'), neu = document.getElementById('neu');
+const start = new URLSearchParams(location.search).get('seite');
+if (start !== null && [...sel.options].some((o) => o.value === start)) { sel.value = start; f.src = '../website/' + start; neu.href = f.src; }
+sel.addEventListener('change', () => { f.src = '../website/' + sel.value; neu.href = f.src; });
+${handy ? `const b = document.querySelector('.buehne'), r = document.querySelector('.rahmen');
+f.addEventListener('load', () => { try { const st = f.contentDocument.createElement('style'); st.textContent = 'html{scrollbar-width:none}html::-webkit-scrollbar{display:none}'; f.contentDocument.head.append(st); } catch {} });
+function passen(){ r.style.zoom = Math.min(1, (b.clientHeight - 32) / 868, (b.clientWidth - 32) / 414); }
+addEventListener('resize', passen); passen();` : `const s = document.getElementById('s');
+function passen(){ const k = s.clientWidth / 1440; f.style.transform = 'scale(' + k + ')'; f.style.height = (s.clientHeight / k) + 'px'; }
+addEventListener('resize', passen); passen();`}
+</script></body></html>`;
+};
+writeFileSync(join(ziel, 'website-computer.html'), ansicht('computer'));
+writeFileSync(join(ziel, 'website-handy.html'), ansicht('handy'));
+const prototyp = 'app-prototyp/app-einblick.html';
+const mitApp = existsSync(prototyp);
+if (mitApp) cpSync(prototyp, join(ziel, 'app-einblick.html'));
+karten.Website.push({ titel: 'Website am Computer', text: 'Alle Seiten in Desktop-Ansicht (1440 px), Seite oben wählen', html: 'website-computer.html' });
+karten.Website.push({ titel: 'Website am Handy', text: 'Alle Seiten im Handy-Rahmen (390 px), Seite oben wählen', html: 'website-handy.html' });
+if (mitApp) karten.Design.push({ titel: 'Ein Blick in die App', text: 'Klickbarer Prototyp: so funktioniert Calmpass als Web-App und als App', html: 'app-einblick.html' });
+const tabs = [
+  ['computer', 'Website · Computer', 'website-computer.html'],
+  ['handy', 'Website · Handy', 'website-handy.html'],
+  ...(mitApp ? [['app', 'Ein Blick in die App', 'app-einblick.html']] : []),
+];
+const tabBereich = `<section class="ansichten" aria-labelledby="ansichten-titel">
+<h2 id="ansichten-titel">Die Website und die App <em>ansehen</em></h2>
+<p class="leise">Die komplette Website am Computer und am Handy, dazu ein klickbarer Prototyp der App. Jede Ansicht gibt es auch als eigenen Link zum Einbetten in Miro.</p>
+<div class="tabs" role="tablist" aria-label="Ansichten">${tabs.map(([id, t], i) => `<button role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${t}</button>`).join('')}</div>
+${tabs.map(([id, t, src], i) => `<div role="tabpanel" id="panel-${id}" aria-labelledby="tab-${id}"${i ? ' hidden' : ''}><p class="leise klein"><a href="${src}" target="_blank" rel="noopener">${t} in eigenem Tab öffnen</a></p><iframe title="${t}" data-src="${src}"${i ? '' : ` src="${src}"`}></iframe></div>`).join('')}
+</section>
+<style>
+.ansichten{position:relative;left:50%;width:min(1400px,calc(100vw - 32px));translate:-50% 0;margin-top:56px}
+.ansichten h2,.ansichten > p{max-width:860px;margin-inline:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;max-width:860px;margin:20px auto 16px}
+.tabs button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(14,47,78,.2);background:#fff;color:#0E2F4E;font:inherit;font-weight:600;cursor:pointer}
+.tabs button[aria-selected="true"]{background:#0E2F4E;color:#F7F7F5;border-color:#0E2F4E}
+.tabs button:focus-visible{outline:2px solid #1F6B70;outline-offset:3px}
+.ansichten [role="tabpanel"] iframe{display:block;width:100%;height:min(960px,88vh);border:1px solid rgba(14,47,78,.12);border-radius:20px;background:#fff}
+.klein{font-size:14px;max-width:860px;margin:0 auto 10px}
+</style>
+<script>
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function zeige(t){ tabs.forEach((x) => { const an = x === t; x.setAttribute('aria-selected', an); x.tabIndex = an ? 0 : -1; const p = document.getElementById(x.getAttribute('aria-controls')); p.hidden = !an; if (an) { const f = p.querySelector('iframe'); if (!f.src) f.src = f.dataset.src; } }); }
+tabs.forEach((t, i) => { t.addEventListener('click', () => zeige(t)); t.addEventListener('keydown', (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; zeige(n); n.focus(); } }); });
+</script>`;
 
 const namen = { Strategie: 'Strategie', Branding: 'Branding', Planung: 'Website-Planung', Design: 'Design', Texte: 'Website-Texte', Website: 'Website' };
 const uebersicht = `<p class="leise" style="margin:0 0 8px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#1F6B70">Für Miro und zum Teilen</p>
 <h1>Calmpass · <em>alle Dokumente</em></h1>
 <p class="leise">Jeder Link lässt sich ohne Anmeldung öffnen und in Miro einbetten. „Öffnen“ zeigt das Dokument lesbar im Browser, „MD“ lädt die Markdown-Datei, „GitHub“ zeigt sie formatiert im Repository.</p>
 ${Object.entries(karten).filter(([, k]) => k.length).map(([b, k]) => `<h2>${namen[b]}</h2><div class="karten">${k.map((x) => `<div class="karte"><b>${x.titel}</b>${x.text ? `<span>${x.text}</span>` : ''}<div class="links"><a href="${x.html}">${x.html.endsWith('.zip') ? 'ZIP' : 'Öffnen'}</a>${x.md ? `<a href="${x.md}">MD</a><a href="${x.github}">GitHub</a>` : ''}</div></div>`).join('')}</div>`).join('\n')}
+${tabBereich}
 <p class="leise" style="margin-top:48px;font-size:14px">Stand: ${new Date().toLocaleDateString('de-DE')}. Wird bei jedem Veröffentlichen neu erzeugt.</p>`;
 writeFileSync(join(ziel, 'index.html'), seite('Alle Dokumente', uebersicht, false));
 console.log(`Fertig: ${md.length} MD-Dateien als HTML und MD in ${ziel}/, Übersicht ${ziel}/index.html.`);

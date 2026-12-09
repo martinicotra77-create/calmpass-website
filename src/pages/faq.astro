@@ -1,0 +1,30 @@
+---
+// /faq (09.12.2026): alle Fragen an einem Ort, nach Themen, mit Suche. Die anderen Seiten zeigen nur ihre 3 wichtigsten
+// Fragen und verlinken hierher. Fragen kommen aus src/data/faq.mjs (und seo-texte.md), jede Frage nur einmal.
+import Site from '../layouts/Site.astro';
+import FotoKopf from '../components/bausteine/FotoKopf.astro';
+import Akkordeon from '../components/bausteine/Akkordeon.astro';
+import CtaBand from '../components/bausteine/CtaBand.astro';
+import { alleThemen } from '../data/faq.mjs';
+---
+<Site url="/faq" seoTitel="FAQ: Häufige Fragen zu Calmpass und Einreisebestimmungen · Calmpass"
+  beschreibung="Alle Antworten an einem Ort: was Calmpass kostet, wie Gratis-Check und Testwoche laufen, woher die Infos kommen und was du für Einreise und Visum wissen musst.">
+
+  <!-- 1 · Kopf -->
+  <FotoKopf bild="/bilder/kopf-reisterrassen.jpg" kicker="FAQ" titel="Häufige" betont="Fragen"
+    text="Alles, was du vor deiner Fernreise und zu Calmpass wissen willst, an einem Ort. Such einfach nach deinem Stichwort." />
+
+  <!-- 2 · Alle Fragen nach Themen -->
+  <section class="section" aria-labelledby="faq-titel">
+    <div class="inner">
+      <Akkordeon themen={alleThemen} titel="Alle" betont="Fragen" titelId="faq-titel" rahmen suche schema />
+    </div>
+  </section>
+
+  <!-- 3 · Nicht dabei? -->
+  <section class="section">
+    <div class="inner">
+      <CtaBand id="frage-titel" titel="Deine Frage ist" betont="nicht dabei?" text="Schreib uns. Wir antworten innerhalb von 2 Werktagen." knopf="Frage stellen" href="/kontakt" />
+    </div>
+  </section>
+</Site>

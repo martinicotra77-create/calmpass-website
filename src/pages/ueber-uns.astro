@@ -7,6 +7,7 @@ import FotoKopf from '../components/bausteine/FotoKopf.astro';
 import SektionKopf from '../components/bausteine/SektionKopf.astro';
 import DreiKarten from '../components/bausteine/DreiKarten.astro';
 import Akkordeon from '../components/bausteine/Akkordeon.astro';
+import { kurz } from '../data/faq.mjs';
 import Schluss from '../components/bausteine/Schluss.astro';
 import Ratgeber from '../components/bausteine/Ratgeber.astro';
 import { seoTexte } from '../data/seo-texte.mjs';
@@ -18,13 +19,8 @@ const werte = [
   { icon: 'shield-check', titel: 'Klar, was verbindlich ist', text: 'Wir sagen dir, was zu tun ist und bis wann. Verbindlich ist immer die zuständige Stelle, und das schreiben wir auch dazu.' },
 ];
 
-const faq = [
-  { frage: 'Wer steckt hinter Calmpass?', antwort: 'Ich, Martina. Ich habe selbst erlebt, wie stressig das Organisieren einer Fernreise sein kann, und Calmpass als Hilfe dafür gebaut.' },
-  { frage: 'Woher kommen die Infos?', antwort: 'Aus offiziellen Quellen wie Auswärtigem Amt, RKI/STIKO und Botschaften, jede mit Link und Prüfdatum.' },
-  { frage: 'Ist Calmpass eine Behörde?', antwort: 'Nein, und auch keine Rechtsberatung. Anträge stellst du immer auf der offiziellen Seite, die wir verlinken.' },
-  { frage: 'Gibt es schon Erfahrungen mit Calmpass?', antwort: 'Noch nicht, Calmpass ist neu. Echte Stimmen zeigen wir, sobald es sie gibt.' },
-  ...seo.fragen, // Fragen aus dem SEO-Text
-];
+// Fragen stehen seit 09.12.2026 in src/data/faq.mjs (auch für /faq).
+const faq = kurz.ueberUns; // 3 Fragen, alle auf /faq
 ---
 <Site url="/ueber-uns" seoTitel="Über Calmpass: wer dahintersteckt und woher die Infos kommen" beschreibung="Calmpass ist auf einer Reise nach Mauritius entstanden. Wer dahintersteckt, woher die Einreise-Infos kommen und wie die KI-Agenten arbeiten.">
 
@@ -68,14 +64,14 @@ const faq = [
   <!-- 6 · FAQ zuletzt vor dem Footer -->
   <section class="section" aria-labelledby="faq-titel">
     <div class="inner">
-      <Akkordeon fragen={faq} titel="Fragen zu" betont="Calmpass" titelId="faq-titel" rahmen schema />
+      <Akkordeon fragen={faq} titel="Fragen zu" betont="Calmpass" titelId="faq-titel" rahmen schema mehr="/faq" />
     </div>
   </section>
 </Site>
 
 <style>
   .linien{border-top:var(--kontur);border-bottom:var(--kontur)}
-  .geschichte{display:grid;gap:var(--s-5)}
+  .geschichte{display:grid;gap:var(--titel-abstand)}
   .geschichte-text{display:grid;gap:var(--s-3);max-width:640px;font-size:var(--fs-gross);line-height:1.65;color:var(--c-text-2)}
   .geschichte-text .hallo{font-family:var(--serif);font-size:clamp(1.75rem,1.4rem + 1.2vw,2.25rem);line-height:1.15;color:var(--c-navy)}
   .geschichte-text .schluss-satz{font-weight:600;color:var(--c-navy)}

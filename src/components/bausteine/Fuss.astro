@@ -3,7 +3,9 @@
 // Links Logo, Satz und Quellen, Mitte große nummerierte Hauptlinks, rechts Rechtliches in Großbuchstaben,
 // Hinweis und Kontakt. Am Handy untereinander.
 // Auf jeder Seite gleich (auch Landingpages). Das Logo führt zur Startseite (04.12.2026).
+// 09.12.2026: Link zur FAQ unter „Schreib uns“, Buttons „App herunterladen“ (iOS, Android) unter den Quellen.
 import { footer, menue } from '../../data/pages.mjs';
+import AppLaden from './AppLaden.astro';
 ---
 <footer class="fuss">
   <div class="inner">
@@ -14,6 +16,10 @@ import { footer, menue } from '../../data/pages.mjs';
         </div>
         <p>Calmpass nimmt dir den Stress rund um deine Fernreise ab. Unsere Agenten prüfen gegen offizielle Stellen, nicht gegen Foren:</p>
         <p class="fuss-quellen">Auswärtiges Amt · Robert Koch-Institut · STIKO · Botschaften · Offizielle Visa-Portale</p>
+        <div class="fuss-app">
+          <p class="fuss-app-titel">App herunterladen</p>
+          <AppLaden art="dunkel" />
+        </div>
       </div>
 
       <nav class="fuss-haupt" aria-label="Footer">
@@ -28,6 +34,7 @@ import { footer, menue } from '../../data/pages.mjs';
         </ul>
         <p class="fuss-hinweis">Maßgeblich ist immer die offizielle Stelle. Calmpass ist keine Behörde und keine Rechtsberatung.</p>
         <p class="fuss-kontakt"><small>Fragen oder Kooperation</small><a href="/kontakt">Schreib uns</a></p>
+        <p class="fuss-kontakt"><small>Antworten auf einen Blick</small><a href="/faq">FAQ</a></p>
       </div>
     </div>
     <p class="fuss-copy">© {new Date().getFullYear()} Calmpass</p>
@@ -43,6 +50,9 @@ import { footer, menue } from '../../data/pages.mjs';
   @media (hover:hover){.fuss-logo:hover{opacity:.8}}
   .fuss-marke p{margin-top:var(--s-3);max-width:34ch;font-size:var(--fs-klein);line-height:1.6;color:rgba(247,247,245,.8)}
   .fuss-marke .fuss-quellen{margin-top:var(--s-2);color:var(--c-aqua)}
+  .fuss-app{margin-top:var(--s-5)}
+  .fuss-marke .fuss-app-titel{margin:0 0 var(--s-2);font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--c-offwhite)}
+  .fuss-marke .fuss-app :global(.app-hinweis){margin-top:var(--s-2);font-size:.75rem;color:rgba(247,247,245,.72)}
   /* Mitte: große Hauptlinks mit Nummer, feine Linien dazwischen */
   .fuss-haupt ol{margin:0;padding:0}
   .fuss-haupt li + li{border-top:1px solid rgba(247,247,245,.18)}

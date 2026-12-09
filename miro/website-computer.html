@@ -1,0 +1,28 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Website am Computer · Calmpass</title>
+<link rel="icon" href="../public/logo/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Lexend";src:url("../public/fonts/lexend-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:#E9ECEE;color:#0E2F4E;font-family:"Lexend",system-ui,sans-serif;display:flex;flex-direction:column}
+.leiste{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 16px;background:#0E2F4E;color:#F7F7F5;font-size:14px}
+.leiste b{font-weight:600}
+.leiste select{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid rgba(247,247,245,.4);background:#173D60;color:#F7F7F5;font:inherit}
+.leiste a{color:#85CED1;font-weight:600}
+.leiste :focus-visible{outline:2px solid #85CED1;outline-offset:2px}
+.buehne{flex:1;min-height:0;display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:0}
+.skala{width:100%;height:100%;overflow:hidden;position:relative}.skala iframe{position:absolute;top:0;left:0;width:1440px;border:0;background:#fff;transform-origin:0 0}
+</style></head><body>
+<div class="leiste"><b>Calmpass · Website am Computer (1440 px)</b>
+<label>Seite: <select id="seite"><option value="">Startseite</option><option value="angebot/">So funktioniert's</option><option value="welcher-typ/">Welcher Typ bist du?</option><option value="reiseziele/">Länder-Check</option><option value="reiseziele/thailand/">Länderseite Thailand</option><option value="reiseziele/japan/">Länderseite Japan</option><option value="gratis-check/">Gratis-Check</option><option value="ueber-uns/">Über uns</option><option value="kontakt/">Kontakt</option><option value="faq/">FAQ</option><option value="danke/">Danke (nach dem Gratis-Check)</option><option value="lp/fruehplaner/">Landingpage Frühplaner</option><option value="lp/last-minute/">Landingpage Last-Minute</option><option value="impressum/">Impressum</option><option value="datenschutz/">Datenschutz</option><option value="agb/">AGB</option><option value="404.html">404</option></select></label>
+<a id="neu" href="../website/" target="_blank" rel="noopener">In neuem Tab öffnen</a></div>
+<div class="buehne"><div class="skala" id="s"><iframe id="f" title="Calmpass Website am Computer" src="../website/"></iframe></div></div>
+<script>
+const f = document.getElementById('f'), sel = document.getElementById('seite'), neu = document.getElementById('neu');
+const start = new URLSearchParams(location.search).get('seite');
+if (start !== null && [...sel.options].some((o) => o.value === start)) { sel.value = start; f.src = '../website/' + start; neu.href = f.src; }
+sel.addEventListener('change', () => { f.src = '../website/' + sel.value; neu.href = f.src; });
+const s = document.getElementById('s');
+function passen(){ const k = s.clientWidth / 1440; f.style.transform = 'scale(' + k + ')'; f.style.height = (s.clientHeight / k) + 'px'; }
+addEventListener('resize', passen); passen();
+</script></body></html>

@@ -80,7 +80,7 @@ const gleich = [
   <!-- 5 · FAQ zuletzt vor dem Footer (Fragen aus seo-texte.md) -->
   <section class="section" aria-labelledby="faq-titel">
     <div class="inner">
-      <Akkordeon fragen={seo.fragen} titel="Häufige" betont="Fragen" titelId="faq-titel" rahmen schema />
+      <Akkordeon fragen={seo.fragen.slice(0, 3)} titel="Häufige" betont="Fragen" titelId="faq-titel" rahmen schema mehr="/faq" />
     </div>
   </section>
 </Site>
@@ -88,7 +88,7 @@ const gleich = [
 <style>
   .linien{border-top:var(--kontur);border-bottom:var(--kontur)}
   .zwei{display:grid;gap:var(--s-3)}
-  .raster-zwei{display:grid;gap:var(--s-6)}
+  .raster-zwei{display:grid;gap:var(--titel-abstand)}
   @media (min-width:900px){.zwei{grid-template-columns:1fr 1fr;gap:var(--s-4)}}
   @media (min-width:1024px){.raster-zwei{grid-template-columns:5fr 7fr;gap:var(--s-7);align-items:start}}
 </style>

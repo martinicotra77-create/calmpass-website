@@ -4,25 +4,13 @@
 // 04.12.2026: finale Fragen aus texte/home.md (Abschnitt 7) eingebaut, H2 „Was du vorher wissen willst.“
 // Keine Frage ist offen. Fragen aus BRIEF.md Punkt 7. Antworten aus texte/angebot.md (FAQ), texte/beweise.md und BRIEF.md Punkt 2, 3, 6.
 import Akkordeon from '../bausteine/Akkordeon.astro';
-import { seoTexte } from '../../data/seo-texte.mjs';
+import { kurz } from '../../data/faq.mjs';
 
-const fragen = [
-  { frage: 'Wo finde ich die aktuellen Einreisebestimmungen für meine Fernreise?', antwort: 'Beim Auswärtigen Amt und bei den Botschaften deines Reiselands. Calmpass fasst sie für 15 Fernziele zusammen, nach Frist sortiert, mit Link zur Quelle und Prüfdatum.' },
-  { frage: 'Was brauche ich für eine Fernreise?', antwort: 'Meist einen Reisepass, je nach Land ein Visum oder eine Einreisegenehmigung und manchmal Impfungen. Was für dein Ziel gilt, steht im <a href="/reiseziele">Länder-Check</a>.' },
-  { frage: 'Wie lange muss mein Reisepass noch gültig sein?', antwort: 'Das legt jedes Land selbst fest, oft sind es mehrere Monate über die Rückreise hinaus. Den Wert für dein Ziel findest du mit Quelle im <a href="/reiseziele">Länder-Check</a>.' },
-  { frage: 'Stimmen die Infos?', antwort: 'Wir nehmen sie von offiziellen Stellen und schreiben bei jedem Punkt dazu, wann wir sie geprüft haben. Regeln können sich kurzfristig ändern, deshalb gilt am Ende immer die zuständige Stelle.' },
-  { frage: 'Googeln ist doch gratis?', antwort: 'Stimmt, und der Länder-Check auch. Calmpass sortiert dazu alles nach Frist, nennt die Quelle und meldet sich, wenn sich etwas ändert.' },
-  { frage: 'Noch eine App?', antwort: 'Eine statt 30 Tabs. Sie zeigt dir nur das nächste To-do und meldet sich, wenn etwas fällig wird. Den Rest der Zeit lässt sie dich in Ruhe.' },
-  { frage: 'Ich hab doch meine Excel-Liste.', antwort: 'Schön! Die merkt nur leider nicht, wenn sich eine Einreiseregel ändert. Calmpass meldet sich dann, mit Quelle und Prüfdatum.' },
-  { frage: 'Was passiert mit meinen Daten?', antwort: 'Deine Dokumente liegen verschlüsselt auf Servern in der EU, und nur du entscheidest, wer sie sieht. Impfdaten speichern wir nur mit deiner ausdrücklichen Einwilligung, die du jederzeit widerrufen kannst.' },
-  { frage: 'Ist das ein Abo?', antwort: 'Nein. Du zahlst einmal pro Reise, danach ist Schluss. Wie es genau läuft, steht unter <a href="/angebot">So funktioniert\'s</a>.' },
-  { frage: 'Brauche ich ein Visum für Thailand?', antwort: 'Das hängt von deinem Pass, der Aufenthaltsdauer und dem Reisezweck ab, und die Regeln ändern sich. Den aktuellen Stand findest du im <a href="/reiseziele/thailand">Länder-Check Thailand</a>.' },
-  { frage: 'Gibt es mein Reiseziel?', antwort: 'Wir starten mit 15 Ländern. Weitere kommen dazu, sobald wir sie genauso sorgfältig geprüft haben.' },
-  ...seoTexte['/'].fragen, // 08.12.2026: Fragen aus dem SEO-Text (seo-texte.md)
-];
+// Fragen stehen seit 09.12.2026 in src/data/faq.mjs (auch für /faq).
+const fragen = kurz.start; // 3 Fragen, alle auf /faq
 ---
 <section class="section" aria-labelledby="faq-titel">
   <div class="inner">
-    <Akkordeon fragen={fragen} titel="Was du vorher" betont="wissen willst." titelId="faq-titel" rahmen suche schema />
+    <Akkordeon fragen={fragen} titel="Was du vorher" betont="wissen willst." titelId="faq-titel" rahmen schema mehr="/faq" />
   </div>
 </section>

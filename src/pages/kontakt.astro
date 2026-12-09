@@ -10,6 +10,7 @@ import Feld from '../components/bausteine/Feld.astro';
 import Knopf from '../components/bausteine/Knopf.astro';
 import Schritte from '../components/bausteine/Schritte.astro';
 import Akkordeon from '../components/bausteine/Akkordeon.astro';
+import { kurz } from '../data/faq.mjs';
 import Ratgeber from '../components/bausteine/Ratgeber.astro';
 import { seoTexte } from '../data/seo-texte.mjs';
 import { hubspot } from '../data/hubspot.mjs';
@@ -25,13 +26,8 @@ const schritte = [
   { titel: 'Link zur Stelle', text: 'Geht es um Visum oder Impfungen, schicken wir dir den Link zur zuständigen Stelle.' },
 ];
 
-const faq = [
-  { frage: 'Wie erreiche ich euch?', antwort: `Über das Formular oben oder per Mail an <a href="mailto:${mail}">${mail}</a>.` },
-  { frage: 'Wie schnell antwortet ihr?', antwort: 'Innerhalb von 2 Werktagen.' },
-  { frage: 'Ist eure Antwort verbindlich?', antwort: 'Nein, verbindlich ist nur die zuständige Botschaft oder Behörde. Wir helfen dir, die richtige Stelle zu finden.' },
-  { frage: 'Wo finde ich Hilfe in der App?', antwort: 'Das Hilfe-Center kommt mit der App. Bis dahin schreib uns einfach.' },
-  ...seo.fragen, // Fragen aus dem SEO-Text
-];
+// Fragen stehen seit 09.12.2026 in src/data/faq.mjs (auch für /faq).
+const faq = kurz.kontakt; // 3 Fragen, alle auf /faq
 ---
 <Site url="/kontakt" seoTitel="Calmpass Kontakt: Frag uns einfach" beschreibung="Fragen zu deiner Reise oder zu Calmpass? Schreib uns über das Formular oder an hallo@calmpass.de. Wir antworten innerhalb von 2 Werktagen.">
 
@@ -86,7 +82,7 @@ const faq = [
   <!-- 4 · Kurz-FAQ zuletzt vor dem Footer -->
   <section class="section" aria-labelledby="faq-titel">
     <div class="inner">
-      <Akkordeon fragen={faq} titel="Kurz" betont="vorab" titelId="faq-titel" rahmen schema />
+      <Akkordeon fragen={faq} titel="Kurz" betont="vorab" titelId="faq-titel" rahmen schema mehr="/faq" />
       <p class="klein leise kleingedruckt">Wir geben keine Rechtsberatung und keine medizinische Beratung. Bei Fragen zu Visum oder Impfungen verweisen wir dich auf die offizielle Stelle.</p>
     </div>
   </section>

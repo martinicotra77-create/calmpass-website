@@ -8,6 +8,7 @@
 // vom selben Tag: Button „Was es kostet“, „Wunschziel nennen“ als Button, Preise in drei Karten, FAQ zuletzt.
 import Site from '../layouts/Site.astro';
 import AppEinblick from '../components/angebot/AppEinblick.astro';
+import AppLaden from '../components/bausteine/AppLaden.astro';
 import ReiseVorfuehrung from '../components/angebot/ReiseVorfuehrung.astro';
 import FotoKopf from '../components/bausteine/FotoKopf.astro';
 import SektionKopf from '../components/bausteine/SektionKopf.astro';
@@ -18,6 +19,7 @@ import Checkliste from '../components/bausteine/Checkliste.astro';
 import Auswahl from '../components/bausteine/Auswahl.astro';
 import PreisKarten from '../components/bausteine/PreisKarten.astro';
 import Akkordeon from '../components/bausteine/Akkordeon.astro';
+import { kurz } from '../data/faq.mjs';
 import Schluss from '../components/bausteine/Schluss.astro';
 import Beweis from '../components/bausteine/Beweis.astro';
 import Schritte from '../components/bausteine/Schritte.astro';
@@ -41,14 +43,8 @@ const nutzen = [
 ];
 
 
-const faq = [
-  { frage: 'Gibt es eine App, die mir sagt, was ich vor der Fernreise wann erledigen muss?', antwort: 'Ja, Calmpass sortiert Visum, Impfungen und Dokumente nach Frist und zeigt dir immer das nächste To-do.' },
-  { frage: 'Was kostet Calmpass?', antwort: 'Der Länder-Check ist gratis, 7 Tage kannst du alles testen. Danach kostet ein Calmpass-Pass ca. 10–12 € pro Reise, ohne Abo. Der Pass Plus mit Dokumenten-Tresor und Reise-Assistent kostet ca. 19–24 €.' },
-  { frage: 'Bekomme ich Bescheid, wenn sich Einreisebestimmungen ändern?', antwort: 'Ja, mit dem Calmpass-Pass meldet sich die App, wenn sich eine Regel für dein Ziel ändert, mit Link zur Quelle.' },
-  { frage: 'Ist das ein Abo?', antwort: 'Nein. Du zahlst einmal pro Reise, danach ist Schluss.' },
-  { frage: 'Was passiert nach den 7 Tagen?', antwort: 'Nichts, außer du willst weitermachen. Es verlängert sich nichts automatisch.' },
-  ...seo.fragen, // Fragen aus dem SEO-Text
-];
+// Fragen stehen seit 09.12.2026 in src/data/faq.mjs (auch für /faq).
+const faq = kurz.angebot; // 3 Fragen, alle auf /faq
 // schema.org Produkt (09.12.2026, MVP-Checkliste 5). Ohne Preise, solange sie noch „ca.“ sind (Pricing offen).
 const produkt = {
   '@context': 'https://schema.org',
@@ -76,6 +72,7 @@ const produkt = {
     <div class="inner">
       <SektionKopf kicker="Ein Blick in die App" titel="Deine ganze Reise" betont="auf einen Blick." id="app-titel">Acht KI-Agenten arbeiten für dich, jeder mit seinem Thema. Du siehst, was erledigt ist und was als Nächstes dran ist.</SektionKopf>
       <div class="rein"><AppEinblick /></div>
+      <div class="app-unter rein"><AppLaden /></div>
     </div>
   </section>
 
@@ -211,7 +208,7 @@ const produkt = {
   <!-- 9 · FAQ zuletzt vor dem Footer, wie auf der Startseite (Akkordeon mit Rahmen und Suche) -->
   <section class="section" aria-labelledby="faq-titel">
     <div class="inner">
-      <Akkordeon fragen={faq} titel="Häufige Fragen" betont="zur Reiseplanung" titelId="faq-titel" rahmen suche schema />
+      <Akkordeon fragen={faq} titel="Häufige Fragen" betont="zur Reiseplanung" titelId="faq-titel" rahmen schema mehr="/faq" />
     </div>
   </section>
 </Site>
@@ -248,6 +245,9 @@ const produkt = {
 
 <style>
   .einblick-sek{padding-top:var(--s-6)}
+  .app-unter{display:flex;justify-content:center;margin-top:var(--s-6);text-align:center}
+  .app-unter :global(ul){justify-content:center}
+  .app-unter :global(.app-hinweis){margin-inline:auto}
   .linien{border-top:var(--kontur);border-bottom:var(--kontur)}
   .kleingedruckt{margin-top:var(--s-4)}
   /* Testwoche: Karten als Schalter, Ablauf klappt auf, Buttons mittig */

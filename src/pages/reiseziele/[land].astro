@@ -112,7 +112,7 @@ const hilfe = [
   {seo && seo.fragen.length > 0 && (
     <section class="section" aria-labelledby="faq-titel">
       <div class="inner">
-        <Akkordeon fragen={seo.fragen} titel="Häufige" betont="Fragen" titelId="faq-titel" rahmen schema />
+        <Akkordeon fragen={seo.fragen.slice(0, 3)} titel="Häufige" betont="Fragen" titelId="faq-titel" rahmen schema mehr="/faq" />
       </div>
     </section>
   )}
@@ -122,6 +122,6 @@ const hilfe = [
   .linien{border-top:var(--kontur);border-bottom:var(--kontur)}
   .hinweis{margin-top:var(--s-5);max-width:720px}
   .hinweis a{color:var(--c-petrol);text-decoration:underline}
-  .raster-zwei{display:grid;gap:var(--s-6)}
+  .raster-zwei{display:grid;gap:var(--titel-abstand)}
   @media (min-width:1024px){.raster-zwei{grid-template-columns:5fr 7fr;gap:var(--s-7);align-items:start}}
 </style>

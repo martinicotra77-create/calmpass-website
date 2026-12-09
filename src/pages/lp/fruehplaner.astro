@@ -135,7 +135,8 @@ const einwaende = [
   .partner-pass{margin-top:var(--s-4);padding:var(--s-3) var(--s-4);border-radius:var(--r-l);background:var(--c-weiss);border:var(--kontur);max-width:none}
   .cta-zeile{margin-top:var(--s-6);display:flex;justify-content:center}
   .zwei{display:grid;gap:var(--s-3)}
-  .raster-zwei{display:grid;gap:var(--s-6)}
+  .raster-zwei{display:grid;gap:var(--titel-abstand)}
+  .raster-zwei > :global(.haken){margin-top:0}
   @media (min-width:900px){.zwei{grid-template-columns:1fr 1fr;gap:var(--s-4)}}
   @media (min-width:1024px){.raster-zwei{grid-template-columns:5fr 7fr;gap:var(--s-7);align-items:start}}
 </style>

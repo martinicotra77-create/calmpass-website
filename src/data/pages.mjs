@@ -45,6 +45,8 @@ export const pages = [
   { titel: 'Gratis-Check', url: '/gratis-check', bereich: 'unterseite',
     job: 'Nächster Schritt nach dem Länder-Check: persönliche Liste für dein Reisedatum per Mail.' },
 
+  { titel: 'FAQ', url: '/faq', bereich: 'unterseite', // im Footer unter „Schreib uns“ (Fuss.astro)
+    job: 'Alle Fragen an einem Ort, nach Themen und mit Suche (seit 09.12.2026); die Seiten zeigen nur ihre 3 wichtigsten.' },
   { titel: 'Impressum', url: '/impressum', bereich: 'footer',
     job: 'Pflichtangaben nach § 5 DDG.' },
   { titel: 'Datenschutz', url: '/datenschutz', bereich: 'footer',

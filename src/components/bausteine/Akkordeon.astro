@@ -6,9 +6,15 @@
 // betont: kursives Wort nach dem Titel (04.12.2026).
 // antwort darf einfaches HTML enthalten (z. B. einen Link).
 // schema (08.12.2026): gibt die Fragen zusätzlich als FAQPage für Google aus (JSON-LD), nur einmal pro Seite verwenden.
+// mehr (09.12.2026): Link unter den Fragen, z. B. „Alle Fragen ansehen“ → /faq.
+// themen (09.12.2026): statt fragen mehrere Gruppen mit Zwischenüberschrift (für /faq); die Suche blendet leere Gruppen aus.
 import Icon from '../Icon.astro';
+type Frage = { frage: string; antwort: string; offen?: boolean };
 interface Props {
-  fragen: { frage: string; antwort: string; offen?: boolean }[];
+  fragen?: Frage[];
+  themen?: { titel: string; fragen: Frage[] }[];
+  mehr?: string;
+  mehrText?: string;
   titel?: string;
   betont?: string;
   titelId?: string;
@@ -19,7 +25,9 @@ interface Props {
   class?: string;
   style?: string;
 }
-const { fragen, titel, betont, titelId, rahmen = false, suche = false, schema = false, leer = 'Keine passende Frage gefunden. Schreib uns gern über <a href="/kontakt">Kontakt</a>.', class: extra, ...rest } = Astro.props as Props;
+const { fragen: einzeln = [], themen, mehr, mehrText = 'Alle Fragen ansehen', titel, betont, titelId, rahmen = false, suche = false, schema = false, leer = 'Keine passende Frage gefunden. Schreib uns gern über <a href="/kontakt">Kontakt</a>.', class: extra, ...rest } = Astro.props as Props;
+const gruppen = themen ?? [{ titel: '', fragen: einzeln }];
+const fragen = gruppen.flatMap((g) => g.fragen);
 const ohneHtml = (s: string) => s.replace(/<[^>]+>/g, '');
 const faqSchema = schema ? JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: fragen.map((f) => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: ohneHtml(f.antwort) } })) }) : '';
 ---
@@ -31,14 +39,20 @@ const faqSchema = schema ? JSON.stringify({ '@context': 'https://schema.org', '@
       {suche && <label class="suche"><span class="nur-sr">Fragen durchsuchen</span><input type="search" placeholder="Suchen …" autocomplete="off" data-akk-suche /><Icon name="search" size={18} /></label>}
     </div>
   )}
-  <div class:list={['akkordeon', { 'akk-zeilen': rahmen }]}>
-    {fragen.map((f) => (
-      <details open={f.offen}>
-        <summary>{f.frage}<Icon name="chevron-down" /></summary>
-        <p set:html={f.antwort} />
-      </details>
-    ))}
-  </div>
+  {gruppen.map((g) => (
+    <div class="akk-thema" data-akk-thema>
+      {g.titel && <h3>{g.titel}</h3>}
+      <div class:list={['akkordeon', { 'akk-zeilen': rahmen }]}>
+        {g.fragen.map((f) => (
+          <details open={f.offen}>
+            <summary>{f.frage}<Icon name="chevron-down" /></summary>
+            <p set:html={f.antwort} />
+          </details>
+        ))}
+      </div>
+    </div>
+  ))}
+  {mehr && <p class="akk-mehr"><a href={mehr}>{mehrText}</a></p>}
   {suche && <p class="leer" hidden data-akk-leer set:html={leer} />}
 </div>
 
@@ -60,6 +74,9 @@ const faqSchema = schema ? JSON.stringify({ '@context': 'https://schema.org', '@
         d.open = wort ? passt : anfang[i];
       });
       if (leer) leer.hidden = treffer > 0;
+      akk.querySelectorAll<HTMLElement>('[data-akk-thema]').forEach((g) => {
+        g.hidden = ![...g.querySelectorAll('details')].some((d) => !d.hidden);
+      });
     });
   });
 </script>
@@ -76,6 +93,12 @@ const faqSchema = schema ? JSON.stringify({ '@context': 'https://schema.org', '@
   .suche :global(svg){position:absolute;right:16px;top:50%;translate:0 -50%;color:var(--c-text-2);pointer-events:none}
   /* Fragen als weiße Zeilen mit Schatten */
   .akk-zeilen details{background:var(--c-weiss);border-color:transparent;box-shadow:var(--sh-zeile)}
+  .akk-thema + .akk-thema{margin-top:var(--s-5)}
+  .akk-thema h3{margin:0 0 var(--s-3);padding:0 4px;font-size:var(--fs-h3)}
+  .akk-mehr{margin:var(--s-4) 0 0;padding:0 4px}
+  .akk-mehr a{font-weight:600;color:var(--c-navy);text-decoration:underline;text-underline-offset:4px}
+  .akk-mehr a:hover{color:var(--c-petrol)}
+  .akk-mehr a:focus-visible{outline:var(--fokus);outline-offset:2px;border-radius:4px}
   .leer{margin-top:var(--s-3);padding:0 4px;color:var(--c-text-2)}
   .nur-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   @media (min-width:768px){.akk-rahmen{padding:36px 32px}}
