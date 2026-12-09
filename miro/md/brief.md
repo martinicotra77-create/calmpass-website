@@ -478,6 +478,8 @@ Ein Deal entsteht erst mit der gebuchten Testwoche. Gratis-Check allein = Lead o
 4. Gewonnen: Pass gekauft (Pass, Pass Plus oder Gruppen-Pass Plus)
 5. Verloren: nicht gekauft
 
+✅ In HubSpot angelegt am 09.12.2026: Die Standard-Pipeline heißt jetzt „Calmpass“ (Free erlaubt nur eine) mit den Phasen Testwoche geplant (20 %), Testwoche läuft (40 %), Entscheidung offen (60 %), Pass gekauft, Nicht gekauft. Die Kontakt-Eigenschaften `reiseziel`, `abflugdatum`, `reisetyp` und `anliegen` stehen; ihre Optionswerte sind genau der Text wie auf der Website.
+
 Deal-Wert: **offen** (nach dem Pricing der Pass-Preis).
 
 ### Danke-Seite
