@@ -27,6 +27,8 @@ export const angebot = [
   { frage: 'Bekomme ich Bescheid, wenn sich Einreisebestimmungen ändern?', antwort: 'Ja, mit dem Calmpass-Pass meldet sich die App, wenn sich eine Regel für dein Ziel ändert, mit Link zur Quelle.' },
   { frage: 'Ist das ein Abo?', antwort: 'Nein. Du zahlst einmal pro Reise, danach ist Schluss.' },
   { frage: 'Was passiert nach den 7 Tagen?', antwort: 'Nichts, außer du willst weitermachen. Es verlängert sich nichts automatisch.' },
+  // GEO-Test 10.12.2026: Alle drei KI-Assistenten nennen „Sicher Reisen“ als App für die Reisevorbereitung
+  { frage: 'Was ist der Unterschied zur App „Sicher Reisen“ vom Auswärtigen Amt?', antwort: '„Sicher Reisen“ ist die offizielle App mit den Reise- und Sicherheitshinweisen. Calmpass nutzt sie als eine von mehreren Quellen und ersetzt sie nicht. Calmpass macht daraus deine persönliche Liste für dein Abflugdatum: Visum, Impfungen und Dokumente in einer Reihenfolge, nach Frist sortiert, mit Erinnerung, wenn etwas fällig wird.' },
   ...seo('/angebot'),
 ];
 
@@ -70,7 +72,7 @@ const waehle = (liste, titel) => titel.map((t) => {
 });
 export const kurz = {
   start: waehle(start, ['Wo finde ich die aktuellen Einreisebestimmungen für meine Fernreise?', 'Stimmen die Infos?', 'Ist das ein Abo?']),
-  angebot: waehle(angebot, ['Was kostet Calmpass?', 'Ist das ein Abo?', 'Was passiert nach den 7 Tagen?']),
+  angebot: waehle(angebot, ['Was kostet Calmpass?', 'Ist das ein Abo?', 'Was passiert nach den 7 Tagen?', 'Was ist der Unterschied zur App „Sicher Reisen“ vom Auswärtigen Amt?']),
   gratisCheck: waehle(gratisCheck, ['Was muss ich eingeben, brauche ich ein Konto?', 'Was passiert mit meinen Daten?', 'Was kostet der Gratis-Check?']),
   reiseziele: reiseziele.slice(0, 3),
   ueberUns: ueberUns.slice(0, 3),

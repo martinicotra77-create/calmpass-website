@@ -17,7 +17,7 @@ Ton wie in `home.md` (nichts versprechen, Humor höchstens 2 Stellen 😄, höch
 ## 1 · Kopf
 
 - **H1:** Reiseplanung für Fernreisen: *immer das nächste To-do.*
-- **Subline:** Du sagst uns Reiseziel und Abflugdatum. Wir machen daraus deine Liste: was du brauchst, bis wann, und woher wir das wissen.
+- **Subline:** Calmpass ist eine App für die Reiseplanung von Fernreisen ab Deutschland. Du sagst uns Reiseziel und Abflugdatum. Wir machen daraus deine Liste: was du brauchst, bis wann, und woher wir das wissen.
 - **Button:** Länder-Check starten
 - Darunter: Einblick in die App (Dashboard, als Beispiel gekennzeichnet). Satz dazu: Acht KI-Agenten arbeiten für dich, jeder mit seinem Thema.
 
@@ -116,6 +116,7 @@ Dein Ziel ist nicht dabei? [Sag uns, wohin du willst](/kontakt), dann wissen wir
 3. **Bekomme ich Bescheid, wenn sich Einreisebestimmungen ändern?** Ja, mit dem Calmpass-Pass meldet sich die App, wenn sich eine Regel für dein Ziel ändert, mit Link zur Quelle.
 4. **Ist das ein Abo?** Nein. Du zahlst einmal pro Reise, danach ist Schluss.
 5. **Was passiert nach den 7 Tagen?** Nichts, außer du willst weitermachen. Es verlängert sich nichts automatisch. (**offen**, siehe unten)
+6. **Was ist der Unterschied zur App „Sicher Reisen“ vom Auswärtigen Amt?** „Sicher Reisen“ ist die offizielle App mit den Reise- und Sicherheitshinweisen. Calmpass nutzt sie als eine von mehreren Quellen und ersetzt sie nicht. Calmpass macht daraus deine persönliche Liste für dein Abflugdatum: Visum, Impfungen und Dokumente in einer Reihenfolge, nach Frist sortiert, mit Erinnerung, wenn etwas fällig wird. (neu 10.12.2026, aus dem GEO-Test)
 
 ## 10 · Schluss
 

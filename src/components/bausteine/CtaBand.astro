@@ -9,16 +9,18 @@ interface Props {
   knopf: string;
   href: string;
   bild?: string;
+  breite?: number; // Bildmaße (optional, 10.12.2026), damit der Browser die Größe kennt
+  hoehe?: number;
   fakten?: { wert: string; text: string }[];
   id?: string;
   class?: string;
   style?: string;
 }
-const { titel, betont, text, knopf, href, bild, fakten, id, class: extra, ...rest } = Astro.props as Props;
+const { titel, betont, text, knopf, href, bild, breite, hoehe, fakten, id, class: extra, ...rest } = Astro.props as Props;
 ---
 {bild ? (
   <section class:list={['foto-band', extra]} aria-labelledby={id} {...rest}>
-    <img src={bild} alt="" loading="lazy" />
+    <img src={bild} alt="" width={breite} height={hoehe} loading="lazy" />
     <div class="inner fb-raster">
       <div>
         <h2 id={id}>{titel}{betont && ' '}{betont && <em>{betont}</em>}</h2>

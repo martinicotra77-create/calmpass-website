@@ -22,10 +22,10 @@ const werte = [
 // Fragen stehen seit 09.12.2026 in src/data/faq.mjs (auch für /faq).
 const faq = kurz.ueberUns; // 3 Fragen, alle auf /faq
 ---
-<Site url="/ueber-uns" seoTitel="Über Calmpass: wer dahintersteckt und woher die Infos kommen" beschreibung="Calmpass ist auf einer Reise nach Mauritius entstanden. Wer dahintersteckt, woher die Einreise-Infos kommen und wie die KI-Agenten arbeiten.">
+<Site url="/ueber-uns" seoTitel={seo.seoTitel} beschreibung={seo.meta}>
 
   <!-- 1 · Kopf -->
-  <FotoKopf bild="/bilder/kopf-mauritius.jpg" kicker="Über uns" titel="Calmpass ist auf einer Reise nach" betont="Mauritius" danach="entstanden." />
+  <FotoKopf bild="/bilder/kopf-mauritius.webp" kicker="Über uns" titel="Calmpass ist auf einer Reise nach" betont="Mauritius" danach="entstanden." />
 
   <!-- 2 · Wie alles anfing -->
   <section class="section" aria-labelledby="anfang-titel">
@@ -59,7 +59,7 @@ const faq = kurz.ueberUns; // 3 Fragen, alle auf /faq
   <Ratgeber seite="/ueber-uns" titel="Woher die Infos" betont="kommen" ohneEinleitung ohne={['Wofür wir stehen']} fragen={false} />
 
   <!-- 5 · Schluss-Band -->
-  <Schluss bild="/bilder/kenia.jpg" vorher="Egal, ob du planst wie meine Freundin oder wie ich:" danach="😄" knopf="Gratis-Check starten" href="/gratis-check" />
+  <Schluss bild="/bilder/kenia.webp" vorher="Egal, ob du planst wie meine Freundin oder wie ich:" danach="😄" knopf="Gratis-Check starten" href="/gratis-check" />
 
   <!-- 6 · FAQ zuletzt vor dem Footer -->
   <section class="section" aria-labelledby="faq-titel">

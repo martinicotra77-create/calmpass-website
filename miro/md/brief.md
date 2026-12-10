@@ -1,6 +1,6 @@
 # BRIEF.md · Calmpass Website
 
-**Version 1.10 · 09.12.2026** · Abschnitt „Conversion“ am Ende (Kurs W3 Tag 3: CTA-Map, Formulare, HubSpot-Pipeline, Danke-Seite, Termin). Version 1.9 · 04.12.2026: Kurs Tag 5: Keyword-Map (Schritt 1) und Sales-Page-Skizze am Ende angehängt, finale Texte für Home, Angebot, Über uns, Kontakt in `texte/` (Schritt 2, noch nicht eingebaut), Regeln für Texte in Punkt 4, Produktname Calmpass-Pass. Version 1.8: Keyword-Detektiv: Hauptkeyword „Einreisebestimmungen“ in der Subline des Hero, neue FAQ-Frage „Brauche ich ein Visum für Thailand?“ (Details in `keyword-detektiv.md`). Version 1.7 (03.12.2026): Abgleich mit DESIGN.md 2.3: Homepage-Storyline (Punkt 7) nach den Vorlagen (Agenten als Kartenstapel, Stimmen mit Video und Laufband, Auswahl für die Reiseziele, FAQ mit Suche am Schluss), Quellen-Leiste entfernt (Quellen jetzt im Footer). 1.6: Abgleich mit DESIGN.md 2.2: Punkt 4 „Marke“ auf Look 2.0, Adjektiv „verlässlich“ statt „verspielt“, Section „Stimmen“ als Platzhalter, Sitemap mit `/bausteine`, Technik-Anhang aktualisiert. 1.5: Angebotsseite (Punkt 8) gebaut, mit App-Einblick und Handy-Vorführung. 1.4: Homepage-Storyline (Punkt 7) auf Look 2.0 mit KI-Agenten umgestellt. 1.3: Homepage als erstes Grid gebaut (Kurs Schritt 4), Hero-CTA ist nur noch ein Button. 1.2: Texte der Angebotsseite (Punkt 8) und Über uns (Punkt 9), Beweise (Punkt 10), Kontakt und Danke (Punkt 11) in `texte/`. Enthält auch Punkt 4 „Marke“ (Branding v4, seit Version 1.1). Teil C zeigt nur noch Offenes. Ältere Versionen gelöscht, sie stehen in der Git-Historie.
+**Version 1.11 · 10.12.2026** · Abschnitt „Sales-Page“ am Ende (Kurs W3 Tag 4: Last-Minute und Frühplaner, Headlines, Einwände, Beweise, CTA). Version 1.10 · 09.12.2026: Abschnitt „Conversion“ am Ende (Kurs W3 Tag 3: CTA-Map, Formulare, HubSpot-Pipeline, Danke-Seite, Termin). Version 1.9 · 04.12.2026: Kurs Tag 5: Keyword-Map (Schritt 1) und Sales-Page-Skizze am Ende angehängt, finale Texte für Home, Angebot, Über uns, Kontakt in `texte/` (Schritt 2, noch nicht eingebaut), Regeln für Texte in Punkt 4, Produktname Calmpass-Pass. Version 1.8: Keyword-Detektiv: Hauptkeyword „Einreisebestimmungen“ in der Subline des Hero, neue FAQ-Frage „Brauche ich ein Visum für Thailand?“ (Details in `keyword-detektiv.md`). Version 1.7 (03.12.2026): Abgleich mit DESIGN.md 2.3: Homepage-Storyline (Punkt 7) nach den Vorlagen (Agenten als Kartenstapel, Stimmen mit Video und Laufband, Auswahl für die Reiseziele, FAQ mit Suche am Schluss), Quellen-Leiste entfernt (Quellen jetzt im Footer). 1.6: Abgleich mit DESIGN.md 2.2: Punkt 4 „Marke“ auf Look 2.0, Adjektiv „verlässlich“ statt „verspielt“, Section „Stimmen“ als Platzhalter, Sitemap mit `/bausteine`, Technik-Anhang aktualisiert. 1.5: Angebotsseite (Punkt 8) gebaut, mit App-Einblick und Handy-Vorführung. 1.4: Homepage-Storyline (Punkt 7) auf Look 2.0 mit KI-Agenten umgestellt. 1.3: Homepage als erstes Grid gebaut (Kurs Schritt 4), Hero-CTA ist nur noch ein Button. 1.2: Texte der Angebotsseite (Punkt 8) und Über uns (Punkt 9), Beweise (Punkt 10), Kontakt und Danke (Punkt 11) in `texte/`. Enthält auch Punkt 4 „Marke“ (Branding v4, seit Version 1.1). Teil C zeigt nur noch Offenes. Ältere Versionen gelöscht, sie stehen in der Git-Historie.
 Abschluss Phase 1 (Briefing), Weg B (eigene Sitemap).
 Gliederung nach „BRIEF.md in 10 Minuten“ (Woche 2). Quellen: Cockpit Part 1 (`notizen/calmpass-cockpit/` im Second Brain), `fundament.md`, `website-job.md`, `sitemap.md`, `src/data/pages.mjs`, Wireframes in `src/pages/`, `../Calmpass_Core_Architecture.html` (Anhang C).
 
@@ -497,3 +497,79 @@ Deal-Wert: **offen** (nach dem Pricing der Pass-Preis).
 - Double-Opt-in und Mail-Strecken A/B (Woche 7)
 - HubSpot-Tracking und Analytics mit Consent-Banner (Freitag)
 - Formular-, CRM- und Termin-Tool in der Datenschutzerklärung nennen (Freitag)
+
+---
+
+## Sales-Page (Kurs Woche 3, Tag 4 · 10.12.2026)
+
+Aus dem Leitfaden „Gefunden werden und verkaufen“, Schritt 1, Phase 1. ✅ Von mir bestätigt am 10.12.2026. Es gibt **zwei** Sales-Pages, eine pro Persona, beide mit demselben Angebot. Grundlage ist die Sales-Page-Skizze oben.
+
+### Gemeinsam für beide
+
+- **Angebot:** Gratis-Check (Liste für Ziel und Datum per Mail), danach die Testwoche (7 Tage alles testen, Start nach Wahl)
+- **Traffic später:** Instagram (Reel, Post, DM per Stichwort), Social Ads, Newsletter, QR-Code. Nicht über Google, darum noindex, kein Menü, nirgends verlinkt (Ausnahme: `/welcher-typ`)
+- **Preisrahmen:** Calmpass-Pass ca. 10–12 € pro Reise, kein Abo. Kommt aus `src/data/preise.mjs`, feste Preise nach dem Pricing
+- **CTA:** **„Meine Liste anfordern“** (3 Wörter), Ziel ist das HubSpot-Formular „Gratis-Check“ unten auf der Seite → `/danke`. Variante A (gleiches Formular, die Seite der Einsendung steht in HubSpot unter Aktivitäten). Der Reisetyp wird aus dem Abflugdatum berechnet
+- **Beweise, die es wirklich gibt:** offizielle Quellen (Auswärtiges Amt, Visa-Stellen, Botschaften) mit Link und Prüfdatum bei jedem Punkt · 15 Startländer · echte Beispiel-Zeitachse (Kenia bzw. Japan) · Link zur offiziellen Antragsseite mit der offiziellen Gebühr · Gründungsgeschichte (Mauritius). **Offen:** Kundenstimmen, Zahlen zu Nutzer:innen (erst nach der Testphase). Keine Bewertungen, Logos oder erfundenen Zahlen
+- **Deal in HubSpot:** „Sales-Page · Last-Minute“ und „Sales-Page · Frühplaner“, erste Phase der Pipeline („Testwoche geplant“)
+
+### B · Last-Minute `/lp/last-minute` (Tim, Abflug in 6 Wochen oder weniger)
+
+- **Message-Match-Headline (H1):** „Abflug in 3 Wochen? Das musst du heute erledigen.“
+- **Für wen:** Fernreise spontan gebucht, Abflug in 6 Wochen oder weniger. Nicht für Pauschal- und Geschäftsreisen
+- **Drei Einwände mit ehrlicher Antwort:**
+  1. *Googeln ist doch gratis?* Stimmt. Aber du musst selbst herausfinden, welche Seite offiziell ist und was zuerst kommt. Calmpass sortiert das mit Link zur Quelle, und der Gratis-Check kostet auch nichts.
+  2. *Reicht die Zeit überhaupt noch?* Kommt aufs Ziel an. Im Gratis-Check siehst du für dein Datum, was dringend ist und wo es eng wird. Wir versprechen nicht, dass es immer reicht.
+  3. *Ist das ein Abo?* Nein. Der Gratis-Check kostet nichts, den Pass zahlst du einmal pro Reise.
+
+### A · Frühplaner `/lp/fruehplaner` (Mara, Abflug in mehr als 6 Wochen)
+
+- **Message-Match-Headline (H1):** „Freu dich auf Japan, nicht auf die To-do-Liste.“
+- **Für wen:** Fernreise, mehr als 6 Wochen vorher, gern mit Gruppe oder Partner. Nicht für Kurztrips in Europa
+- **Drei Einwände mit ehrlicher Antwort:**
+  1. *Ich hab doch schon eine Liste.* Behalt sie gern. Calmpass prüft dazu, ob sich etwas geändert hat, und sagt dir, was diese Woche dran ist.
+  2. *Stimmen die Infos?* Sie kommen aus offiziellen Quellen wie Auswärtigem Amt, RKI/STIKO und Botschaften, jede mit Link und Prüfdatum. Maßgeblich ist immer die zuständige Stelle.
+  3. *Ist das ein Abo?* Nein. Der Gratis-Check kostet nichts, den Pass zahlst du einmal pro Reise.
+
+### Umgesetzt (10.12.2026)
+
+✅ Beide Seiten nach Leitfaden gebaut (10 Sections, Kopf ohne Menü, Mini-Footer, CTA im Hero, nach „So läuft es ab“ und als Formular am Ende), Texte in `texte/lp-last-minute.md` und `texte/lp-fruehplaner.md` (1.1). Test-Anfrage über `/lp/last-minute` kam in HubSpot an (Formular „Gratis-Check“, Seite im Konversionsnamen), Deal „Sales-Page · Last-Minute“ in „Testwoche geplant“ angelegt (Test). Polieren: kursive Instrument Serif auf Sales-Pages vorgeladen (CLS Last-Minute 0,088 → 0), axe ohne Fehler, CTA am Handy ohne Scrollen sichtbar.
+
+**Offen:** Portrait für „Wer dahintersteht“ · „Endet von allein, du musst nichts kündigen“ in `preise.mjs` prüfen (steht auch auf `/angebot`) · Phase 3 Hero-Varianten bewusst übersprungen.
+
+## SEO-Technik (Kurs Woche 3, Tag 4 · 10.12.2026)
+
+### Schritt 2 · Snippets und OnPage-Check
+
+✅ Titles und Metas gewählt (Empfehlung, nach Snippet-Check der Konkurrenz mit Firecrawl: Behörden und Airlines, alle Sie-Form, ohne Frist und Prüfdatum), eine Quelle: `seo-texte.md`.
+
+| Seite | Title | Meta |
+| --- | --- | --- |
+| Home | Einreisebestimmungen: 15 Fernziele mit Quelle \| Calmpass (56) | Was brauchst du für deine Fernreise? Einreisebestimmungen nach Frist sortiert, jede Regel mit offizieller Quelle. Länder-Check gratis ansehen. (142) |
+| Angebot | Reiseplanung mit KI-Agenten, ohne Abo \| Calmpass (48) | Reiseplanung für Fernreisen mit KI-Agenten: Einreise, Fristen und Dokumente in einer App. Gratis-Check, 7 Tage testen, dann einmal pro Reise zahlen. (148) |
+| Über uns | Calmpass: auf einer Reise nach Mauritius entstanden (51) | Calmpass ist ein Reisebegleiter für Fernreisen, entstanden auf einer Reise nach Mauritius. Lies, wer dahintersteckt und wie wir Quellen prüfen. (143) |
+| Kontakt | Calmpass Kontakt: Antwort in 2 Werktagen (40) | Calmpass Kontakt: Fragen zu Reise, Preisen, Gruppenreisen oder Partnerschaft? Schreib uns, Antwort innerhalb von 2 Werktagen. Jetzt Nachricht senden. (149) |
+
+OnPage-Check (6 Punkte, am gebauten HTML) nach den Fixes überall ok: Home-Subline mit „Einreisebestimmungen“, Angebot-Subline beginnt mit „Reiseplanung mit Calmpass:“, Kontakt verlinkt „So funktioniert Calmpass“ (`/angebot#testwoche`), **alle Fotos als WebP** (unter 200 KB, Kopfbilder unter 300 KB, größtes vorher 837 KB; JPG-Originale in `bilder-roh/jpg-original`, nicht im Repo). Alt-Texte: alle Fotos auf den Hauptseiten sind dekorativ (Hintergründe, App-Vorschau mit Namen daneben) und bleiben leer. Keine URLs geändert.
+
+### Schritt 3 · Technik und Tempo
+
+✅ **Dateien und Regeln:** sitemap.xml (27 Adressen, automatisch aus `pages.mjs`, ohne Sales-Pages, Danke, Bausteine, 404), robots.txt (alles erlaubt, Verweis auf die Sitemap, nichts gesperrt), noindex auf Sales-Pages und Danke, **canonical auf jeder Seite neu** (zeigt auf sich selbst, 404 ohne), 404-Seite, `lang="de"` und Viewport. **Vor dem Livegang:** Platzhalter-Domain `calmpass.de` an zwei Stellen ersetzen (`site` in `astro.config.mjs`, Sitemap-Zeile in `public/robots.txt`).
+
+✅ **Tempo Homepage, Mobile** (Lighthouse 13 lokal am Build, Mittel aus 3 Läufen; offizieller PageSpeed-Wert morgen mit Live-URL):
+
+| | Score | LCP | TBT | CLS | FCP | Gewicht |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vorher | 96 | 2,4 s | 140 ms | 0 | 1,1 s | 268 KB |
+| Nachher | 97–98 | 2,0 s | 110–160 ms | 0 | 1,1 s | 182 KB |
+
+Umgesetzt: Kartenstapel-Skript (DreiKarten) und Ratgeber-Karussell messen erst und schreiben dann (kein erzwungenes Layout mehr), Instrument Serif als WOFF2 (je 70 → 28 KB, TTF bleibt als Ersatz), kursive Serif auf Startseite und Sales-Pages vorgeladen, Foto-Band mit Bildmaßen. **Verworfen:** CSS ins HTML einbetten (`inlineStylesheets: 'always'`) hat LCP verbessert, aber TBT auf ca. 350 ms verschlechtert (Score 90–92), darum zurückgenommen. Bewegung aus DESIGN.md unverändert.
+
+✅ **Browser-Check (Phase 3):** Home, Angebot und Last-Minute bei 390 und 1440 px ohne seitliches Überlaufen, CTA am Handy ohne Scrollen sichtbar; ohne JavaScript sind H1, Texte, FAQ und Links lesbar. **Neu: Vorschau beim Teilen** auf allen Seiten (`og:title`, `og:description`, `og:url`, `og:image`, `twitter:card`), Bild `public/og/calmpass.jpg` (1200 × 630, Bangkok-Hero mit Logo, 53 KB). Offen: eigenes Vorschaubild je Sales-Page.
+
+### Schritt 4 · Strukturierte Daten, Entität und GEO
+
+✅ **Strukturierte Daten (10.12.2026):** `Organization` auf jeder Seite (Name „Calmpass“ wie im Impressum, Logo als PNG, Mail, Beschreibung, `@id`), `WebSite` auf der Startseite, `SoftwareApplication` auf `/angebot` (iOS und Android wie die Store-Buttons, **ohne Preis** bis zum finalen Pricing, ohne Bewertungen), `FAQPage` aus den Akkordeons (9 Seiten). Alle 31 Seiten: JSON-LD gültig. **Offen:** `sameAs` mit Social-Profilen, sobald es sie gibt; nach dem Livegang Rich Results Test mit der echten URL.
+✅ **Entität:** Name überall „Calmpass“ (Website, Impressum, Schema, HubSpot-Portal). Social-Profile gibt es noch keine.
+✅ **GEO-Startwert (10.12.2026):** `geo-protokoll.md`, 5 Fragen × ChatGPT, Perplexity, Google. Calmpass 0 von 15 genannt (noch nicht online). Hauptkonkurrent in KI-Antworten: App „Sicher Reisen“ (Auswärtiges Amt, mit Checklisten). Zitiert werden fast nur offizielle Stellen. Nächster Test nach dem Livegang, dann monatlich.
+✅ **Zitierbar (Phase 3, 10.12.2026):** Satz „Calmpass ist …“ jetzt ganz oben auf Home („dein Reisebegleiter für Fernreisen ab Deutschland“) und Angebot („eine App für die Reiseplanung von Fernreisen ab Deutschland“), Quellen auf Home konkret (Auswärtiges Amt, RKI, Botschaften), neue FAQ auf Angebot „Unterschied zur App Sicher Reisen“ (aus dem GEO-Test). **Morgen nach dem Livegang:** Phase 4, Home und Angebot mit Firecrawl als Bot lesen.

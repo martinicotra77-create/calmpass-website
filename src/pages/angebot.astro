@@ -44,25 +44,29 @@ const nutzen = [
 
 
 // Fragen stehen seit 09.12.2026 in src/data/faq.mjs (auch für /faq).
-const faq = kurz.angebot; // 3 Fragen, alle auf /faq
+const faq = kurz.angebot; // 4 Fragen, alle auf /faq
 // schema.org Produkt (09.12.2026, MVP-Checkliste 5). Ohne Preise, solange sie noch „ca.“ sind (Pricing offen).
+// SoftwareApplication (Capstone-Typ App, Kurs W3 Tag 4 Schritt 4): nur was sichtbar auf der Seite steht.
+// Kein offers, solange die Preise nicht final sind („ca. 10–12 €“), keine Bewertungen.
 const produkt = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'Calmpass',
+  url: new URL('/angebot/', Astro.site).href,
   applicationCategory: 'TravelApplication',
-  operatingSystem: 'iOS, Android, Web',
+  operatingSystem: 'iOS, Android', // wie die Store-Buttons auf der Seite (noch „Bald im App Store“ / „Bald bei Google Play“)
+  inLanguage: 'de-DE',
   description: 'Reise-To-do-Liste für Fernreisen: Visum, Impfungen und Dokumente nach Frist sortiert, mit Link zur offiziellen Stelle und Prüfdatum. Gratis-Check und 7 Tage testen, danach ein Pass pro Reise, kein Abo.',
-  brand: { '@type': 'Brand', name: 'Calmpass' },
+  publisher: { '@id': new URL('/#organisation', Astro.site).href },
 };
 ---
 <Site url="/angebot" seoTitel={seo.seoTitel} beschreibung={seo.meta} schemaExtra={produkt}>
 
   <!-- Kopf -->
   <FotoKopf
-    bild="/bilder/kopf-phuket.jpg" kicker="So funktioniert's"
+    bild="/bilder/kopf-phuket.webp" kicker="So funktioniert's"
     titel="Reiseplanung für Fernreisen:" betont="immer das nächste To-do."
-    text="Du sagst uns Reiseziel und Abflugdatum. Wir machen daraus deine Liste: was du brauchst, bis wann, und woher wir das wissen.">
+    text="Calmpass ist eine App für die Reiseplanung von Fernreisen ab Deutschland. Du sagst uns Reiseziel und Abflugdatum. Wir machen daraus deine Liste: was du brauchst, bis wann, und woher wir das wissen.">
     <Knopf href="/gratis-check">Gratis-Check starten</Knopf>
     <Knopf art="glas" href="#preise" data-zu-preisen>Was es kostet</Knopf>
   </FotoKopf>
@@ -114,7 +118,7 @@ const produkt = {
   <section class="section" aria-label="Dokumenten-Tresor und Gruppenreisen">
     <div class="inner zwei">
       <article class="tresor rein" aria-labelledby="tresor-titel">
-        <img src="/bilder/app-hintergrund.jpg" alt="" loading="lazy" />
+        <img src="/bilder/app-hintergrund.webp" alt="" loading="lazy" />
         <div class="tresor-innen">
           <p class="kicker">Dokumenten-Tresor</p>
           <h2 id="tresor-titel">Reisedokumente digital speichern, <em>an einem Ort</em></h2>

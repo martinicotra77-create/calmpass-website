@@ -3,8 +3,8 @@
 @font-face{font-family:"Lexend";src:url("/fonts/lexend-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Lexend";src:url("/fonts/lexend-latin-ext.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20C0,U+2C60-2C7F,U+A720-A7FF}
 /* Instrument Serif (Google Fonts, OFL), lokal eingebunden, kein Abruf bei Google (DSGVO) */
-@font-face{font-family:"Instrument Serif";src:url("/fonts/InstrumentSerif-Regular.ttf") format("truetype");font-display:swap}
-@font-face{font-family:"Instrument Serif";src:url("/fonts/InstrumentSerif-Italic.ttf") format("truetype");font-style:italic;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("/fonts/InstrumentSerif-Regular.woff2") format("woff2"),url("/fonts/InstrumentSerif-Regular.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("/fonts/InstrumentSerif-Italic.woff2") format("woff2"),url("/fonts/InstrumentSerif-Italic.ttf") format("truetype");font-style:italic;font-display:swap}
 
 :root{
   /* Farbe */

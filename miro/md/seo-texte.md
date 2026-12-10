@@ -1,6 +1,6 @@
 # SEO-Texte · alle Seiten in Google
 
-Stand 08.12.2026. Geschrieben nach dem Keywordmapping in `seo-keywordmapping.md` (Abschnitt 3). Hier stehen die Texte für alle Seiten, die Google zeigen soll, auch der für die Länderseite Thailand (Abschnitt 8). Doppelte Fragen, die schon in der FAQ einer Seite stehen, sind herausgenommen.
+Stand 10.12.2026 (Titles und Metas für Home, Angebot, Über uns, Kontakt nach Kurs W3 Tag 4 Schritt 2 neu, Marke am Ende mit „|“; vorher 08.12.2026). Geschrieben nach dem Keywordmapping in `seo-keywordmapping.md` (Abschnitt 3). Hier stehen die Texte für alle Seiten, die Google zeigen soll, auch der für die Länderseite Thailand (Abschnitt 8). Doppelte Fragen, die schon in der FAQ einer Seite stehen, sind herausgenommen.
 
 **So sind die Texte gebaut:**
 - Je Seite: SEO-Titel, Meta-Beschreibung, H1, Fließtext mit H2, FAQ. Primärkeyword in Titel, H1, Meta und erstem Absatz, Sekundärkeywords in H2, FAQ und Text.
@@ -26,8 +26,8 @@ Stand 08.12.2026. Geschrieben nach dem Keywordmapping in `seo-keywordmapping.md`
 **Primärkeyword:** einreisebestimmungen
 **Sekundärkeywords:** einreisebestimmungen fernreise · einreisebestimmungen aktuell · einreisebestimmungen für deutsche · was brauche ich für eine fernreise · reisepass gültigkeit einreise
 
-**SEO-Titel:** Einreisebestimmungen für deine Fernreise · Calmpass
-**Meta:** Einreisebestimmungen für 15 Fernziele: Visum, Impfungen und Fristen für Deutsche, nach Frist sortiert, mit Quelle und Prüfdatum. Der Länder-Check ist gratis.
+**SEO-Titel:** Einreisebestimmungen: 15 Fernziele mit Quelle | Calmpass
+**Meta:** Was brauchst du für deine Fernreise? Einreisebestimmungen nach Frist sortiert, jede Regel mit offizieller Quelle. Länder-Check gratis ansehen.
 
 ### Einreisebestimmungen für deine Fernreise, nach Frist sortiert
 
@@ -77,7 +77,7 @@ Der [Länder-Check](/reiseziele) und der [Gratis-Check](/gratis-check) kosten ni
 **Primärkeyword:** reiseplanung
 **Sekundärkeywords:** reiseplanung mit ki · reiseplanung app · reise to do liste · reisedokumente digital speichern · gruppenreise planen
 
-**SEO-Titel:** Reiseplanung mit KI: So funktioniert Calmpass
+**SEO-Titel:** Reiseplanung mit KI-Agenten, ohne Abo | Calmpass
 **Meta:** Reiseplanung für Fernreisen mit KI-Agenten: Einreise, Fristen und Dokumente in einer App. Gratis-Check, 7 Tage testen, dann einmal pro Reise zahlen.
 
 ### Reiseplanung für Fernreisen, mit KI-Agenten
@@ -279,8 +279,8 @@ Die Angaben gelten für den deutschen Reisepass. Reist jemand mit einem anderen 
 **Primärkeyword:** calmpass
 **Sekundärkeywords:** calmpass erfahrungen · einreiseinfos offizielle quellen · ki reiseplaner seriös
 
-**SEO-Titel:** Über Calmpass: wer dahintersteckt und woher die Infos kommen
-**Meta:** Calmpass ist auf einer Reise nach Mauritius entstanden. Wer dahintersteckt, woher die Einreise-Infos kommen und wie die KI-Agenten arbeiten.
+**SEO-Titel:** Calmpass: auf einer Reise nach Mauritius entstanden
+**Meta:** Calmpass ist ein Reisebegleiter für Fernreisen, entstanden auf einer Reise nach Mauritius. Lies, wer dahintersteckt und wie wir Quellen prüfen.
 
 ### Calmpass ist auf einer Reise nach Mauritius entstanden
 
@@ -313,8 +313,8 @@ Calmpass ist neu. Echte Erfahrungen und Stimmen zeigen wir, sobald die Testphase
 **Primärkeyword:** calmpass kontakt
 **Sekundärkeywords:** calmpass support · calmpass hilfe
 
-**SEO-Titel:** Kontakt · Calmpass
-**Meta:** Fragen zu deiner Reise oder zu Calmpass? Schreib uns über das Formular oder an hallo@calmpass.de. Wir antworten innerhalb von 2 Werktagen.
+**SEO-Titel:** Calmpass Kontakt: Antwort in 2 Werktagen
+**Meta:** Calmpass Kontakt: Fragen zu Reise, Preisen, Gruppenreisen oder Partnerschaft? Schreib uns, Antwort innerhalb von 2 Werktagen. Jetzt Nachricht senden.
 
 ### Kontakt zu Calmpass
 

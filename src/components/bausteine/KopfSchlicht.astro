@@ -1,0 +1,19 @@
+---
+// Baustein „Kopf schlicht“ für Sales-Pages (Kurs W3 Tag 4, 10.12.2026): nur das Logo, ohne Link und ohne Menü,
+// damit niemand die Seite verlässt. Höhe und Logo-Größe wie beim normalen Kopf, damit der Foto-Kopf gleich sitzt.
+---
+<header class="kopf-schlicht">
+  <div class="inner">
+    <img src="/logo/calmpass-logo-kombi-hell.svg" alt="calmpass" width="165" height="40" />
+  </div>
+</header>
+
+<style>
+  .kopf-schlicht{background:var(--c-offwhite);border-bottom:var(--kontur)}
+  .kopf-schlicht .inner{display:flex;align-items:center;min-height:80px}
+  .kopf-schlicht img{height:30px;width:auto}
+  @media (min-width:1024px){
+    .kopf-schlicht .inner{min-height:88px}
+    .kopf-schlicht img{height:34px}
+  }
+</style>

@@ -7,6 +7,8 @@ import '../styles/global.css';
 import '../styles/intro.css'; // Intro mit Wortlogo beim Öffnen der Startseite
 import Kopf from '../components/bausteine/Kopf.astro';
 import Fuss from '../components/bausteine/Fuss.astro';
+import KopfSchlicht from '../components/bausteine/KopfSchlicht.astro';
+import FussSchlicht from '../components/bausteine/FussSchlicht.astro';
 import { byUrl } from '../data/pages.mjs';
 
 const { url, beschreibung, seoTitel } = Astro.props; // Kopf und Fuß sind seit 04.12.2026 auf allen Seiten gleich. // seoTitel: Title-Tag für Google (Keyword-Detektiv 04.12.2026), sonst Standard
@@ -16,31 +18,67 @@ const aktuell = page?.url ?? url;
 const start = aktuell === '/';
 const noindex = page?.bereich === 'versteckt';
 // schema.org (MVP-Checkliste 5 · GEO, 09.12.2026): Organisation auf jeder Seite, dazu was die Seite mitgibt (schemaExtra, z. B. Produkt auf /angebot).
+// Kurs W3 Tag 4, Schritt 4 (10.12.2026): @id verknüpft Organisation, Website und App; Logo als PNG (Google mag kein SVG-Logo).
+// Name exakt wie im Impressum: „Calmpass“. sameAs (Social-Profile) kommt dazu, sobald es Profile gibt.
+const orgId = new URL('/#organisation', Astro.site).href;
 const organisation = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': orgId,
   name: 'Calmpass',
   url: Astro.site?.href,
-  logo: new URL('/logo/favicon.svg', Astro.site).href,
+  logo: new URL('/logo/png/calmpass-bildmarke.png', Astro.site).href,
   email: 'hallo@calmpass.de',
   description: 'Calmpass ist ein Reisebegleiter für Fernreisen: Einreisebestimmungen, Visum, Impfungen und Fristen für dein Reiseziel, mit Quellen von offiziellen Stellen.',
 };
+// Nur auf der Startseite: die Website selbst (ohne Suchfeld, weil es keine Seitensuche gibt)
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': new URL('/#website', Astro.site).href,
+  name: 'Calmpass',
+  url: Astro.site?.href,
+  inLanguage: 'de-DE',
+  publisher: { '@id': orgId },
+};
 const { schemaExtra } = Astro.props;
+// schlicht: Sales-Pages (Kurs W3 Tag 4, 10.12.2026) ohne Menü, Logo ohne Link, Footer nur Impressum und Datenschutz.
+const { schlicht = false } = Astro.props;
+// canonical (Kurs W3 Tag 4, Schritt 3, 10.12.2026): jede Seite zeigt auf sich selbst, mit Schrägstrich am Ende wie in der sitemap.xml.
+// Domain kommt aus astro.config.mjs (site), beim Domainwechsel nur dort ändern. Die 404 bekommt keins.
+const canonical = aktuell === '/404' ? undefined : new URL(Astro.url.pathname.replace(/\/?$/, '/').replace(/\/index\.html\/$/, '/'), Astro.site).href;
+const titelText = seoTitel ?? (start ? 'Calmpass · Dein Reisebegleiter für Fernreisen, mit Quellen von offiziellen Stellen' : `${page?.titel} · Calmpass`);
+const ogBild = new URL('/og/calmpass.jpg', Astro.site).href;
 ---
 <!doctype html>
 <html lang="de">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{seoTitel ?? (start ? 'Calmpass · Dein Reisebegleiter für Fernreisen, mit Quellen von offiziellen Stellen' : `${page?.titel} · Calmpass`)}</title>
+    {canonical && <link rel="canonical" href={canonical} />}
+    <title>{titelText}</title>
     {beschreibung && <meta name="description" content={beschreibung} />}
+    {/* Vorschau beim Teilen (Open Graph, Kurs W3 Tag 4, 10.12.2026): ein Bild für alle Seiten, Text aus Title und Description */}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content="Calmpass" />
+    <meta property="og:title" content={titelText} />
+    {beschreibung && <meta property="og:description" content={beschreibung} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogBild} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Calmpass-Logo vor dem Wat Arun in Bangkok bei Sonnenaufgang" />
+    <meta name="twitter:card" content="summary_large_image" />
     {noindex && <meta name="robots" content="noindex" />}
     <script is:inline type="application/ld+json" set:html={JSON.stringify(organisation)} />
+    {start && <script is:inline type="application/ld+json" set:html={JSON.stringify(website)} />}
     {schemaExtra && <script is:inline type="application/ld+json" set:html={JSON.stringify(schemaExtra)} />}
     <link rel="icon" href="/logo/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin />
-    {start && <link rel="preload" href="/bilder/hero-bangkok.jpg" as="image" />}
+    <link rel="preload" href="/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    {(start || schlicht) && <link rel="preload" href="/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin />} {/* Startseite und Sales-Pages: kursiver Teil der H1 im Hero, sonst springt der Text beim Laden (10.12.2026) */}
+    {start && <link rel="preload" href="/bilder/hero-bangkok.webp" as="image" />}
     <script is:inline>document.documentElement.classList.add('js');</script>
     {start && (
       <script is:inline>
@@ -64,13 +102,13 @@ const { schemaExtra } = Astro.props;
       </div>
     )}
     <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-    <Kopf aktuell={aktuell} />
+    {schlicht ? <KopfSchlicht /> : <Kopf aktuell={aktuell} />}
 
     <main id="inhalt">
       <slot />
     </main>
 
-    <Fuss />
+    {schlicht ? <FussSchlicht /> : <Fuss />}
 
     <script>
       // iPhone (Safari) zeigt :active beim Antippen nur, wenn die Seite auf Berührungen hört

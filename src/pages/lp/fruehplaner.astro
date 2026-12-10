@@ -1,7 +1,7 @@
 ---
 // Landingpage A · Frühplaner (/lp/fruehplaner, versteckt, noindex) im Look 2.0, nur aus Bausteinen (04.12.2026).
-// Aufbau nach der Sales-Page-Skizze in BRIEF.md (10 Abschnitte). Kopf und Footer wie auf allen Seiten, ein CTA
-// „Meine Liste anfordern“ (springt zum Gratis-Check unten), nach jedem zweiten Abschnitt wiederholt.
+// 10.12.2026 (Kurs W3 Tag 4, BRIEF „Sales-Page“): 10 Sections nach Leitfaden, Kopf ohne Menü und Mini-Footer (Site schlicht),
+// ein CTA „Meine Liste anfordern“ dreimal (Hero, nach „So läuft es ab“, Formular am Ende), keine Links weg von der Seite.
 // Keine erfundenen Zahlen, Preise oder Stimmen. 08.12.2026: Texte überarbeitet (Skill copywriting), Beispiel-Zeitachse
 // mit echten Japan-Angaben und Thailand-Änderung aus src/data/laender-angaben.mjs (Auswärtiges Amt, abgerufen 08.12.2026).
 // Texte in texte/lp-fruehplaner.md.
@@ -17,12 +17,26 @@ import PreisKarten from '../../components/bausteine/PreisKarten.astro';
 import Akkordeon from '../../components/bausteine/Akkordeon.astro';
 import GratisCheck from '../../components/bausteine/GratisCheck.astro';
 import Knopf from '../../components/bausteine/Knopf.astro';
+import Schritte from '../../components/bausteine/Schritte.astro';
+import TextBild from '../../components/bausteine/TextBild.astro';
 import { preise, partnerPass } from '../../data/preise.mjs';
 
 const kennst = [
   { icon: 'liste', titel: 'Die Liste von vor 3 Monaten', text: 'Alles drin, sauber sortiert. Aber stimmt das alles noch?' },
   { icon: 'glocke', titel: 'Regeln ändern sich', text: 'Seit dem 15. September 2026 darfst du ohne Visum nur noch 30 Tage in Thailand bleiben. Wer im Sommer geplant hat, hat das vielleicht nicht mitbekommen.' },
   { icon: 'nutzer', titel: 'Alle fragen dich', text: 'Du recherchierst für die ganze Gruppe, und die anderen fragen, was sie noch tun müssen.' },
+];
+
+const blick = [
+  { titel: 'Gratis-Check', text: 'Jede Woche ein To-do per Mail.' },
+  { titel: 'Testwoche', text: '7 Tage die ganze App. Start, wann es dir passt.' },
+  { titel: 'Calmpass-Pass', text: 'ca. 10–12 € pro Reise, einmal zahlen.' },
+];
+
+const ablauf = [
+  { titel: 'Ziel und Abflugdatum eingeben', text: 'Unten im Formular, ohne App und ohne Konto.' },
+  { titel: 'Adresse bestätigen', text: 'Danach kommt jede Woche ein To-do, das nächste zuerst.' },
+  { titel: 'Testwoche, wann es dir passt', text: '7 Tage die ganze App. Wir schlagen dir einen Start vor, zum Beispiel 8 Wochen vor dem Abflug.' },
 ];
 
 const wochen = [
@@ -43,19 +57,28 @@ const bekommst = [
 const einwaende = [
   { frage: 'Ich hab doch schon eine Liste.', antwort: 'Behalt sie gern. Calmpass prüft dazu, ob sich etwas geändert hat, und sagt dir, was diese Woche dran ist.' },
   { frage: 'Stimmen die Infos?', antwort: 'Sie kommen aus offiziellen Quellen wie Auswärtigem Amt, RKI/STIKO und Botschaften, jede mit Link und Prüfdatum. Maßgeblich ist immer die zuständige Stelle.' },
-  { frage: 'Noch eine App?', antwort: 'Der Gratis-Check kommt per Mail, ohne App und ohne Konto. Die App kannst du danach 7 Tage testen.' },
-  { frage: 'Wann muss ich das Visum beantragen?', antwort: 'Das hängt vom Land ab. Die eTA für Kenia zum Beispiel kannst du frühestens drei Monate vor der Abreise beantragen. Die Frist für dein Ziel steht im <a href="/reiseziele">Länder-Check</a>.' },
   { frage: 'Ist das ein Abo?', antwort: 'Nein. Der Gratis-Check kostet nichts, den Calmpass-Pass zahlst du einmal pro Reise.' },
+  { frage: 'Noch eine App?', antwort: 'Der Gratis-Check kommt per Mail, ohne App und ohne Konto. Die App kannst du danach 7 Tage testen.' },
+  { frage: 'Wann muss ich das Visum beantragen?', antwort: 'Das hängt vom Land ab. Die eTA für Kenia zum Beispiel kannst du frühestens drei Monate vor der Abreise beantragen. Die Frist für dein Ziel steht in deinem Gratis-Check.' },
 ];
 ---
-<Site url="/lp/fruehplaner" seoTitel="Fernreise planen: ein To-do pro Woche · Calmpass" beschreibung="Fernreise entspannt planen: jede Woche nur das nächste To-do per Mail, aus offiziellen Quellen, und Bescheid, wenn sich eine Regel ändert.">
+<Site url="/lp/fruehplaner" seoTitel="Fernreise planen: ein To-do pro Woche · Calmpass" beschreibung="Fernreise entspannt planen: jede Woche nur das nächste To-do per Mail, aus offiziellen Quellen, und Bescheid, wenn sich eine Regel ändert." schlicht>
 
   <!-- 1 · Hero -->
-  <FotoKopf bild="/bilder/kopf-fuji.jpg" kicker="Fernreise planen" titel="Freu dich auf Japan," betont="nicht auf die To-do-Liste."
+  <FotoKopf bild="/bilder/kopf-fuji.webp" kicker="Fernreise planen" titel="Freu dich auf Japan," betont="nicht auf die To-do-Liste."
     text="Jede Woche nur das nächste To-do per Mail, aus offiziellen Quellen. Und ändert sich eine Regel für dein Ziel, sagen wir dir Bescheid.">
     <Knopf href="#check">Meine Liste anfordern</Knopf>
     <p class="hinweis" slot="unter">Offizielle Quellen, mit Prüfdatum bei jedem Punkt.</p>
   </FotoKopf>
+
+  <!-- 1b · Auf einen Blick -->
+  <section class="blick" aria-label="Auf einen Blick">
+    <div class="inner">
+      <dl class="blick-liste">
+        {blick.map((b) => <div><dt>{b.titel}</dt><dd>{b.text}</dd></div>)}
+      </dl>
+    </div>
+  </section>
 
   <!-- 2 · Kennst du das? -->
   <section class="section" aria-labelledby="kennst-titel">
@@ -65,18 +88,17 @@ const einwaende = [
     </div>
   </section>
 
-  <!-- 3 + 4 · Was es kostet, nichts zu tun · Die Lösung -->
+  <!-- 3 · Das Angebot am Beispiel (mit „Was es kostet, nichts zu tun“) -->
   <section class="section linien" aria-labelledby="loesung-titel">
     <div class="inner">
       <SektionKopf kicker="Früh planen ist gut" titel="Nachprüfen ist" betont="besser" id="loesung-titel">
         Wer früh plant, aber nicht nachprüft, merkt Änderungen manchmal erst kurz vor dem Abflug. Calmpass schickt dir jede Woche nur das nächste To-do und meldet sich, wenn sich etwas ändert. So sieht das für Japan aus:
       </SektionKopf>
       <Zeitachse punkte={wochen} />
-      <div class="cta-zeile"><Knopf href="#check">Meine Liste anfordern</Knopf></div>
     </div>
   </section>
 
-  <!-- 5 · Was du bekommst -->
+  <!-- 4 · Nutzen: Was du bekommst -->
   <section class="section" aria-labelledby="bekommst-titel">
     <div class="inner raster-zwei">
       <SektionKopf kicker="Was du bekommst" titel="Ein To-do pro Woche," betont="alles an einem Ort" id="bekommst-titel" />
@@ -84,18 +106,29 @@ const einwaende = [
     </div>
   </section>
 
-  <!-- 6 · Beweise -->
-  <section class="section linien" aria-labelledby="beweis-titel">
+  <!-- 5 · So läuft es ab -->
+  <section class="section linien" aria-labelledby="ablauf-titel">
     <div class="inner">
-      <Beweis>Unsere Infos kommen vom Auswärtigen Amt, von offiziellen Visa-Stellen und Botschaften. Bei jedem Punkt siehst du den Link zur Quelle und das Prüfdatum. Calmpass ist neu, Kundenstimmen zeigen wir, sobald die ersten Reisen vorbei sind.</Beweis>
+      <SektionKopf kicker="So läuft es ab" titel="Drei Schritte, dann" betont="läuft es von allein." id="ablauf-titel" />
+      <Schritte schritte={ablauf} />
       <div class="cta-zeile"><Knopf href="#check">Meine Liste anfordern</Knopf></div>
     </div>
   </section>
 
-  <!-- 7 · Für wen, für wen nicht -->
-  <section class="section" aria-labelledby="wen-titel">
+  <!-- 6 · Beweise -->
+  <section class="section" aria-labelledby="beweis-titel">
     <div class="inner">
-      <SektionKopf kicker="Für wen" titel="Passt Calmpass" betont="zu dir?" id="wen-titel" />
+      <Beweis>Unsere Infos kommen vom Auswärtigen Amt, von offiziellen Visa-Stellen und Botschaften. Bei jedem Punkt siehst du den Link zur Quelle und das Prüfdatum. Calmpass ist neu, Kundenstimmen zeigen wir, sobald die ersten Reisen vorbei sind.</Beweis>
+    </div>
+  </section>
+
+  <!-- 7 · Was drin ist und was es kostet (mit „Für wen“) -->
+  <section class="section linien" aria-labelledby="preis-titel">
+    <div class="inner">
+      <SektionKopf kicker="Das Angebot" titel="Erst gratis," betont="dann ohne Abo" id="preis-titel">Der Gratis-Check schickt dir jede Woche ein To-do. Willst du alles auf einmal sehen, teste Calmpass 7 Tage.</SektionKopf>
+      <PreisKarten karten={preise} />
+      <p class="partner-pass" set:html={partnerPass} />
+      <h3 class="wen-titel">Passt Calmpass zu dir?</h3>
       <div class="zwei rein">
         <ChipKarte chip={{ icon: 'kalender', text: 'Für dich', art: 'ok' }} titel="Du fängst mehr als 6 Wochen vorher an." punkte={[{ text: 'Fernreise, gern mit Gruppe' }, { text: 'Du willst entspannt Schritt für Schritt planen' }]} />
         <ChipKarte chip={{ icon: 'x', text: 'Eher nicht' }} titel="Kurztrip in Europa?" punkte={[{ icon: 'x', text: 'Dafür brauchst du Calmpass meist nicht, wir sind für Fernreisen gemacht' }]} />
@@ -103,34 +136,46 @@ const einwaende = [
     </div>
   </section>
 
-  <!-- 8 · Das Angebot -->
-  <section class="section linien" aria-labelledby="preis-titel">
-    <div class="inner">
-      <SektionKopf kicker="Das Angebot" titel="Erst gratis," betont="dann ohne Abo" id="preis-titel">Der Gratis-Check schickt dir jede Woche ein To-do. Willst du alles auf einmal sehen, teste Calmpass 7 Tage.</SektionKopf>
-      <PreisKarten karten={preise} />
-      <p class="partner-pass" set:html={partnerPass} />
-    </div>
-  </section>
-
-  <!-- 9 · Einwände -->
+  <!-- 8 · Einwände und FAQ -->
   <section class="section" aria-labelledby="faq-titel">
     <div class="inner">
       <Akkordeon fragen={einwaende} titel="Bevor du" betont="fragst" titelId="faq-titel" rahmen />
     </div>
   </section>
 
-  <!-- 10 · Abschluss mit Gratis-Check -->
-  <section class="section bg-papier linien" id="check" aria-labelledby="check-titel">
+  <!-- 9 · Wer dahintersteht (Portrait offen, bis dahin Mauritius) -->
+  <section class="section linien" aria-labelledby="wer-titel">
+    <div class="inner">
+      <TextBild kicker="Wer dahintersteht" titel="Calmpass ist auf einer Reise" betont="nach Mauritius entstanden." id="wer-titel" bild="/bilder/kopf-mauritius.webp" alt="Türkises Wasser und Strand auf Mauritius, wo die Idee zu Calmpass entstanden ist.">
+        <p>Hi, ich bin Martina. Meine beste Freundin plant jede Reise Monate im Voraus: Dokumente, Tickets, Impfungen, dazu tausend Tabs und Listen.</p>
+        <p>Für Menschen wie sie habe ich Calmpass gebaut, damit sie nicht mehr alles allein recherchieren muss. Und damit alle anderen entspannt mitplanen können.</p>
+      </TextBild>
+    </div>
+  </section>
+
+  <!-- 10 · Letzter CTA mit Sicherheit und Gratis-Check -->
+  <section class="section bg-papier" id="check" aria-labelledby="check-titel">
     <div class="inner raster-zwei">
-      <SektionKopf kicker="Gratis-Check" titel="Ein To-do pro Woche." betont="Der Rest ist Vorfreude." id="check-titel">
-        Ziel und Abflugdatum eingeben, dann kommt jede Woche das nächste To-do per Mail.
-      </SektionKopf>
+      <div>
+        <SektionKopf kicker="Gratis-Check" titel="Ein To-do pro Woche." betont="Der Rest ist Vorfreude." id="check-titel">
+          Ziel und Abflugdatum eingeben, dann kommt jede Woche das nächste To-do per Mail.
+        </SektionKopf>
+        <p class="sicher">Nach dem Klick kommt eine Mail zum Bestätigen, danach deine Liste. Kostenlos und ohne App. Abmelden kannst du dich über den Link in jeder Mail.</p>
+      </div>
       <GratisCheck id="lp" />
     </div>
   </section>
 </Site>
 
 <style>
+  .blick{padding:var(--s-4) 0;border-bottom:var(--kontur);background:var(--c-weiss)}
+  .blick-liste{display:grid;gap:var(--s-3);margin:0}
+  .blick-liste div{display:grid;gap:2px}
+  .blick-liste dt{font-weight:600;color:var(--c-petrol)}
+  .blick-liste dd{margin:0;color:var(--c-text)}
+  .wen-titel{margin-top:var(--s-6);margin-bottom:var(--s-3)}
+  .sicher{max-width:40ch;margin-top:var(--s-4);font-size:var(--fs-klein);line-height:1.55;color:var(--c-text-2)}
+  @media (min-width:900px){.blick-liste{grid-template-columns:repeat(3,1fr);gap:var(--s-5)}.blick-liste div + div{padding-left:var(--s-5);border-left:var(--kontur)}}
   .linien{border-top:var(--kontur);border-bottom:var(--kontur)}
   .partner-pass{margin-top:var(--s-4);padding:var(--s-3) var(--s-4);border-radius:var(--r-l);background:var(--c-weiss);border:var(--kontur);max-width:none}
   .cta-zeile{margin-top:var(--s-6);display:flex;justify-content:center}

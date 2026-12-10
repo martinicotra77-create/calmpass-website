@@ -15,7 +15,7 @@
 
 - **Kicker:** Dein KI-Reisebegleiter für Fernreisen
 - **H1:** Weit weg reisen. *Einreisebestimmungen im Griff.*
-- **Subline:** Was brauchst du für deine Fernreise? KI-Agenten sammeln Visum, Impfungen und Fristen aus offiziellen Quellen und zeigen dir, was als Nächstes dran ist.
+- **Subline:** Calmpass ist dein Reisebegleiter für Fernreisen ab Deutschland: die Einreisebestimmungen für dein Ziel, gesammelt von KI-Agenten aus offiziellen Quellen, mit dem, was als Nächstes dran ist. (10.12.2026: Hauptkeyword in der Subline, OnPage-Check)
 - **Button:** Länder-Check starten
 - **Hinweis:** 15 Fernziele zum Start. Der Check ist gratis. *(„jedes einzeln geprüft“ erst, wenn die Länderinhalte mit Prüfdatum stehen)*
 
@@ -33,7 +33,7 @@ Ob du neun Monate oder neun Tage vorher anfängst: Eine Fernreise zu planen kost
 
 **H2:** Ein Team, das *für dich mitdenkt.*
 
-Jeder Agent kennt sein Thema und liest dafür offizielle Quellen. Du siehst, was sie finden, und entscheidest selbst.
+Jeder Agent kennt sein Thema und liest dafür offizielle Quellen wie Auswärtiges Amt, RKI und die Botschaften. Du siehst, was sie finden, und entscheidest selbst.
 
 - **Visa & Einreise:** Prüft, ob du ein Visum oder eine Einreisegenehmigung brauchst und bis wann. Beantragen kannst du nur auf der offiziellen Seite, wir verlinken sie.
 - **Gesundheit & Impfungen:** Zeigt die offiziellen Empfehlungen für dein Ziel und rechnet Fristen vom Abflug zurück. Was du persönlich brauchst, klärt die reisemedizinische Beratung.

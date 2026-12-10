@@ -22,10 +22,18 @@ const { karten, stapeln = false, hervor = stapeln, class: extra, ...rest } = Ast
   document.querySelectorAll<HTMLElement>('[data-drei-stapel]').forEach((liste) => {
     const plaetze = [...liste.querySelectorAll<HTMLElement>(':scope > li')];
     const schmal = matchMedia('(max-width: 1023px)');
-    const pruefe = () => plaetze.forEach((p) => {
-      const oben = parseFloat(getComputedStyle(p).top) || 0;
-      p.classList.toggle('oben', schmal.matches && p.getBoundingClientRect().top <= oben + 1);
-    });
+    // 10.12.2026 (Tempo, Kurs W3 Tag 4): erst alle Karten messen, dann alle Klassen setzen, höchstens einmal pro Bild
+    // (requestAnimationFrame). Vorher wechselten Lesen und Schreiben ab, das erzwang beim Laden 186 ms Layout.
+    let geplant = false;
+    const pruefe = () => {
+      if (geplant) return;
+      geplant = true;
+      requestAnimationFrame(() => {
+        geplant = false;
+        const werte = plaetze.map((p) => schmal.matches && p.getBoundingClientRect().top <= (parseFloat(getComputedStyle(p).top) || 0) + 1);
+        plaetze.forEach((p, i) => p.classList.toggle('oben', werte[i]));
+      });
+    };
     addEventListener('scroll', pruefe, { passive: true });
     addEventListener('scrollend', pruefe);
     // Die Liste blendet mit kleiner Bewegung ein (.rein), danach noch einmal prüfen

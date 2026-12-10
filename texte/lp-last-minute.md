@@ -1,6 +1,6 @@
 # Texte · Landingpage Last-Minute (`/lp/last-minute`, versteckt, noindex)
 
-**Version 1.0 · 08.12.2026** · aus der Sales-Page-Skizze (BRIEF.md) gebaut am 04.12.2026, am 08.12.2026 überarbeitet (Skill copywriting), von Martina noch gegenzulesen. Für Tim (6 Wochen oder weniger bis zum Abflug), Traffic aus Google und Ads. Ein CTA: **Meine Liste anfordern** (springt zum Gratis-Check unten).
+**Version 1.1 · 10.12.2026** · Sales-Page nach Kurs W3 Tag 4 (neue Sections unten, von Martina laut gelesen und freigegeben). Version 1.0 · 08.12.2026: aus der Sales-Page-Skizze (BRIEF.md) gebaut am 04.12.2026, am 08.12.2026 überarbeitet (Skill copywriting), von Martina noch gegenzulesen. Für Tim (6 Wochen oder weniger bis zum Abflug), Traffic aus Google und Ads. Ein CTA: **Meine Liste anfordern** (springt zum Gratis-Check unten).
 
 Geändert am 08.12.2026: Beispiel-Zeitachse mit echten Kenia-Angaben (Tims Ziel; Auswärtiges Amt, abgerufen am 08.12.2026, `src/data/laender-angaben.mjs`), konkrete Visumfristen Indien und Tansania in der FAQ, „Express-Modus: nur, was bis zu deinem Abflug noch zählt“ statt „was wirklich zählt“.
 
@@ -65,3 +65,29 @@ Der Gratis-Check kommt sofort per Mail. Danach kannst du 7 Tage alles testen. *(
 **H2:** Heute eine Sache erledigen, *den Rest im Blick haben.*
 
 Ziel und Abflugdatum eingeben, dann bekommst du sofort die wichtigsten Punkte per Mail, sortiert nach Frist.
+
+---
+
+## Neu in Version 1.1 (10.12.2026, Kurs W3 Tag 4, Sales-Page nach Leitfaden)
+
+Aufbau jetzt: 1 Hero · 1b Auf einen Blick · 2 Kennst du das? · 3 Angebot am Beispiel · 4 Was du bekommst · 5 So läuft es ab (mit CTA) · 6 Beweise · 7 Preise mit „Passt Calmpass zu dir?“ · 8 Einwände (die drei aus dem BRIEF zuerst) · 9 Wer dahintersteht · 10 Gratis-Check mit Sicherheitszeile. Kopf ohne Menü, Mini-Footer (Impressum, Datenschutz). Keine Links weg von der Seite. „sofort per Mail“ gestrichen (Double-Opt-in).
+
+### 1b · Auf einen Blick
+- **Gratis-Check:** Deine Liste per Mail, das Dringendste oben.
+- **Testwoche:** 7 Tage die ganze App. Endet spätestens 14 Tage vor dem Abflug.
+- **Calmpass-Pass:** ca. 10–12 € pro Reise, einmal zahlen.
+
+### 5 · So läuft es ab: Drei Schritte bis zu *deiner Liste.*
+1. **Ziel und Abflugdatum eingeben.** Unten im Formular, ohne App und ohne Konto.
+2. **Adresse bestätigen, Liste lesen.** Ein Klick in der Mail, dann kommt deine Liste. Das Dringendste steht oben.
+3. **Testwoche starten.** Willst du Erinnerungen und den Express-Modus in der App, teste 7 Tage alles. Bei Abflug in wenigen Wochen am besten gleich.
+
+Button: Meine Liste anfordern
+
+### 9 · Wer dahintersteht: Calmpass ist auf einer Reise *nach Mauritius entstanden.* (Portrait **offen**, bis dahin Mauritius-Foto)
+Hi, ich bin Martina. Organisieren stresst mich, und die Reisevorbereitung habe ich lange vor mir hergeschoben. Meine beste Freundin plant dagegen Monate im Voraus, mit tausend Tabs und Listen.
+
+Calmpass soll uns beiden helfen. Und allen, die spät dran sind wie ich: Du siehst sofort, was zuerst kommt.
+
+### 10 · Sicherheitszeile unter der Einleitung
+Nach dem Klick kommt eine Mail zum Bestätigen, danach deine Liste. Kostenlos und ohne App. Abmelden kannst du dich über den Link in jeder Mail.

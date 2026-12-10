@@ -32,7 +32,7 @@ const fotos: Record<string, string> = { thailand: 'phuket', japan: 'kyoto', keni
 // Clip pro Land (08.12.2026, echte Videos von Pexels): public/clips/<slug>.mp4 + Standbild <slug>.jpg. Fehlt er, bleibt das Foto.
 const hatClip = existsSync(join(process.cwd(), 'public', 'clips', `${land.slug}.mp4`));
 const clip = hatClip ? `/clips/${land.slug}.mp4` : undefined;
-const bild = hatClip ? `/clips/${land.slug}.jpg` : `/bilder/${fotos[land.slug] ?? 'strand'}.jpg`;
+const bild = hatClip ? `/clips/${land.slug}.jpg` : `/bilder/${fotos[land.slug] ?? 'strand'}.webp`;
 const kurz = land.name.replace(/ \(.*\)$/, ''); // „Indonesien (Bali)“ → „Indonesien“
 const seo = seoTexte[`/reiseziele/${land.slug}`];
 

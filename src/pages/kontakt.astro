@@ -29,10 +29,10 @@ const schritte = [
 // Fragen stehen seit 09.12.2026 in src/data/faq.mjs (auch für /faq).
 const faq = kurz.kontakt; // 3 Fragen, alle auf /faq
 ---
-<Site url="/kontakt" seoTitel="Calmpass Kontakt: Frag uns einfach" beschreibung="Fragen zu deiner Reise oder zu Calmpass? Schreib uns über das Formular oder an hallo@calmpass.de. Wir antworten innerhalb von 2 Werktagen.">
+<Site url="/kontakt" seoTitel={seo.seoTitel} beschreibung={seo.meta}>
 
   <!-- 1 · Kopf -->
-  <FotoKopf bild="/bilder/kopf-halong.jpg" kicker="Kontakt" titel="Kontakt zu Calmpass:" betont="Frag uns einfach."
+  <FotoKopf bild="/bilder/kopf-halong.webp" kicker="Kontakt" titel="Kontakt zu Calmpass:" betont="Frag uns einfach."
     text="Du hast eine Frage zu deiner Reise, zu Calmpass oder zum Preis? Auch „Brauche ich wirklich einen Adapter?“ ist erlaubt. 😄 Schreib uns, wir antworten innerhalb von 2 Werktagen." />
 
   <!-- 2 · Kontaktwege -->
@@ -62,7 +62,7 @@ const faq = kurz.kontakt; // 3 Fragen, alle auf /faq
   {termin && (
     <section class="section" id="termin" aria-labelledby="termin-titel">
       <div class="inner">
-        <SektionKopf kicker="Testwoche-Start" titel="Lieber direkt die" betont="Testwoche planen?" id="termin-titel">Du kennst dein Reisedatum schon? Such dir 15 Minuten aus. Wir zeigen dir die App und starten deine Testwoche zu deinem Wunschdatum.</SektionKopf>
+        <SektionKopf kicker="Testwoche-Start" titel="Lieber direkt die" betont="Testwoche planen?" id="termin-titel">Du kennst dein Reisedatum schon? Such dir 15 Minuten aus. Wir zeigen dir die App und starten deine Testwoche zu deinem Wunschdatum. Wie die Testwoche abläuft, steht unter <a href="/angebot#testwoche">So funktioniert Calmpass</a>.</SektionKopf>
         <div class="meetings-iframe-container rein" data-src={`${termin}?embed=true`}></div>
       </div>
     </section>

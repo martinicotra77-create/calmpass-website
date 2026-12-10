@@ -152,8 +152,11 @@ const karten = roh.flatMap((k) => {
     // 08.12.2026: Das Fenster ist so hoch wie die längste Karte (+ Vorschau) und bleibt beim Blättern gleich, die Seite springt nicht.
     // Die Karten behalten ihre eigene Höhe (kein Weißraum in der Karte), unter kürzeren Karten sieht man mehr von der nächsten.
     let hoehe = 0;
+    let oben: number[] = [];
+    // 10.12.2026 (Tempo): Höhen und Positionen in einem Durchgang lesen, erst danach schreiben (sonst rechnet der Browser das Layout zweimal)
     const messen = () => {
       hoehe = Math.max(...karten.map((c) => c.offsetHeight));
+      oben = karten.map((c) => c.offsetTop);
       fenster.style.height = `${hoehe + VORSCHAU}px`;
     };
     const zeige = (i: number, sofort = false) => {
@@ -161,7 +164,7 @@ const karten = roh.flatMap((k) => {
       const karte = karten[jetzt];
       const letzte = jetzt === karten.length - 1;
       k.classList.toggle("ohne-gleiten", sofort || ruhig.matches);
-      spur.style.transform = `translateY(${-karte.offsetTop}px)`;
+      spur.style.transform = `translateY(${-(oben[jetzt] ?? karte.offsetTop)}px)`;
       karten.forEach((c, n) => { c.classList.toggle("ist-aktiv", n === jetzt); c.toggleAttribute("inert", n !== jetzt); });
       zaehler.textContent = `${jetzt + 1} / ${karten.length}`;
       zurueck.disabled = jetzt === 0;

@@ -131,7 +131,8 @@ const md = [
   ['moodboard/leitbild-prompt.md', 'leitbild-prompt', 'Leitbild-Prompt', 'Design', 'Prompt fürs Hero-Bild'],
   ['seo-keywordmapping.md', 'seo-keywordmapping', 'SEO: Keywordmapping', 'Planung', 'Websitestruktur, Keywordrecherche, Keywords pro Seite und Land (08.12.2026)'],
   ['moodboard/bildset-prompts.md', 'bildset-prompts', 'Bildset: KI-Bilder', 'Design', 'Prompts für alle KI-Bilder, Welle 1 und 2 eingebaut (08.12.2026)'],
-  ['seo-texte.md', 'seo-texte', 'SEO-Texte (Ratgeber)', 'Texte', 'SEO-Texte für 8 Seiten, auf der Website als Ratgeber (08.12.2026)'],
+  ['seo-texte.md', 'seo-texte', 'SEO-Texte (Ratgeber)', 'Texte', 'SEO-Texte und Snippets (Title, Description) für 8 Seiten, Stand 10.12.2026'],
+  ['geo-protokoll.md', 'geo-protokoll', 'GEO-Testprotokoll', 'Planung', '5 Fragen an ChatGPT, Perplexity und Google: wird Calmpass genannt? Startwert 10.12.2026'],
   ['texte/home.md', 'text-home', 'Text: Homepage', 'Texte', 'Finale Texte, Kurs Tag 5'],
   ['texte/angebot.md', 'text-angebot', 'Text: Angebot', 'Texte', 'So funktioniert\'s'],
   ['texte/ueber-uns.md', 'text-ueber-uns', 'Text: Über uns', 'Texte', 'Wer dahintersteht'],
@@ -139,8 +140,8 @@ const md = [
   ['texte/kontakt.md', 'text-kontakt', 'Text: Kontakt', 'Texte', 'Fragen und Antwortzeit'],
   ['texte/danke.md', 'text-danke', 'Text: Danke', 'Texte', 'Nach dem Gratis-Check'],
   ['texte/gratis-check.md', 'text-gratis-check', 'Text: Gratis-Check', 'Texte', 'Formular, Liste per Mail'],
-  ['texte/lp-fruehplaner.md', 'text-lp-fruehplaner', 'Text: Landingpage Frühplaner', 'Texte', 'Für Mara, Beispiel Japan'],
-  ['texte/lp-last-minute.md', 'text-lp-last-minute', 'Text: Landingpage Last-Minute', 'Texte', 'Für Tim, Beispiel Kenia'],
+  ['texte/lp-fruehplaner.md', 'text-lp-fruehplaner', 'Text: Sales-Page Frühplaner', 'Texte', 'Für Mara, 10 Sections, ohne Menü (10.12.2026)'],
+  ['texte/lp-last-minute.md', 'text-lp-last-minute', 'Text: Sales-Page Last-Minute', 'Texte', 'Für Tim, 10 Sections, ohne Menü (10.12.2026)'],
 ];
 
 rmSync(ziel, { recursive: true, force: true });

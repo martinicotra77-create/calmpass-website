@@ -29,6 +29,7 @@ const { titel, betont, kicker, bild, alt, link, umgedreht = false, id, class: ex
   .text-bild{align-items:center;row-gap:var(--s-5)}
   .tb-text h2{margin-top:14px}
   .tb-inhalt{margin-top:var(--s-3);font-size:var(--fs-gross);color:var(--c-text-2)}
+  .tb-inhalt :global(p + p){margin-top:var(--s-3)} /* mehrere Absätze (Sales-Pages, 10.12.2026) */
   .tb-bild{width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:var(--r-l)}
   @media (min-width:1024px){.text-bild{column-gap:var(--s-7)}.umgedreht .tb-bild{order:-1}}
 </style>

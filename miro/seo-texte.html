@@ -39,14 +39,14 @@ img{max-width:100%}
 <body><main>
 <div class="oben"><img src="../public/logo/calmpass-logo-kombi-hell.svg" alt="calmpass"><a class="knopf" href="./">Alle Dokumente</a></div>
 <h1>SEO-Texte · alle Seiten in Google</h1>
-<p>Stand 08.12.2026. Geschrieben nach dem Keywordmapping in <code>seo-keywordmapping.md</code> (Abschnitt 3). Hier stehen die Texte für alle Seiten, die Google zeigen soll, auch der für die Länderseite Thailand (Abschnitt 8). Doppelte Fragen, die schon in der FAQ einer Seite stehen, sind herausgenommen.</p>
+<p>Stand 10.12.2026 (Titles und Metas für Home, Angebot, Über uns, Kontakt nach Kurs W3 Tag 4 Schritt 2 neu, Marke am Ende mit „|“; vorher 08.12.2026). Geschrieben nach dem Keywordmapping in <code>seo-keywordmapping.md</code> (Abschnitt 3). Hier stehen die Texte für alle Seiten, die Google zeigen soll, auch der für die Länderseite Thailand (Abschnitt 8). Doppelte Fragen, die schon in der FAQ einer Seite stehen, sind herausgenommen.</p>
 <p><strong>So sind die Texte gebaut:</strong></p>
 <ul><li>Je Seite: SEO-Titel, Meta-Beschreibung, H1, Fließtext mit H2, FAQ. Primärkeyword in Titel, H1, Meta und erstem Absatz, Sekundärkeywords in H2, FAQ und Text.</li><li>Ton wie in <code>texte/home.md</code>: du, einfache Sprache, nichts versprechen (kein „stressfrei“, „garantiert“, „nie“), höchstens zwei Stellen Humor pro Seite.</li><li>Nur Fakten, die es schon gibt: Länderangaben aus dem Auswärtigen Amt (<code>src/data/laender-angaben.mjs</code>), Preise aus <code>src/data/preise.mjs</code> (noch Spannen mit „ca.“), Faustregel 6 Wochen, Antwortzeit 2 Werktage.</li><li><strong>Eingebaut seit 08.12.2026:</strong> Die Website liest diese Datei beim Bauen (<code>src/data/seo-texte.mjs</code>) und zeigt den Text im Baustein <strong>Ratgeber</strong>, Titel und Meta kommen ebenfalls von hier (außer Über uns und Kontakt). Abschnitte, die schon auf der Seite stehen, sind dort ausgeblendet. Die Fragen hängen an der FAQ der Seite. <strong>Format beim Ändern einhalten</strong> (siehe Kommentar in <code>seo-texte.mjs</code>), dann <code>node veroeffentlichen.mjs</code>.</li></ul>
 <div class="tab"><table><thead><tr><th>Seite</th><th>Primärkeyword</th><th>Wörter (ab H1, nachgezählt)</th></tr></thead><tbody><tr><td>Home <code>/</code></td><td>einreisebestimmungen</td><td>549</td></tr><tr><td>So funktioniert's <code>/angebot</code></td><td>reiseplanung</td><td>480</td></tr><tr><td>Länder-Check <code>/reiseziele</code></td><td>einreisebestimmungen nach land</td><td>416</td></tr><tr><td>Welcher Typ bist du? <code>/welcher-typ</code></td><td>fernreise vorbereiten</td><td>438</td></tr><tr><td>Gratis-Check <code>/gratis-check</code></td><td>checkliste fernreise</td><td>336</td></tr><tr><td>Über uns <code>/ueber-uns</code></td><td>calmpass</td><td>329</td></tr><tr><td>Kontakt <code>/kontakt</code></td><td>calmpass kontakt</td><td>322</td></tr><tr><td>Länderseite Thailand <code>/reiseziele/thailand</code></td><td>einreise thailand</td><td>835</td></tr></tbody></table></div>
 <hr>
 <h2>1 · Home <code>/</code></h2>
 <p><strong>Primärkeyword:</strong> einreisebestimmungen <strong>Sekundärkeywords:</strong> einreisebestimmungen fernreise · einreisebestimmungen aktuell · einreisebestimmungen für deutsche · was brauche ich für eine fernreise · reisepass gültigkeit einreise</p>
-<p><strong>SEO-Titel:</strong> Einreisebestimmungen für deine Fernreise · Calmpass <strong>Meta:</strong> Einreisebestimmungen für 15 Fernziele: Visum, Impfungen und Fristen für Deutsche, nach Frist sortiert, mit Quelle und Prüfdatum. Der Länder-Check ist gratis.</p>
+<p><strong>SEO-Titel:</strong> Einreisebestimmungen: 15 Fernziele mit Quelle | Calmpass <strong>Meta:</strong> Was brauchst du für deine Fernreise? Einreisebestimmungen nach Frist sortiert, jede Regel mit offizieller Quelle. Länder-Check gratis ansehen.</p>
 <h3>Einreisebestimmungen für deine Fernreise, nach Frist sortiert</h3>
 <p>Du planst eine Fernreise und fragst dich, welche Einreisebestimmungen für dich gelten? Calmpass zeigt dir für 15 Fernziele, was du brauchst: Reisepass, Visum oder Einreisegenehmigung, Impfungen und Formulare. Alles steht auf einer Zeitachse, sortiert danach, wann du es erledigen musst. Die Angaben gelten für Reisende mit deutschem Pass und kommen vom Auswärtigen Amt. Bei jedem Punkt siehst du die Quelle und das Datum, an dem wir sie geprüft haben.</p>
 <h3>Was brauche ich für eine Fernreise?</h3>
@@ -68,7 +68,7 @@ img{max-width:100%}
 <hr>
 <h2>2 · So funktioniert's <code>/angebot</code></h2>
 <p><strong>Primärkeyword:</strong> reiseplanung <strong>Sekundärkeywords:</strong> reiseplanung mit ki · reiseplanung app · reise to do liste · reisedokumente digital speichern · gruppenreise planen</p>
-<p><strong>SEO-Titel:</strong> Reiseplanung mit KI: So funktioniert Calmpass <strong>Meta:</strong> Reiseplanung für Fernreisen mit KI-Agenten: Einreise, Fristen und Dokumente in einer App. Gratis-Check, 7 Tage testen, dann einmal pro Reise zahlen.</p>
+<p><strong>SEO-Titel:</strong> Reiseplanung mit KI-Agenten, ohne Abo | Calmpass <strong>Meta:</strong> Reiseplanung für Fernreisen mit KI-Agenten: Einreise, Fristen und Dokumente in einer App. Gratis-Check, 7 Tage testen, dann einmal pro Reise zahlen.</p>
 <h3>Reiseplanung für Fernreisen, mit KI-Agenten</h3>
 <p>Bei der Reiseplanung für eine Fernreise geht es um mehr als Flug und Hotel. Visum, Impfungen, Formulare und Fristen haben jeweils ihren eigenen Zeitpunkt, und wer sie verpasst, steht im schlimmsten Fall am Gate und kommt nicht weiter. Calmpass ist eine App für genau diesen Teil der Reiseplanung. KI-Agenten sammeln die Einreisebestimmungen für dein Ziel aus offiziellen Quellen, rechnen die Fristen ab deinem Abflugdatum zurück und zeigen dir, was als Nächstes dran ist.</p>
 <h3>So läuft die Reiseplanung mit Calmpass</h3>
@@ -149,7 +149,7 @@ img{max-width:100%}
 <hr>
 <h2>6 · Über uns <code>/ueber-uns</code></h2>
 <p><strong>Primärkeyword:</strong> calmpass <strong>Sekundärkeywords:</strong> calmpass erfahrungen · einreiseinfos offizielle quellen · ki reiseplaner seriös</p>
-<p><strong>SEO-Titel:</strong> Über Calmpass: wer dahintersteckt und woher die Infos kommen <strong>Meta:</strong> Calmpass ist auf einer Reise nach Mauritius entstanden. Wer dahintersteckt, woher die Einreise-Infos kommen und wie die KI-Agenten arbeiten.</p>
+<p><strong>SEO-Titel:</strong> Calmpass: auf einer Reise nach Mauritius entstanden <strong>Meta:</strong> Calmpass ist ein Reisebegleiter für Fernreisen, entstanden auf einer Reise nach Mauritius. Lies, wer dahintersteckt und wie wir Quellen prüfen.</p>
 <h3>Calmpass ist auf einer Reise nach Mauritius entstanden</h3>
 <p>Hi, ich bin Martina. Meine beste Freundin und ich reisen ständig zusammen, mal kurz, mal weit weg. Bei unserer Reise nach Mauritius ist mir klar geworden, wie unterschiedlich wir planen. Sie fängt Monate vorher an und kümmert sich um alles: Dokumente, Tickets, Impfungen. Dafür hat sie tausend Tabs, Listen und Folien. Ich helfe mit, aber nicht so, wie ich gern würde, weil mich das ganze Organisieren stresst und ich es vor mir herschiebe.</p>
 <p>Da kam mir die Frage: Warum gibt es nichts, das uns beiden hilft? Ihr, damit sie nicht alles allein recherchieren muss, und mir, damit ich entspannt mitplanen kann. Daraus ist Calmpass geworden.</p>
@@ -164,7 +164,7 @@ img{max-width:100%}
 <hr>
 <h2>7 · Kontakt <code>/kontakt</code></h2>
 <p><strong>Primärkeyword:</strong> calmpass kontakt <strong>Sekundärkeywords:</strong> calmpass support · calmpass hilfe</p>
-<p><strong>SEO-Titel:</strong> Kontakt · Calmpass <strong>Meta:</strong> Fragen zu deiner Reise oder zu Calmpass? Schreib uns über das Formular oder an hallo@calmpass.de. Wir antworten innerhalb von 2 Werktagen.</p>
+<p><strong>SEO-Titel:</strong> Calmpass Kontakt: Antwort in 2 Werktagen <strong>Meta:</strong> Calmpass Kontakt: Fragen zu Reise, Preisen, Gruppenreisen oder Partnerschaft? Schreib uns, Antwort innerhalb von 2 Werktagen. Jetzt Nachricht senden.</p>
 <h3>Kontakt zu Calmpass</h3>
 <p>Du hast eine Frage zu deiner Reise, zur App oder zum Preis? Schreib uns über das Kontaktformular oder per Mail an hallo@calmpass.de. Wir antworten innerhalb von zwei Werktagen. Auch kleine Fragen sind willkommen, zum Beispiel „Brauche ich für Japan wirklich einen Adapter?“ 😄</p>
 <h3>Calmpass Support: wobei wir helfen</h3>
