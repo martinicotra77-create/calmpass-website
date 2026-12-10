@@ -1,0 +1,46 @@
+---
+// Baustein „Logo-Link“ (10.12.2026, Wunsch Martina): klickbares Calmpass-Logo, führt zur Startseite.
+// Eine Komponente für Kopf und Footer, damit beide gleich aussehen und sich gleich bewegen.
+// Bewegung: blendet beim Laden sanft ein, hebt und vergrößert sich beim Drüberfahren leicht,
+// drückt sich beim Klick ein. Bei „weniger Bewegung“ nur ein leichtes Ausblassen beim Drüberfahren.
+// Genutzt von KopfSchlicht und FussSchlicht (Sales-Pages).
+interface Props {
+  variante?: 'hell' | 'dunkel'; // hell = Logo für helle Flächen (Navy-Schrift), dunkel = für Navy-Flächen (weiße Schrift)
+  hoehe?: number;               // Logo-Höhe in px am Handy
+  hoeheGross?: number;          // Logo-Höhe in px ab 1024 px
+  class?: string;
+}
+const { variante = 'hell', hoehe = 30, hoeheGross = 34, class: extra } = Astro.props;
+---
+<a class:list={['logo-link', extra]} href="/" aria-label="Zurück zur Startseite" style={`--logo-h:${hoehe}px;--logo-h-gross:${hoeheGross}px`}>
+  <img src={`/logo/calmpass-logo-kombi-${variante}.svg`} alt="" width="165" height="40" />
+</a>
+
+<style>
+  .logo-link{
+    display:inline-flex;align-items:center;min-height:44px;border-radius:10px;cursor:pointer;
+    animation:logo-rein 600ms var(--ease) both;
+  }
+  .logo-link img{
+    height:var(--logo-h);width:auto;max-width:none;display:block;
+    transform-origin:left center;
+    transition:transform var(--t-normal) var(--ease),opacity var(--t-schnell) var(--ease);
+  }
+  @media (hover:hover){
+    .logo-link:hover img{transform:translateY(-2px) scale(1.04)}
+  }
+  .logo-link:focus-visible img{transform:translateY(-2px) scale(1.04)}
+  .logo-link:active img{transform:scale(.96);transition-duration:var(--t-schnell)}
+  @media (min-width:1024px){
+    .logo-link img{height:var(--logo-h-gross)}
+  }
+  @keyframes logo-rein{
+    from{opacity:0;transform:translateY(4px)}
+    to{opacity:1;transform:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .logo-link{animation:none}
+    .logo-link img,.logo-link:hover img,.logo-link:focus-visible img,.logo-link:active img{transform:none}
+    @media (hover:hover){.logo-link:hover img{opacity:.8}}
+  }
+</style>
