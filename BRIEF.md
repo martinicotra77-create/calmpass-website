@@ -533,6 +533,8 @@ Aus dem Leitfaden „Gefunden werden und verkaufen“, Schritt 1, Phase 1. ✅ V
 
 ### Umgesetzt (10.12.2026)
 
+Logo oben und im Mini-Footer führt zur Startseite (Wunsch Martina, 10.12.2026), sonst weiterhin kein Menü.
+
 ✅ Beide Seiten nach Leitfaden gebaut (10 Sections, Kopf ohne Menü, Mini-Footer, CTA im Hero, nach „So läuft es ab“ und als Formular am Ende), Texte in `texte/lp-last-minute.md` und `texte/lp-fruehplaner.md` (1.1). Test-Anfrage über `/lp/last-minute` kam in HubSpot an (Formular „Gratis-Check“, Seite im Konversionsnamen), Deal „Sales-Page · Last-Minute“ in „Testwoche geplant“ angelegt (Test). Polieren: kursive Instrument Serif auf Sales-Pages vorgeladen (CLS Last-Minute 0,088 → 0), axe ohne Fehler, CTA am Handy ohne Scrollen sichtbar.
 
 **Offen:** Portrait für „Wer dahintersteht“ · „Endet von allein, du musst nichts kündigen“ in `preise.mjs` prüfen (steht auch auf `/angebot`) · Phase 3 Hero-Varianten bewusst übersprungen.
