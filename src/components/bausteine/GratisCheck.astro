@@ -21,7 +21,7 @@ const { land, id = 'gc', knopf = 'Meine Liste anfordern', class: extra } = Astro
   <Feld id={`${id}-datum`} label="Abflugdatum" type="date" required data-hs="abflugdatum" hilfe="Mehr als 6 Wochen bis zum Abflug: jede Woche ein To-do. 6 Wochen oder weniger: sofort das Wichtigste." />
   <Feld id={`${id}-mail`} label="E-Mail" type="email" autocomplete="email" placeholder="name@beispiel.de" required data-hs="email" hilfe="Du bekommst erst eine Mail zum Bestätigen. Kein Konto nötig." />
   <Feld id={`${id}-ok`} art="haken" label='Ich bin einverstanden, dass ihr mir meine Liste per Mail schickt. Abmelden geht jederzeit. (<a href="/datenschutz">Datenschutz</a>)' required />
-  <p class="hs-fehler" data-hs-fehler hidden role="alert">Das hat gerade nicht geklappt. Versuch es bitte gleich noch einmal oder schreib uns an hallo@calmpass.de.</p>
+  <p class="hs-fehler" data-hs-fehler hidden role="alert">Das hat gerade nicht geklappt. Versuch es bitte gleich noch einmal oder schreib uns an hallocalmpass@gmail.com.</p>
   <Knopf type="submit">{knopf}</Knopf>
 </form>
 

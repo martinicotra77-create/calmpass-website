@@ -318,7 +318,7 @@ Calmpass ist neu. Echte Erfahrungen und Stimmen zeigen wir, sobald die Testphase
 
 ### Kontakt zu Calmpass
 
-Du hast eine Frage zu deiner Reise, zur App oder zum Preis? Schreib uns über das Kontaktformular oder per Mail an hallo@calmpass.de. Wir antworten innerhalb von zwei Werktagen. Auch kleine Fragen sind willkommen, zum Beispiel „Brauche ich für Japan wirklich einen Adapter?“ 😄
+Du hast eine Frage zu deiner Reise, zur App oder zum Preis? Schreib uns über das Kontaktformular oder per Mail an hallocalmpass@gmail.com. Wir antworten innerhalb von zwei Werktagen. Auch kleine Fragen sind willkommen, zum Beispiel „Brauche ich für Japan wirklich einen Adapter?“ 😄
 
 ### Calmpass Support: wobei wir helfen
 

@@ -3,7 +3,7 @@
 // Fragen aus dem SEO-Text kommen weiter aus seo-texte.md (seoTexte[url].fragen).
 import { seoTexte } from './seo-texte.mjs';
 
-const mail = 'hallo@calmpass.de';
+const mail = 'hallocalmpass@gmail.com';
 const seo = (url) => seoTexte[url]?.fragen ?? [];
 
 export const start = [

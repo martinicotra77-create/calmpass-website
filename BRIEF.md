@@ -182,7 +182,7 @@ Texte ✅ (02.12.2026): `texte/ueber-uns.md`.
 - **Gratis-Check-Formular** ✅: Reiseziel (Auswahl 15), Abflugdatum, E-Mail, Einwilligung · Button „Meine Liste anfordern“ → `/danke`, Liste per Mail. Kein Konto, keine Gesundheitsdaten.
   - Aus dem Abflugdatum: > 6 Wochen = A (jede Woche ein To-do per Mail), ≤ 6 Wochen = B (sofort die dringendsten Punkte) ✅
   - Double-Opt-in ✅
-- **Kontaktformular:** Vorname, E-Mail, Anliegen (Auswahl), Nachricht, Datenschutz-Einwilligung → HubSpot → `/danke?quelle=kontakt` (seit 09.12.2026). Antwortzeit 2 Werktage, Mail hallo@calmpass.de (ausgedacht fürs Capstone) ✅ · Text: `texte/kontakt.md`
+- **Kontaktformular:** Vorname, E-Mail, Anliegen (Auswahl), Nachricht, Datenschutz-Einwilligung → HubSpot → `/danke?quelle=kontakt` (seit 09.12.2026). Antwortzeit 2 Werktage, Mail hallocalmpass@gmail.com (Projekt-Gmail, seit 11.12.2026) ✅ · Text: `texte/kontakt.md`
 - **Terminbuchung:** HubSpot Meetings „Calmpass Testwoche-Start“, 15 Min. (seit 09.12.2026, Details im Abschnitt „Conversion“ am Ende; Link `meetings-eu1.hubspot.com/martina-nicotra`, eingebunden auf `/danke` und `/kontakt`)
 - **Danke-Seite:** `/danke`, bestätigt den Gratis-Check und nennt den nächsten Schritt. Text ✅ 1.1: `texte/danke.md`, Testwoche „jetzt“ oder „Wunschtermin“ („Jetzt starten“ → `/angebot#testwoche`, „Testwoche planen“ → Terminbuchung, sobald der Link steht). Seit 09.12.2026 eigene Variante nach dem Kontaktformular
 - **CRM/Mail-Tool:** HubSpot Free (seit 09.12.2026, Abschnitt „Conversion“ am Ende). Mail-Strecken und Double-Opt-in in Woche 7. Muss können: Double-Opt-in, zwei Mail-Strecken A und B, Felder E-Mail, Reiseziel, Abflugdatum, Cluster A/B, Quelle (Seite/LP).
@@ -317,7 +317,7 @@ Ton: wie eine Freundin, die sich auskennt. Nichts versprechen, keine festen Visa
 3. *Ist Calmpass eine Behörde?* Nein. Calmpass ist keine Behörde und keine Rechtsberatung, Anträge stellst du immer auf der offiziellen Seite, die wir verlinken.
 
 **Kontakt**
-1. *Wie erreiche ich Calmpass?* Über das Kontaktformular oder per Mail an hallo@calmpass.de.
+1. *Wie erreiche ich Calmpass?* Über das Kontaktformular oder per Mail an hallocalmpass@gmail.com.
 2. *Wie schnell antwortet Calmpass?* Innerhalb von 2 Werktagen.
 3. *Kann Calmpass meine Visa-Frage verbindlich beantworten?* Nein, verbindlich ist nur die zuständige Botschaft oder Behörde. Wir helfen dir, die richtige Stelle und Quelle zu finden.
 
