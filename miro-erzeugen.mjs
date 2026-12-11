@@ -283,7 +283,7 @@ const a = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${te
 const bildLeiste = bilder.length ? `<div class="goal-bilder">${bilder.map((b) => `<a href="screenshots/${b}" target="_blank" rel="noopener"><img src="screenshots/${b}" alt="Calmpass live: ${b.replace('.jpeg', '').replace('-', ' ')}" loading="lazy"></a>`).join('')}</div>` : '';
 const goalBereich = `<section class="goal" aria-labelledby="goal-titel">
 <p class="goal-label">Woche 3 · Showcase</p>
-<h2 id="goal-titel">Goal Achieved: <em>Website</em> · 11.12.2026</h2>
+<h2 id="goal-titel">Goal Achieved: <em>Website</em></h2>
 <div class="goal-raster">
 <div class="goal-karte"><b>1 · Cockpit</b><p>Strategie, Entscheidungen, Werkzeug-Stack, PageSpeed mobil 100, GA4. Neu: Reiter „2.2 Website“ mit Vorgehen und Ergebnis.</p><p>${a('https://martinicotra77-create.github.io/calmpass-cockpit/', 'Cockpit öffnen')}</p></div>
 <div class="goal-karte"><b>2 · Aufbau mit Claude Code</b><p>In Phasen mit STOPP gebaut: Briefing → Design → Build → Conversion → SEO/GEO → Launch. Die wichtigsten Etappen:</p><ol><li>${a(L + '/miro/brief.html', 'BRIEF: Website-Job, Sitemap, Keyword-Map')}</li><li>${a(L + '/miro/design.html', 'DESIGN: Farben, Schriften, Bausteine')}</li><li>${a(L + '/website/bausteine/', 'Stil-Board aller Bausteine')}</li><li>${a(L + '/miro/geo-protokoll.html', 'GEO-Testprotokoll mit Startwert')}</li></ol></div>
@@ -303,7 +303,7 @@ ${bildLeiste}
 </div>
 </section>
 <style>
-.goal{margin:28px 0 8px;padding:28px;border-radius:24px;background:#fff;border:1px solid rgba(14,47,78,.12)}
+.goal{margin:56px 0 8px;padding:28px;border-radius:24px;background:#fff;border:1px solid rgba(14,47,78,.12)}
 .goal-label{margin:0 0 6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#1F6B70}
 .goal h2{margin-top:0}
 .goal-raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
@@ -321,9 +321,9 @@ const uebersicht = `<p class="leise" style="margin:0 0 8px;font-size:13px;letter
 <h1>Calmpass · <em>alle Dokumente</em></h1>
 <p class="leise">Jeder Link lässt sich ohne Anmeldung öffnen und in Miro einbetten. „Öffnen“ zeigt das Dokument lesbar im Browser, „MD“ lädt die Markdown-Datei, „GitHub“ zeigt sie formatiert im Repository.</p>
 <p><strong>Website live (seit 11.12.2026):</strong> <a href="https://martinicotra77-create.github.io/calmpass-website/website/" target="_blank" rel="noopener">martinicotra77-create.github.io/calmpass-website/website/</a></p>
-${goalBereich}
 ${Object.entries(karten).filter(([, k]) => k.length).map(([b, k]) => `<h2>${namen[b]}</h2><div class="karten">${k.map((x) => `<div class="karte"><b>${x.titel}</b>${x.text ? `<span>${x.text}</span>` : ''}<div class="links"><a href="${x.html}">${x.html.endsWith('.zip') ? 'ZIP' : 'Öffnen'}</a>${x.md ? `<a href="${x.md}">MD</a><a href="${x.github}">GitHub</a>` : ''}</div></div>`).join('')}</div>`).join('\n')}
 ${tabBereich}
+${goalBereich}
 <p class="leise" style="margin-top:48px;font-size:14px">Stand: ${new Date().toLocaleDateString('de-DE')}. Wird bei jedem Veröffentlichen neu erzeugt.</p>`;
 writeFileSync(join(ziel, 'index.html'), seite('Alle Dokumente', uebersicht, false));
 console.log(`Fertig: ${md.length} MD-Dateien als HTML und MD in ${ziel}/, Übersicht ${ziel}/index.html.`);
