@@ -131,7 +131,7 @@ Deine Liste merkt nicht, wenn sich eine Einreiseregel ändert. Calmpass meldet s
 **Sekundärkeywords:** einreisebestimmungen länder übersicht · visum für deutsche welche länder · fernreiseziele einreise
 
 **SEO-Titel:** Einreisebestimmungen nach Land: 15 Fernziele im Überblick
-**Meta:** Einreisebestimmungen nach Land für Deutsche: Wo du ein Visum brauchst, wo eine Online-Genehmigung reicht und wo nichts. 15 Fernziele mit Quelle und Prüfdatum.
+**Meta:** Einreisebestimmungen nach Land für Deutsche: Wo du ein Visum brauchst, wo eine Online-Genehmigung reicht und wo nichts. 15 Fernziele mit Quelle.
 
 ### Einreisebestimmungen nach Land: 15 Fernziele im Überblick
 

@@ -539,6 +539,47 @@ Logo oben und im Mini-Footer führt zur Startseite, mit derselben Hover-Animatio
 
 Ohne Portrait (entschieden 11.12.2026). „Endet von allein, du musst nichts kündigen“ bestätigt (11.12.2026).
 
+## Kampagne (Kurs Woche 3, Tag 4, Fallbeispiel Coach Mia · 11.12.2026)
+
+Logik von Coach Mia auf Calmpass übertragen. Capstone-Typ: **App (B2C)**. Grundlage: Conversion, Kommerz-Map, Product Ladder und Sales Cycle oben. Keine erfundenen Zahlen, Lücken stehen als „offen“. Keine künstliche Verknappung. Entwurf von Claude, **von Martina zu prüfen**.
+
+### Phase 1 · Kampagnen-Landkarte
+
+**„Masterclass“-Moment von Calmpass:** die **Testwoche mit Startzeitpunkt nach Wahl**. Bei Mia macht die Live-Masterclass aus Followern Interessent:innen, bei Calmpass macht die Testwoche aus einer Gratis-Liste das Erlebnis „Die App nimmt mir die Fristen ab“. Bei der App-Zeile im Fallbeispiel heißt das „Live-Demo, Beta-Launch“, bei uns ist es der Termin „Calmpass Testwoche-Start“ (15 Min., HubSpot Meetings) oder der sofortige Start auf `/danke`.
+
+| # | Phase | Was Calmpass tut | Seite oder Werkzeug | Funnel-Stufe |
+| --- | --- | --- | --- | --- |
+| 0 | Gefunden werden (laufend) | Länderseiten mit Einreiseregeln und Quelle, später Instagram (Reels, DM per Stichwort), Funke Japan-Gruppen | Google → `/reiseziele/[land]`, Home, später Instagram | Awareness |
+| 1 | Liste holen | Gratis-Check: Ziel, Datum, E-Mail → Liste per Mail | Länderseite, `/gratis-check`, Sales-Pages `/lp/last-minute`, `/lp/fruehplaner` (für Instagram, Ads, Newsletter, QR) | Consideration (Lead) |
+| 2 | Testwoche planen | Sofort starten oder Wunschtermin buchen | `/danke` mit HubSpot-Terminbuchung | Decision (Deal „Testwoche geplant“) |
+| 3 | Testwoche erleben | 7 Tage alles testen (Pass Plus), App schlägt ca. 8 Wochen vor Abflug vor | App, Push und Mail | Decision (Deal „Testwoche läuft“) |
+| 4 | Pass kaufen | Einmal pro Reise zahlen, Partner-Pass als Order Bump | Kasse in der App, Preise auf `/angebot` | Decision (Deal „Pass gekauft“) |
+| 5 | Begleiten und Upgrade | Änderungs-Alarm, Upsell Pass Plus 14 Tage vor Abflug, Cross-Sell eSIM/Versicherung | App, Mail | Retention |
+| 6 | Weitersagen | Story „Ohne Panik am Gate ✓“, Begleitung einladen, Rückblick | App, Rückblick-Mail | Advocacy |
+
+### Phase 2 · Seiten
+
+| Seite | Ziel | CTA | Stand |
+| --- | --- | --- | --- |
+| Website (Home, Länderseiten, Angebot, FAQ, Über uns) | gefunden werden, Vertrauen | Länder-Check starten / Gratis-Check starten | ✅ live |
+| Sales-Page 1 (Anmeldung) = Gratis-Check-Sales-Pages | aus Kampagnen-Traffic einen Lead machen | „Meine Liste anfordern“ | ✅ `/lp/last-minute`, `/lp/fruehplaner` |
+| Danke-Seite | aus dem Lead eine geplante Testwoche machen | „Testwoche planen“ / „Jetzt starten“ | ✅ `/danke` |
+| Sales-Page 2 (Verkauf) = Pass-Seite | nach der Testwoche den Pass verkaufen | „Pass kaufen“ | **offen**: heute übernehmen `/angebot` (Preise) und die Kasse in der App. Eigene Seite erst, wenn es echte Preise und einen Kauf gibt (nach dem Pricing, in der App) |
+
+### Phase 3 · Signale in HubSpot
+
+| Signal | Woher | Folge in der Pipeline „Calmpass“ | Geht mit HubSpot Free? |
+| --- | --- | --- | --- |
+| Gratis-Check abgeschickt (Reiseziel, Abflugdatum, Reisetyp) | Formular „Gratis-Check“, Seite im Konversionsnamen | Kontakt = Lead, noch kein Deal | ✅ |
+| Kontaktformular (Anliegen) | Formular „Kontakt“ | Kontakt, bei „Gruppenreise“ oder „Partner“ von Hand nachfassen | ✅ |
+| Termin „Testwoche-Start“ gebucht | HubSpot Meetings | Deal → „Testwoche geplant“ | ✅ (Deal von Hand oder per Formular-Regel) |
+| Testwoche gestartet / beendet | App | „Testwoche läuft“ → „Entscheidung offen“ | **offen**: braucht eine Verbindung App → HubSpot (später) |
+| Pass gekauft | App-Kasse | „Pass gekauft“ / „Nicht gekauft“, Deal-Wert = Pass-Preis | **offen**: Preise nach dem Pricing, Verbindung App → HubSpot |
+| `generate_lead`, `book_appointment` | GA4 (nur mit Einwilligung) | Auswertung Kanal → Lead, keine Pipeline-Phase | ✅ (GA4, nicht HubSpot) |
+| Mail-Strecken A/B nach Reisetyp | HubSpot Marketing-Mails | Nachfassen zwischen Lead und Testwoche | **später** (Woche 7, Double-Opt-in) |
+
+**Offen:** Deal-Wert, Verbindung App → HubSpot, Mail-Strecken, Zahlen zu Leads und Testwochen (erst mit echten Besuchen).
+
 ## SEO-Technik (Kurs Woche 3, Tag 4 · 10.12.2026)
 
 ### Schritt 2 · Snippets und OnPage-Check
