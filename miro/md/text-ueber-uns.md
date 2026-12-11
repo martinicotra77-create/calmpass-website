@@ -16,7 +16,7 @@ Ton wie in `home.md`. Ich-Form für die Geschichte, Wir-Form für Calmpass als M
 
 **H1:** Calmpass ist auf einer Reise nach Mauritius entstanden.
 
-## 2 · Wie alles anfing (mit Portrait, Foto **offen**)
+## 2 · Wie alles anfing (ohne Portrait, entschieden 11.12.2026)
 
 **H2:** Wie alles anfing
 

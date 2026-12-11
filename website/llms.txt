@@ -6,35 +6,35 @@ Wichtig: Calmpass gibt keine Rechts- oder medizinische Beratung. Maßgeblich ist
 
 ## Hauptseiten
 
-- [Startseite](https://calmpass.de/): Was Calmpass ist und für wen
-- [So funktioniert's](https://calmpass.de/angebot/): Funktionen, Testwoche, Preise (Pass pro Reise, kein Abo)
-- [Welcher Typ bist du?](https://calmpass.de/welcher-typ/): Frühplaner oder Last-Minute
-- [Gratis-Check](https://calmpass.de/gratis-check/): Checkliste für die Fernreise passend zum Reisedatum, per Mail
-- [Über uns](https://calmpass.de/ueber-uns/): Wer hinter Calmpass steht
-- [Kontakt](https://calmpass.de/kontakt/): Fragen zur Reise oder zu Calmpass, Testwoche planen
-- [FAQ](https://calmpass.de/faq/): Alle häufigen Fragen zu Calmpass, Preisen, Gratis-Check, Einreise und Visum
+- [Startseite](https://martinicotra77-create.github.io/calmpass-website/website/): Was Calmpass ist und für wen
+- [So funktioniert's](https://martinicotra77-create.github.io/calmpass-website/website/angebot/): Funktionen, Testwoche, Preise (Pass pro Reise, kein Abo)
+- [Welcher Typ bist du?](https://martinicotra77-create.github.io/calmpass-website/website/welcher-typ/): Frühplaner oder Last-Minute
+- [Gratis-Check](https://martinicotra77-create.github.io/calmpass-website/website/gratis-check/): Checkliste für die Fernreise passend zum Reisedatum, per Mail
+- [Über uns](https://martinicotra77-create.github.io/calmpass-website/website/ueber-uns/): Wer hinter Calmpass steht
+- [Kontakt](https://martinicotra77-create.github.io/calmpass-website/website/kontakt/): Fragen zur Reise oder zu Calmpass, Testwoche planen
+- [FAQ](https://martinicotra77-create.github.io/calmpass-website/website/faq/): Alle häufigen Fragen zu Calmpass, Preisen, Gratis-Check, Einreise und Visum
 
 ## Länder-Check: Einreise, Visum und Impfungen
 
-- [Alle Reiseziele](https://calmpass.de/reiseziele/)
-- [Thailand](https://calmpass.de/reiseziele/thailand/)
-- [Japan](https://calmpass.de/reiseziele/japan/)
-- [USA](https://calmpass.de/reiseziele/usa/)
-- [Malediven](https://calmpass.de/reiseziele/malediven/)
-- [Mexiko](https://calmpass.de/reiseziele/mexiko/)
-- [Kenia](https://calmpass.de/reiseziele/kenia/)
-- [Dominikanische Republik](https://calmpass.de/reiseziele/dominikanische-republik/)
-- [Sri Lanka](https://calmpass.de/reiseziele/sri-lanka/)
-- [Vietnam](https://calmpass.de/reiseziele/vietnam/)
-- [Indonesien (Bali)](https://calmpass.de/reiseziele/indonesien/)
-- [Tansania (Sansibar)](https://calmpass.de/reiseziele/tansania/)
-- [Südafrika](https://calmpass.de/reiseziele/suedafrika/)
-- [Australien](https://calmpass.de/reiseziele/australien/)
-- [Indien](https://calmpass.de/reiseziele/indien/)
-- [Peru](https://calmpass.de/reiseziele/peru/)
+- [Alle Reiseziele](https://martinicotra77-create.github.io/calmpass-website/website/reiseziele/)
+- [Thailand](https://martinicotra77-create.github.io/calmpass-website/website/reiseziele/thailand/)
+- [Japan](https://martinicotra77-create.github.io/calmpass-website/website/reiseziele/japan/)
+- [USA](https://martinicotra77-create.github.io/calmpass-website/website/reiseziele/usa/)
+- [Malediven](https://martinicotra77-create.github.io/calmpass-website/website/reiseziele/malediven/)
+- [Mexiko](https://martinicotra77-create.github.io/calmpass-website/website/reiseziele/mexiko/)
+- [Kenia](https://martinicotra77-create.github.io/calmpass-website/website/reiseziele/kenia/)
+- [Dominikanische Republik](https://martinicotra77-create.github.io/calmpass-website/website/reiseziele/dominikanische-republik/)
+- [Sri Lanka](https://martinicotra77-create.github.io/calmpass-website/website/reiseziele/sri-lanka/)
+- [Vietnam](https://martinicotra77-create.github.io/calmpass-website/website/reiseziele/vietnam/)
+- [Indonesien (Bali)](https://martinicotra77-create.github.io/calmpass-website/website/reiseziele/indonesien/)
+- [Tansania (Sansibar)](https://martinicotra77-create.github.io/calmpass-website/website/reiseziele/tansania/)
+- [Südafrika](https://martinicotra77-create.github.io/calmpass-website/website/reiseziele/suedafrika/)
+- [Australien](https://martinicotra77-create.github.io/calmpass-website/website/reiseziele/australien/)
+- [Indien](https://martinicotra77-create.github.io/calmpass-website/website/reiseziele/indien/)
+- [Peru](https://martinicotra77-create.github.io/calmpass-website/website/reiseziele/peru/)
 
 ## Optional
 
-- [Impressum](https://calmpass.de/impressum/)
-- [Datenschutz](https://calmpass.de/datenschutz/)
-- [AGB](https://calmpass.de/agb/)
+- [Impressum](https://martinicotra77-create.github.io/calmpass-website/website/impressum/)
+- [Datenschutz](https://martinicotra77-create.github.io/calmpass-website/website/datenschutz/)
+- [AGB](https://martinicotra77-create.github.io/calmpass-website/website/agb/)

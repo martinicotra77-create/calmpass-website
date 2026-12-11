@@ -101,7 +101,7 @@ Dein Ziel ist nicht dabei? [Sag uns, wohin du willst](/kontakt), dann wissen wir
 |---|---|---|
 | **0 €** | **0 €** | **ca. 10 €** pro Reise |
 | Deine wichtigsten To-dos per Mail | Alles freigeschaltet | Alles bis zur Rückkehr |
-| Ohne Konto | Endet von allein, du musst nichts kündigen (**offen**) | Einmal zahlen, kein Abo |
+| Ohne Konto | Endet von allein, du musst nichts kündigen (bestätigt 11.12.2026) | Einmal zahlen, kein Abo |
 
 **Calmpass-Gruppen-Pass:** ca. 20 € für die ganze Gruppe.
 

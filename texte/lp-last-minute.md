@@ -84,7 +84,7 @@ Aufbau jetzt: 1 Hero · 1b Auf einen Blick · 2 Kennst du das? · 3 Angebot am B
 
 Button: Meine Liste anfordern
 
-### 9 · Wer dahintersteht: Calmpass ist auf einer Reise *nach Mauritius entstanden.* (Portrait **offen**, bis dahin Mauritius-Foto)
+### 9 · Wer dahintersteht: Calmpass ist auf einer Reise *nach Mauritius entstanden.* (ohne Portrait, mit Mauritius-Foto, entschieden 11.12.2026)
 Hi, ich bin Martina. Organisieren stresst mich, und die Reisevorbereitung habe ich lange vor mir hergeschoben. Meine beste Freundin plant dagegen Monate im Voraus, mit tausend Tabs und Listen.
 
 Calmpass soll uns beiden helfen. Und allen, die spät dran sind wie ich: Du siehst sofort, was zuerst kommt.

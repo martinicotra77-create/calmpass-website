@@ -68,5 +68,5 @@ const tabs = [...document.querySelectorAll('[role="tab"]')];
 function zeige(t){ tabs.forEach((x) => { const an = x === t; x.setAttribute('aria-selected', an); x.tabIndex = an ? 0 : -1; const p = document.getElementById(x.getAttribute('aria-controls')); p.hidden = !an; if (an) { const f = p.querySelector('iframe'); if (!f.src) f.src = f.dataset.src; } }); }
 tabs.forEach((t, i) => { t.addEventListener('click', () => zeige(t)); t.addEventListener('keydown', (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; zeige(n); n.focus(); } }); });
 </script>
-<p class="leise" style="margin-top:48px;font-size:14px">Stand: 10.12.2026. Wird bei jedem Veröffentlichen neu erzeugt.</p>
+<p class="leise" style="margin-top:48px;font-size:14px">Stand: 11.12.2026. Wird bei jedem Veröffentlichen neu erzeugt.</p>
 </main></body></html>

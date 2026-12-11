@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://calmpass.de/sitemap-index.xml
+Sitemap: https://martinicotra77-create.github.io/calmpass-website/website/sitemap-index.xml
