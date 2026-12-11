@@ -16,6 +16,10 @@ const mail = 'hallocalmpass@gmail.com';
 const ph = (t: string) => `<span class="ph">[${t}]</span>`;
 
 const abschnitte = [
+  // Prototyp-Hinweis aus dem Leitfaden Rechtliches (11.12.2026), wörtlich übernommen, nur [Name] eingesetzt.
+  { titel: 'Prototyp', id: 'prototyp', absaetze: [
+    'Diese Website ist ein Prototyp, entstanden im Rahmen einer Weiterbildung. Inhalte, Preise und Angebote sind beispielhaft. Anfragen über das Formular erreichen Martina Nicotra und werden nur zur Beantwortung genutzt.',
+  ] },
   { titel: 'Anbieter', id: 'anbieter', absaetze: [
     `Calmpass<br>${ph('Vor- und Nachname bzw. Firma mit Rechtsform')}<br>${ph('Straße und Hausnummer')}<br>${ph('PLZ und Ort')}<br>Deutschland`,
   ] },
