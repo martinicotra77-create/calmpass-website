@@ -3,6 +3,8 @@
 // Links Logo, Satz und Quellen, Mitte große nummerierte Hauptlinks, rechts Rechtliches in Großbuchstaben,
 // Hinweis und Kontakt. Am Handy untereinander.
 // Auf jeder Seite gleich (auch Landingpages). Das Logo führt zur Startseite (04.12.2026).
+// 11.12.2026 (Leitfaden Rechtliches): Link „Cookie-Einstellungen“ (noch ohne Funktion, kommt mit dem Consent-Tool)
+// und darunter der Prototyp-Hinweis als eine Zeile (Text aus dem Leitfaden, nicht umschreiben).
 // 09.12.2026: Link zur FAQ unter „Schreib uns“, Buttons „App herunterladen“ (iOS, Android) unter den Quellen.
 import { footer, menue } from '../../data/pages.mjs';
 import AppLaden from './AppLaden.astro';
@@ -31,12 +33,14 @@ import AppLaden from './AppLaden.astro';
       <div class="fuss-rest">
         <ul role="list" class="fuss-recht">
           {footer.map((p) => <li><a href={p.url}>{p.titel}</a></li>)}
+          <li><button type="button" class="cookie-knopf" data-cookie-einstellungen>Cookie-Einstellungen</button></li>
         </ul>
         <p class="fuss-hinweis">Maßgeblich ist immer die offizielle Stelle. Calmpass ist keine Behörde und keine Rechtsberatung.</p>
         <p class="fuss-kontakt"><small>Fragen oder Kooperation</small><a href="/kontakt">Schreib uns</a></p>
         <p class="fuss-kontakt"><small>Antworten auf einen Blick</small><a href="/faq">FAQ</a></p>
       </div>
     </div>
+    <p class="fuss-prototyp">Prototyp aus dem AI-powered Marketing Bootcamp. Calmpass ist ein fiktives Projekt bzw. in Planung. Angebote können derzeit nicht gebucht oder gekauft werden.</p>
     <p class="fuss-copy">© {new Date().getFullYear()} Calmpass</p>
   </div>
 </footer>
@@ -62,12 +66,14 @@ import AppLaden from './AppLaden.astro';
   /* Rechts: Rechtliches klein in Großbuchstaben, Hinweis, Kontakt */
   .fuss-rest{display:grid;gap:var(--s-4);align-content:start;padding-top:var(--s-4);border-top:1px solid rgba(247,247,245,.18)}
   .fuss-recht{margin:0;padding:0}
-  .fuss-recht a{display:inline-flex;align-items:center;min-height:44px;color:var(--c-offwhite);text-decoration:none;font-size:.8125rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-  @media (hover:hover){.fuss-recht a:hover{color:var(--c-aqua)}}
+  .fuss-recht a,.fuss-recht .cookie-knopf{display:inline-flex;align-items:center;min-height:44px;color:var(--c-offwhite);text-decoration:none;font-size:.8125rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .fuss-recht .cookie-knopf{padding:0;border:0;background:none;font-family:inherit;cursor:pointer}
+  @media (hover:hover){.fuss-recht a:hover,.fuss-recht .cookie-knopf:hover{color:var(--c-aqua)}}
   .fuss-hinweis{max-width:26ch;font-size:.75rem;line-height:1.5;letter-spacing:.04em;text-transform:uppercase;color:rgba(247,247,245,.72)}
   .fuss-kontakt small{display:block;font-size:.75rem;color:rgba(247,247,245,.72)}
   .fuss-kontakt a{display:inline-flex;align-items:center;min-height:44px;color:var(--c-offwhite);font-weight:600;text-underline-offset:.3em}
   .fuss a:focus-visible{outline-color:var(--c-aqua)}
+  .fuss-prototyp{max-width:none;margin:var(--s-4) auto 0;text-align:center;font-size:var(--fs-klein);line-height:1.6;color:var(--c-text-2)}
   .fuss-copy{max-width:none;margin-top:var(--s-3);text-align:center;font-size:.75rem;color:var(--c-text-2)}
   @media (min-width:1024px){
     .fuss{padding:var(--s-5) 0 var(--s-6)}

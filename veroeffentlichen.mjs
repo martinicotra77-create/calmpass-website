@@ -4,8 +4,9 @@
 //
 // Warum: GitHub Pages zeigt das Repo unter /calmpass-website/. Die Website nutzt Pfade ab „/“
 // (z. B. /bilder/hero-b.jpg). Das Skript setzt davor das Präfix /calmpass-website/website.
-// Seit 11.12.2026 (Livegang ohne eigene Domain) ist das die echte Website: kein „noindex“ mehr
-// (versteckte Seiten behalten ihres aus Site.astro). Die Platzhalter-Adresse aus astro.config.mjs
+// Seit 11.12.2026 (Livegang ohne eigene Domain) ist das die echte Website. Leitfaden Rechtliches, Variante B:
+// Solange die Anschrift im Impressum nicht geklärt ist, bekommt jede Seite „noindex“ (nur per Link teilen).
+// Wenn die Anschrift steht: NOINDEX_ALLE auf false setzen. Die Platzhalter-Adresse aus astro.config.mjs
 // wird in allen Seiten, sitemap.xml, robots.txt und llms.txt durch die Live-Adresse ersetzt.
 // Mit eigener Domain später: site in astro.config.mjs ändern, praefix leeren, liveAdresse anpassen.
 import { execSync } from 'node:child_process';
@@ -14,6 +15,7 @@ import { join, extname } from 'node:path';
 
 const praefix = '/calmpass-website/website';
 const ziel = 'website';
+const NOINDEX_ALLE = true;
 const platzhalter = 'https://calmpass.de';
 const liveAdresse = 'https://martinicotra77-create.github.io' + praefix;
 
@@ -36,6 +38,7 @@ for (const datei of dateien(ziel)) {
   text = text
     .replace(/(href|src|action|data-clip)="\/(?!\/)/g, `$1="${praefix}/`)
     .replace(/url\((["']?)\/(?!\/)/g, `url($1${praefix}/`);
+  if (art === '.html' && NOINDEX_ALLE && !text.includes('<meta name="robots" content="noindex"')) text = text.replace('<head>', '<head><meta name="robots" content="noindex">');
   writeFileSync(datei, text);
   anzahl++;
 }

@@ -1,6 +1,6 @@
 ---
 // Baustein „Footer schlicht“ für Sales-Pages (Kurs W3 Tag 4, 10.12.2026): nur Impressum und Datenschutz,
-// dazu der Hinweis zur offiziellen Stelle. Gleiche Navy-Karte wie der große Footer, nur eine Zeile.
+// dazu der Hinweis zur offiziellen Stelle. 11.12.2026: Cookie-Einstellungen (noch ohne Funktion) und Prototyp-Hinweis. Gleiche Navy-Karte wie der große Footer, nur eine Zeile.
 // Seit 10.12.2026 (Wunsch Martina) mit demselben Logo-Link wie oben (Baustein LogoLink, führt zur Startseite).
 import LogoLink from './LogoLink.astro';
 ---
@@ -12,8 +12,10 @@ import LogoLink from './LogoLink.astro';
       <ul role="list" class="fs-recht">
         <li><a href="/impressum">Impressum</a></li>
         <li><a href="/datenschutz">Datenschutz</a></li>
+        <li><button type="button" class="cookie-knopf" data-cookie-einstellungen>Cookie-Einstellungen</button></li>
       </ul>
     </div>
+    <p class="fs-prototyp">Prototyp aus dem AI-powered Marketing Bootcamp. Calmpass ist ein fiktives Projekt bzw. in Planung. Angebote können derzeit nicht gebucht oder gekauft werden.</p>
     <p class="fs-copy">© {new Date().getFullYear()} Calmpass</p>
   </div>
 </footer>
@@ -25,9 +27,11 @@ import LogoLink from './LogoLink.astro';
   .fs-karte :global(.fs-logo:focus-visible){outline-color:var(--c-aqua)}
   .fs-hinweis{max-width:48ch;font-size:.75rem;line-height:1.5;letter-spacing:.04em;text-transform:uppercase;color:rgba(247,247,245,.72)}
   .fs-recht{display:flex;gap:var(--s-4);margin:0;padding:0}
-  .fs-recht a{display:inline-flex;align-items:center;min-height:44px;color:var(--c-offwhite);text-decoration:none;font-size:.8125rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-  @media (hover:hover){.fs-recht a:hover{color:var(--c-aqua)}}
+  .fs-recht a,.fs-recht .cookie-knopf{display:inline-flex;align-items:center;min-height:44px;color:var(--c-offwhite);text-decoration:none;font-size:.8125rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .fs-recht .cookie-knopf{padding:0;border:0;background:none;font-family:inherit;cursor:pointer}
+  @media (hover:hover){.fs-recht a:hover,.fs-recht .cookie-knopf:hover{color:var(--c-aqua)}}
   .fuss-schlicht a:focus-visible{outline-color:var(--c-aqua)}
+  .fs-prototyp{max-width:none;margin:var(--s-4) auto 0;text-align:center;font-size:var(--fs-klein);line-height:1.6;color:var(--c-text-2)}
   .fs-copy{max-width:none;margin-top:var(--s-3);text-align:center;font-size:.75rem;color:var(--c-text-2)}
   @media (min-width:768px){
     .fs-karte{grid-template-columns:auto 1fr auto;align-items:center;column-gap:var(--s-5);padding:28px 40px}

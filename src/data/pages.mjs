@@ -3,6 +3,7 @@
 // bereich: "nav" = Hauptnavigation, "cta" = Button oben rechts (Haupt-CTA),
 //          "unterseite" = nicht im Menü, aber verlinkt und bei Google (z. B. Länderseiten),
 //          "footer" = Footer, "versteckt" = nicht verlinkt, noindex, nicht in sitemap.xml
+// ohneIndex: true = Seite bleibt verlinkt, bekommt aber noindex und fehlt in der sitemap.xml (Impressum, Datenschutz, 11.12.2026)
 
 export const websiteJob =
   'Meine Website bringt junge Berufstätige, die vor einer Fernreise stehen, dazu, Calmpass als verlässliche Quelle zu sehen und den Länder-Check für ihr Ziel zu lesen, damit sie ihre Reise ohne Stress planen und alles unter Kontrolle haben.';
@@ -47,9 +48,9 @@ export const pages = [
 
   { titel: 'FAQ', url: '/faq', bereich: 'unterseite', // im Footer unter „Schreib uns“ (Fuss.astro)
     job: 'Alle Fragen an einem Ort, nach Themen und mit Suche (seit 09.12.2026); die Seiten zeigen nur ihre 3 wichtigsten.' },
-  { titel: 'Impressum', url: '/impressum', bereich: 'footer',
+  { titel: 'Impressum', url: '/impressum', bereich: 'footer', ohneIndex: true,
     job: 'Pflichtangaben nach § 5 DDG.' },
-  { titel: 'Datenschutz', url: '/datenschutz', bereich: 'footer',
+  { titel: 'Datenschutz', url: '/datenschutz', bereich: 'footer', ohneIndex: true,
     job: 'Datenschutzerklärung nach DSGVO, auch für das Formular.' },
   { titel: 'AGB', url: '/agb', bereich: 'footer',
     job: 'Regeln für Gratis-Check, Testwoche und Calmpass-Pass (Vorlage, vor dem Livegang prüfen lassen).' },
@@ -81,4 +82,6 @@ export const menue = menueUrls.map((url) => {
 });
 export const footer = pages.filter((p) => p.bereich === 'footer');
 export const versteckt = pages.filter((p) => p.bereich === 'versteckt');
+// Alles, was nicht in die sitemap.xml soll: versteckte Seiten und Seiten mit ohneIndex
+export const nichtInSitemap = pages.filter((p) => p.bereich === 'versteckt' || p.ohneIndex);
 export const byUrl = (url) => pages.find((p) => p.url === url);

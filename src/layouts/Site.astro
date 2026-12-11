@@ -16,7 +16,7 @@ const { url, beschreibung, seoTitel } = Astro.props; // Kopf und Fuß sind seit 
 const page = Astro.props.page ?? byUrl(url);
 const aktuell = page?.url ?? url;
 const start = aktuell === '/';
-const noindex = page?.bereich === 'versteckt';
+const noindex = page?.bereich === 'versteckt' || page?.ohneIndex === true;
 // schema.org (MVP-Checkliste 5 · GEO, 09.12.2026): Organisation auf jeder Seite, dazu was die Seite mitgibt (schemaExtra, z. B. Produkt auf /angebot).
 // Kurs W3 Tag 4, Schritt 4 (10.12.2026): @id verknüpft Organisation, Website und App; Logo als PNG (Google mag kein SVG-Logo).
 // Name exakt wie im Impressum: „Calmpass“. sameAs (Social-Profile) kommt dazu, sobald es Profile gibt.
