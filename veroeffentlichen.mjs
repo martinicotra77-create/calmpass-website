@@ -44,6 +44,10 @@ for (const datei of dateien(ziel)) {
 }
 console.log(`Fertig: ${anzahl} Dateien in ${ziel}/ angepasst.`);
 
+// GitHub Pages liest 404.html nur ganz oben im Repo. Kopie der Calmpass-404 dorthin (Links sind schon absolut).
+cpSync(`${ziel}/404.html`, '404.html');
+console.log('404.html ins Repo-Hauptverzeichnis kopiert.');
+
 // Dokumente für Miro (miro/) gleich mit erneuern
 execSync('node miro-erzeugen.mjs', { stdio: 'inherit' });
 console.log('Jetzt committen und pushen.');
