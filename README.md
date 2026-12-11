@@ -74,4 +74,29 @@ mich zuerst.
 - **GA4:** 14 Monate Aufbewahrung, Google Signals aus, `generate_lead` als wichtiges Ereignis, mit der Search Console verknüpft.
 - **Search Console:** mit zwei Google-Konten bestätigt. Darum stehen in `src/layouts/Site.astro` zwei `google-site-verification`-Tags, beide drinlassen.
 - **Alle Dokumente** (`miro/index.html`, erzeugt von `miro-erzeugen.mjs`): unten der Abschnitt „Goal Achieved: Website“ für Miro, Screenshots aus `../screenshots-launch/`.
-- **Offen, ohne Eile:** `hubspot.com` als unerwünschter Verweis in GA4, LinkedIn Post Inspector.
+
+### Offen
+
+**Am Präsentationstag (Pflicht):**
+- Link „Alle Dokumente“ in Miro einfügen
+- GA4-Echtzeit im zweiten Tab öffnen
+- Live-Link in den Gruppen-Chat posten
+
+**Bald, laut Kursplan:**
+- Mittwoch (Pricing): feste Preise statt „ca.“ (`preise.mjs`)
+- Woche 7: Mail nach dem Gratis-Check, Double-Opt-in
+
+**Nach der Präsentation:**
+- Test-Kontakte und Test-Deals in HubSpot löschen
+- In HubSpot die Währung von USD auf Euro stellen
+
+**Gegenlesen, wenn du Zeit hast (nur Kontrolle, nichts Neues):**
+- Text Gratis-Check, SEO-Texte, Abschnitt „Kampagne“ im BRIEF
+- Angaben der 15 Länderseiten und 4 offizielle Links von Hand prüfen
+- Fristen im App-Prototyp gegenprüfen
+
+**Bewusst offen, für den Prototyp unwichtig:**
+- `hubspot.com`-Verweis in GA4, LinkedIn Post Inspector
+- Anschrift, noindex, gelbe Kästen im Datenschutz
+
+**Erst bei einem echten Start:** eigene Domain, Rechtstexte prüfen lassen, echte Stimmen und Fotos, Store-Links für die App.
