@@ -1,0 +1,49 @@
+/* Consent-Banner im Calmpass-Look (DESIGN.md: Navy-Text, Petrol-Buttons als Pille, Lexend, weiße Karte mit Kontur).
+   „Ablehnen“ und „Alle akzeptieren“ sind gleich groß und gleich auffällig (equalWeightButtons). */
+#cc-main{
+  --cc-font-family:var(--font);
+  --cc-bg:var(--c-weiss);
+  --cc-primary-color:var(--c-navy);
+  --cc-secondary-color:var(--c-text-2);
+  --cc-link-color:var(--c-petrol);
+  --cc-modal-border-radius:var(--r-l);
+  --cc-btn-border-radius:var(--r-rund);
+  --cc-btn-primary-bg:var(--c-petrol);
+  --cc-btn-primary-color:var(--c-weiss);
+  --cc-btn-primary-border-color:var(--c-petrol);
+  --cc-btn-primary-hover-bg:var(--c-petrol-hover);
+  --cc-btn-primary-hover-color:var(--c-weiss);
+  --cc-btn-primary-hover-border-color:var(--c-petrol-hover);
+  --cc-btn-secondary-bg:var(--c-weiss);
+  --cc-btn-secondary-color:var(--c-navy);
+  --cc-btn-secondary-border-color:var(--c-linie-2);
+  --cc-btn-secondary-hover-bg:var(--c-f-petrol);
+  --cc-btn-secondary-hover-color:var(--c-navy);
+  --cc-btn-secondary-hover-border-color:var(--c-petrol);
+  --cc-separator-border-color:var(--c-linie);
+  --cc-toggle-on-bg:var(--c-petrol);
+  --cc-toggle-off-bg:var(--c-navy-3);
+  --cc-toggle-readonly-bg:var(--c-linie-2);
+  --cc-cookie-category-block-bg:var(--c-offwhite);
+  --cc-cookie-category-block-border:var(--c-linie);
+  --cc-cookie-category-block-hover-bg:var(--c-f-petrol);
+  --cc-cookie-category-block-hover-border:var(--c-linie-2);
+  --cc-overlay-bg:rgba(14,47,78,.55);
+}
+#cc-main .cm__title,#cc-main .pm__title{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.15}
+#cc-main .cm{border:var(--kontur);box-shadow:0 12px 40px rgba(14,47,78,.18)}
+#cc-main .cm__btn,#cc-main .pm__btn{min-height:44px;font-weight:600}
+
+/* Handy: Banner kompakt und oben unter der Kopfzeile, damit es den Haupt-CTA im Hero nicht verdeckt.
+   „Ablehnen“ und „Alle akzeptieren“ nebeneinander, gleich breit. */
+@media (max-width:640px){
+  #cc-main .cm{top:76px;bottom:auto;max-height:calc(100dvh - 96px);overflow:auto}
+  #cc-main .cm__body{padding-bottom:0}
+  #cc-main .cm__texts{padding-top:14px}
+  #cc-main .cm__title{font-size:1.25rem}
+  #cc-main .cm__desc{font-size:.8125rem;line-height:1.45;max-height:none}
+  #cc-main .cm__btns{padding:12px 16px 14px}
+  #cc-main .cm__btn-group:first-child{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #cc-main .cm__btn-group:first-child .cm__btn{margin:0;width:auto}
+  #cc-main .cm__btn{min-height:40px;font-size:.875rem}
+}

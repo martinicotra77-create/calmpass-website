@@ -1,0 +1,44 @@
+---
+// Baustein „Terminkalender“ (Leitfaden Launch, Schritt 3 · 11.12.2026).
+// HubSpot Meetings lädt fremde Skripte und kann Cookies setzen: darum erst mit Zustimmung „Marketing“.
+// Ohne Zustimmung: Button öffnet die Buchungsseite im neuen Tab. So funktioniert die Buchung IMMER.
+// Das Banner (scripts/einwilligung.ts) meldet die Wahl mit dem Ereignis „calmpass:einwilligung“.
+interface Props { termin: string; }
+const { termin } = Astro.props;
+---
+<div class="termin-kalender rein" data-termin-kalender data-src={`${termin}?embed=true`}>
+  <div class="ersatz" data-ersatz>
+    <p>Wähle deinen Termin direkt bei unserem Buchungskalender von HubSpot. Er öffnet sich in einem neuen Tab.</p>
+    <div class="knoepfe">
+      <a class="btn btn-haupt" href={termin} target="_blank" rel="noopener">Termin im neuen Tab buchen</a>
+      <button type="button" class="btn btn-zweit" data-cookie-einstellungen>Kalender hier anzeigen</button>
+    </div>
+    <p class="klein leise">„Kalender hier anzeigen“ öffnet die Cookie-Einstellungen. Erlaubst du dort „Marketing“, erscheint der Kalender auf dieser Seite.</p>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('calmpass:einwilligung', (e) => {
+    const erlaubt = (e as CustomEvent<{ marketing: boolean }>).detail.marketing;
+    document.querySelectorAll<HTMLElement>('[data-termin-kalender]').forEach((box) => {
+      if (!erlaubt || box.dataset.geladen) return;
+      box.dataset.geladen = '1';
+      const kalender = document.createElement('div');
+      kalender.className = 'meetings-iframe-container';
+      kalender.dataset.src = box.dataset.src;
+      box.querySelector('[data-ersatz]')?.remove();
+      box.appendChild(kalender);
+      if (!document.querySelector('script[data-hubspot-meetings]')) {
+        const s = document.createElement('script');
+        s.src = 'https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js';
+        s.dataset.hubspotMeetings = '1';
+        document.body.appendChild(s);
+      }
+    });
+  });
+</script>
+
+<style>
+  .ersatz{padding:var(--s-5);border-radius:var(--r-l);background:var(--c-weiss);border:var(--kontur);display:grid;gap:var(--s-3);max-width:60ch}
+  .knoepfe{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+</style>

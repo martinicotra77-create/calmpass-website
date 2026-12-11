@@ -9,6 +9,7 @@ import Site from '../layouts/Site.astro';
 import FotoKopf from '../components/bausteine/FotoKopf.astro';
 import SektionKopf from '../components/bausteine/SektionKopf.astro';
 import Karte from '../components/bausteine/Karte.astro';
+import TerminKalender from '../components/bausteine/TerminKalender.astro';
 import { hubspot } from '../data/hubspot.mjs';
 
 const termin = hubspot.termin;
@@ -60,13 +61,14 @@ const testwoche = [
     <section class="section" id="termin" aria-labelledby="termin-titel">
       <div class="inner">
         <SektionKopf kicker="Testwoche-Start" titel="Such dir" betont="deinen Termin aus" id="termin-titel">15 Minuten online: Wir zeigen dir die App und starten deine Testwoche zu deinem Wunschdatum.</SektionKopf>
-        <div class="meetings-iframe-container rein" data-src={`${termin}?embed=true`}></div>
+        <TerminKalender termin={termin} />
       </div>
     </section>
   )}
 </Site>
 
-{termin && <script is:inline src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>}
+<!-- Danke-Seite = Formular erfolgreich abgeschickt: Ereignis generate_lead (scripts/einwilligung.ts, nur mit Statistik-Zustimmung) -->
+<script is:inline>document.documentElement.dataset.leadSeite = '1';</script>
 
 <style>
   .zwei{display:grid;gap:var(--s-3)}

@@ -3,6 +3,7 @@
 // Startseite: Kopf liegt durchsichtig über dem Hero-Foto. Alle anderen Seiten: heller Kopf.
 // Alle Seiten sind im Design (seit 08.12.2026 auch Impressum, Datenschutz und 404), das Wireframe-Layout Base.astro ist gelöscht.
 import '../styles/tokens.css';
+import { ga4 } from '../data/analytics.mjs';
 import '../styles/global.css';
 import '../styles/intro.css'; // Intro mit Wortlogo beim Öffnen der Startseite
 import Kopf from '../components/bausteine/Kopf.astro';
@@ -54,6 +55,14 @@ const ogBild = new URL('/og/calmpass.jpg', Astro.site).href;
 <html lang="de">
   <head>
     <meta charset="utf-8" />
+    {/* Google Consent Mode v2, Basis-Modus (Leitfaden Launch, Schritt 3): alles „denied“, bis das Banner etwas erlaubt.
+        Lädt nichts von Google. gtag.js kommt erst mit Zustimmung zu Statistik (scripts/einwilligung.ts). */}
+    <script is:inline define:vars={{ ga4 }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      window.calmpassGa4 = ga4;
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {canonical && <link rel="canonical" href={canonical} />}
     <title>{titelText}</title>
@@ -111,6 +120,9 @@ const ogBild = new URL('/og/calmpass.jpg', Astro.site).href;
     {schlicht ? <FussSchlicht /> : <Fuss />}
 
     <script>
+      // Consent-Banner und GA4 (Leitfaden Launch, Schritt 3)
+      import '../scripts/einwilligung';
+
       // iPhone (Safari) zeigt :active beim Antippen nur, wenn die Seite auf Berührungen hört
       document.addEventListener('touchstart', () => {}, { passive: true });
 
