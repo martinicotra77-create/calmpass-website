@@ -100,3 +100,18 @@ mich zuerst.
 - Anschrift, noindex, gelbe Kästen im Datenschutz
 
 **Erst bei einem echten Start:** eigene Domain, Rechtstexte prüfen lassen, echte Stimmen und Fotos, Store-Links für die App.
+
+**Weitere Punkte (aus der alten Liste):**
+- Ratgeber-Texte für die anderen 14 Länderseiten (zuerst Japan, USA), Titel „Einreise Bali“ / „Einreise Sansibar“
+- Google-Trends-Werte über einen Anker-Begriff vergleichbar machen
+- Absolute Suchvolumen erst mit Google-Ads-Konto (Keyword Planner)
+- Sitemap-Status in der Search Console prüfen
+- GEO-Test wiederholen (nur KI-Assistenten, Google indexiert wegen noindex nicht)
+- Sales-Pages sind noch von `/angebot` verlinkt (Checkliste: nur `/welcher-typ`)
+- Text „Beweise“ erwähnt die KI-Agenten noch nicht
+- Moodboard online stellen? (bisher nur lokal)
+- Puffer „Holy Grail“: `WEBSITE.md` mit Überblick auf einer Seite
+- Canva-Guidelines von Hand: Titel auf Instrument Serif
+- Einmal anmelden über `/mcp`: claude.ai Adobe
+- Tresor mit Impfpass: eigenes Häkchen im App-Formular (erst bei einer echten App)
+- Länderangaben vor einem echten Start neu abrufen
