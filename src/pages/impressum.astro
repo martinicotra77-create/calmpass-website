@@ -1,73 +1,44 @@
 ---
-// /impressum im Look 2.0, aus Bausteinen (08.12.2026). Vorlage nach § 5 DDG und § 18 Abs. 2 MStV.
-// Die echten Angaben (Name, Anschrift, ggf. USt-IdNr.) kommen erst vor dem Livegang hinein, am besten per
-// Impressum-Generator geprüft. Platzhalter sind gestrichelt umrandet (Baustein Rechtstext).
+// /impressum (11.12.2026, Leitfaden Launch Schritt 1 Rechtliches).
+// Text: kostenloser Impressum-Generator von Dr. Thomas Schwenke, NICHT umschreiben, nur formatieren.
+// Quelle: src/data/impressum-generator.html (Ausgabe des Generators, ohne die eigene H1).
+// Dazu: Prototyp-Absatz wörtlich aus dem Leitfaden ([Name] = Martina Nicotra) und der Bildnachweis.
+// Anschrift noch Platzhalter: bis sie steht, bleibt die ganze Website auf noindex (Variante B).
+// Seite: noindex, nicht in der Sitemap (pages.mjs: ohneIndex).
 import Site from '../layouts/Site.astro';
 import SektionKopf from '../components/bausteine/SektionKopf.astro';
-import Rechtstext from '../components/bausteine/Rechtstext.astro';
+import generator from '../data/impressum-generator.html?raw';
 import { clips } from '../data/bildnachweis.mjs';
 
 // Bildnachweis der Länder-Clips, sortiert nach Land
 const clipNachweis = [...clips].sort((a, b) => a.land.localeCompare(b.land, 'de'))
   .map((c) => `${c.land}: <a href="${c.url}" target="_blank" rel="noopener">Video von ${c.urheber}</a>`).join(' · ');
 
-const stand = '08.12.2026';
-const mail = 'hallocalmpass@gmail.com';
-const ph = (t: string) => `<span class="ph">[${t}]</span>`;
+const prototyp = `<h2 id="prototyp">Prototyp</h2>
+<p>Diese Website ist ein Prototyp, entstanden im Rahmen einer Weiterbildung. Inhalte, Preise und Angebote sind beispielhaft. Anfragen über das Formular erreichen Martina Nicotra und werden nur zur Beantwortung genutzt.</p>`;
 
-const abschnitte = [
-  // Prototyp-Hinweis aus dem Leitfaden Rechtliches (11.12.2026), wörtlich übernommen, nur [Name] eingesetzt.
-  { titel: 'Prototyp', id: 'prototyp', absaetze: [
-    'Diese Website ist ein Prototyp, entstanden im Rahmen einer Weiterbildung. Inhalte, Preise und Angebote sind beispielhaft. Anfragen über das Formular erreichen Martina Nicotra und werden nur zur Beantwortung genutzt.',
-  ] },
-  { titel: 'Anbieter', id: 'anbieter', absaetze: [
-    `Calmpass<br>${ph('Vor- und Nachname bzw. Firma mit Rechtsform')}<br>${ph('Straße und Hausnummer')}<br>${ph('PLZ und Ort')}<br>Deutschland`,
-  ] },
-  { titel: 'Kontakt', id: 'kontakt', absaetze: [
-    `Mail: <a href="mailto:${mail}">${mail}</a><br>Telefon: ${ph('Telefonnummer')}`,
-    'Am schnellsten erreichst du uns über das <a href="/kontakt">Kontaktformular</a>. Wir antworten innerhalb von 2 Werktagen.',
-  ] },
-  { titel: 'Register und Umsatzsteuer', id: 'register', absaetze: [
-    `Umsatzsteuer-Identifikationsnummer nach § 27a UStG: ${ph('USt-IdNr., falls vorhanden')}`,
-    `${ph('Nur bei einer Gesellschaft: Registergericht, Registernummer und vertretungsberechtigte Person')}`,
-  ] },
-  { titel: 'Verantwortlich für den Inhalt', id: 'verantwortlich', absaetze: [
-    `Verantwortlich nach § 18 Abs. 2 MStV: ${ph('Vor- und Nachname')}, Anschrift wie oben.`,
-  ] },
-  { titel: 'Hinweis zu unseren Inhalten', id: 'inhalte', absaetze: [
-    'Calmpass sammelt Einreisebestimmungen aus offiziellen Quellen wie dem Auswärtigen Amt, RKI/STIKO und den Botschaften. Bei jedem Punkt stehen die Quelle und das Prüfdatum. <strong>Maßgeblich ist immer die offizielle Stelle.</strong> Calmpass ist keine Rechtsberatung und keine medizinische Beratung.',
-    'Texte, bei denen KI-Agenten geholfen haben, sind als solche gekennzeichnet und von Menschen geprüft.',
-  ] },
-  { titel: 'Links und Werbung', id: 'links', absaetze: [
-    'Wir verlinken offizielle Seiten, zum Beispiel die Antragsseiten für Visa. Für deren Inhalte sind die jeweiligen Stellen verantwortlich. Fällt uns ein Fehler auf einer verlinkten Seite auf, entfernen wir den Link.',
-    'Links zu Partnern, etwa für eSIM oder Reiseversicherung, sind als „Werbung“ gekennzeichnet. Mehr dazu in den <a href="/agb#p9">AGB</a>.',
-  ] },
-  { titel: 'Streitbeilegung', id: 'streit', absaetze: [
-    'Wir nehmen nicht an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teil. Hast du ein Problem, schreib uns. Wir finden gern eine Lösung.',
-  ] },
-  { titel: 'Fotos, Videos, Icons und Schriften', id: 'bilder', absaetze: [
-    `Reisefotos: Startseite und Seitenköpfe mit KI erstellt (Gemini, Nano Banana), weitere Fotos von Unsplash (unsplash.com, Unsplash-Lizenz).`,
-    `Videos auf den Länderseiten: Pexels (pexels.com, Pexels-Lizenz). ${clipNachweis}`,
-    `Icons im Stil von Lucide (lucide.dev, ISC-Lizenz). Schriften: Instrument Serif und Lexend (SIL Open Font License), direkt von unserem Server geladen.`,
-  ] },
-];
+const bilder = `<h2 id="bilder">Fotos, Videos, Icons und Schriften</h2>
+<p>Reisefotos: Startseite und Seitenköpfe mit KI erstellt (Gemini, Nano Banana), weitere Fotos von Unsplash (unsplash.com, Unsplash-Lizenz).</p>
+<p>Videos auf den Länderseiten: Pexels (pexels.com, Pexels-Lizenz). ${clipNachweis}</p>
+<p>Icons im Stil von Lucide (lucide.dev, ISC-Lizenz). Schriften: Instrument Serif und Lexend (SIL Open Font License), direkt von unserem Server geladen.</p>`;
+
+// Generator-Text vorn, Prototyp und Bildnachweis vor dem Generator-Siegel
+const text = generator.replace('<p class="seal">', `${prototyp}\n${bilder}\n<p class="seal">`);
 ---
-<Site url="/impressum" seoTitel="Impressum · Calmpass" beschreibung="Wer hinter Calmpass steht und wie du uns erreichst.">
-
-  <!-- 1 · Kopf -->
+<Site url="/impressum" seoTitel="Impressum · Calmpass" beschreibung="Impressum der Calmpass-Website: Anbieterin, Kontakt und Bildnachweis.">
   <section class="section" aria-labelledby="impressum-titel">
     <div class="inner">
-      <SektionKopf kicker="Impressum" titel="Wer hinter" betont="Calmpass steht" ebene="h1" id="impressum-titel">
-        Hier stehen alle Pflichtangaben und wie du uns am schnellsten erreichst.
-      </SektionKopf>
-      <p class="hinweis klein">Entwurf, Stand {stand}. Die gestrichelt umrandeten Angaben tragen wir vor dem Livegang ein.</p>
+      <SektionKopf kicker="Rechtliches" titel="Impressum" ebene="h1" id="impressum-titel" />
+      <div class="rtext" set:html={text} />
     </div>
   </section>
-
-  <!-- 2 · Angaben -->
-  <Rechtstext abschnitte={abschnitte} nummer="ohne" stand={stand} mail={mail} id="angaben-titel" />
 </Site>
 
 <style>
-  .hinweis{margin-top:var(--s-5);padding:var(--s-3);border-left:4px solid var(--c-petrol);background:var(--c-weiss);border-radius:var(--r-s);max-width:none}
+  .rtext{max-width:68ch;margin-top:var(--s-6)}
+  .rtext :global(h2){font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,1.3rem + .8vw,2rem);line-height:1.15;margin:var(--s-7) 0 var(--s-3);padding-top:var(--s-6);border-top:var(--kontur)}
+  .rtext :global(h2:first-child){margin-top:0;padding-top:0;border-top:0}
+  .rtext :global(p + p){margin-top:var(--s-3)}
+  .rtext :global(a){color:var(--c-petrol);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+  .rtext :global(.seal){margin-top:var(--s-6);font-size:var(--fs-klein)}
 </style>
