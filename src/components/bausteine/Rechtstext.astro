@@ -4,6 +4,7 @@
 // nummer: '§' = „§ 1“ (AGB), 'zahl' = „1.“ (Datenschutz), 'ohne' = nur Titel (Impressum).
 // Texte dürfen einfache Links und <strong> enthalten (set:html), darum nur eigene Texte hineingeben.
 // listeUnten: Liste nach den Absätzen statt davor.
+// Gelb markierte Vorschläge: <mark class="vorschlag">…</mark>, nach der Prüfung die Markierung entfernen.
 // Platzhalter für Angaben, die vor dem Livegang fehlen: <span class="ph">[…]</span> (gestrichelt umrandet).
 type Abschnitt = { titel: string; absaetze?: string[]; liste?: string[]; listeUnten?: boolean; id?: string };
 interface Props {
@@ -62,6 +63,8 @@ const anker = (a: Abschnitt, i: number) => a.id ?? `p${i + 1}`;
   .paragraf :global(a),.ende a{color:var(--c-petrol);text-decoration:underline;text-underline-offset:3px}
   .ende{margin-top:var(--s-6)}
   /* Platzhalter, die vor dem Livegang ersetzt werden: <span class="ph">[Name]</span> */
+  /* Vorschlag von Claude, noch von Martina zu prüfen (Leitfaden Rechtliches): <mark class="vorschlag">…</mark> */
+  .paragraf :global(mark.vorschlag){display:block;background:#FFF3A3;color:inherit;border-radius:8px;padding:8px 12px}
   .paragraf :global(.ph){background:var(--c-weiss);border:1.5px dashed var(--c-petrol);border-radius:6px;padding:0 6px;font-size:.95em}
   @media (min-width:1024px){
     .rechtstext{grid-template-columns:4fr 8fr;gap:var(--s-7);align-items:start}
