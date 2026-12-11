@@ -537,7 +537,7 @@ Logo oben und im Mini-Footer führt zur Startseite, mit derselben Hover-Animatio
 
 ✅ Beide Seiten nach Leitfaden gebaut (10 Sections, Kopf ohne Menü, Mini-Footer, CTA im Hero, nach „So läuft es ab“ und als Formular am Ende), Texte in `texte/lp-last-minute.md` und `texte/lp-fruehplaner.md` (1.1). Test-Anfrage über `/lp/last-minute` kam in HubSpot an (Formular „Gratis-Check“, Seite im Konversionsnamen), Deal „Sales-Page · Last-Minute“ in „Testwoche geplant“ angelegt (Test). Polieren: kursive Instrument Serif auf Sales-Pages vorgeladen (CLS Last-Minute 0,088 → 0), axe ohne Fehler, CTA am Handy ohne Scrollen sichtbar.
 
-**Offen:** Portrait für „Wer dahintersteht“ · „Endet von allein, du musst nichts kündigen“ in `preise.mjs` prüfen (steht auch auf `/angebot`) · Phase 3 Hero-Varianten bewusst übersprungen.
+**Offen:** Portrait für „Wer dahintersteht“ · „Endet von allein, du musst nichts kündigen“ in `preise.mjs` prüfen (steht auch auf `/angebot`).
 
 ## SEO-Technik (Kurs Woche 3, Tag 4 · 10.12.2026)
 
@@ -567,7 +567,7 @@ OnPage-Check (6 Punkte, am gebauten HTML) nach den Fixes überall ok: Home-Subli
 
 Umgesetzt: Kartenstapel-Skript (DreiKarten) und Ratgeber-Karussell messen erst und schreiben dann (kein erzwungenes Layout mehr), Instrument Serif als WOFF2 (je 70 → 28 KB, TTF bleibt als Ersatz), kursive Serif auf Startseite und Sales-Pages vorgeladen, Foto-Band mit Bildmaßen. **Verworfen:** CSS ins HTML einbetten (`inlineStylesheets: 'always'`) hat LCP verbessert, aber TBT auf ca. 350 ms verschlechtert (Score 90–92), darum zurückgenommen. Bewegung aus DESIGN.md unverändert.
 
-✅ **Browser-Check (Phase 3):** Home, Angebot und Last-Minute bei 390 und 1440 px ohne seitliches Überlaufen, CTA am Handy ohne Scrollen sichtbar; ohne JavaScript sind H1, Texte, FAQ und Links lesbar. **Neu: Vorschau beim Teilen** auf allen Seiten (`og:title`, `og:description`, `og:url`, `og:image`, `twitter:card`), Bild `public/og/calmpass.jpg` (1200 × 630, Bangkok-Hero mit Logo, 53 KB). Offen: eigenes Vorschaubild je Sales-Page.
+✅ **Browser-Check (Phase 3):** Home, Angebot und Last-Minute bei 390 und 1440 px ohne seitliches Überlaufen, CTA am Handy ohne Scrollen sichtbar; ohne JavaScript sind H1, Texte, FAQ und Links lesbar. **Neu: Vorschau beim Teilen** auf allen Seiten (`og:title`, `og:description`, `og:url`, `og:image`, `twitter:card`), Bild `public/og/calmpass.jpg` (1200 × 630, Bangkok-Hero mit Logo, 53 KB).
 
 ### Schritt 4 · Strukturierte Daten, Entität und GEO
 
