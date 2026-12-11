@@ -274,11 +274,54 @@ function zeige(t){ tabs.forEach((x) => { const an = x === t; x.setAttribute('ari
 tabs.forEach((t, i) => { t.addEventListener('click', () => zeige(t)); t.addEventListener('keydown', (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; zeige(n); n.focus(); } }); });
 </script>`;
 
+// ---------- Goal Achieved: Website (11.12.2026), alles für den Miro-Bereich an einer Stelle ----------
+const shots = join(calmpass, 'screenshots-launch');
+const bilder = ['desktop-home.jpeg', 'handy-home.jpeg', 'handy-salespage.jpeg'].filter((b) => existsSync(join(shots, b)));
+bilder.forEach((b) => cpSync(join(shots, b), join(ziel, 'screenshots', b)));
+const L = 'https://martinicotra77-create.github.io/calmpass-website';
+const a = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
+const bildLeiste = bilder.length ? `<div class="goal-bilder">${bilder.map((b) => `<a href="screenshots/${b}" target="_blank" rel="noopener"><img src="screenshots/${b}" alt="Calmpass live: ${b.replace('.jpeg', '').replace('-', ' ')}" loading="lazy"></a>`).join('')}</div>` : '';
+const goalBereich = `<section class="goal" aria-labelledby="goal-titel">
+<p class="goal-label">Woche 3 · Showcase</p>
+<h2 id="goal-titel">Goal Achieved: <em>Website</em> · 11.12.2026</h2>
+<div class="goal-raster">
+<div class="goal-karte"><b>1 · Cockpit</b><p>Strategie, Entscheidungen, Werkzeug-Stack, PageSpeed mobil 100, GA4. Neu: Reiter „2.2 Website“ mit Vorgehen und Ergebnis.</p><p>${a('https://martinicotra77-create.github.io/calmpass-cockpit/', 'Cockpit öffnen')}</p></div>
+<div class="goal-karte"><b>2 · Aufbau mit Claude Code</b><p>In Phasen mit STOPP gebaut: Briefing → Design → Build → Conversion → SEO/GEO → Launch. Die wichtigsten Etappen:</p><ol><li>${a(L + '/miro/brief.html', 'BRIEF: Website-Job, Sitemap, Keyword-Map')}</li><li>${a(L + '/miro/design.html', 'DESIGN: Farben, Schriften, Bausteine')}</li><li>${a(L + '/website/bausteine/', 'Stil-Board aller Bausteine')}</li><li>${a(L + '/miro/geo-protokoll.html', 'GEO-Testprotokoll mit Startwert')}</li></ol></div>
+<div class="goal-karte"><b>3 · Live-Website</b><p>${a(L + '/website/', 'calmpass-website/website/')}</p><p>Gratis-Check-Formular → HubSpot, Terminbuchung, Cookie-Banner mit Consent Mode, GA4, Schema, Search Console.</p></div>
+</div>
+${bildLeiste}
+<div class="goal-raster zwei">
+<div class="goal-karte"><b>Rollen-Kompass</b>
+<p><strong>Rolle: SEO-, Content- und GEO-Manager:in</strong> · operative Ebene · Start-up oder KMU</p>
+<p><strong>Beleg aus der Website:</strong> Keyword-Map mit Hauptkeyword „Einreisebestimmungen“, 15 Länderseiten mit Quelle und Prüfdatum, Schema und llms.txt, GEO-Testprotokoll mit Startwert.</p>
+<p><strong>Drei echte Stellen:</strong></p><ul><li>${a('https://himalayas.app/companies/we-love-x/jobs/seo-manager-m-f-d', 'SEO Manager (m/f/d) · We Love X')}</li><li>${a('https://himalayas.app/companies/animalz/jobs/senior-content-marketer-seo-218974187', 'Senior Content Marketer, SEO · Animalz')}</li><li>${a('https://himalayas.app/companies/discovered/jobs/seo-strategist', 'SEO Strategist (SEO/AEO) · Discovered Labs')}</li></ul>
+<p><strong>Nächster Schritt:</strong> Search Console nach 4 Wochen auswerten und den GEO-Test wiederholen, als Mini-Projekt mit Vorher-Nachher-Zahl.</p>
+<p class="leise klein"><strong>Zweite Option:</strong> Marketing-Automation/CRM (HubSpot): Formulare per API, Pipeline nach dem Sales Cycle, Consent Mode v2. Stellen z. B. ${a('https://himalayas.app/companies/sport-alliance-gmbh/jobs/marketing-technology-automation-manager-m-f-d', 'Sport Alliance')} und ${a('https://himalayas.app/companies/cookie-information/jobs/marketing-automation-manager', 'Cookie Information')}.</p></div>
+<div class="goal-karte"><b>Entscheidung und Learning</b>
+<p><strong>Entscheidung:</strong> Kein Hero-Video, ein ruhiges Standbild. Ruhe ist das Markenversprechen, ein Clip lenkt ab und kostet Ladezeit. Ergebnis: PageSpeed mobil 100.</p>
+<p><strong>Learning:</strong> Live ist nicht lokal. Erst auf der echten Domain kam heraus, dass HubSpot die Formulare als Spam abfängt. Darum teste ich ab jetzt immer einmal als Kundin auf der Live-Seite.</p></div>
+</div>
+</section>
+<style>
+.goal{margin:28px 0 8px;padding:28px;border-radius:24px;background:#fff;border:1px solid rgba(14,47,78,.12)}
+.goal-label{margin:0 0 6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#1F6B70}
+.goal h2{margin-top:0}
+.goal-raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
+.goal-raster.zwei{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.goal-karte{padding:18px 20px;border-radius:16px;background:#F7F7F5}
+.goal-karte b{display:block;margin-bottom:6px;color:#0E2F4E}
+.goal-karte p,.goal-karte li{font-size:15px;line-height:1.5}
+.goal-karte ol,.goal-karte ul{padding-left:20px;margin:6px 0}
+.goal-bilder{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;align-items:flex-start}
+.goal-bilder img{display:block;height:220px;width:auto;max-width:100%;object-fit:contain;border-radius:12px;border:1px solid rgba(14,47,78,.12)}
+</style>`;
+
 const namen = { Strategie: 'Strategie', Branding: 'Branding', Planung: 'Website-Planung', Design: 'Design', Texte: 'Website-Texte', Website: 'Website' };
 const uebersicht = `<p class="leise" style="margin:0 0 8px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#1F6B70">Für Miro und zum Teilen</p>
 <h1>Calmpass · <em>alle Dokumente</em></h1>
 <p class="leise">Jeder Link lässt sich ohne Anmeldung öffnen und in Miro einbetten. „Öffnen“ zeigt das Dokument lesbar im Browser, „MD“ lädt die Markdown-Datei, „GitHub“ zeigt sie formatiert im Repository.</p>
 <p><strong>Website live (seit 11.12.2026):</strong> <a href="https://martinicotra77-create.github.io/calmpass-website/website/" target="_blank" rel="noopener">martinicotra77-create.github.io/calmpass-website/website/</a></p>
+${goalBereich}
 ${Object.entries(karten).filter(([, k]) => k.length).map(([b, k]) => `<h2>${namen[b]}</h2><div class="karten">${k.map((x) => `<div class="karte"><b>${x.titel}</b>${x.text ? `<span>${x.text}</span>` : ''}<div class="links"><a href="${x.html}">${x.html.endsWith('.zip') ? 'ZIP' : 'Öffnen'}</a>${x.md ? `<a href="${x.md}">MD</a><a href="${x.github}">GitHub</a>` : ''}</div></div>`).join('')}</div>`).join('\n')}
 ${tabBereich}
 <p class="leise" style="margin-top:48px;font-size:14px">Stand: ${new Date().toLocaleDateString('de-DE')}. Wird bei jedem Veröffentlichen neu erzeugt.</p>`;
