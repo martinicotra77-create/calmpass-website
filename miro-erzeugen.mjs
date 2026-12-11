@@ -178,21 +178,21 @@ karten.Design.push({ titel: 'Designkonzept v1', text: 'Startseite und Dashboard 
 karten.Design.push({ titel: 'Moodboard', text: 'Weite, Licht und Ruhe: fünf Fotos', html: '../moodboard/moodboard.html' });
 karten.Planung.unshift({ titel: 'Übungen 1 und 2', text: 'Website-Job und Sitemap auf einer Seite', html: '../uebungen.html' });
 // Alle fertigen Seiten (Stand 09.12.2026, alle aus Bausteinen)
-karten.Website.push({ titel: 'Homepage', text: 'Hero, Agenten, Ablauf, Reiseziele, FAQ', html: '../website/' });
-karten.Website.push({ titel: "So funktioniert's", text: 'App-Einblick mit Buttons „App herunterladen“, Vor · Während · Danach, Testwoche, Preise nach der Product Ladder, FAQ', html: '../website/angebot/' });
-karten.Website.push({ titel: 'Testwoche (auf So funktioniert\x27s)', text: 'Zwei Karten Sofort und Später, Klick zeigt den Ablauf 01–03 (07.12.2026)', html: '../website/angebot/#testwoche' });
-karten.Website.push({ titel: 'Welcher Typ bist du?', text: 'Frühplaner und Last-Minute auf einer Seite (07.12.2026)', html: '../website/welcher-typ/' });
-karten.Website.push({ titel: 'Über uns', text: 'Geschichte mit Mauritius, Werte, KI-Agenten', html: '../website/ueber-uns/' });
-karten.Website.push({ titel: 'Kontakt', text: 'Formular an HubSpot, Terminbuchung „Testwoche-Start“, was danach passiert (09.12.2026)', html: '../website/kontakt/' });
-karten.Website.push({ titel: 'FAQ', text: 'Alle Fragen an einem Ort, nach Themen und mit Suche; die Seiten zeigen nur ihre 3 wichtigsten (09.12.2026)', html: '../website/faq/' });
-karten.Website.push({ titel: 'Länder-Check', text: 'Die 15 Startländer', html: '../website/reiseziele/' });
-karten.Website.push({ titel: 'Länderseite (Beispiel Thailand)', text: 'Vorlage für alle 15, Angaben pro Land noch in Prüfung', html: '../website/reiseziele/thailand/' });
-karten.Website.push({ titel: 'Gratis-Check', text: 'Formular: Vorname, Ziel, Abflugdatum, Mail, sendet an HubSpot (09.12.2026)', html: '../website/gratis-check/' });
-karten.Website.push({ titel: 'Danke', text: 'Nach dem Gratis-Check: Testwoche jetzt oder Wunschtermin, Terminbuchung eingebettet (versteckt)', html: '../website/danke/' });
-karten.Website.push({ titel: 'Landingpage Last-Minute', text: 'Für Tim, aus Anzeigen (versteckt)', html: '../website/lp/last-minute/' });
-karten.Website.push({ titel: 'Landingpage Frühplaner', text: 'Für Mara, aus Anzeigen und Newsletter (versteckt)', html: '../website/lp/fruehplaner/' });
-karten.Website.push({ titel: 'AGB', text: 'Gratis-Check, Testwoche, Pass und Varianten (Entwurf, 07.12.2026)', html: '../website/agb/' });
-karten.Website.push({ titel: 'Stil-Board', text: 'Alle Bausteine aus DESIGN.md Punkt 8', html: '../website/bausteine/' });
+karten.Website.push({ titel: 'Homepage', text: 'Hero, Agenten, Ablauf, Reiseziele, FAQ', html: 'https://martinicotra77-create.github.io/calmpass-website/website/' });
+karten.Website.push({ titel: "So funktioniert's", text: 'App-Einblick mit Buttons „App herunterladen“, Vor · Während · Danach, Testwoche, Preise nach der Product Ladder, FAQ', html: 'https://martinicotra77-create.github.io/calmpass-website/website/angebot/' });
+karten.Website.push({ titel: 'Testwoche (auf So funktioniert\x27s)', text: 'Zwei Karten Sofort und Später, Klick zeigt den Ablauf 01–03 (07.12.2026)', html: 'https://martinicotra77-create.github.io/calmpass-website/website/angebot/#testwoche' });
+karten.Website.push({ titel: 'Welcher Typ bist du?', text: 'Frühplaner und Last-Minute auf einer Seite (07.12.2026)', html: 'https://martinicotra77-create.github.io/calmpass-website/website/welcher-typ/' });
+karten.Website.push({ titel: 'Über uns', text: 'Geschichte mit Mauritius, Werte, KI-Agenten', html: 'https://martinicotra77-create.github.io/calmpass-website/website/ueber-uns/' });
+karten.Website.push({ titel: 'Kontakt', text: 'Formular an HubSpot, Terminbuchung „Testwoche-Start“, was danach passiert (09.12.2026)', html: 'https://martinicotra77-create.github.io/calmpass-website/website/kontakt/' });
+karten.Website.push({ titel: 'FAQ', text: 'Alle Fragen an einem Ort, nach Themen und mit Suche; die Seiten zeigen nur ihre 3 wichtigsten (09.12.2026)', html: 'https://martinicotra77-create.github.io/calmpass-website/website/faq/' });
+karten.Website.push({ titel: 'Länder-Check', text: 'Die 15 Startländer', html: 'https://martinicotra77-create.github.io/calmpass-website/website/reiseziele/' });
+karten.Website.push({ titel: 'Länderseite (Beispiel Thailand)', text: 'Vorlage für alle 15, Angaben pro Land noch in Prüfung', html: 'https://martinicotra77-create.github.io/calmpass-website/website/reiseziele/thailand/' });
+karten.Website.push({ titel: 'Gratis-Check', text: 'Formular: Vorname, Ziel, Abflugdatum, Mail, sendet an HubSpot (09.12.2026)', html: 'https://martinicotra77-create.github.io/calmpass-website/website/gratis-check/' });
+karten.Website.push({ titel: 'Danke', text: 'Nach dem Gratis-Check: Testwoche jetzt oder Wunschtermin, Terminbuchung eingebettet (versteckt)', html: 'https://martinicotra77-create.github.io/calmpass-website/website/danke/' });
+karten.Website.push({ titel: 'Landingpage Last-Minute', text: 'Für Tim, aus Anzeigen (versteckt)', html: 'https://martinicotra77-create.github.io/calmpass-website/website/lp/last-minute/' });
+karten.Website.push({ titel: 'Landingpage Frühplaner', text: 'Für Mara, aus Anzeigen und Newsletter (versteckt)', html: 'https://martinicotra77-create.github.io/calmpass-website/website/lp/fruehplaner/' });
+karten.Website.push({ titel: 'AGB', text: 'Gratis-Check, Testwoche, Pass und Varianten (Entwurf, 07.12.2026)', html: 'https://martinicotra77-create.github.io/calmpass-website/website/agb/' });
+karten.Website.push({ titel: 'Stil-Board', text: 'Alle Bausteine aus DESIGN.md Punkt 8', html: 'https://martinicotra77-create.github.io/calmpass-website/website/bausteine/' });
 
 // ---------- Drei Ansichten am Ende (09.12.2026): Website am Computer, Website am Handy, Ein Blick in die App ----------
 const seitenListe = [
@@ -224,13 +224,13 @@ ${handy
 </style></head><body>
 <div class="leiste"><b>Calmpass · Website am ${handy ? 'Handy (390 px)' : 'Computer (1440 px)'}</b>
 <label>Seite: <select id="seite">${seitenListe.map(([t, u]) => `<option value="${u}">${t}</option>`).join('')}</select></label>
-<a id="neu" href="../website/" target="_blank" rel="noopener">In neuem Tab öffnen</a></div>
-<div class="buehne">${handy ? '<div class="rahmen"><iframe id="f" title="Calmpass Website am Handy" src="../website/"></iframe></div>' : '<div class="skala" id="s"><iframe id="f" title="Calmpass Website am Computer" src="../website/"></iframe></div>'}</div>
+<a id="neu" href="https://martinicotra77-create.github.io/calmpass-website/website/" target="_blank" rel="noopener">In neuem Tab öffnen</a></div>
+<div class="buehne">${handy ? '<div class="rahmen"><iframe id="f" title="Calmpass Website am Handy" src="https://martinicotra77-create.github.io/calmpass-website/website/"></iframe></div>' : '<div class="skala" id="s"><iframe id="f" title="Calmpass Website am Computer" src="https://martinicotra77-create.github.io/calmpass-website/website/"></iframe></div>'}</div>
 <script>
 const f = document.getElementById('f'), sel = document.getElementById('seite'), neu = document.getElementById('neu');
 const start = new URLSearchParams(location.search).get('seite');
-if (start !== null && [...sel.options].some((o) => o.value === start)) { sel.value = start; f.src = '../website/' + start; neu.href = f.src; }
-sel.addEventListener('change', () => { f.src = '../website/' + sel.value; neu.href = f.src; });
+if (start !== null && [...sel.options].some((o) => o.value === start)) { sel.value = start; f.src = 'https://martinicotra77-create.github.io/calmpass-website/website/' + start; neu.href = f.src; }
+sel.addEventListener('change', () => { f.src = 'https://martinicotra77-create.github.io/calmpass-website/website/' + sel.value; neu.href = f.src; });
 ${handy ? `const b = document.querySelector('.buehne'), r = document.querySelector('.rahmen');
 f.addEventListener('load', () => { try { const st = f.contentDocument.createElement('style'); st.textContent = 'html{scrollbar-width:none}html::-webkit-scrollbar{display:none}'; f.contentDocument.head.append(st); } catch {} });
 function passen(){ r.style.zoom = Math.min(1, (b.clientHeight - 32) / 868, (b.clientWidth - 32) / 414); }
@@ -278,6 +278,7 @@ const namen = { Strategie: 'Strategie', Branding: 'Branding', Planung: 'Website-
 const uebersicht = `<p class="leise" style="margin:0 0 8px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#1F6B70">Für Miro und zum Teilen</p>
 <h1>Calmpass · <em>alle Dokumente</em></h1>
 <p class="leise">Jeder Link lässt sich ohne Anmeldung öffnen und in Miro einbetten. „Öffnen“ zeigt das Dokument lesbar im Browser, „MD“ lädt die Markdown-Datei, „GitHub“ zeigt sie formatiert im Repository.</p>
+<p><strong>Website live (seit 11.12.2026):</strong> <a href="https://martinicotra77-create.github.io/calmpass-website/website/" target="_blank" rel="noopener">martinicotra77-create.github.io/calmpass-website/website/</a></p>
 ${Object.entries(karten).filter(([, k]) => k.length).map(([b, k]) => `<h2>${namen[b]}</h2><div class="karten">${k.map((x) => `<div class="karte"><b>${x.titel}</b>${x.text ? `<span>${x.text}</span>` : ''}<div class="links"><a href="${x.html}">${x.html.endsWith('.zip') ? 'ZIP' : 'Öffnen'}</a>${x.md ? `<a href="${x.md}">MD</a><a href="${x.github}">GitHub</a>` : ''}</div></div>`).join('')}</div>`).join('\n')}
 ${tabBereich}
 <p class="leise" style="margin-top:48px;font-size:14px">Stand: ${new Date().toLocaleDateString('de-DE')}. Wird bei jedem Veröffentlichen neu erzeugt.</p>`;

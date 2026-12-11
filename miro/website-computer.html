@@ -15,13 +15,13 @@ body{margin:0;background:#E9ECEE;color:#0E2F4E;font-family:"Lexend",system-ui,sa
 </style></head><body>
 <div class="leiste"><b>Calmpass · Website am Computer (1440 px)</b>
 <label>Seite: <select id="seite"><option value="">Startseite</option><option value="angebot/">So funktioniert's</option><option value="welcher-typ/">Welcher Typ bist du?</option><option value="reiseziele/">Länder-Check</option><option value="reiseziele/thailand/">Länderseite Thailand</option><option value="reiseziele/japan/">Länderseite Japan</option><option value="gratis-check/">Gratis-Check</option><option value="ueber-uns/">Über uns</option><option value="kontakt/">Kontakt</option><option value="faq/">FAQ</option><option value="danke/">Danke (nach dem Gratis-Check)</option><option value="lp/fruehplaner/">Landingpage Frühplaner</option><option value="lp/last-minute/">Landingpage Last-Minute</option><option value="impressum/">Impressum</option><option value="datenschutz/">Datenschutz</option><option value="agb/">AGB</option><option value="404.html">404</option></select></label>
-<a id="neu" href="../website/" target="_blank" rel="noopener">In neuem Tab öffnen</a></div>
-<div class="buehne"><div class="skala" id="s"><iframe id="f" title="Calmpass Website am Computer" src="../website/"></iframe></div></div>
+<a id="neu" href="https://martinicotra77-create.github.io/calmpass-website/website/" target="_blank" rel="noopener">In neuem Tab öffnen</a></div>
+<div class="buehne"><div class="skala" id="s"><iframe id="f" title="Calmpass Website am Computer" src="https://martinicotra77-create.github.io/calmpass-website/website/"></iframe></div></div>
 <script>
 const f = document.getElementById('f'), sel = document.getElementById('seite'), neu = document.getElementById('neu');
 const start = new URLSearchParams(location.search).get('seite');
-if (start !== null && [...sel.options].some((o) => o.value === start)) { sel.value = start; f.src = '../website/' + start; neu.href = f.src; }
-sel.addEventListener('change', () => { f.src = '../website/' + sel.value; neu.href = f.src; });
+if (start !== null && [...sel.options].some((o) => o.value === start)) { sel.value = start; f.src = 'https://martinicotra77-create.github.io/calmpass-website/website/' + start; neu.href = f.src; }
+sel.addEventListener('change', () => { f.src = 'https://martinicotra77-create.github.io/calmpass-website/website/' + sel.value; neu.href = f.src; });
 const s = document.getElementById('s');
 function passen(){ const k = s.clientWidth / 1440; f.style.transform = 'scale(' + k + ')'; f.style.height = (s.clientHeight / k) + 'px'; }
 addEventListener('resize', passen); passen();
