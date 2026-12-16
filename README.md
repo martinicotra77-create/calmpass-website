@@ -88,6 +88,19 @@ mich zuerst.
 - GA4-Echtzeit im zweiten Tab öffnen
 - Live-Link in den Gruppen-Chat posten
 
+**Instagram (vor Fr 18.12.2026):**
+- Instagram-Konto anlegen (Business, Kategorie App-Seite): prüfen, ob @calmpass frei ist, sonst @calmpass.app. Profil aus INSTAGRAM.md Abschnitt 4 eintragen, Profilbild hochladen, noch nichts posten
+- 6 Vorbild-Accounts in Instagram ansehen, Screenshots von Profil und Reels → Reel-Aufrufe für View-Ratio und Outlier-Faktor nachtragen
+- 2–3 Sprachmemos (je 2 Min.) aufnehmen → VOICE.md 1.1
+- Woche 1 laut lesen, Hashtags in der Instagram-Suche prüfen, Fremden-Test für den Account-Satz, Peer Review
+- Eigenes Mauritius-Foto für Post 1 aussuchen · „in 2 Minuten“ (Post 2) einmal nachmessen, sonst „in wenigen Minuten“
+- Do 17.12.: Instagram-CD, Vorlagen und Highlight-Cover in Canva · Fr 18.12.: Reels drehen, erste 3 Posts live
+- Danach: Instagram-Link in Website-Footer und Schema sameAs
+
+**Instagram danach:**
+- Woche 2–4 ausformulieren (Werkstatt) · W5: Kampagne „Was brauche ich für …?“, Keyword-DM, Freebie
+- Vor jedem Post: Länderangaben mit dem Auswärtigen Amt abgleichen (Website-Stand: abgerufen 08.12.2026)
+
 **Bald, laut Kursplan:**
 - Mittwoch (Pricing): feste Preise statt „ca.“ (`preise.mjs`)
 - Woche 7: Mail nach dem Gratis-Check, Double-Opt-in
