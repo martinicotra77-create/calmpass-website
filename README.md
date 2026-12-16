@@ -75,6 +75,12 @@ mich zuerst.
 - **Search Console:** mit zwei Google-Konten bestätigt. Darum stehen in `src/layouts/Site.astro` zwei `google-site-verification`-Tags, beide drinlassen.
 - **Alle Dokumente** (`miro/index.html`, erzeugt von `miro-erzeugen.mjs`): unten der Abschnitt „Goal Achieved: Website“ für Miro, Screenshots aus `../screenshots-launch/`.
 
+### Seit Woche 4 (16.12.2026)
+
+- `BRIEF.md` 1.12 hat am Ende den Abschnitt „Netz und Kanäle“ (Ökosystem-Map, Mix, Linkziele mit UTM, Barrieren, Kampagnen).
+- `miro-erzeugen.mjs` nimmt jetzt auch `../social-media/` mit (Bereich „Social Media (Woche 4)“).
+- Sobald der Instagram-Name feststeht: Link in den Footer und in Schema `sameAs` (nur dann `node veroeffentlichen.mjs`).
+
 ### Offen
 
 **Am Präsentationstag (Pflicht):**

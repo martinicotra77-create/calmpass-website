@@ -1,6 +1,6 @@
 # BRIEF.md · Calmpass Website
 
-**Version 1.11 · 10.12.2026** · Abschnitt „Sales-Page“ am Ende (Kurs W3 Tag 4: Last-Minute und Frühplaner, Headlines, Einwände, Beweise, CTA). Version 1.10 · 09.12.2026: Abschnitt „Conversion“ am Ende (Kurs W3 Tag 3: CTA-Map, Formulare, HubSpot-Pipeline, Danke-Seite, Termin). Version 1.9 · 04.12.2026: Kurs Tag 5: Keyword-Map (Schritt 1) und Sales-Page-Skizze am Ende angehängt, finale Texte für Home, Angebot, Über uns, Kontakt in `texte/` (Schritt 2, noch nicht eingebaut), Regeln für Texte in Punkt 4, Produktname Calmpass-Pass. Version 1.8: Keyword-Detektiv: Hauptkeyword „Einreisebestimmungen“ in der Subline des Hero, neue FAQ-Frage „Brauche ich ein Visum für Thailand?“ (Details in `keyword-detektiv.md`). Version 1.7 (03.12.2026): Abgleich mit DESIGN.md 2.3: Homepage-Storyline (Punkt 7) nach den Vorlagen (Agenten als Kartenstapel, Stimmen mit Video und Laufband, Auswahl für die Reiseziele, FAQ mit Suche am Schluss), Quellen-Leiste entfernt (Quellen jetzt im Footer). 1.6: Abgleich mit DESIGN.md 2.2: Punkt 4 „Marke“ auf Look 2.0, Adjektiv „verlässlich“ statt „verspielt“, Section „Stimmen“ als Platzhalter, Sitemap mit `/bausteine`, Technik-Anhang aktualisiert. 1.5: Angebotsseite (Punkt 8) gebaut, mit App-Einblick und Handy-Vorführung. 1.4: Homepage-Storyline (Punkt 7) auf Look 2.0 mit KI-Agenten umgestellt. 1.3: Homepage als erstes Grid gebaut (Kurs Schritt 4), Hero-CTA ist nur noch ein Button. 1.2: Texte der Angebotsseite (Punkt 8) und Über uns (Punkt 9), Beweise (Punkt 10), Kontakt und Danke (Punkt 11) in `texte/`. Enthält auch Punkt 4 „Marke“ (Branding v4, seit Version 1.1). Teil C zeigt nur noch Offenes. Ältere Versionen gelöscht, sie stehen in der Git-Historie.
+**Version 1.12 · 16.12.2026** · Abschnitt „Netz und Kanäle“ am Ende (Kurs W4 Tag 1: Medienalltag, Ökosystem-Map, Kommunikationsmix, Fäden, Kanal-Duo, Instagram entlang der Journey, Linkziele mit UTM, Start bei null, Barrieren, Kampagnen-Landkarte, Startkampagne). Version 1.11 · 10.12.2026: Abschnitt „Sales-Page“ am Ende (Kurs W3 Tag 4: Last-Minute und Frühplaner, Headlines, Einwände, Beweise, CTA). Version 1.10 · 09.12.2026: Abschnitt „Conversion“ am Ende (Kurs W3 Tag 3: CTA-Map, Formulare, HubSpot-Pipeline, Danke-Seite, Termin). Version 1.9 · 04.12.2026: Kurs Tag 5: Keyword-Map (Schritt 1) und Sales-Page-Skizze am Ende angehängt, finale Texte für Home, Angebot, Über uns, Kontakt in `texte/` (Schritt 2, noch nicht eingebaut), Regeln für Texte in Punkt 4, Produktname Calmpass-Pass. Version 1.8: Keyword-Detektiv: Hauptkeyword „Einreisebestimmungen“ in der Subline des Hero, neue FAQ-Frage „Brauche ich ein Visum für Thailand?“ (Details in `keyword-detektiv.md`). Version 1.7 (03.12.2026): Abgleich mit DESIGN.md 2.3: Homepage-Storyline (Punkt 7) nach den Vorlagen (Agenten als Kartenstapel, Stimmen mit Video und Laufband, Auswahl für die Reiseziele, FAQ mit Suche am Schluss), Quellen-Leiste entfernt (Quellen jetzt im Footer). 1.6: Abgleich mit DESIGN.md 2.2: Punkt 4 „Marke“ auf Look 2.0, Adjektiv „verlässlich“ statt „verspielt“, Section „Stimmen“ als Platzhalter, Sitemap mit `/bausteine`, Technik-Anhang aktualisiert. 1.5: Angebotsseite (Punkt 8) gebaut, mit App-Einblick und Handy-Vorführung. 1.4: Homepage-Storyline (Punkt 7) auf Look 2.0 mit KI-Agenten umgestellt. 1.3: Homepage als erstes Grid gebaut (Kurs Schritt 4), Hero-CTA ist nur noch ein Button. 1.2: Texte der Angebotsseite (Punkt 8) und Über uns (Punkt 9), Beweise (Punkt 10), Kontakt und Danke (Punkt 11) in `texte/`. Enthält auch Punkt 4 „Marke“ (Branding v4, seit Version 1.1). Teil C zeigt nur noch Offenes. Ältere Versionen gelöscht, sie stehen in der Git-Historie.
 Abschluss Phase 1 (Briefing), Weg B (eigene Sitemap).
 Gliederung nach „BRIEF.md in 10 Minuten“ (Woche 2). Quellen: Cockpit Part 1 (`notizen/calmpass-cockpit/` im Second Brain), `fundament.md`, `website-job.md`, `sitemap.md`, `src/data/pages.mjs`, Wireframes in `src/pages/`, `../Calmpass_Core_Architecture.html` (Anhang C).
 
@@ -415,7 +415,7 @@ Aus Besucher:in wird Kontakt, wenn sie im Gratis-Check Reiseziel, Reisedatum und
 | Retention | „Was, wenn sich bis April etwas ändert?“ · „Hab ich am Gate wirklich alles?“ | Pass im Einsatz · Upsell Pass Plus (14 Tage vor Abflug) · Cross-Sell eSIM, Versicherung | Push und Mail aus der App, Dokumenten-Tresor | Erstes To-do erledigt, Upgrade auf Plus | Aktivierung (erstes To-do in den ersten 7 Tagen), Anteil Upgrades |
 | Advocacy | „Die, die alles im Griff hat.“ · „Ohne Panik am Gate ✓“ | später: Freunde werben, Story-Vorlage, Jahres-Pass, Empfehlungen durch Partner | Rückblick-Mail, Story-Vorlage, Bewertung | Empfehlen, Pass für die nächste Reise | Empfehlungen, Wiederkäufe |
 
-**Sales Cycle:** Mara überlegter Kauf (Tage bis Wochen), Tim fast Impulskauf (eine Nacht, zahlt spätestens nach 7 Tagen). Mitentscheider:innen: Maras Partner entscheidet mit und kann blockieren (Antwort: Partner-Pass), Tim entscheidet allein, bei Gruppen zahlt eine Person, die anderen müssen mitmachen. **Engpass:** vom Gratis-Check zum bezahlten Pass. **Kanäle (07.12.2026):** Hauptweg Google → Länderseite für beide, Instagram Zweitweg (Part 3), Partner später, Sticker gestrichen.
+**Sales Cycle:** Mara überlegter Kauf (Tage bis Wochen), Tim fast Impulskauf (eine Nacht, zahlt spätestens nach 7 Tagen). Mitentscheider:innen: Maras Partner entscheidet mit und kann blockieren (Antwort: Partner-Pass), Tim entscheidet allein, bei Gruppen zahlt eine Person, die anderen müssen mitmachen. **Engpass:** vom Gratis-Check zum bezahlten Pass. **Kanäle (07.12.2026):** Hauptweg Google → Länderseite für beide, Instagram Zweitweg (Part 3), Partner später, Sticker gestrichen. **Seit 14.12.2026 (W4):** Google bleibt Hauptkanal 1, Instagram ist Hauptkanal 2 und Kurs-Hauptkanal für W4/W5, siehe „Netz und Kanäle“.
 
 ### Lauffeuer (Kurs Woche 3, Tag 1 · 08.12.2026)
 
@@ -616,3 +616,135 @@ Umgesetzt: Kartenstapel-Skript (DreiKarten) und Ratgeber-Karussell messen erst u
 ✅ **Entität:** Name überall „Calmpass“ (Website, Impressum, Schema, HubSpot-Portal). Social-Profile gibt es noch keine.
 ✅ **GEO-Startwert (10.12.2026):** `geo-protokoll.md`, 5 Fragen × ChatGPT, Perplexity, Google. Calmpass 0 von 15 genannt (noch nicht online). Hauptkonkurrent in KI-Antworten: App „Sicher Reisen“ (Auswärtiges Amt, mit Checklisten). Zitiert werden fast nur offizielle Stellen. Nächster Test nach dem Livegang, dann monatlich.
 ✅ **Zitierbar (Phase 3, 10.12.2026):** Satz „Calmpass ist …“ jetzt ganz oben auf Home („dein Reisebegleiter für Fernreisen ab Deutschland“) und Angebot („eine App für die Reiseplanung von Fernreisen ab Deutschland“), Quellen auf Home konkret (Auswärtiges Amt, RKI, Botschaften), neue FAQ auf Angebot „Unterschied zur App Sicher Reisen“ (aus dem GEO-Test). **Morgen nach dem Livegang:** Phase 4, Home und Angebot mit Firecrawl als Bot lesen.
+
+---
+
+## Netz und Kanäle (Kurs Woche 4, Tag 1 · 14.12.2026, erarbeitet am 16.12.2026)
+
+Aus dem Leitfaden „Das Netz“, Schritt 1 bis 5. Capstone-Typ: **App (B2C)**. Kennzeichnung: **[F]** steht im Fundament, **[Q]** mit Quelle belegt, **[A]** Annahme. Keine erfundenen Zahlen. Entwurf von Claude, **von Martina zu prüfen**. Ausführlich mit Instagram-Teil: `../social-media/INSTAGRAM.md`. Mindmap: `../social-media/oekosystem-map.svg`.
+
+### 1A · Medienalltag von Mara und Tim
+
+| Frage | Mara (A · Frühplanerin) | Tim (B · Last-Minute) | Beleg |
+| --- | --- | --- | --- |
+| Wo sucht sie/er nach Lösungen? | Google pro Land („einreise japan“), Reiseblogs | Google und KI-Chat, nachts („kenia visum“) | [F] Persona, Keyword-Map · [Q] KI-Tools 37 % wöchentlich (Vorjahr 22 %), ARD/ZDF-Medienstudie 2026 |
+| Wo lässt sie/er sich inspirieren? | Instagram und TikTok (Travel-Creators) | kaum, Ziel steht schon fest | [F] Persona · [Q] Instagram 40 % wöchentlich, 28 % täglich; 14–29 Jahre: 91 % nutzen Social Media wöchentlich (ARD/ZDF 2026) |
+| Wem vertraut sie/er? | Auswärtiges Amt, Freundeskreis, Reddit, Japan-Gruppen | Kolleg:innen, Auswärtiges Amt | [F] Persona, Lauffeuer · [Q] GEO-Test: KI-Antworten zitieren fast nur offizielle Stellen und die App „Sicher Reisen“ |
+| Was hört oder liest sie/er? | Reiseblogs, Reise-Podcasts | Newsletter der Airline, Buchungsmails | [F] Reiseblogs · [Q] Podcasts 25 % wöchentlich (ARD/ZDF 2026) · [A] Podcasts und Mails |
+| Wo ist sie/er vor Ort? | Reisemedizinische Beratung, Hausarztpraxis | Flughafen, Bürgeramt (Pass) | [A] |
+| Wie spricht sie/er mit Anbietern? | E-Mail (Gratis-Check), Instagram-DM | E-Mail, WhatsApp mit Reisebegleitung | [F] Gratis-Check per Mail · [A] DM, WhatsApp |
+
+**Ehrlich:** Wo Mara und Tim **zuerst** nach Einreise-Infos suchen, ist noch nicht gefragt worden (To-do seit 07.12.: 5 Leute fragen). Bis dahin gilt Google als Hauptweg aus der Keyword-Recherche.
+
+### 1B · Ökosystem-Map (Mindmap: `../social-media/oekosystem-map.svg`)
+
+Mitte: Mara und Tim. Website = Point of Sale in Owned. Relevanz für die Persona: hoch · mittel · gering.
+
+| | Upper | Mid | Lower | Loyalty |
+| --- | --- | --- | --- | --- |
+| **Paid** | Social Ads (mittel, W6) · Creator-Kooperation (mittel, später) | Search Ads „einreise [land]“ (gering, später) | Retargeting (gering, W6) | – |
+| **Owned** | Länderseiten `/reiseziele/[land]` (hoch) · Home | **Website: Gratis-Check, Sales-Pages, FAQ** (hoch, Point of Sale) | `/danke` mit Termin Testwoche (hoch) · Kasse in der App | App-Push, Änderungs-Alarm, Mail aus HubSpot (hoch) |
+| **Shared** | **Instagram Reels** (hoch) · TikTok (mittel, später) | Instagram Carousels, Stories, DM (hoch) · Reddit-, Facebook- und Discord-Gruppen Japan (mittel) | Story mit Link-Sticker (mittel) | Story „Ohne Panik am Gate ✓“, Liste per Link teilen, WhatsApp (hoch) |
+| **Earned** | Google organisch / SEO (hoch) · KI-Antworten / GEO (mittel) · Presse (gering, später) | Erwähnung in Reiseblogs und Foren (mittel) | – | Empfehlung Freundeskreis, Partner-Pass, App-Bewertungen (hoch, später) |
+
+### 1C · Kommunikationsmix
+
+| Kanal | P/O/S/E | Aufgabe im Netz (ein Satz) | Funnel | Wichtigstes Mittel | Gewicht | Begründung aus der Persona |
+| --- | --- | --- | --- | --- | --- | --- |
+| Google → Länderseiten | Owned + Earned | Wer „einreise [land]“ sucht, landet auf der Länderseite mit Quelle und Frist. | Upper, Mid | Länderseite, Ratgeber, FAQ | **Hauptkanal 1** | Beide suchen pro Land, Tim nachts [F] |
+| Instagram | Shared | Mara und Tim sehen, bevor sie suchen, was bei ihrem Ziel wirklich zählt, und kommen per Link zur passenden Seite. | Upper, Loyalty, dazu Mid | Reel (Serie), Carousel, Story | **Hauptkanal 2** (Kurs-Hauptkanal W4/W5) | Mara folgt Travel-Creators [F], 14–29 fast alle wöchentlich auf Social Media [Q] |
+| Website + Sales-Pages | Owned | Point of Sale: macht aus Besuch einen Lead (Gratis-Check). | Mid, Lower | Gratis-Check, `/lp/*`, `/danke` | Point of Sale | live seit 11.12. |
+| E-Mail + HubSpot | Owned | Liste schicken, zur Testwoche begleiten. | Mid, Lower | Mail mit Liste, Termin | unterstützend | Gratis-Check läuft per Mail [F] |
+| KI-Assistenten (GEO) | Earned | Calmpass wird in Antworten genannt. | Upper, Mid | „Calmpass ist …“-Sätze, FAQ, llms.txt | unterstützend | KI-Tools 37 % wöchentlich [Q], Startwert 0 von 15 |
+| Japan-Gruppen (Reddit, Facebook, Discord) | Shared | Der Funke: echte Fragen beantworten, Länderseite verlinken. | Mid | Antwort mit Quelle | unterstützend | Lauffeuer [F] |
+| Empfehlung (Partner-/Gruppen-Pass, Liste teilen) | Shared + Earned | Wer plant, holt die Begleitung dazu. | Loyalty | Einladungslink | unterstützend | Maras Partner, Jonas' Gruppe [F] |
+| App-Push | Owned | Änderungs-Alarm, nächstes To-do. | Loyalty | Push | später (App ist Prototyp) | Gewohnheit aus dem Lauffeuer [F] |
+| TikTok | Shared | Dieselben Reels zweitverwerten. | Upper | Reel | später | Mara nutzt TikTok [F], erst wenn Reels funktionieren |
+| Social Ads, Search Ads | Paid | Beschleunigen, was organisch läuft. | Upper, Lower | Ad Creative | später (W6) | Paid beschleunigt nur |
+| Podcast (Gast) | Earned | Gründungsgeschichte in Reise-Podcasts. | Upper | Gastauftritt | später | [A] |
+| Pinterest | Shared | – | – | – | **bewusst nicht** | Inspiration für Orte, nicht für Pflichten, 11 % [Q] |
+| LinkedIn | Shared | – | – | – | **bewusst nicht** | beruflicher Kanal, Reiseplanung ist privat [A] |
+
+**Wo steht Instagram?** Ehrlich auf **Platz 2 hinter Google**. Google bringt die Menschen, die schon suchen. Instagram erreicht sie früher: Mara direkt nach der Buchung, Tim, bevor er nachts googelt. Und es trägt die Bindung (Story „Ohne Panik am Gate ✓“). Für den Kurs ist Instagram in Woche 4 und 5 der Hauptkanal, an der Reihenfolge im Mix ändert das nichts.
+
+### 1D · Fäden (von → nach)
+
+| # | Von | Nach (Seite) | Über Instagram? | Stand |
+| --- | --- | --- | --- | --- |
+| 1 | Google „einreise japan“ (Earned, Upper) | `/reiseziele/japan` → Gratis-Check auf der Seite (Owned, Mid) → `/danke` (Lower) | nein | ✅ läuft |
+| 2 | Reel-Serie „Einreise in 30 Sekunden“ (Shared, Upper) | Profil → Bio-Link `/gratis-check` (Owned, Mid) | **ja** | ab 20.12. |
+| 3 | Story mit Link-Sticker (Shared, Lower) | `/lp/last-minute` oder `/lp/fruehplaner` (Owned, Mid) | **ja** | ab 18.12. |
+| 4 | KI-Chat-Antwort (Earned, Upper) | Home oder `/angebot` (Owned, Mid) | nein | **führt ins Nichts:** Calmpass wird noch nicht genannt (0 von 15) |
+| 5 | Beitrag in einer Japan-Gruppe (Shared, Mid) | `/reiseziele/japan` → Gratis-Check | nein | geplant (Lauffeuer) |
+| 6 | Mail mit der Liste (Owned, Mid) | `/danke` mit Termin Testwoche (Owned, Lower) | nein | **führt teilweise ins Nichts:** Mail-Strecke kommt in W7 |
+| 7 | Story „Ohne Panik am Gate ✓“ aus der App (Shared, Loyalty) | Instagram-Profil → neue Nutzer:innen (Upper) | **ja** | **führt ins Nichts:** App-Funktion nur Prototyp |
+
+### 2 · Kanal-Duo: vom Ist zum Soll
+
+| | Ist (bis 11.12.2026) | Soll (ab 14.12.2026) | Was sich verschoben hat | Warum |
+| --- | --- | --- | --- | --- |
+| **Website** | Macht alles: gefunden werden über Google, Vertrauen über den Länder-Check, Gratis-Check. | **Die Website ist der Point of Sale: Sie macht aus Menschen, die ihr Land suchen oder von Instagram kommen, mit Länder-Check und Gratis-Check einen Kontakt.** | Bekommt jetzt auch Besuch von Instagram, mit eigenem Linkziel und UTM. | Social Media leiht Aufmerksamkeit, die Website verkauft. |
+| **Instagram** | Zweitweg, „kommt später“, irgendwann Reels und DM per Stichwort. | **Instagram zeigt Mara und Tim in 30 Sekunden, was bei ihrem Reiseziel wirklich zählt, bevor sie googeln, und schickt sie mit einem Link zum Gratis-Check.** | Von „später“ zum Upper-Funnel-Kanal mit festem Job. | Mara folgt Travel-Creators, Google erreicht nur, wer schon sucht. |
+
+**Engster dritter Kanal:** E-Mail + HubSpot. Instagram bringt den Klick, die Website den Lead, die Mail mit der Liste und dem Termin macht daraus eine Testwoche. UTM und Konversionsname zeigen in HubSpot, welcher Faden den Lead gebracht hat.
+
+### 2b · Instagram entlang der Customer Journey
+
+**Warum Instagram?** Mara öffnet Instagram abends und in Pausen, folgt Travel-Creators und speichert Ideen für die Reise. Tim öffnet es im Problem-Moment kaum für die Recherche, aber er bekommt Reels von Freund:innen geschickt. Instagram kann besser als Google: Menschen erreichen, die noch nicht suchen, und Vertrauen über ein Gesicht und eine Stimme aufbauen. Nicht leisten kann es: Antworten pro Land für den Moment der Suche (→ Google, Länderseiten) und die Erinnerung an Fristen (→ App, Mail).
+
+| Phase | Frage im Kopf | Was sie/er auf Instagram tut | Format | Nächster Schritt · Linkziel |
+| --- | --- | --- | --- | --- |
+| Awareness | „Brauche ich für Thailand ein Visum?“ | scrollt, bekommt ein Reel geschickt | Reel (Serie „Einreise in 30 Sekunden“), Trial Reel | folgen, Profil → Bio-Link Gratis-Check |
+| Consideration | „Stimmen eure Infos? Noch eine App?“ | prüft das Profil, Highlights, speichert Carousels | Carousel, Highlights „Quellen“, „So geht's“ | Bio-Link `/gratis-check` · Story-Link `/lp/*` |
+| Decision | „Reicht die Gratis-Liste nicht?“ | fragt per DM | DM, Story mit Link-Sticker | anderer Kanal: Mail + `/danke` (Testwoche) |
+| Retention | „Was, wenn sich bis April etwas ändert?“ | – | – | **anderer Kanal:** App-Push, Mail |
+| Advocacy | „Ohne Panik am Gate ✓“ | teilt die Story aus der App, markiert @calmpass.app | Story-Repost, später Broadcast-Kanal | Repost mit Erlaubnis |
+
+### Linkziele mit UTM
+
+Basis: `https://martinicotra77-create.github.io/calmpass-website/website` (eigene Domain später). `utm_source=instagram`, `utm_campaign=start` (Woche 4), ab Woche 5 der Kampagnenname.
+
+| Stelle | Linkziel | Warum | UTM |
+| --- | --- | --- | --- |
+| Bio, Link 1 (sichtbar) | `/gratis-check/` | ein Schritt bis zum Lead | `?utm_source=instagram&utm_medium=bio&utm_campaign=start` |
+| Bio, Link 2 | `/reiseziele/` | wer erst sein Land sehen will | `?utm_source=instagram&utm_medium=bio&utm_campaign=start` |
+| Bio, Link 3 | `/welcher-typ/` | sortiert in Frühplaner oder Last-Minute | `?utm_source=instagram&utm_medium=bio&utm_campaign=start` |
+| Bio, Link 4 | `/impressum/` | Pflicht, zwei Klicks | ohne UTM |
+| Story (Tim) | `/lp/last-minute/` | Sales-Page ohne Menü, ein CTA | `?utm_source=instagram&utm_medium=story&utm_campaign=start` |
+| Story (Mara) | `/lp/fruehplaner/` | dito | `?utm_source=instagram&utm_medium=story&utm_campaign=start` |
+| DM (ab W5, Keyword) | `/gratis-check/` | Antwort auf „LISTE“ | `?utm_source=instagram&utm_medium=dm&utm_campaign=[kampagne]` |
+| Post / Reel | kein Link möglich → „Link im Profil“ | – | über Bio-Link |
+| Broadcast (später) | `/reiseziele/[land]/` | Änderungs-Hinweise | `?utm_source=instagram&utm_medium=broadcast` |
+
+### Start bei null (4 Wochen, organisch)
+
+1. **Profil vor dem ersten Post:** Name-Feld „Calmpass | Einreise & Visum“, Bio mit Gratis-Check-Link, Highlights „Start hier“, „Länder“, „So geht's“, „Quellen“ (Details in INSTAGRAM.md, Abschnitt 4).
+2. **Erste 9 Posts (Themen):** Wer wir sind (Mauritius) · Was wir anbieten (Gratis-Check) · Warum wir (Quelle, Prüfdatum, Frist) · Thailand in 30 Sekunden · Reisepass prüfen · Flugticket unterm Baum · Japan in 30 Sekunden · Offizielle Gebühr oder Servicegebühr · POV Silvester.
+3. **Drei Reels für Fremde:** „Thailand im Winter? Seit September gilt etwas Neues.“ · „Japan: Dieses Dokument musst du immer dabeihaben.“ · „USA: 72 Stunden vorher. Und das wissen viele nicht.“
+4. **Drei Collab-Typen:** Travel-Creator:in mit Japan- oder Thailand-Fokus · Reise-Community (Japan-Gruppe, Backpacking-Community) · reisemedizinische Praxis oder Reisebüro mit Instagram (später, als Expert:in).
+5. **Selbst aktiv:** täglich 15 Minuten unter Reels von Travel-Creators und Reise-Communities sinnvoll antworten, wenn jemand nach Visum, Pass oder Fristen fragt, mit Quelle, ohne Werbung.
+6. **Eigenes Netz einladen:** Instagram-Link in den Footer der Website und in `sameAs` (Schema) · E-Mail-Signatur · Mail mit der Liste · persönliche Kontakte und Kursgruppe · QR-Code fürs Profil.
+7. **Guter Start nach 4 Wochen:** Saves auf den Carousels, Sends auf den Reels, Profilbesuche, erste DMs, erste Link-Taps und erste Gratis-Checks mit `utm_source=instagram` in HubSpot. Keine Follower-Ziele.
+
+### 3 · Top-3-Barrieren und Content-Antworten
+
+| Barriere | Satz im Kopf | Content-Antwort | Funnel | Ehrlicher Beweis (in 2 Wochen zeigbar) |
+| --- | --- | --- | --- | --- |
+| **Brauche ich nicht (jetzt)** | „Googeln ist gratis.“ · „Ich hab doch meine Excel-Liste.“ | Reel-Serie „Einreise in 30 Sekunden“: echte Regeländerungen zeigen | Upper | Thailand seit 15.09.2026 nur 30 Tage visumfrei, USA Kongo-Erklärung seit 03.11.2026, Indien E-Arrival Card (Auswärtiges Amt, abgerufen 08.12.2026) |
+| **Glaube ich nicht** | „Stimmen die Infos? KI erfindet doch was.“ | Carousel „So prüfen wir eine Einreiseregel“, „Offizielle Gebühr oder Servicegebühr?“ | Mid | Länderseiten mit Quelle, Stand des Auswärtigen Amts und Abrufdatum bei jedem Punkt; TDAC offiziell kostenlos, bei einem Vermittler 69,95 € (Keyword-Map, 04.12.2026) |
+| **Verstehe ich nicht** | „Noch eine App? Was kann die, was Sicher Reisen nicht kann?“ | Screen-Demo-Reel „Ziel und Datum rein, Liste raus“, ehrlicher Vergleich mit Sicher Reisen | Mid, Lower | klickbarer App-Prototyp, echte Gratis-Check-Liste, Beispiel-Zeitachsen Japan und Kenia. **Offen:** Stimmen von Nutzer:innen |
+
+### 4 · Kampagnen-Landkarte
+
+| Stufe | Kampagne (Arbeitstitel) | von → nach | Angebot (Ladder) | Funnel | Hauptkanal | Mittel | Linkziel | Barriere |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Einstieg** | „Was brauche ich für …?“ | scrollt/sucht → holt die Liste | Gratis-Check (Freebie) | Upper → Mid | Instagram (+ Google) | Reel-Serie pro Land | `/gratis-check/`, `/lp/*` | Brauche ich nicht |
+| **Vertrauen** | „Quelle statt Forum“ | hat die Liste → plant die Testwoche | Testwoche nach Wahl (Door Opener) | Mid → Lower | E-Mail + Instagram | Mail mit Liste, Carousels | `/danke` (Termin) | Glaube ich nicht |
+| **Kern** | „Abflug in X Wochen“ | testet → kauft den Pass | Calmpass-Pass, Pass Plus | Lower | App + E-Mail | Erinnerung in der App | Kasse in der App · `/angebot` | Verstehe ich nicht, Zu teuer · **offen** (Kauf gibt es noch nicht) |
+| **Bindung** | „Ohne Panik am Gate“ | reist → lädt Begleitung ein | Partner-Pass, Gruppen-Pass Plus, Empfehlung | Loyalty | App + Instagram | Story-Vorlage, Einladungslink | Liste teilen | – · **offen** (nur Prototyp) |
+
+**Startkampagne Woche 5: Einstieg „Was brauche ich für …?“** Der Gratis-Check, die Sales-Pages und die Messung (HubSpot + UTM) stehen schon. Was fehlt, ist Reichweite im Upper Funnel. Die Serie beantwortet genau die Frage, die Mara und Tim bei Google stellen, und führt zum Gratis-Check.
+
+### Für jeden neuen Chat ab jetzt
+
+„Hier sind mein BRIEF.md (mit den Abschnitten „Conversion“, „Sales-Page“ und „Netz und Kanäle“) und meine Brand Guidelines. Mein Kommunikationsmix steht dort, mein Hauptkanal für die nächsten zwei Wochen ist Instagram, meine Startkampagne ist „Was brauche ich für …?“. Arbeite auf dieser Basis. Wenn etwas fehlt, widersprüchlich ist oder du etwas Neues vorschlägst: frag mich zuerst.“

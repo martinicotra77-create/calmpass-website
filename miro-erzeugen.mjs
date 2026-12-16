@@ -147,7 +147,7 @@ const md = [
 rmSync(ziel, { recursive: true, force: true });
 mkdirSync(join(ziel, 'md'), { recursive: true });
 
-const karten = { Strategie: [], Branding: [], Planung: [], Design: [], Texte: [], Website: [] };
+const karten = { Strategie: [], Branding: [], Planung: [], Design: [], Texte: [], Website: [], Social: [] };
 for (const [quelle, name, titel, bereich, text] of md) {
   const roh = readFileSync(quelle, 'utf8');
   writeFileSync(join(ziel, 'md', `${name}.md`), roh);
@@ -159,6 +159,26 @@ for (const [quelle, name, titel, bereich, text] of md) {
 if (existsSync(join(calmpass, 'Calmpass_Core_Architecture.html'))) {
   cpSync(join(calmpass, 'Calmpass_Core_Architecture.html'), join(ziel, 'core-architecture.html'));
   karten.Strategie.push({ titel: 'Core Architecture', text: 'Das Gesamtdokument: Strategie, Zielgruppen, Markt, Preis', html: 'core-architecture.html' });
+}
+// Social Media (Kurs Woche 4): liegt neben dem Website-Ordner in Calmpass/social-media
+const social = join(calmpass, 'social-media');
+if (existsSync(social)) {
+  const sm = [
+    ['INSTAGRAM.md', 'instagram', 'INSTAGRAM.md', 'Instagram-Kanal: Zutaten, Spielregeln, Vorbilder, Profil, Content-System'],
+    ['VOICE.md', 'voice', 'VOICE.md', 'Stimmprofil für alle Instagram-Texte'],
+    ['redaktionsplan.md', 'redaktionsplan', 'Redaktionsplan 18.12.–16.01.', '18 Feed-Posts mit Säule, Job, Formel, Hook, CTA'],
+    ['woche1-texte.md', 'woche1-texte', 'Woche 1: Texte', 'Reel-Skripte, Carousel-Folien, Captions (18.–24.12.)'],
+  ];
+  for (const [quelle, name, titel, text] of sm) {
+    const roh = readFileSync(join(social, quelle), 'utf8');
+    writeFileSync(join(ziel, 'md', `${name}.md`), roh);
+    writeFileSync(join(ziel, `${name}.html`), seite(titel, markdown(roh)));
+    karten.Social.push({ titel, text, html: `${name}.html`, md: `md/${name}.md` });
+  }
+  mkdirSync(join(ziel, 'social-media'), { recursive: true });
+  for (const d of ['oekosystem-map.svg', 'profilbild.png', 'redaktionsplan.csv']) cpSync(join(social, d), join(ziel, 'social-media', d));
+  karten.Social.unshift({ titel: 'Ökosystem-Map', text: 'Alle Kanäle um die Website, Paid, Owned, Shared, Earned', html: 'social-media/oekosystem-map.svg' });
+  karten.Social.push({ titel: 'Redaktionsplan als CSV', text: 'Zum Import in Google Sheets', html: 'social-media/redaktionsplan.csv' });
 }
 karten.Strategie.push({ titel: 'Cockpit', text: 'Status, Reiter und To-dos des Capstones', html: 'https://martinicotra77-create.github.io/calmpass-cockpit/' });
 
@@ -316,12 +336,12 @@ ${bildLeiste}
 .goal-bilder img{display:block;height:220px;width:auto;max-width:100%;object-fit:contain;border-radius:12px;border:1px solid rgba(14,47,78,.12)}
 </style>`;
 
-const namen = { Strategie: 'Strategie', Branding: 'Branding', Planung: 'Website-Planung', Design: 'Design', Texte: 'Website-Texte', Website: 'Website' };
+const namen = { Strategie: 'Strategie', Branding: 'Branding', Planung: 'Website-Planung', Design: 'Design', Texte: 'Website-Texte', Website: 'Website', Social: 'Social Media (Woche 4)' };
 const uebersicht = `<p class="leise" style="margin:0 0 8px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#1F6B70">Für Miro und zum Teilen</p>
 <h1>Calmpass · <em>alle Dokumente</em></h1>
 <p class="leise">Jeder Link lässt sich ohne Anmeldung öffnen und in Miro einbetten. „Öffnen“ zeigt das Dokument lesbar im Browser, „MD“ lädt die Markdown-Datei, „GitHub“ zeigt sie formatiert im Repository.</p>
 <p><strong>Website live (seit 11.12.2026):</strong> <a href="https://martinicotra77-create.github.io/calmpass-website/website/" target="_blank" rel="noopener">martinicotra77-create.github.io/calmpass-website/website/</a></p>
-${Object.entries(karten).filter(([, k]) => k.length).map(([b, k]) => `<h2>${namen[b]}</h2><div class="karten">${k.map((x) => `<div class="karte"><b>${x.titel}</b>${x.text ? `<span>${x.text}</span>` : ''}<div class="links"><a href="${x.html}">${x.html.endsWith('.zip') ? 'ZIP' : 'Öffnen'}</a>${x.md ? `<a href="${x.md}">MD</a><a href="${x.github}">GitHub</a>` : ''}</div></div>`).join('')}</div>`).join('\n')}
+${Object.entries(karten).filter(([, k]) => k.length).map(([b, k]) => `<h2>${namen[b]}</h2><div class="karten">${k.map((x) => `<div class="karte"><b>${x.titel}</b>${x.text ? `<span>${x.text}</span>` : ''}<div class="links"><a href="${x.html}">${x.html.endsWith('.zip') ? 'ZIP' : 'Öffnen'}</a>${x.md ? `<a href="${x.md}">MD</a>${x.github ? `<a href="${x.github}">GitHub</a>` : ''}` : ''}</div></div>`).join('')}</div>`).join('\n')}
 ${tabBereich}
 ${goalBereich}
 <p class="leise" style="margin-top:48px;font-size:14px">Stand: ${new Date().toLocaleDateString('de-DE')}. Wird bei jedem Veröffentlichen neu erzeugt.</p>`;
