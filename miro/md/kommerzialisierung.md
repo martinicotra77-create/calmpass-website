@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 1 | Customer Journey | Mara (Frühplanerin) und Tim (Last-Minute) in fünf Phasen von Awareness bis Advocacy, mit Lücken |
 | 2 | Sales Cycle und Funnel | Übergabepunkt ist der Gratis-Check, Engpass ist der Schritt von der Testwoche zum Pass |
-| 3 | Product Ladder | App zuerst, Calmpass-Pass ca. 10–12 € und Pass Plus ca. 19–24 €, Door Opener „Testwoche nach Wahl“ |
+| 3 | Product Ladder | App zuerst, Calmpass-Pass 11,99 € und Pass Plus 19,99 €, Door Opener „Testwoche nach Wahl“ |
 | 4 | Kommerz-Map | Jede Phase mit Frage, Angebot, Seite, nächstem Schritt und Kennzahl |
 | 5 | Lauffeuer (08.12.2026) | Funke Japan, harte Seite sind die geprüften Länderangaben, vier Auslöser zum Weitersagen, Einladung = Liste teilen |
 
@@ -26,7 +26,7 @@
 | **Awareness** | „Stimmt meine Liste überhaupt noch?“ | Ein Moment, in dem sie merkt: Es gibt etwas Besseres als 34 Tabs | Sie googelt „einreise japan“ und findet die Länderseite `/reiseziele/japan` mit Stand-Datum · Zweitweg später: Travel-Creator auf Instagram | 🟠 Länderseite muss bei Google gefunden werden (SEO-Titel und echte Angaben stehen seit 08.12.2026) · Instagram erst in Part 3 |
 | **Consideration** (Suche) | „Brauchen wir Visit Japan Web wirklich, und was hat sich sonst noch geändert?“ | Alles für Japan an einer Stelle, mit offizieller Quelle und Stand-Datum, am Handy in 2 Minuten, ohne Anmeldung | Länderseite `/reiseziele/japan` (Visit Japan Web mit Quelle und Stand-Datum) · Home-Section „30 Tabs offen“ | ✅ Länderseite Japan mit echten Angaben (08.12.2026) · 🟠 Ratgeber „Neue Einreiseregeln“ nur Idee |
 | **Consideration** (Zweifel) | „Ich hab doch meine Excel-Liste. Stimmen eure Infos überhaupt? Noch eine App?“ | Beweis statt Versprechen: jede Regel mit Quelle und Prüfdatum, ihre eigene Liste in 2 Minuten sehen, Gesicht hinter Calmpass | Gratis-Check (Liste fürs Reisedatum per Mail) · `/lp/fruehplaner` · Über uns („auf einer Reise nach Mauritius entstanden“) · FAQ | 🔴 Ohne echte, geprüfte Japan-Angaben fehlt der Beweis · 🟠 Stimmen nur Platzhalter · 🟠 Texte Gratis-Check und Landingpage ungeprüft |
-| **Decision** | „Lohnen sich 10 € für eine Reise, die erst in 9 Monaten ist?“ | Testwoche erleben: erstes Wochen-To-do, Countdown, erster Änderungs-Hinweis. Klarer Preis, kein Abo. Klar, ob der Partner mit drauf ist | App: 7 Tage alles testen · Mail am Ende der Testwoche · Preiskarten auf `/angebot` · Kasse | 🔴 App und Testwoche gibt es nur als Website-Vorführung · 🔴 keine Mail-Strecke für die Testwoche · 🔴 kein Bezahlweg · ✅ Partner-Pass ca. 5 € als Order Bump · ✅ Testwoche mit Startzeitpunkt nach Wahl (2-product-ladder) |
+| **Decision** | „Lohnen sich 12 € für eine Reise, die erst in 9 Monaten ist?“ | Testwoche erleben: erstes Wochen-To-do, Countdown, erster Änderungs-Hinweis. Klarer Preis, kein Abo. Klar, ob der Partner mit drauf ist | App: 7 Tage alles testen · Mail am Ende der Testwoche · Preiskarten auf `/angebot` · Kasse | 🔴 App und Testwoche gibt es nur als Website-Vorführung · 🔴 keine Mail-Strecke für die Testwoche · 🔴 kein Bezahlweg · ✅ Partner-Pass 4,99 € als Order Bump · ✅ Testwoche mit Startzeitpunkt nach Wahl (2-product-ladder) |
 | **Retention** | „Was, wenn sich bis April etwas ändert, und ich merke es wieder nicht?“ | Jede Woche ein To-do, Änderungs-Alarm mit Quelle, Dokumente im Tresor (offline), unterwegs der Reise-Assistent, danach Rückblick | Push und Mail aus der App · Dokumenten-Tresor · Rückblick-Mail mit Empfehlung | 🔴 Kein Ablauf, wer Regeln prüft und den Alarm auslöst |
 | **Advocacy** | „Das muss ich meiner Freundin erzählen.“ (Mara gilt als „die, die alles im Griff hat“) | Ein Anlass zum Weitererzählen und ein einfacher Weg, dazu ein Grund, für die nächste Reise wiederzukommen | Rückblick-Mail nach der Reise mit Empfehlung · Pass für die nächste Reise | 🔴 Kein Rückblick, kein Empfehlungsweg (Freunde werben kommt später) |
 
@@ -50,7 +50,7 @@
 | **Awareness** | „Brauche ich ein Visum? Impfungen? Reicht die Zeit überhaupt noch?“ | Sofort jemand, der ihm sagt, was zwingend ist, ohne dass er 30 Seiten lesen muss | Antwort der Freundin auf seine Story (kein Calmpass-Touchpoint, das Leben) | – |
 | **Consideration** (Suche) | „Was muss ich heute Nacht noch erledigen?“ | Sofort eine Antwort, am Handy, um 23 Uhr | Er googelt „kenia einreise“ → Länderseite `/reiseziele/kenia` mit Hinweis „Abflug in unter 6 Wochen?“ → `/lp/last-minute` · Zweitweg später: Reel und DM per Stichwort auf Instagram | ✅ Länderseite Kenia mit echten Angaben (08.12.2026) · 🟠 Hinweis für Last-Minute auf den Länderseiten fehlt · Instagram erst in Part 3 |
 | **Consideration** (Zweifel) | „Googeln ist gratis. Und für eine App hab ich keine Zeit.“ | In 2 Minuten seine Liste, ohne Einarbeitung: nur das Zwingende, nach Frist sortiert, mit Ampel „Reicht die Zeit?“. Jede Regel mit offizieller Quelle | `/lp/last-minute` → Gratis-Check im Express-Modus · Quelle und Prüfdatum bei jedem Punkt | 🔴 Express-Modus mit „Reicht die Zeit?“ ist nicht gebaut · 🟠 Text der Landingpage ungeprüft |
-| **Decision** | „Brauch ich das wirklich, oder reicht die Gratis-Liste?“ | Merkt in der Testwoche: Fristen und Erinnerungen kommen von selbst, Dokumente liegen sicher. Bezahlen mit einem Tipp am Handy. Test endet 14 Tage vor Abflug, also nach genau 7 Tagen | Mail mit der Gratis-Liste → 7 Tage alles testen → Erinnerung „Noch 14 Tage, Test endet heute“ → Calmpass-Pass ca. 10–12 € | 🔴 App und Testwoche gibt es nur als Website-Vorführung · 🔴 kein Bezahlweg · 🔴 keine Mail am Testende |
+| **Decision** | „Brauch ich das wirklich, oder reicht die Gratis-Liste?“ | Merkt in der Testwoche: Fristen und Erinnerungen kommen von selbst, Dokumente liegen sicher. Bezahlen mit einem Tipp am Handy. Test endet 14 Tage vor Abflug, also nach genau 7 Tagen | Mail mit der Gratis-Liste → 7 Tage alles testen → Erinnerung „Noch 14 Tage, Test endet heute“ → Calmpass-Pass 11,99 € | 🔴 App und Testwoche gibt es nur als Website-Vorführung · 🔴 kein Bezahlweg · 🔴 keine Mail am Testende |
 | **Retention** | „Hab ich morgen am Gate wirklich alles dabei?“ | Tägliche Express-Erinnerung, Dokumente offline am Gate, danach Rückblick. Will zeigen, dass er kein Chaot ist | Push und Mail aus der App · Dokumenten-Tresor offline · nach der Reise Story-Vorlage „Ohne Panik am Gate ✓ @hallocalmpass“ zum Teilen | 🔴 Kein Rückblick |
 | **Advocacy** | „Ohne Panik am Gate ✓, das zeig ich allen.“ | Eine fertige Vorlage, mit der er zeigt, dass er kein Chaot ist | Story-Vorlage „Ohne Panik am Gate ✓ @hallocalmpass“ zum Teilen | 🔴 Keine Teilen-Funktion, keine Story-Vorlage. Hier schließt sich der Kreis: Seine Story ist der Auslöser für die nächste Person |
 
@@ -78,7 +78,7 @@
 - **Mara:** überlegter Kauf, Tage bis Wochen.
 - **Tim:** fast ein Impulskauf. Er entscheidet in einer Nacht und zahlt spätestens nach 7 Tagen. Die Stufen fallen zusammen.
 - **Wer entscheidet mit, zahlt oder blockiert:**
-  - **Mara:** Ihr Partner reist mit und entscheidet mit. Er kann blockieren („Wir haben doch die Excel-Liste“). Antwort: Partner-Pass ca. 5 € als Order Bump, beide sehen dieselbe Liste.
+  - **Mara:** Ihr Partner reist mit und entscheidet mit. Er kann blockieren („Wir haben doch die Excel-Liste“). Antwort: Partner-Pass 4,99 € als Order Bump, beide sehen dieselbe Liste.
   - **Tim:** entscheidet und zahlt allein, niemand blockiert.
   - **Gruppen (Cluster D):** Eine Person organisiert und zahlt den Gruppen-Pass Plus. Die anderen müssen mitmachen, sonst bringt er wenig. Status pro Person zeigt, wer noch etwas erledigen muss.
 
@@ -88,7 +88,7 @@
 | --- | --- | --- | --- | --- | --- |
 | **Awareness** | Google „einreise japan“ · Instagram-Carousel | Reel → Bio-Link „Gratisliste“ · oder Google „kenia einreise“ nachts | noch kein Kontakt | Upper | – |
 | **Consideration** | Länderseite Japan, FAQ, Gratis-Check | Länderseite Kenia, `/lp/last-minute`, Gratis-Check (Express) | Lead gewinnen + qualifizieren | Mid | Lead |
-| **Decision** | Testwoche nach Wahl (z. B. 8 Wochen vor Abflug), Pass ca. 10–12 € | 7 Tage testen ab sofort, Erinnerung 14 Tage vor Abflug, Pass ca. 10–12 € | Demo (= Testwoche), Angebot, Abschluss | Lower | Opportunity → Customer |
+| **Decision** | Testwoche nach Wahl (z. B. 8 Wochen vor Abflug), Pass 11,99 € | 7 Tage testen ab sofort, Erinnerung 14 Tage vor Abflug, Pass 11,99 € | Demo (= Testwoche), Angebot, Abschluss | Lower | Opportunity → Customer |
 | **Retention** | Ein To-do pro Woche, Änderungs-Alarm, Tresor | Tägliche Express-Erinnerung, Tresor offline am Gate | Onboarding | Loyalty | Customer |
 | **Advocacy** | Rückblick-Mail, Empfehlung, Pass für die nächste Reise | Story-Vorlage „Ohne Panik am Gate“ | Ausbau und Empfehlung | Loyalty | Evangelist |
 
@@ -123,9 +123,9 @@ Qualifizieren passiert automatisch: Mit Reiseziel und Datum aus dem Gratis-Check
 
 ### Signature Offer
 
-> **Der Calmpass-Pass:** Wer selbst eine Fernreise plant, bekommt für genau diese Reise in der App zwei KI-Agenten. Sie recherchieren die Einreiseregeln mit offizieller Quelle und behalten alle Fristen im Blick, dazu kommt der Änderungs-Alarm. **Ca. 10 bis 12 € pro Reise, kein Abo.** Wer auch Dokumente und Begleitung unterwegs will, nimmt den **Pass Plus für ca. 19 bis 24 €**.
+> **Der Calmpass-Pass:** Wer selbst eine Fernreise plant, bekommt für genau diese Reise in der App zwei KI-Agenten. Sie recherchieren die Einreiseregeln mit offizieller Quelle und behalten alle Fristen im Blick, dazu kommt der Änderungs-Alarm. **11,99 € pro Reise, kein Abo.** Wer auch Dokumente und Begleitung unterwegs will, nimmt den **Pass Plus für 19,99 €**.
 
-| | Pass · ca. 10–12 € | Pass Plus · ca. 19–24 € |
+| | Pass · 11,99 € | Pass Plus · 19,99 € |
 | --- | --- | --- |
 | Recherche-Agent: Einreiseregeln mit Quelle und Stand-Datum | ✓ | ✓ |
 | Fristen-Agent: Fristen, Countdown, Wochen-To-dos, Erinnerungen | ✓ | ✓ |
@@ -153,17 +153,17 @@ Qualifizieren passiert automatisch: Mit Reiseziel und Datum aus dem Gratis-Check
 | Freebie | Instagram-DM per Stichwort mit den 3 dringendsten Punkten | 0 € | Awareness | Upper | später |
 | Tripwire | keine, die Testwoche übernimmt diese Rolle | – | – | – | nicht nötig |
 | Door Opener | Testwoche mit Startzeitpunkt nach Wahl | 0 € | Consideration → Decision | Mid → Lower | jetzt |
-| Signature | Calmpass-Pass | ca. 10–12 € pro Reise | Decision | Lower | jetzt |
-| Order Bump | Partner-Pass für die Begleitung | ca. 5 € | Decision | Lower | jetzt |
-| Upsell | Pass Plus (z. B. 14 Tage vor Abflug: „Dokumente offline am Gate?“) | ca. 19–24 € | Decision, Retention | Lower, Loyalty | jetzt |
-| Flagship | Gruppen-Pass Plus, bis 6 Personen, eine Person zahlt (Cluster D) | ca. 39–49 € | Decision | Lower | jetzt |
+| Signature | Calmpass-Pass | 11,99 € pro Reise | Decision | Lower | jetzt |
+| Order Bump | Partner-Pass für die Begleitung | 4,99 € | Decision | Lower | jetzt |
+| Upsell | Pass Plus (z. B. 14 Tage vor Abflug: „Dokumente offline am Gate?“) | 19,99 € | Decision, Retention | Lower, Loyalty | jetzt |
+| Flagship | Gruppen-Pass Plus, bis 6 Personen, eine Person zahlt (Cluster D) | 49,99 € | Decision | Lower | jetzt |
 | Cross-Sell | eSIM, Reiseversicherung über Partner-Links (Provisionen) | offen | Retention | Loyalty | jetzt |
 | Flagship | Jahres-Pass für Vielreisende | ca. 49–69 € pro Jahr | Retention | Loyalty | später |
 | Retention | Freunde werben: Rückblick mit Story-Vorlage und Empfehlungscode, Empfehlungen durch Partner | offen | Advocacy | Loyalty | später |
 
 ### Was sich dadurch ändert
 
-„Ca. 10 €“ und „Gruppen-Pass ca. 20 €“ stehen schon auf der Website, im Elevator Pitch, in der Value Proposition und in der Marktrecherche (18 € Umsatz pro Reise). Nach dem Pricing am Mittwoch überall nachziehen.
+**Feste Preise seit 20.12.2026:** Pass 11,99 € · Pass Plus 19,99 € · Partner-Pass 4,99 € · Gruppen-Pass Plus 49,99 € (bis 6 Personen). Überall nachgezogen (Website, Pitch, Value Proposition, BRIEF, Cockpit). Umsatz pro Reise (Marktrecherche 18 €) wird mit Teil 2 „Umsatz und Kennzahlen“ neu gerechnet.
 
 ## Schritt 4 · Kommerz-*Map*
 
@@ -171,7 +171,7 @@ Qualifizieren passiert automatisch: Mit Reiseziel und Datum aus dem Gratis-Check
 | --- | --- | --- | --- | --- | --- |
 | Awareness | „Stimmt meine Liste überhaupt noch?“ · „Visum? Impfungen? Reicht die Zeit?“ | Länder-Check (offen, gratis) · Instagram-Posts mit Quelle · später Keyword-DM | Google → `/reiseziele/[land]` (Hauptweg für Mara und Tim), Home-Hero · Instagram @hallocalmpass mit Bio-Link „Gratisliste“ (seit 20.12.2026) · später Partner | Länder-Check lesen | Besuche der Länderseiten |
 | Consideration | „Stimmen eure Infos? Noch eine App?“ · „Googeln ist gratis.“ | Gratis-Check (Freebie, Übergabepunkt) | `/gratis-check`, `/lp/fruehplaner`, `/lp/last-minute`, `/angebot`, FAQ, Über uns | Liste anfordern | Leads (Gratis-Checks) |
-| Decision | „Lohnen sich 10 € für eine Reise in 9 Monaten?“ · „Reicht nicht die Gratis-Liste?“ | Testwoche nach Wahl → Pass, Partner-Pass, Pass Plus, Gruppen-Pass Plus | `/danke`, Mail-Strecke A/B, Preise auf `/angebot`, Kasse in der App | Testwoche starten → Pass kaufen | Anteil Check → Testwoche · Testwoche → Pass (Engpass) |
+| Decision | „Lohnen sich 12 € für eine Reise in 9 Monaten?“ · „Reicht nicht die Gratis-Liste?“ | Testwoche nach Wahl → Pass, Partner-Pass, Pass Plus, Gruppen-Pass Plus | `/danke`, Mail-Strecke A/B, Preise auf `/angebot`, Kasse in der App | Testwoche starten → Pass kaufen | Anteil Check → Testwoche · Testwoche → Pass (Engpass) |
 | Retention | „Was, wenn sich bis April etwas ändert?“ · „Hab ich am Gate wirklich alles?“ | Pass im Einsatz · Upsell Pass Plus (14 Tage vor Abflug) · Cross-Sell eSIM, Versicherung | Push und Mail aus der App, Dokumenten-Tresor | Erstes To-do erledigt, Upgrade auf Plus | Aktivierung (erstes To-do in den ersten 7 Tagen), Anteil Upgrades |
 | Advocacy | „Die, die alles im Griff hat.“ · „Ohne Panik am Gate ✓“ | später: Freunde werben, Story-Vorlage, Jahres-Pass, Empfehlungen durch Partner | Rückblick-Mail, Story-Vorlage, Bewertung | Empfehlen, Pass für die nächste Reise | Empfehlungen, Wiederkäufe |
 

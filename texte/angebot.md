@@ -12,7 +12,7 @@ Ton wie in `home.md` (nichts versprechen, Humor höchstens 2 Stellen 😄, höch
 ## SEO
 
 - **Title:** Reiseplanung für Fernreisen: So funktioniert's · Calmpass
-- **Meta:** Reiseplanung für deine Fernreise: Calmpass sortiert Visum, Impfungen und Dokumente nach Frist und zeigt dir das nächste To-do. Check gratis, danach ca. 10 € pro Reise.
+- **Meta:** Reiseplanung für deine Fernreise: Calmpass sortiert Visum, Impfungen und Dokumente nach Frist und zeigt dir das nächste To-do. Check gratis, danach 11,99 € pro Reise.
 
 ## 1 · Kopf
 
@@ -99,11 +99,11 @@ Dein Ziel ist nicht dabei? [Sag uns, wohin du willst](/kontakt), dann wissen wir
 
 | Gratis-Check | 7 Tage testen | Calmpass-Pass |
 |---|---|---|
-| **0 €** | **0 €** | **ca. 10 €** pro Reise |
+| **0 €** | **0 €** | **11,99 €** pro Reise |
 | Deine wichtigsten To-dos per Mail | Alles freigeschaltet | Alles bis zur Rückkehr |
 | Ohne Konto | Endet von allein, du musst nichts kündigen (bestätigt 11.12.2026) | Einmal zahlen, kein Abo |
 
-**Calmpass-Gruppen-Pass:** ca. 20 € für die ganze Gruppe.
+**Pass Plus:** 19,99 € pro Reise, dazu Dokumenten-Tresor, Reise-Assistent und Rückblick. **Gruppen-Pass Plus:** 49,99 € für bis zu 6 Personen. **Partner-Pass:** 4,99 € zum eigenen Pass.
 
 *Kleingedruckt:* Die Testphase endet spätestens 14 Tage vor deinem Abflug, damit du rechtzeitig weißt, ob du den Pass willst. Manche Links führen zu Partnern, zum Beispiel für Versicherungen. Die markieren wir immer als „Werbung“.
 
@@ -112,7 +112,7 @@ Dein Ziel ist nicht dabei? [Sag uns, wohin du willst](/kontakt), dann wissen wir
 **H2:** Häufige Fragen zur Reiseplanung
 
 1. **Gibt es eine App, die mir sagt, was ich vor der Fernreise wann erledigen muss?** Ja, Calmpass sortiert Visum, Impfungen und Dokumente nach Frist und zeigt dir immer das nächste To-do.
-2. **Was kostet Calmpass?** Der Länder-Check ist gratis, 7 Tage kannst du alles testen. Danach kostet ein Calmpass-Pass ca. 10 € pro Reise, ohne Abo.
+2. **Was kostet Calmpass?** Der Länder-Check ist gratis, 7 Tage kannst du alles testen. Danach kostet ein Calmpass-Pass 11,99 € pro Reise, ohne Abo.
 3. **Bekomme ich Bescheid, wenn sich Einreisebestimmungen ändern?** Ja, mit dem Calmpass-Pass meldet sich die App, wenn sich eine Regel für dein Ziel ändert, mit Link zur Quelle.
 4. **Ist das ein Abo?** Nein. Du zahlst einmal pro Reise, danach ist Schluss.
 5. **Was passiert nach den 7 Tagen?** Nichts, außer du willst weitermachen. Es verlängert sich nichts automatisch. (**offen**, siehe unten)
@@ -127,5 +127,5 @@ Dein Ziel ist nicht dabei? [Sag uns, wohin du willst](/kontakt), dann wissen wir
 
 ## Offen
 
-- **Preise:** Seit 07.12.2026 stehen auf der Website die Stufen aus der Product Ladder (Pass ca. 10–12 €, Pass Plus ca. 19–24 €, Gruppen-Pass Plus ca. 39–49 €, Partner-Pass ca. 5 €), Quelle `src/data/preise.mjs`. Die Preise oben in diesem Text sind der alte Stand. Nach dem Pricing „ca.“ streichen.
+- **Preise:** Fest seit 20.12.2026 (Pass 11,99 €, Pass Plus 19,99 €, Gruppen-Pass Plus 49,99 €, Partner-Pass 4,99 €), Quelle `src/data/preise.mjs`. Die Tabelle oben ist angepasst.
 - **Testphase:** prüfen, ob die 7 Tage wirklich von allein enden, ohne automatische Umwandlung in einen bezahlten Pass (Abschnitt 8 und FAQ 5).

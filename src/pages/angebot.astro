@@ -45,9 +45,9 @@ const nutzen = [
 
 // Fragen stehen seit 09.12.2026 in src/data/faq.mjs (auch für /faq).
 const faq = kurz.angebot; // 4 Fragen, alle auf /faq
-// schema.org Produkt (09.12.2026, MVP-Checkliste 5). Ohne Preise, solange sie noch „ca.“ sind (Pricing offen).
+// schema.org Produkt (09.12.2026, MVP-Checkliste 5).
 // SoftwareApplication (Capstone-Typ App, Kurs W3 Tag 4 Schritt 4): nur was sichtbar auf der Seite steht.
-// Kein offers, solange die Preise nicht final sind („ca. 10–12 €“), keine Bewertungen.
+// Kein offers: Preise sind seit 20.12.2026 fest, aber Calmpass ist ein Prototyp und nicht kaufbar. Keine Bewertungen.
 const produkt = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -199,7 +199,7 @@ const produkt = {
       <SektionKopf kicker="Was es kostet" titel="Was Calmpass kostet:" betont="fair und ohne Abo" id="preis-titel" />
       <PreisKarten karten={preise} />
       <p class="partner-pass" set:html={partnerPass} />
-      <p class="klein leise kleingedruckt">Alle Preise sind noch ungefähr („ca.“), die festen Preise stehen hier vor dem Start. Manche Links führen zu Partnern, zum Beispiel für Versicherungen. Die markieren wir immer als „Werbung“.</p>
+      <p class="klein leise kleingedruckt">Die Preise gelten ab dem Start. Calmpass ist ein Prototyp, kaufen kannst du noch nicht. Manche Links führen zu Partnern, zum Beispiel für Versicherungen. Die markieren wir immer als „Werbung“.</p>
     </div>
   </section>
 

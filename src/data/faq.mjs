@@ -23,7 +23,7 @@ export const start = [
 
 export const angebot = [
   { frage: 'Gibt es eine App, die mir sagt, was ich vor der Fernreise wann erledigen muss?', antwort: 'Ja, Calmpass sortiert Visum, Impfungen und Dokumente nach Frist und zeigt dir immer das nächste To-do.' },
-  { frage: 'Was kostet Calmpass?', antwort: 'Der Länder-Check ist gratis, 7 Tage kannst du alles testen. Danach kostet ein Calmpass-Pass ca. 10–12 € pro Reise, ohne Abo. Der Pass Plus mit Dokumenten-Tresor und Reise-Assistent kostet ca. 19–24 €.' },
+  { frage: 'Was kostet Calmpass?', antwort: 'Der Länder-Check ist gratis, 7 Tage kannst du alles testen. Danach kostet ein Calmpass-Pass 11,99 € pro Reise, ohne Abo. Der Pass Plus mit Dokumenten-Tresor und Reise-Assistent kostet 19,99 €.' },
   { frage: 'Bekomme ich Bescheid, wenn sich Einreisebestimmungen ändern?', antwort: 'Ja, mit dem Calmpass-Pass meldet sich die App, wenn sich eine Regel für dein Ziel ändert, mit Link zur Quelle.' },
   { frage: 'Ist das ein Abo?', antwort: 'Nein. Du zahlst einmal pro Reise, danach ist Schluss.' },
   { frage: 'Was passiert nach den 7 Tagen?', antwort: 'Nichts, außer du willst weitermachen. Es verlängert sich nichts automatisch.' },

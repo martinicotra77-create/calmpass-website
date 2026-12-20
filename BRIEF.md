@@ -56,7 +56,7 @@ Bewusst nicht: Pauschalreisende, Geschäftsreisende, Kurztrips in Europa.
 - **Positionierung B:** Für junge Berufstätige, die spontan eine Fernreise gebucht haben und in wenigen Wochen abfliegen, ist Calmpass der persönliche Reisebegleiter für Fernreisen, der dir sofort sagt, was zwingend ist und was die Zeit noch zulässt. Anders als Googeln und KI-Chats ordnet Calmpass alles nach Frist, mit Link zur offiziellen Quelle bei jedem Punkt.
 - **Kernbotschaft / Claim:** Du sagst, wohin du fliegst. Calmpass sagt dir, was du brauchst.
 - **Kurz:** Andere helfen dir zu planen, wohin du reist. Calmpass sorgt dafür, dass du entspannt ankommst.
-- **Elevator Pitch:** Deutsche machen rund 5,8 Millionen Fernreisen im Jahr, und fast jede:r kennt den Stress: Visum? Impfungen? Bis wann? Zehn Websites, und trotzdem die Angst, etwas zu vergessen. Calmpass löst das. Reiseziel und Datum eingeben, und unsere KI-Agenten sagen dir aus offiziellen Quellen, was du wann brauchst, egal ob du 9 Monate oder 9 Tage vorher anfängst. Der Check ist gratis, 7 Tage kannst du alles testen, danach kostet ein Pass ca. 10 € pro Reise, ohne Abo.
+- **Elevator Pitch:** Deutsche machen rund 5,8 Millionen Fernreisen im Jahr, und fast jede:r kennt den Stress: Visum? Impfungen? Bis wann? Zehn Websites, und trotzdem die Angst, etwas zu vergessen. Calmpass löst das. Reiseziel und Datum eingeben, und unsere KI-Agenten sagen dir aus offiziellen Quellen, was du wann brauchst, egal ob du 9 Monate oder 9 Tage vorher anfängst. Der Check ist gratis, 7 Tage kannst du alles testen, danach kostet ein Pass 11,99 € pro Reise, ohne Abo.
 
 ## 4. Marke ✅ (Branding v4, von mir Schritt für Schritt geprüft am 02.12.2026)
 
@@ -153,7 +153,7 @@ Gebaut am 03.12.2026 im Look 2.0 (`src/pages/angebot.astro`, Texte aus `texte/an
 6. Wie es läuft und was es kostet
 7. FAQ und CTA Länder-Check
 
-**Preise (seit 07.12.2026 nach der Product Ladder, Teil B):** Gratis-Check immer gratis · 7 Tage alles testen, jetzt oder zum Wunschtermin (endet spätestens 14 Tage vor Abflug) · Calmpass-Pass ca. 10–12 € pro Reise · Pass Plus ca. 19–24 € · Gruppen-Pass Plus ca. 39–49 € (bis 6 Personen) · Partner-Pass ca. 5 € als Zusatz · kein Abo. Auf `/angebot` und den Landingpages aus `src/data/preise.mjs`. Feste Preise nach dem Pricing (Mittwoch).
+**Preise (Stufen seit 07.12.2026, fest seit 20.12.2026):** Gratis-Check immer gratis · 7 Tage alles testen, jetzt oder zum Wunschtermin (endet spätestens 14 Tage vor Abflug) · Calmpass-Pass 11,99 € pro Reise · Pass Plus 19,99 € · Gruppen-Pass Plus 49,99 € (bis 6 Personen) · Partner-Pass 4,99 € als Zusatz · kein Abo. Auf `/angebot` und den Landingpages aus `src/data/preise.mjs`. Feste Preise seit 20.12.2026.
 **Partner-Links:** immer als „Werbung“ gekennzeichnet.
 
 Texte ✅ (02.12.2026): `texte/angebot.md`. Noch offen: Preise ohne „ca.“ (nach dem Pricing). Die Testphase endet von allein (AGB § 4). Seit 07.12.2026 auf `/angebot` der Abschnitt „Teste Calmpass, wann es dir passt“ (`#testwoche`): zwei Karten Sofort/Später als Schalter, Klick klappt den Ablauf 01–03 auf; die Buttons auf `/danke` führen dorthin.
@@ -308,7 +308,7 @@ Ton: wie eine Freundin, die sich auskennt. Nichts versprechen, keine festen Visa
 
 **Angebot**
 1. *Gibt es eine App, die mir sagt, was ich vor der Fernreise wann erledigen muss?* Ja, Calmpass sortiert Visum, Impfungen und Dokumente nach Frist und zeigt dir immer das nächste To-do.
-2. *Was kostet Calmpass?* Der Länder-Check ist gratis, 7 Tage kannst du alles testen, danach kostet ein Calmpass-Pass ca. 10 € pro Reise, ohne Abo (Preise final: Woche 3).
+2. *Was kostet Calmpass?* Der Länder-Check ist gratis, 7 Tage kannst du alles testen, danach kostet ein Calmpass-Pass 11,99 € pro Reise, ohne Abo
 3. *Bekomme ich Bescheid, wenn sich Einreisebestimmungen ändern?* Mit dem Calmpass-Pass meldet sich Calmpass, wenn sich eine Regel für dein Ziel ändert, mit Link zur Quelle.
 
 **Über uns**
@@ -350,7 +350,7 @@ Angebot: Gratis-Check im Express-Modus, danach 7 Tage testen · Keyword: fernrei
 5. **Was du bekommst:** Liste nach Frist, Express-Modus, Link zur offiziellen Antragsseite, Erinnerungen bis zum Abflug.
 6. **Beweise:** Quelle und Prüfdatum, Beispielkarte. Stimmen **offen** (nach der Testphase).
 7. **Für wen, für wen nicht:** Für dich, wenn du in 6 Wochen oder weniger fliegst. Nicht für Pauschal- und Geschäftsreisen.
-8. **Das Angebot:** Gratis-Check sofort per Mail, 7 Tage alles testen, Calmpass-Pass ca. 10 € pro Reise (**offen** bis Woche 3).
+8. **Das Angebot:** Gratis-Check sofort per Mail, 7 Tage alles testen, Calmpass-Pass 11,99 € pro Reise
 9. **Einwände:** Googeln ist gratis? · Reicht die Zeit überhaupt noch? · Kann ich ein Visum kurzfristig beantragen? · Wie bekomme ich schnell einen Reisepass? · Ist das ein Abo?
 10. **Abschluss:** „Heute eine Sache erledigen, den Rest im Blick haben.“ Letzter Button, Mini-Footer mit Impressum und Datenschutz.
 
@@ -365,7 +365,7 @@ Angebot: Gratis-Check mit einem To-do pro Woche per Mail · Keyword: fernreise p
 5. **Was du bekommst:** Wochen-To-do per Mail, Änderungs-Alarm, Dokumenten-Tresor, Gruppen-Funktion.
 6. **Beweise:** wie bei B, Stimmen **offen**.
 7. **Für wen, für wen nicht:** Für dich, wenn du mehr als 6 Wochen vorher anfängst. Nicht für Kurztrips in Europa.
-8. **Das Angebot:** Gratis-Check, 7 Tage testen, Calmpass-Pass ca. 10 € (**offen**).
+8. **Das Angebot:** Gratis-Check, 7 Tage testen, Calmpass-Pass 11,99 €.
 9. **Einwände:** Hab doch Excel. · Stimmen die Infos? · Noch eine App? · Wann muss ich das Visum beantragen? · Ist das ein Abo?
 10. **Abschluss:** „Ein To-do pro Woche. Der Rest ist Vorfreude.“ Button, Mini-Footer.
 
@@ -381,7 +381,7 @@ Aus Strategy Day Kommerzialisierung, Teil 1. Preise sind Spannen, gerechnet wird
 
 ### Signature Offer
 
-**Der Calmpass-Pass:** Wer selbst eine Fernreise plant, bekommt für genau diese Reise in der App zwei KI-Agenten. Sie recherchieren die Einreiseregeln mit offizieller Quelle und behalten alle Fristen im Blick, dazu kommt der Änderungs-Alarm. **Ca. 10–12 € pro Reise, kein Abo.** Wer auch Dokumente und Begleitung unterwegs will, nimmt den **Pass Plus für ca. 19–24 €** (zusätzlich Dokumenten-Agent und Tresor, Reise-Assistent unterwegs, Rückblick).
+**Der Calmpass-Pass:** Wer selbst eine Fernreise plant, bekommt für genau diese Reise in der App zwei KI-Agenten. Sie recherchieren die Einreiseregeln mit offizieller Quelle und behalten alle Fristen im Blick, dazu kommt der Änderungs-Alarm. **11,99 € pro Reise, kein Abo.** Wer auch Dokumente und Begleitung unterwegs will, nimmt den **Pass Plus für 19,99 €** (zusätzlich Dokumenten-Agent und Tresor, Reise-Assistent unterwegs, Rückblick).
 
 ### Product Ladder v1
 
@@ -390,10 +390,10 @@ Aus Strategy Day Kommerzialisierung, Teil 1. Preise sind Spannen, gerechnet wird
 | Freebie | Gratis-Check (= Übergabepunkt) | 0 € | jetzt |
 | Tripwire | keine, die Testwoche übernimmt diese Rolle | – | nicht nötig |
 | Door Opener | Testwoche mit Startzeitpunkt nach Wahl | 0 € | jetzt |
-| Signature | Calmpass-Pass | ca. 10–12 € pro Reise | jetzt |
-| Order Bump | Partner-Pass für die Begleitung | ca. 5 € | jetzt |
-| Upsell | Pass Plus | ca. 19–24 € | jetzt |
-| Flagship | Gruppen-Pass Plus, bis 6 Personen | ca. 39–49 € | jetzt |
+| Signature | Calmpass-Pass | 11,99 € pro Reise | jetzt |
+| Order Bump | Partner-Pass für die Begleitung | 4,99 € | jetzt |
+| Upsell | Pass Plus | 19,99 € | jetzt |
+| Flagship | Gruppen-Pass Plus, bis 6 Personen | 49,99 € | jetzt |
 | Cross-Sell | eSIM, Reiseversicherung über Partner-Links (als „Werbung“ gekennzeichnet) | offen | jetzt |
 | später | Instagram-DM per Stichwort, Jahres-Pass (ca. 49–69 € pro Jahr), Freunde werben, Empfehlungen durch Partner | – | später |
 
@@ -411,7 +411,7 @@ Aus Besucher:in wird Kontakt, wenn sie im Gratis-Check Reiseziel, Reisedatum und
 | --- | --- | --- | --- | --- | --- |
 | Awareness | „Stimmt meine Liste überhaupt noch?“ · „Visum? Impfungen? Reicht die Zeit?“ | Länder-Check (offen, gratis) · Instagram-Posts mit Quelle · später Keyword-DM | Google → `/reiseziele/[land]` (Hauptweg für Mara und Tim), Home-Hero · Instagram @hallocalmpass mit Bio-Link „Gratisliste“ (seit 20.12.2026) · später Partner | Länder-Check lesen | Besuche der Länderseiten |
 | Consideration | „Stimmen eure Infos? Noch eine App?“ · „Googeln ist gratis.“ | Gratis-Check (Freebie, Übergabepunkt) | `/gratis-check`, `/lp/fruehplaner`, `/lp/last-minute`, `/angebot`, FAQ, Über uns | Liste anfordern | Leads (Gratis-Checks) |
-| Decision | „Lohnen sich 10 € für eine Reise in 9 Monaten?“ · „Reicht nicht die Gratis-Liste?“ | Testwoche nach Wahl → Pass, Partner-Pass, Pass Plus, Gruppen-Pass Plus | `/danke`, Mail-Strecke A/B, Preise auf `/angebot`, Kasse in der App | Testwoche starten → Pass kaufen | Anteil Check → Testwoche · Testwoche → Pass (Engpass) |
+| Decision | „Lohnen sich 12 € für eine Reise in 9 Monaten?“ · „Reicht nicht die Gratis-Liste?“ | Testwoche nach Wahl → Pass, Partner-Pass, Pass Plus, Gruppen-Pass Plus | `/danke`, Mail-Strecke A/B, Preise auf `/angebot`, Kasse in der App | Testwoche starten → Pass kaufen | Anteil Check → Testwoche · Testwoche → Pass (Engpass) |
 | Retention | „Was, wenn sich bis April etwas ändert?“ · „Hab ich am Gate wirklich alles?“ | Pass im Einsatz · Upsell Pass Plus (14 Tage vor Abflug) · Cross-Sell eSIM, Versicherung | Push und Mail aus der App, Dokumenten-Tresor | Erstes To-do erledigt, Upgrade auf Plus | Aktivierung (erstes To-do in den ersten 7 Tagen), Anteil Upgrades |
 | Advocacy | „Die, die alles im Griff hat.“ · „Ohne Panik am Gate ✓“ | später: Freunde werben, Story-Vorlage, Jahres-Pass, Empfehlungen durch Partner | Rückblick-Mail, Story-Vorlage, Bewertung | Empfehlen, Pass für die nächste Reise | Empfehlungen, Wiederkäufe |
 
@@ -480,7 +480,7 @@ Ein Deal entsteht erst mit der gebuchten Testwoche. Gratis-Check allein = Lead o
 
 ✅ In HubSpot angelegt am 09.12.2026: Die Standard-Pipeline heißt jetzt „Calmpass“ (Free erlaubt nur eine) mit den Phasen Testwoche geplant (20 %), Testwoche läuft (40 %), Entscheidung offen (60 %), Pass gekauft, Nicht gekauft. Die Kontakt-Eigenschaften `reiseziel`, `abflugdatum`, `reisetyp` und `anliegen` stehen; ihre Optionswerte sind genau der Text wie auf der Website.
 
-Deal-Wert: **offen** (nach dem Pricing der Pass-Preis).
+Deal-Wert: Preis der gekauften Stufe (Pass 11,99 €, Pass Plus 19,99 €, Gruppen-Pass Plus 49,99 €, Partner-Pass +4,99 €).
 
 ### Danke-Seite
 
@@ -508,7 +508,7 @@ Aus dem Leitfaden „Gefunden werden und verkaufen“, Schritt 1, Phase 1. ✅ V
 
 - **Angebot:** Gratis-Check (Liste für Ziel und Datum per Mail), danach die Testwoche (7 Tage alles testen, Start nach Wahl)
 - **Traffic später:** Instagram (Reel, Post, DM per Stichwort), Social Ads, Newsletter, QR-Code. Nicht über Google, darum noindex, kein Menü, nirgends verlinkt (Ausnahme: `/welcher-typ`)
-- **Preisrahmen:** Calmpass-Pass ca. 10–12 € pro Reise, kein Abo. Kommt aus `src/data/preise.mjs`, feste Preise nach dem Pricing
+- **Preisrahmen:** Calmpass-Pass 11,99 € pro Reise, kein Abo. Kommt aus `src/data/preise.mjs`, feste Preise nach dem Pricing
 - **CTA:** **„Meine Liste anfordern“** (3 Wörter), Ziel ist das HubSpot-Formular „Gratis-Check“ unten auf der Seite → `/danke`. Variante A (gleiches Formular, die Seite der Einsendung steht in HubSpot unter Aktivitäten). Der Reisetyp wird aus dem Abflugdatum berechnet
 - **Beweise, die es wirklich gibt:** offizielle Quellen (Auswärtiges Amt, Visa-Stellen, Botschaften) mit Link und Prüfdatum bei jedem Punkt · 15 Startländer · echte Beispiel-Zeitachse (Kenia bzw. Japan) · Link zur offiziellen Antragsseite mit der offiziellen Gebühr · Gründungsgeschichte (Mauritius). **Offen:** Kundenstimmen, Zahlen zu Nutzer:innen (erst nach der Testphase). Keine Bewertungen, Logos oder erfundenen Zahlen
 - **Deal in HubSpot:** „Sales-Page · Last-Minute“ und „Sales-Page · Frühplaner“, erste Phase der Pipeline („Testwoche geplant“)
