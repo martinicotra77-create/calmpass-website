@@ -113,6 +113,30 @@ Qualifizieren passiert automatisch: Mit Reiseziel und Datum aus dem Gratis-Check
 - **Gestrichen:** Sticker als Touchpoint, erreicht zu wenige Menschen.
 - **Kanäle bewusst ohne Befragung** (Capstone-Rahmen, keine Interviews): Google aus der Keyword-Recherche, Instagram seit Part 3 Hauptkanal 2.
 
+### Teil 2 · Umsatz und Kennzahlen (20.12.2026, Vorschlag, alle Zahlen sind Annahmen)
+
+**Umsatz pro bezahlter Reise:** Mix 60 % Pass (11,99 €), 25 % Pass Plus (19,99 €), 15 % Gruppen-Pass Plus (49,99 €) = ≈ 19,70 €. Dazu Partner-Pass bei 30 % der Pass- und Plus-Käufe (+ ≈ 1,30 €) = **≈ 21 €**. Nach App-Store-Gebühr (15 % im Small-Business-Programm) ≈ 17,80 €. Dazu Provisionen der 5 Partner ≈ 8 € (Basiswert der Marktrecherche, Spanne 5–12 €). **Zusammen ≈ 29 € pro Reise, nach Store-Gebühr ≈ 25,80 €** (vorher 18 € mit 10-€-Pass).
+
+**SOM Jahr 3 neu:** rund 17.400 Reisen × ≈ 29 € = **≈ 0,50 Mio. €** (vorher 0,31 Mio. €), nach Store-Gebühr ≈ 0,45 Mio. €.
+
+| Funnel-Stufe | Kennzahl | Zielwert (Annahme) | Start (Monat 1–3) | Jahr 3 pro Monat | Gemessen mit |
+|---|---|---|---|---|---|
+| **Upper** | Besuche Länderseiten und Landingpages | – | 20.000 | 290.000 | GA4 |
+| **Mid** | Besuch → Gratis-Check (Lead) | 5 % | 1.000 | 14.500 | GA4 `generate_lead`, HubSpot |
+| **Lower** | Lead → Testwoche oder 48-Stunden-Test gestartet | 40 % | 400 | 5.800 | App |
+| **Lower (Engpass)** | Test → Pass gekauft | 25 % | 100 | 1.450 | App, HubSpot-Deal |
+| **Loyalty** | Upgrade auf Pass Plus · Partner-Link geklickt · nächste Reise | 10 % · 30 % · 20 % | Umsatz ≈ 2.900 €/Monat | Umsatz ≈ 42.000 €/Monat | App |
+
+**Was das heißt:** Gesamt 0,5 % der Besuche kaufen. Der größte Hebel ist der Engpass Test → Pass: 30 % statt 25 % bringen 20 % mehr Umsatz ohne einen Besuch mehr.
+
+| Phase | Zweifel (Kaufhürde) | Unsere Antwort (Vertrauen) |
+|---|---|---|
+| **Awareness** | „Wer seid ihr überhaupt?“ | Offizielle Quelle und Prüfdatum bei jedem Punkt, Über uns, Instagram mit Quelle im Post |
+| **Consideration** | „Stimmen eure Infos?“ · „Googeln ist gratis.“ | Link zum Auswärtigen Amt bei jedem Punkt · Liste in 2 Minuten statt 34 Tabs |
+| **Decision** | „Noch ein Abo?“ · „Lohnen sich 12 €?“ · Partner blockiert | Einmal zahlen, kein Abo · weniger als ein Reiseführer (18–29 €) · Partner-Pass 4,99 € |
+| **Decision (Tim)** | „Reicht die Zeit überhaupt noch?“ | Express-Modus mit Ampel, 48-Stunden-Test sofort |
+| **Retention** | „Was macht ihr mit meinen Dokumenten?“ · „Werdet ihr für Links bezahlt?“ | Datenschutz verständlich erklären (vor dem Start belegen) · Partner-Links immer als „Werbung“, Pflicht-Infos unabhängig |
+
 ## Schritt 3 · Product *Ladder*
 
 > **Leitfrage:** Auf welchem Weg wird bei Calmpass gekauft, womit verdienen wir Geld, welche Stufen führen dahin, und welcher erste Schritt öffnet die Tür?
@@ -163,7 +187,7 @@ Qualifizieren passiert automatisch: Mit Reiseziel und Datum aus dem Gratis-Check
 
 ### Was sich dadurch ändert
 
-**Feste Preise seit 20.12.2026:** Pass 11,99 € · Pass Plus 19,99 € · Partner-Pass 4,99 € · Gruppen-Pass Plus 49,99 € (bis 6 Personen). Überall nachgezogen (Website, Pitch, Value Proposition, BRIEF, Cockpit). Umsatz pro Reise (Marktrecherche 18 €) wird mit Teil 2 „Umsatz und Kennzahlen“ neu gerechnet.
+**Feste Preise seit 20.12.2026:** Pass 11,99 € · Pass Plus 19,99 € · Partner-Pass 4,99 € · Gruppen-Pass Plus 49,99 € (bis 6 Personen). Überall nachgezogen (Website, Pitch, Value Proposition, BRIEF, Cockpit). Umsatz pro Reise neu gerechnet: ≈ 29 € (vorher 18 €), siehe Teil 2 „Umsatz und Kennzahlen“.
 
 ## Schritt 4 · Kommerz-*Map*
 
