@@ -79,7 +79,7 @@ mich zuerst.
 
 - `BRIEF.md` 1.12 hat am Ende den Abschnitt „Netz und Kanäle“ (Ökosystem-Map, Mix, Linkziele mit UTM, Barrieren, Kampagnen).
 - `miro-erzeugen.mjs` nimmt jetzt auch `../social-media/` mit (Bereich „Social Media (Woche 4)“).
-- Sobald der Instagram-Name feststeht: Link in den Footer und in Schema `sameAs` (nur dann `node veroeffentlichen.mjs`).
+- Seit 20.12.2026: Instagram @hallocalmpass im Footer (`Fuss.astro`, „Folge uns“) und im Schema `sameAs` (`Site.astro`).
 
 ### Offen
 
@@ -88,18 +88,7 @@ mich zuerst.
 - GA4-Echtzeit im zweiten Tab öffnen
 - Live-Link in den Gruppen-Chat posten
 
-**Instagram (vor Fr 18.12.2026):**
-- Instagram-Konto anlegen (Business, Kategorie App-Seite): prüfen, ob @calmpass frei ist, sonst @calmpass.app. Profil aus INSTAGRAM.md Abschnitt 4 eintragen, Profilbild hochladen, noch nichts posten
-- 6 Vorbild-Accounts in Instagram ansehen, Screenshots von Profil und Reels → Reel-Aufrufe für View-Ratio und Outlier-Faktor nachtragen
-- 2–3 Sprachmemos (je 2 Min.) aufnehmen → VOICE.md 1.1
-- Woche 1 laut lesen, Hashtags in der Instagram-Suche prüfen, Fremden-Test für den Account-Satz, Peer Review
-- Eigenes Mauritius-Foto für Post 1 aussuchen · „in 2 Minuten“ (Post 2) einmal nachmessen, sonst „in wenigen Minuten“
-- Do 17.12.: Instagram-CD, Vorlagen und Highlight-Cover in Canva · Fr 18.12.: Reels drehen, erste 3 Posts live
-- Danach: Instagram-Link in Website-Footer und Schema sameAs
-
-**Instagram danach:**
-- Woche 2–4 ausformulieren (Werkstatt) · W5: Kampagne „Was brauche ich für …?“, Keyword-DM, Freebie
-- Vor jedem Post: Länderangaben mit dem Auswärtigen Amt abgleichen (Website-Stand: abgerufen 08.12.2026)
+**Instagram:** Offen-Liste steht in `../README.md` (Stand 20.12.2026), Account @hallocalmpass.
 
 **Bald, laut Kursplan:**
 - Mittwoch (Pricing): feste Preise statt „ca.“ (`preise.mjs`)

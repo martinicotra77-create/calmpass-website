@@ -698,7 +698,7 @@ Mitte: Mara und Tim. Website = Point of Sale in Owned. Relevanz für die Persona
 | Consideration | „Stimmen eure Infos? Noch eine App?“ | prüft das Profil, Highlights, speichert Carousels | Carousel, Highlights „Quellen“, „So geht's“ | Bio-Link `/gratis-check` · Story-Link `/lp/*` |
 | Decision | „Reicht die Gratis-Liste nicht?“ | fragt per DM | DM, Story mit Link-Sticker | anderer Kanal: Mail + `/danke` (Testwoche) |
 | Retention | „Was, wenn sich bis April etwas ändert?“ | – | – | **anderer Kanal:** App-Push, Mail |
-| Advocacy | „Ohne Panik am Gate ✓“ | teilt die Story aus der App, markiert @calmpass.app | Story-Repost, später Broadcast-Kanal | Repost mit Erlaubnis |
+| Advocacy | „Ohne Panik am Gate ✓“ | teilt die Story aus der App, markiert @hallocalmpass | Story-Repost, später Broadcast-Kanal | Repost mit Erlaubnis |
 
 ### Linkziele mit UTM
 

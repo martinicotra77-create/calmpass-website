@@ -1,12 +1,12 @@
-# Woche 1 · Texte (18.12. bis 24.12.2026)
+# Woche 1 · Texte (erste Posting-Woche: 22.12.2026 bis 10.01.2027)
 
-**Version 1.0 · 16.12.2026** · Kurs W4 Tag 3, Schritt 5. Geschrieben nach `VOICE.md` und der Spielregeln-Karte (`INSTAGRAM.md`, Abschnitt 2.3). Morgen (Do) gestalten, Freitag gehen Post 1–3 live. **[Annahme]** und **[hier echten Beweis einsetzen]** markieren Lücken. Länderangaben: Auswärtiges Amt, abgerufen 08.12.2026, **vor dem Posten neu abgleichen**.
+**Version 1.1 · 20.12.2026** · Termine auf den Plan v2.0 umgestellt (Launch 22.12. statt 18.12.), Cover-Hooks auf höchstens 8 Wörter, „in 2 Minuten“ auf den Folien vorerst „in wenigen Minuten“. Fertige Dateien (PNGs, Caption, Alt-Texte, Skripte) liegen in `woche-1/`. Version 1.0 · 16.12.2026: Kurs W4 Tag 3, Schritt 5. Geschrieben nach `VOICE.md` und der Spielregeln-Karte (`INSTAGRAM.md`, Abschnitt 2.3). Morgen (Do) gestalten, Freitag gehen Post 1–3 live. **[Annahme]** und **[hier echten Beweis einsetzen]** markieren Lücken. Länderangaben: Auswärtiges Amt, abgerufen 08.12.2026, **vor dem Posten neu abgleichen**.
 
 **Bilder:** Lieber eigene Fotos (Martinas Mauritius-Fotos), Screens von Website und App oder Grafiken in Navy/Off-White. Die fotorealistischen KI-Bilder der Website (Nano Banana) nur mit **KI-Label**.
 
 ---
 
-## Post 1 · Fr 18.12. · Reel „Wer wir sind“ (fixiert)
+## Post 1 · Di 05.01.2027 · Reel „Wer wir sind“ (fixiert) → `woche-1/03_reel_wer-wir-sind/`
 
 Säule Reisefieber · Job Vertrauen · Formel BAB · Signal Follows, Watch Time · Länge ca. 35 s · Stufe 2 (Martinas Stimme über Fotos)
 
@@ -17,7 +17,7 @@ Säule Reisefieber · Job Vertrauen · Formel BAB · Signal Follows, Watch Time 
 | 3–12 s | Foto Mauritius (eigenes Foto), Strand oder Flughafen | „Bei unserer Reise nach Mauritius hat sie sich um alles gekümmert: Dokumente, Tickets, Impfungen. Und ich hab's vor mir hergeschoben, weil mich das Organisieren stresst.“ | Before: Sie plant. Ich schiebe. | Before |
 | 12–22 s | Foto: zwei Personen von hinten am Meer oder zwei Koffer | „Da kam mir die Frage: Warum gibt es nichts, das uns beiden hilft? Ihr, damit sie nicht alles allein recherchiert. Und mir, damit ich entspannt mitplanen kann.“ | Warum gibt es nichts, das uns beiden hilft? | After |
 | 22–32 s | Handy-Screen: Länderseite mit Zeitachse | „Daraus ist Calmpass geworden. Du sagst, wohin du fliegst. Calmpass sagt dir, was du brauchst, mit offizieller Quelle bei jeder Regel.“ | Du sagst, wohin du fliegst. Calmpass sagt dir, was du brauchst. | Bridge |
-| 32–35 s | Profilbild-Logo auf Navy | „Folg uns, wenn du auch eine Fernreise planst.“ | @calmpass.app · Prototyp aus einem Bootcamp | CTA |
+| 32–35 s | Profilbild-Logo auf Navy | „Folg uns, wenn du auch eine Fernreise planst.“ | @hallocalmpass · Prototyp aus einem Bootcamp | CTA |
 
 - **Ton:** Martinas Stimme (Originalton), leise Musik ohne Gesang. Geklonte Stimme → KI-Label.
 - **Cover-Zeile:** „Warum es Calmpass gibt“ · **Cover-Bild:** Mauritius-Foto mit Navy-Verlauf
@@ -41,7 +41,7 @@ Säule Reisefieber · Job Vertrauen · Formel BAB · Signal Follows, Watch Time 
 
 ---
 
-## Post 2 · Fr 18.12. · Carousel „Was wir anbieten“ (fixiert)
+## Post 2 · Fr 08.01.2027 · Carousel „Was wir anbieten“ (fixiert) → `woche-1/05_carousel_gratis-check/`
 
 Säule Was wann dran ist · Job Handeln · Formel AIDA · Signal Link-Taps, Saves · 7 Folien
 
@@ -53,7 +53,7 @@ Säule Was wann dran ist · Job Handeln · Formel AIDA · Signal Link-Taps, Save
 | 4 | 1 · Du wählst eins von 15 Fernzielen und dein Abflugdatum. | Auswahl „Land wählen“ (Screen) | Interest |
 | 5 | 2 · Du bekommst deine Liste per Mail: jeder Punkt mit Frist und offizieller Quelle. | Screen der Zeitachse Japan mit Fristen | Desire |
 | 6 | Zum Beispiel Thailand: Einreisekarte TDAC frühestens 3 Tage vorher, offiziell kostenlos. | Ausschnitt Länderseite Thailand mit Quelle | Desire (Beweis) |
-| 7 | Deine Liste gratis: Link im Profil. @calmpass.app | Logo, Button-Look „Meine Liste anfordern“ | Action |
+| 7 | Deine Liste gratis: Link im Profil. @hallocalmpass | Logo, Button-Look „Meine Liste anfordern“ | Action |
 
 - **Caption:**
 
@@ -69,7 +69,7 @@ Säule Was wann dran ist · Job Handeln · Formel AIDA · Signal Link-Taps, Save
 
 ---
 
-## Post 3 · Fr 18.12. · Carousel „Warum wir“ (fixiert)
+## Post 3 · Di 22.12.2026 · Carousel „Warum wir“ (fixiert, erster Post) → `woche-1/01_carousel_warum-wir/` · Cover-Hook jetzt „Stimmt deine Einreise-Info *noch*?“
 
 Säule Quelle statt Forum · Job Vertrauen · Formel PAS · Signal Saves · 7 Folien
 
@@ -99,7 +99,7 @@ Säule Quelle statt Forum · Job Vertrauen · Formel PAS · Signal Saves · 7 Fo
 
 ---
 
-## Post 4 · So 20.12. · Reel „Einreise in 30 Sekunden · Teil 1: Thailand“
+## Post 4 · So 10.01.2027 (statt 20.12.) · Reel „Einreise in 30 Sekunden · Teil 1: Thailand“
 
 Säule Einreise in 30 Sekunden · Job Gefunden werden · Formel PAS · Signal Sends, Watch Time · Länge 30 s · Stufe 2
 
@@ -135,7 +135,7 @@ Säule Einreise in 30 Sekunden · Job Gefunden werden · Formel PAS · Signal Se
 
 ---
 
-## Post 5 · Di 22.12. · Carousel „Der Personalausweis reicht nicht“
+## Post 5 · Do 07.01.2027 (statt 22.12.) · Carousel „Der Personalausweis reicht nicht“
 
 Säule Einreise in 30 Sekunden · Job Gefunden werden · Formel PAS · Signal Saves · 8 Folien
 
@@ -166,7 +166,7 @@ Säule Einreise in 30 Sekunden · Job Gefunden werden · Formel PAS · Signal Sa
 
 ---
 
-## Post 6 · Do 24.12. · Carousel „Flugticket unterm Baum“
+## Post 6 · Do 24.12.2026 (einplanen) · Carousel „Flugticket unterm Baum“
 
 Säule Was wann dran ist · Job Gefunden werden · Formel frei (Humor) · Signal Sends · 5 Folien · Heiligabend: leicht, warm, kein Verkauf
 
@@ -192,7 +192,7 @@ Säule Was wann dran ist · Job Gefunden werden · Formel frei (Humor) · Signal
 
 ---
 
-## Story-Sequenz zu Post 2 (18.12., 3 Bilder)
+## Story-Sequenz zum ersten Post (22.12., 3 Bilder, fertig in `woche-1/01_carousel_warum-wir/story/`)
 
 | # | Text | Sticker | Bildidee |
 | --- | --- | --- | --- |
@@ -200,7 +200,7 @@ Säule Was wann dran ist · Job Gefunden werden · Formel frei (Humor) · Signal
 | 2 | So sieht deine Liste aus: jeder Punkt mit Frist und Quelle. | – | Screen Zeitachse Japan |
 | 3 | Deine Liste gratis, für dein Land und dein Datum. | Link-Sticker → `/lp/fruehplaner/?utm_source=instagram&utm_medium=story&utm_campaign=start` (wer „Noch am Träumen“ wählt) bzw. `/gratis-check/…` | Button-Look „Meine Liste anfordern“ |
 
-**Stories Woche 1 (Werkstatt, Vorschlag):** 18.12. obige Sequenz · 20.12. Quiz „Wie viele Tage darfst du ohne Visum nach Thailand?“ (30 / 60 / 90) · 22.12. Frage-Sticker „Welches Land soll Teil 2 werden?“ · 24./25./26.12. ein warmer Gruß, Hinweis „Wir sind ab dem 27. wieder da“.
+**Stories (Vorschlag):** 22.12. obige Sequenz · 24./25./26.12. ein warmer Gruß, Hinweis „Wir sind ab dem 5.1. wieder da“ · Woche 5.–8.1. Quiz „Wie viele Tage darfst du ohne Visum nach Thailand?“ (30 / 60 / 90) · Frage-Sticker „Welches Land soll Teil 2 werden?“
 
 ---
 
