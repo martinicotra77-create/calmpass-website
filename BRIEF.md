@@ -394,7 +394,7 @@ Aus Strategy Day Kommerzialisierung, Teil 1. Preise sind Spannen, gerechnet wird
 | Order Bump | Partner-Pass für die Begleitung | 4,99 € | jetzt |
 | Upsell | Pass Plus | 19,99 € | jetzt |
 | Flagship | Gruppen-Pass Plus, bis 6 Personen | 49,99 € | jetzt |
-| Cross-Sell | eSIM, Reiseversicherung über Partner-Links (als „Werbung“ gekennzeichnet) | offen | jetzt |
+| Cross-Sell | 5 Partner-Links, jeweils am passenden To-do: eSIM (Airalo) 1 Woche vor Abflug · Auslandskrankenversicherung (HanseMerkur) beim To-do „Versicherung prüfen“, neutral, ohne „empfohlen“ · Unterkunft (Booking.com), wenn ein Einreiseformular eine Adresse verlangt (z. B. TDAC, Visit Japan Web) · Mietwagen (CHECK24) beim To-do „Internationaler Führerschein“ · Aktivitäten (GetYourGuide) im Countdown und unterwegs. Höchstens ein Partner-Link pro To-do, nie im Pflicht-Teil, immer als „Werbung“ markiert | Provision 4–12 % (Booking 4 %, CHECK24 5,5 %, GetYourGuide 8 %, Airalo 10 %, HanseMerkur 12 %) | jetzt |
 | später | Instagram-DM per Stichwort, Jahres-Pass (ca. 49–69 € pro Jahr), Freunde werben, Empfehlungen durch Partner | – | später |
 
 ### Door Opener
@@ -412,7 +412,7 @@ Aus Besucher:in wird Kontakt, wenn sie im Gratis-Check Reiseziel, Reisedatum und
 | Awareness | „Stimmt meine Liste überhaupt noch?“ · „Visum? Impfungen? Reicht die Zeit?“ | Länder-Check (offen, gratis) · Instagram-Posts mit Quelle · später Keyword-DM | Google → `/reiseziele/[land]` (Hauptweg für Mara und Tim), Home-Hero · Instagram @hallocalmpass mit Bio-Link „Gratisliste“ (seit 20.12.2026) · später Partner | Länder-Check lesen | Besuche der Länderseiten |
 | Consideration | „Stimmen eure Infos? Noch eine App?“ · „Googeln ist gratis.“ | Gratis-Check (Freebie, Übergabepunkt) | `/gratis-check`, `/lp/fruehplaner`, `/lp/last-minute`, `/angebot`, FAQ, Über uns | Liste anfordern | Leads (Gratis-Checks) |
 | Decision | „Lohnen sich 12 € für eine Reise in 9 Monaten?“ · „Reicht nicht die Gratis-Liste?“ | Testwoche nach Wahl → Pass, Partner-Pass, Pass Plus, Gruppen-Pass Plus | `/danke`, Mail-Strecke A/B, Preise auf `/angebot`, Kasse in der App | Testwoche starten → Pass kaufen | Anteil Check → Testwoche · Testwoche → Pass (Engpass) |
-| Retention | „Was, wenn sich bis April etwas ändert?“ · „Hab ich am Gate wirklich alles?“ | Pass im Einsatz · Upsell Pass Plus (14 Tage vor Abflug) · Cross-Sell eSIM, Versicherung | Push und Mail aus der App, Dokumenten-Tresor | Erstes To-do erledigt, Upgrade auf Plus | Aktivierung (erstes To-do in den ersten 7 Tagen), Anteil Upgrades |
+| Retention | „Was, wenn sich bis April etwas ändert?“ · „Hab ich am Gate wirklich alles?“ | Pass im Einsatz · Upsell Pass Plus (14 Tage vor Abflug) · Cross-Sell über 5 Partner (eSIM, Versicherung, Unterkunft, Mietwagen, Aktivitäten) | Push und Mail aus der App, Dokumenten-Tresor | Erstes To-do erledigt, Upgrade auf Plus | Aktivierung (erstes To-do in den ersten 7 Tagen), Anteil Upgrades |
 | Advocacy | „Die, die alles im Griff hat.“ · „Ohne Panik am Gate ✓“ | später: Freunde werben, Story-Vorlage, Jahres-Pass, Empfehlungen durch Partner | Rückblick-Mail, Story-Vorlage, Bewertung | Empfehlen, Pass für die nächste Reise | Empfehlungen, Wiederkäufe |
 
 **Sales Cycle:** Mara überlegter Kauf (Tage bis Wochen), Tim fast Impulskauf (eine Nacht, zahlt spätestens nach 7 Tagen). Mitentscheider:innen: Maras Partner entscheidet mit und kann blockieren (Antwort: Partner-Pass), Tim entscheidet allein, bei Gruppen zahlt eine Person, die anderen müssen mitmachen. **Engpass:** vom Gratis-Check zum bezahlten Pass. **Kanäle (07.12.2026):** Hauptweg Google → Länderseite für beide, Instagram Zweitweg (Part 3), Partner später, Sticker gestrichen. **Seit 14.12.2026 (W4):** Google bleibt Hauptkanal 1, Instagram ist Hauptkanal 2 und Kurs-Hauptkanal für W4/W5, siehe „Netz und Kanäle“.
@@ -554,7 +554,7 @@ Logik von Coach Mia auf Calmpass übertragen. Capstone-Typ: **App (B2C)**. Grund
 | 2 | Testwoche planen | Sofort starten oder Wunschtermin buchen | `/danke` mit HubSpot-Terminbuchung | Decision (Deal „Testwoche geplant“) |
 | 3 | Testwoche erleben | 7 Tage alles testen (Pass Plus), App schlägt ca. 8 Wochen vor Abflug vor | App, Push und Mail | Decision (Deal „Testwoche läuft“) |
 | 4 | Pass kaufen | Einmal pro Reise zahlen, Partner-Pass als Order Bump | Kasse in der App, Preise auf `/angebot` | Decision (Deal „Pass gekauft“) |
-| 5 | Begleiten und Upgrade | Änderungs-Alarm, Upsell Pass Plus 14 Tage vor Abflug, Cross-Sell eSIM/Versicherung | App, Mail | Retention |
+| 5 | Begleiten und Upgrade | Änderungs-Alarm, Upsell Pass Plus 14 Tage vor Abflug, Cross-Sell über 5 Partner (eSIM, Versicherung, Unterkunft, Mietwagen, Aktivitäten) | App, Mail | Retention |
 | 6 | Weitersagen | Story „Ohne Panik am Gate ✓“, Begleitung einladen, Rückblick | App, Rückblick-Mail | Advocacy |
 
 ### Phase 2 · Seiten

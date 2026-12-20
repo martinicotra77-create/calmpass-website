@@ -49,7 +49,7 @@
 | --- | --- | --- | --- | --- |
 | **Awareness** | „Brauche ich ein Visum? Impfungen? Reicht die Zeit überhaupt noch?“ | Sofort jemand, der ihm sagt, was zwingend ist, ohne dass er 30 Seiten lesen muss | Antwort der Freundin auf seine Story (kein Calmpass-Touchpoint, das Leben) | – |
 | **Consideration** (Suche) | „Was muss ich heute Nacht noch erledigen?“ | Sofort eine Antwort, am Handy, um 23 Uhr | Er googelt „kenia einreise“ → Länderseite `/reiseziele/kenia` mit Hinweis „Abflug in unter 6 Wochen?“ → `/lp/last-minute` · Zweitweg später: Reel und DM per Stichwort auf Instagram | ✅ Länderseite Kenia mit echten Angaben (08.12.2026) · 🟠 Hinweis für Last-Minute auf den Länderseiten fehlt · Instagram erst in Part 3 |
-| **Consideration** (Zweifel) | „Googeln ist gratis. Und für eine App hab ich keine Zeit.“ | In 2 Minuten seine Liste, ohne Einarbeitung: nur das Zwingende, nach Frist sortiert, mit Ampel „Reicht die Zeit?“. Jede Regel mit offizieller Quelle | `/lp/last-minute` → Gratis-Check im Express-Modus · Quelle und Prüfdatum bei jedem Punkt | 🔴 Express-Modus mit „Reicht die Zeit?“ ist nicht gebaut · 🟠 Text der Landingpage ungeprüft |
+| **Consideration** (Zweifel) | „Googeln ist gratis. Und für eine App hab ich keine Zeit.“ | In 2 Minuten seine Liste, ohne Einarbeitung: nur das Zwingende, nach Frist sortiert, mit Ampel „Reicht die Zeit?“. Jede Regel mit offizieller Quelle | `/lp/last-minute` → Gratis-Check im Express-Modus · Quelle und Prüfdatum bei jedem Punkt | 🟢 Express-Modus entschieden (20.12.2026), im Prototyp noch nicht gebaut · 🟠 Text der Landingpage ungeprüft |
 | **Decision** | „Brauch ich das wirklich, oder reicht die Gratis-Liste?“ | Merkt in der Testwoche: Fristen und Erinnerungen kommen von selbst, Dokumente liegen sicher. Bezahlen mit einem Tipp am Handy. Test endet 14 Tage vor Abflug, also nach genau 7 Tagen | Mail mit der Gratis-Liste → 7 Tage alles testen → Erinnerung „Noch 14 Tage, Test endet heute“ → Calmpass-Pass 11,99 € | 🔴 App und Testwoche gibt es nur als Website-Vorführung · 🔴 kein Bezahlweg · 🔴 keine Mail am Testende |
 | **Retention** | „Hab ich morgen am Gate wirklich alles dabei?“ | Tägliche Express-Erinnerung, Dokumente offline am Gate, danach Rückblick. Will zeigen, dass er kein Chaot ist | Push und Mail aus der App · Dokumenten-Tresor offline · nach der Reise Story-Vorlage „Ohne Panik am Gate ✓ @hallocalmpass“ zum Teilen | 🔴 Kein Rückblick |
 | **Advocacy** | „Ohne Panik am Gate ✓, das zeig ich allen.“ | Eine fertige Vorlage, mit der er zeigt, dass er kein Chaot ist | Story-Vorlage „Ohne Panik am Gate ✓ @hallocalmpass“ zum Teilen | 🔴 Keine Teilen-Funktion, keine Story-Vorlage. Hier schließt sich der Kreis: Seine Story ist der Auslöser für die nächste Person |
@@ -57,7 +57,7 @@
 ### Lücke markieren · unser Fokus
 
 1. **Bei Google gefunden werden:** Länderseite Kenia (und alle 15) mit echten Angaben und dem Hinweis „Abflug in unter 6 Wochen?“ mit Link zu `/lp/last-minute`. Instagram (Reels pro Land, DM per Stichwort) folgt in Part 3 als Zweitweg.
-2. **Express-Modus:** Gratis-Check auf `/lp/last-minute` mit Ampel „Reicht die Zeit?“ und nur den 3 dringendsten Punkten zuerst.
+2. **Express-Modus (entschieden 20.12.2026):** Gilt bei Abflug in 6 Wochen oder weniger. Der Gratis-Check zeigt die Liste in drei Blöcken „Heute“, „Diese Woche“, „Vor dem Abflug“, jeder Punkt mit Bearbeitungszeit laut offizieller Stelle und Ampel „Reicht die Zeit?“ (grün: reicht, gelb: knapp, sofort starten, rot: reicht regulär nicht, dann der offizielle schnelle Weg, z. B. Expressreisepass beim Bürgeramt). Bei Abflug in weniger als 3 Wochen gibt es statt der Testwoche sofort einen **48-Stunden-Test** mit allem, danach Pass 11,99 €. Die 14-Tage-Regel gilt für alle anderen. In der App: tägliche Erinnerung, Fortschritt „Reisebereit x von y“, Tresor offline am Gate.
 3. **Story-Vorlage nach der Reise:** Tim teilt „Ohne Panik am Gate“. Aus einem Kunden wird der Auslöser für den nächsten (Instagram-Kreislauf).
 
 ### Mara und Tim im Vergleich
@@ -67,7 +67,7 @@
 | Einstieg | Google, Instagram als Hauptkanal 2 (seit 20.12.2026 live) | Auslöser aus Instagram, Reel „Einreise in 30 Sekunden“ oder Google |
 | Tempo | Monate, ein To-do pro Woche | Eine Nacht, dann 3 Wochen |
 | Größter Zweifel | „Hab doch Excel.“ | „Googeln ist gratis.“ |
-| Größte Lücke | Echte Japan-Angaben als Beweis | Express-Modus und echte Kenia-Angaben |
+| Größte Lücke | Echte Japan-Angaben als Beweis (geschlossen 08.12.) | Express-Modus (entschieden 20.12.) |
 
 ## Schritt 2 · Sales Cycle und *Funnel*
 
@@ -138,7 +138,7 @@ Qualifizieren passiert automatisch: Mit Reiseziel und Datum aus dem Gratis-Check
 
 ### Door Opener
 
-**Testwoche mit Startzeitpunkt nach Wahl:** 7 Tage alles testen (Pass Plus). Man startet direkt oder zu einem Wunschtermin, die App schlägt zum Beispiel 8 Wochen vor Abflug vor. Die Testwoche endet spätestens 14 Tage vor Abflug. Bis zum Start bleibt der Gratis-Check.
+**Testwoche mit Startzeitpunkt nach Wahl:** 7 Tage alles testen (Pass Plus). Man startet direkt oder zu einem Wunschtermin, die App schlägt zum Beispiel 8 Wochen vor Abflug vor. Die Testwoche endet spätestens 14 Tage vor Abflug. Bei Abflug in weniger als 3 Wochen gibt es stattdessen sofort einen 48-Stunden-Test (Express-Modus, 20.12.2026). Bis zum Start bleibt der Gratis-Check.
 
 - Löst die Challenge aus Schritt 1: Mara zahlt nicht mehr für eine Reise, die erst in 9 Monaten ist, bevor sie den Nutzen erlebt hat. Bei Tim ändert sich nichts, sein Test startet sofort.
 - Geprüft: in 5 Sekunden verstanden ✓ · kleine Hürde ✓ · führt logisch zum Pass ✓ · lässt den Pass nicht billig wirken ✓
@@ -157,7 +157,7 @@ Qualifizieren passiert automatisch: Mit Reiseziel und Datum aus dem Gratis-Check
 | Order Bump | Partner-Pass für die Begleitung | 4,99 € | Decision | Lower | jetzt |
 | Upsell | Pass Plus (z. B. 14 Tage vor Abflug: „Dokumente offline am Gate?“) | 19,99 € | Decision, Retention | Lower, Loyalty | jetzt |
 | Flagship | Gruppen-Pass Plus, bis 6 Personen, eine Person zahlt (Cluster D) | 49,99 € | Decision | Lower | jetzt |
-| Cross-Sell | eSIM, Reiseversicherung über Partner-Links (Provisionen) | offen | Retention | Loyalty | jetzt |
+| Cross-Sell | 5 Partner-Links, jeweils am passenden To-do: eSIM (Airalo) 1 Woche vor Abflug · Auslandskrankenversicherung (HanseMerkur) beim To-do „Versicherung prüfen“, neutral, ohne „empfohlen“ · Unterkunft (Booking.com), wenn ein Einreiseformular eine Adresse verlangt (z. B. TDAC, Visit Japan Web) · Mietwagen (CHECK24) beim To-do „Internationaler Führerschein“ · Aktivitäten (GetYourGuide) im Countdown und unterwegs. Höchstens ein Partner-Link pro To-do, nie im Pflicht-Teil, immer als „Werbung“ markiert | Provision 4–12 % (Booking 4 %, CHECK24 5,5 %, GetYourGuide 8 %, Airalo 10 %, HanseMerkur 12 %) | Decision, Retention | Lower, Loyalty | jetzt |
 | Flagship | Jahres-Pass für Vielreisende | ca. 49–69 € pro Jahr | Retention | Loyalty | später |
 | Retention | Freunde werben: Rückblick mit Story-Vorlage und Empfehlungscode, Empfehlungen durch Partner | offen | Advocacy | Loyalty | später |
 
@@ -172,7 +172,7 @@ Qualifizieren passiert automatisch: Mit Reiseziel und Datum aus dem Gratis-Check
 | Awareness | „Stimmt meine Liste überhaupt noch?“ · „Visum? Impfungen? Reicht die Zeit?“ | Länder-Check (offen, gratis) · Instagram-Posts mit Quelle · später Keyword-DM | Google → `/reiseziele/[land]` (Hauptweg für Mara und Tim), Home-Hero · Instagram @hallocalmpass mit Bio-Link „Gratisliste“ (seit 20.12.2026) · später Partner | Länder-Check lesen | Besuche der Länderseiten |
 | Consideration | „Stimmen eure Infos? Noch eine App?“ · „Googeln ist gratis.“ | Gratis-Check (Freebie, Übergabepunkt) | `/gratis-check`, `/lp/fruehplaner`, `/lp/last-minute`, `/angebot`, FAQ, Über uns | Liste anfordern | Leads (Gratis-Checks) |
 | Decision | „Lohnen sich 12 € für eine Reise in 9 Monaten?“ · „Reicht nicht die Gratis-Liste?“ | Testwoche nach Wahl → Pass, Partner-Pass, Pass Plus, Gruppen-Pass Plus | `/danke`, Mail-Strecke A/B, Preise auf `/angebot`, Kasse in der App | Testwoche starten → Pass kaufen | Anteil Check → Testwoche · Testwoche → Pass (Engpass) |
-| Retention | „Was, wenn sich bis April etwas ändert?“ · „Hab ich am Gate wirklich alles?“ | Pass im Einsatz · Upsell Pass Plus (14 Tage vor Abflug) · Cross-Sell eSIM, Versicherung | Push und Mail aus der App, Dokumenten-Tresor | Erstes To-do erledigt, Upgrade auf Plus | Aktivierung (erstes To-do in den ersten 7 Tagen), Anteil Upgrades |
+| Retention | „Was, wenn sich bis April etwas ändert?“ · „Hab ich am Gate wirklich alles?“ | Pass im Einsatz · Upsell Pass Plus (14 Tage vor Abflug) · Cross-Sell über 5 Partner (eSIM, Versicherung, Unterkunft, Mietwagen, Aktivitäten) | Push und Mail aus der App, Dokumenten-Tresor | Erstes To-do erledigt, Upgrade auf Plus | Aktivierung (erstes To-do in den ersten 7 Tagen), Anteil Upgrades |
 | Advocacy | „Die, die alles im Griff hat.“ · „Ohne Panik am Gate ✓“ | später: Freunde werben, Story-Vorlage, Jahres-Pass, Empfehlungen durch Partner | Rückblick-Mail, Story-Vorlage, Bewertung | Empfehlen, Pass für die nächste Reise | Empfehlungen, Wiederkäufe |
 
 **Sales Cycle:** Mara überlegter Kauf (Tage bis Wochen), Tim fast Impulskauf (eine Nacht, zahlt spätestens nach 7 Tagen). Mitentscheider:innen: Maras Partner entscheidet mit und kann blockieren (Antwort: Partner-Pass), Tim entscheidet allein, bei Gruppen zahlt eine Person, die anderen müssen mitmachen. **Engpass:** vom Gratis-Check zum bezahlten Pass. **Kanäle (07.12.2026):** Hauptweg Google → Länderseite für beide, Instagram Zweitweg (Part 3), Partner später, Sticker gestrichen.
