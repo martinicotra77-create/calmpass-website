@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 980" width="1500" height="980" font-family="Lexend, 'Segoe UI', Arial, sans-serif">
 <rect width="1500" height="980" fill="#F7F7F5"/>
 <text x="60" y="58" font-size="30" fill="#0E2F4E" font-weight="600">Ökosystem-Map Calmpass</text>
-<text x="60" y="86" font-size="16" fill="#5B6B7A">Persona in der Mitte · Website als Point of Sale · Kurs Woche 4, Tag 1 · Stand 16.12.2026</text>
-<g font-size="13" fill="#5B6B7A"><rect x="940" y="44" width="16" height="16" rx="4" fill="#1F6B70"/><text x="964" y="57">Point of Sale</text>
-<rect x="1080" y="44" width="16" height="16" rx="4" fill="#85CED1"/><text x="1104" y="57">Instagram (Hauptkanal W4/W5)</text>
+<text x="60" y="86" font-size="16" fill="#5B6B7A">Persona in der Mitte · Point of Sale: Website für den Kontakt, App als Kasse · Kurs Woche 4, Tag 1 · Stand 20.12.2026</text>
+<g font-size="13" fill="#5B6B7A"><rect x="940" y="44" width="16" height="16" rx="4" fill="#1F6B70"/><text x="964" y="57">Point of Sale (Kontakt · Kasse)</text>
+<rect x="1180" y="44" width="16" height="16" rx="4" fill="#85CED1"/><text x="1204" y="57">Instagram (Hauptkanal)</text>
 <text x="940" y="82">● hoch  ◐ mittel  ○ gering (Relevanz für Mara und Tim)</text></g>
 <path d="M750 510 C 655 510, 655 237, 560 237" stroke="#0E2F4E" stroke-opacity=".35" stroke-width="3" fill="none"/>
 <rect x="60" y="110" width="500" height="254" rx="22" fill="#FFFFFF" stroke="#0E2F4E" stroke-opacity=".15"/>
@@ -13,19 +13,20 @@
 <text x="86" y="290" font-size="15" fill="#0E2F4E"><tspan>○</tspan><tspan dx="8" font-weight="400">Search Ads „einreise [land]“</tspan></text><text x="534" y="290" font-size="13" fill="#5B6B7A" text-anchor="end">Mid · später</text>
 <text x="86" y="336" font-size="15" fill="#0E2F4E"><tspan>○</tspan><tspan dx="8" font-weight="400">Retargeting</tspan></text><text x="534" y="336" font-size="13" fill="#5B6B7A" text-anchor="end">Lower · W6</text>
 <path d="M750 510 C 845 510, 845 283, 940 283" stroke="#0E2F4E" stroke-opacity=".35" stroke-width="3" fill="none"/>
-<rect x="940" y="110" width="500" height="346" rx="22" fill="#FFFFFF" stroke="#0E2F4E" stroke-opacity=".15"/>
+<rect x="940" y="110" width="500" height="392" rx="22" fill="#FFFFFF" stroke="#0E2F4E" stroke-opacity=".15"/>
 <text x="964" y="152" font-size="24" font-weight="600" fill="#0E2F4E">Owned</text><text x="1047" y="152" font-size="15" fill="#5B6B7A">gehört uns</text>
-<rect x="952" y="172" width="476" height="40" rx="12" fill="#1F6B70"/><text x="966" y="198" font-size="15" fill="#FFFFFF"><tspan>●</tspan><tspan dx="8" font-weight="600">Website = Point of Sale</tspan></text><text x="1414" y="198" font-size="13" fill="#D9ECEC" text-anchor="end">Mid · Lower · live</text>
-<text x="966" y="244" font-size="15" fill="#0E2F4E"><tspan>●</tspan><tspan dx="8" font-weight="400">Länderseiten /reiseziele/[land]</tspan></text><text x="1414" y="244" font-size="13" fill="#5B6B7A" text-anchor="end">Upper · live</text>
-<text x="966" y="290" font-size="15" fill="#0E2F4E"><tspan>●</tspan><tspan dx="8" font-weight="400">Gratis-Check, Sales-Pages /lp/*</tspan></text><text x="1414" y="290" font-size="13" fill="#5B6B7A" text-anchor="end">Mid · live</text>
-<text x="966" y="336" font-size="15" fill="#0E2F4E"><tspan>●</tspan><tspan dx="8" font-weight="400">/danke mit Termin Testwoche</tspan></text><text x="1414" y="336" font-size="13" fill="#5B6B7A" text-anchor="end">Lower · live</text>
-<text x="966" y="382" font-size="15" fill="#0E2F4E"><tspan>●</tspan><tspan dx="8" font-weight="400">Mail + HubSpot</tspan></text><text x="1414" y="382" font-size="13" fill="#5B6B7A" text-anchor="end">Mid · Lower · live</text>
-<text x="966" y="428" font-size="15" fill="#0E2F4E"><tspan>●</tspan><tspan dx="8" font-weight="400">App-Push, Änderungs-Alarm</tspan></text><text x="1414" y="428" font-size="13" fill="#5B6B7A" text-anchor="end">Loyalty · Prototyp</text>
+<rect x="952" y="172" width="476" height="40" rx="12" fill="#1F6B70"/><text x="966" y="198" font-size="15" fill="#FFFFFF"><tspan>●</tspan><tspan dx="8" font-weight="600">Website = Point of Sale für den Kontakt</tspan></text><text x="1414" y="198" font-size="13" fill="#D9ECEC" text-anchor="end">Mid · Lower · live</text>
+<rect x="952" y="218" width="476" height="40" rx="12" fill="#1F6B70"/><text x="966" y="244" font-size="15" fill="#FFFFFF"><tspan>●</tspan><tspan dx="8" font-weight="600">App = Kasse: Pass kaufen</tspan></text><text x="1414" y="244" font-size="13" fill="#D9ECEC" text-anchor="end">Lower · Prototyp</text>
+<text x="966" y="290" font-size="15" fill="#0E2F4E"><tspan>●</tspan><tspan dx="8" font-weight="400">Länderseiten /reiseziele/[land]</tspan></text><text x="1414" y="290" font-size="13" fill="#5B6B7A" text-anchor="end">Upper · live</text>
+<text x="966" y="336" font-size="15" fill="#0E2F4E"><tspan>●</tspan><tspan dx="8" font-weight="400">Gratis-Check, Sales-Pages /lp/*</tspan></text><text x="1414" y="336" font-size="13" fill="#5B6B7A" text-anchor="end">Mid · live</text>
+<text x="966" y="382" font-size="15" fill="#0E2F4E"><tspan>●</tspan><tspan dx="8" font-weight="400">/danke mit Termin Testwoche</tspan></text><text x="1414" y="382" font-size="13" fill="#5B6B7A" text-anchor="end">Lower · live</text>
+<text x="966" y="428" font-size="15" fill="#0E2F4E"><tspan>●</tspan><tspan dx="8" font-weight="400">Mail + HubSpot</tspan></text><text x="1414" y="428" font-size="13" fill="#5B6B7A" text-anchor="end">Mid · Lower · live</text>
+<text x="966" y="474" font-size="15" fill="#0E2F4E"><tspan>●</tspan><tspan dx="8" font-weight="400">App-Push, Änderungs-Alarm</tspan></text><text x="1414" y="474" font-size="13" fill="#5B6B7A" text-anchor="end">Loyalty · Prototyp</text>
 <path d="M750 510 C 845 510, 845 710, 940 710" stroke="#0E2F4E" stroke-opacity=".35" stroke-width="3" fill="none"/>
 <rect x="940" y="560" width="500" height="300" rx="22" fill="#FFFFFF" stroke="#0E2F4E" stroke-opacity=".15"/>
 <text x="964" y="602" font-size="24" font-weight="600" fill="#0E2F4E">Shared</text><text x="1062" y="602" font-size="15" fill="#5B6B7A">geteilt, sozial</text>
-<rect x="952" y="622" width="476" height="40" rx="12" fill="#85CED1" fill-opacity=".45"/><text x="966" y="648" font-size="15" fill="#0E2F4E"><tspan>●</tspan><tspan dx="8" font-weight="600">Instagram Reels</tspan></text><text x="1414" y="648" font-size="13" fill="#5B6B7A" text-anchor="end">Upper · ab 18.12.</text>
-<rect x="952" y="668" width="476" height="40" rx="12" fill="#85CED1" fill-opacity=".45"/><text x="966" y="694" font-size="15" fill="#0E2F4E"><tspan>●</tspan><tspan dx="8" font-weight="600">Instagram Carousels, Stories, DM</tspan></text><text x="1414" y="694" font-size="13" fill="#5B6B7A" text-anchor="end">Mid · Lower · ab 18.12.</text>
+<rect x="952" y="622" width="476" height="40" rx="12" fill="#85CED1" fill-opacity=".45"/><text x="966" y="648" font-size="15" fill="#0E2F4E"><tspan>●</tspan><tspan dx="8" font-weight="600">Instagram Reels</tspan></text><text x="1414" y="648" font-size="13" fill="#5B6B7A" text-anchor="end">Upper · ab 22.12.</text>
+<rect x="952" y="668" width="476" height="40" rx="12" fill="#85CED1" fill-opacity=".45"/><text x="966" y="694" font-size="15" fill="#0E2F4E"><tspan>●</tspan><tspan dx="8" font-weight="600">Instagram Carousels, Stories, DM</tspan></text><text x="1414" y="694" font-size="13" fill="#5B6B7A" text-anchor="end">Mid · Lower · ab 22.12.</text>
 <text x="966" y="740" font-size="15" fill="#0E2F4E"><tspan>◐</tspan><tspan dx="8" font-weight="400">Japan-Gruppen (Reddit, Facebook, Discord)</tspan></text><text x="1414" y="740" font-size="13" fill="#5B6B7A" text-anchor="end">Mid · geplant</text>
 <text x="966" y="786" font-size="15" fill="#0E2F4E"><tspan>●</tspan><tspan dx="8" font-weight="400">Story „Ohne Panik am Gate ✓“, Liste teilen</tspan></text><text x="1414" y="786" font-size="13" fill="#5B6B7A" text-anchor="end">Loyalty · Prototyp</text>
 <text x="966" y="832" font-size="15" fill="#0E2F4E"><tspan>◐</tspan><tspan dx="8" font-weight="400">TikTok</tspan></text><text x="1414" y="832" font-size="13" fill="#5B6B7A" text-anchor="end">Upper · später</text>

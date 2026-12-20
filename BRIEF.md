@@ -638,12 +638,12 @@ Aus dem Leitfaden „Das Netz“, Schritt 1 bis 5. Capstone-Typ: **App (B2C)**. 
 
 ### 1B · Ökosystem-Map (Mindmap: `../social-media/oekosystem-map.svg`)
 
-Mitte: Mara und Tim. Website = Point of Sale in Owned. Relevanz für die Persona: hoch · mittel · gering.
+Mitte: Mara und Tim. Point of Sale in Owned: Website für den Kontakt, App als Kasse. Relevanz für die Persona: hoch · mittel · gering.
 
 | | Upper | Mid | Lower | Loyalty |
 | --- | --- | --- | --- | --- |
 | **Paid** | Social Ads (mittel, W6) · Creator-Kooperation (mittel, später) | Search Ads „einreise [land]“ (gering, später) | Retargeting (gering, W6) | – |
-| **Owned** | Länderseiten `/reiseziele/[land]` (hoch) · Home | **Website: Gratis-Check, Sales-Pages, FAQ** (hoch, Point of Sale) | `/danke` mit Termin Testwoche (hoch) · Kasse in der App | App-Push, Änderungs-Alarm, Mail aus HubSpot (hoch) |
+| **Owned** | Länderseiten `/reiseziele/[land]` (hoch) · Home | **Website: Gratis-Check, Sales-Pages, FAQ** (hoch, Point of Sale für den Kontakt) | `/danke` mit Termin Testwoche (hoch) · Kasse in der App | App-Push, Änderungs-Alarm, Mail aus HubSpot (hoch) |
 | **Shared** | **Instagram Reels** (hoch) · TikTok (mittel, später) | Instagram Carousels, Stories, DM (hoch) · Reddit-, Facebook- und Discord-Gruppen Japan (mittel) | Story mit Link-Sticker (mittel) | Story „Ohne Panik am Gate ✓“, Liste per Link teilen, WhatsApp (hoch) |
 | **Earned** | Google organisch / SEO (hoch) · KI-Antworten / GEO (mittel) · Presse (gering, später) | Erwähnung in Reiseblogs und Foren (mittel) | – | Empfehlung Freundeskreis, Partner-Pass, App-Bewertungen (hoch, später) |
 
@@ -653,7 +653,7 @@ Mitte: Mara und Tim. Website = Point of Sale in Owned. Relevanz für die Persona
 | --- | --- | --- | --- | --- | --- | --- |
 | Google → Länderseiten | Owned + Earned | Wer „einreise [land]“ sucht, landet auf der Länderseite mit Quelle und Frist. | Upper, Mid | Länderseite, Ratgeber, FAQ | **Hauptkanal 1** | Beide suchen pro Land, Tim nachts [F] |
 | Instagram | Shared | Mara und Tim sehen, bevor sie suchen, was bei ihrem Ziel wirklich zählt, und kommen per Link zur passenden Seite. | Upper, Loyalty, dazu Mid | Reel (Serie), Carousel, Story | **Hauptkanal 2** (Kurs-Hauptkanal W4/W5) | Mara folgt Travel-Creators [F], 14–29 fast alle wöchentlich auf Social Media [Q] |
-| Website + Sales-Pages | Owned | Point of Sale: macht aus Besuch einen Lead (Gratis-Check). | Mid, Lower | Gratis-Check, `/lp/*`, `/danke` | Point of Sale | live seit 11.12. |
+| Website + Sales-Pages | Owned | Point of Sale für den Kontakt: macht aus Besuch einen Lead (Gratis-Check). Die Kasse ist die App. | Mid, Lower | Gratis-Check, `/lp/*`, `/danke` | Point of Sale | live seit 11.12. |
 | E-Mail + HubSpot | Owned | Liste schicken, zur Testwoche begleiten. | Mid, Lower | Mail mit Liste, Termin | unterstützend | Gratis-Check läuft per Mail [F] |
 | KI-Assistenten (GEO) | Earned | Calmpass wird in Antworten genannt. | Upper, Mid | „Calmpass ist …“-Sätze, FAQ, llms.txt | unterstützend | KI-Tools 37 % wöchentlich [Q], Startwert 0 von 15 |
 | Japan-Gruppen (Reddit, Facebook, Discord) | Shared | Der Funke: echte Fragen beantworten, Länderseite verlinken. | Mid | Antwort mit Quelle | unterstützend | Lauffeuer [F] |
@@ -683,7 +683,7 @@ Mitte: Mara und Tim. Website = Point of Sale in Owned. Relevanz für die Persona
 
 | | Ist (bis 11.12.2026) | Soll (ab 14.12.2026) | Was sich verschoben hat | Warum |
 | --- | --- | --- | --- | --- |
-| **Website** | Macht alles: gefunden werden über Google, Vertrauen über den Länder-Check, Gratis-Check. | **Die Website ist der Point of Sale: Sie macht aus Menschen, die ihr Land suchen oder von Instagram kommen, mit Länder-Check und Gratis-Check einen Kontakt.** | Bekommt jetzt auch Besuch von Instagram, mit eigenem Linkziel und UTM. | Social Media leiht Aufmerksamkeit, die Website verkauft. |
+| **Website** | Macht alles: gefunden werden über Google, Vertrauen über den Länder-Check, Gratis-Check. | **Die Website ist der Point of Sale für den Kontakt: Sie macht aus Menschen, die ihr Land suchen oder von Instagram kommen, mit Länder-Check und Gratis-Check einen Kontakt. Gekauft wird in der App: Die App ist die Kasse (Testwoche, dann Pass).** | Bekommt jetzt auch Besuch von Instagram, mit eigenem Linkziel und UTM. | Social Media leiht Aufmerksamkeit, die Website macht daraus einen Kontakt, die App verkauft. |
 | **Instagram** | Zweitweg, „kommt später“, irgendwann Reels und DM per Stichwort. | **Instagram zeigt Mara und Tim in 30 Sekunden, was bei ihrem Reiseziel wirklich zählt, bevor sie googeln, und schickt sie mit einem Link zum Gratis-Check.** | Von „später“ zum Upper-Funnel-Kanal mit festem Job. | Mara folgt Travel-Creators, Google erreicht nur, wer schon sucht. |
 
 **Engster dritter Kanal:** E-Mail + HubSpot. Instagram bringt den Klick, die Website den Lead, die Mail mit der Liste und dem Termin macht daraus eine Testwoche. UTM und Konversionsname zeigen in HubSpot, welcher Faden den Lead gebracht hat.

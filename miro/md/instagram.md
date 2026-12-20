@@ -14,7 +14,7 @@ Kennzeichnung: **[A]** Annahme, **[prüfen]** muss Martina selbst prüfen (Insta
 - **Capstone:** Calmpass, persönlicher Reisebegleiter für Fernreisen ab Deutschland, App mit KI-Agenten. Typ **App (B2C)**. Live-URL: https://martinicotra77-create.github.io/calmpass-website/website/
 - **Persona in zwei Sätzen:** Mara (31, plant Japan in 9 Monaten) will sich ein Jahr lang freuen statt Sorgen machen und keine Regeländerung verpassen. Tim (30, Kenia in 3 Wochen) will sofort wissen, was zwingend ist und ob die Zeit noch reicht.
 - **Rolle von Instagram im Kommunikationsmix:** Hauptkanal 2 hinter Google (Kurs-Hauptkanal W4/W5). Erreicht Mara und Tim, bevor sie suchen (Upper), baut Vertrauen über Quelle und Stimme auf (Mid) und trägt die Bindung (Story „Ohne Panik am Gate ✓“).
-- **Kanal-Duo (Soll):** Die Website ist der Point of Sale: Sie macht aus Menschen, die ihr Land suchen oder von Instagram kommen, mit Länder-Check und Gratis-Check einen Kontakt. Instagram zeigt Mara und Tim in 30 Sekunden, was bei ihrem Reiseziel wirklich zählt, bevor sie googeln, und schickt sie mit einem Link zum Gratis-Check.
+- **Kanal-Duo (Soll):** Die Website ist der Point of Sale für den Kontakt: Sie macht aus Menschen, die ihr Land suchen oder von Instagram kommen, mit Länder-Check und Gratis-Check einen Kontakt. Gekauft wird in der App: Die App ist die Kasse (Testwoche, dann Pass). Instagram zeigt Mara und Tim in 30 Sekunden, was bei ihrem Reiseziel wirklich zählt, bevor sie googeln, und schickt sie mit einem Link zum Gratis-Check.
 - **Linkziele mit UTM:** Bio → `/gratis-check/`, `/reiseziele/`, `/welcher-typ/`, `/impressum/` (als TinyURL-Kurzlinks ohne UTM, seit 20.12.2026: die langen Links passten nicht ins Linkfeld. GA4 zählt Instagram als Referral; UTM bleibt für Story-Links und DMs) · Story → `/lp/last-minute/`, `/lp/fruehplaner/` (`utm_medium=story`) · DM ab W5 → `/gratis-check/` (`utm_medium=dm`). Tabelle: BRIEF.md „Netz und Kanäle“.
 - **Account in einem Satz (gewählt):** Für junge Berufstätige, die eine Fernreise gebucht haben und nicht wissen, was sie bis wann erledigen müssen, zeigt @hallocalmpass Einreiseregeln mit Frist und offizieller Quelle, damit sie sich ihre Liste mit dem Gratis-Check holen.
   - Variante 2 (Mara): Für alle, die ihre Fernreise Monate vorher planen und keine Regeländerung verpassen wollen, zeigt @hallocalmpass, was sich bei Einreise, Visum und Pass ändert, damit sie folgen und rechtzeitig Bescheid wissen. *Unterschied: setzt auf Folgen statt Gratis-Check.*
@@ -113,15 +113,15 @@ Quellen: Instagram-Profilseiten in Suchtreffern (auswaertigesamt, polarsteps, fi
 | Element | Entscheidung | Stand |
 | --- | --- | --- |
 | @-Name | **@hallocalmpass** (angelegt am 20.12.2026) | steht |
-| Name-Feld | `Calmpass | Einreise & Visum` | bereit |
+| Name-Feld | `Calmpass | Einreise & Visum` | live (20.12.2026) |
 | Kontoart | **Business** (Marke und App im Mittelpunkt). Kategorie „App-Seite“. Hinweis: Business hat weniger Musik, für die Reels reicht Originalton oder Stimme | bereit |
-| Bio (gewählt, 128 Zeichen) | Einreisebestimmungen für deine Fernreise, nach Frist sortiert. / Mit offizieller Quelle · Prototyp (Bootcamp) / Deine Liste gratis ↓ | bereit |
+| Bio (live seit 20.12.2026) | Einreisebestimmungen für deine Fernreise, nach Frist sortiert. Mit offizieller Quelle. / \| Prototyp (Bootcamp) \| / Deine Liste gratis ↓ | live, Screenshot `logbuch/profil-start.jpg` |
 | Bio Variante 2 (107) | Du sagst, wohin du fliegst. Wir sagen dir, was du brauchst. / Visum, Pass, Fristen mit Quelle. / Gratis-Check ↓ | Reserve (Test: Ergebnis vs. Claim) |
 | Bio Variante 3 (132) | Visum? Pass? Bis wann? Einreise für 15 Fernziele. / Jede Regel mit Quelle und Frist. Prototyp aus einem Bootcamp. / Deine Liste gratis ↓ | Reserve |
-| Link 1 (sichtbar) | Titel „Gratisliste“ → `https://tinyurl.com/calmpass-gratis-liste` (→ /website/gratis-check/) | bereit |
-| Link 2 | Titel „Reiseziele“ → `https://tinyurl.com/calmpass-laender` (→ /website/reiseziele/) | bereit |
-| Link 3 | Titel „Welcher Typ bist du?“ → `https://tinyurl.com/calmpass-typ` (→ /website/welcher-typ/) | bereit |
-| Link 4 | Titel „Impressum“ → `https://tinyurl.com/impressum-calmpass` (→ /website/impressum/) | bereit |
+| Link 1 (sichtbar) | Titel „Gratisliste“ → `https://tinyurl.com/calmpass-gratis-liste` (→ /website/gratis-check/) | live. Im Profil steht die Adresse, der Titel erscheint erst beim Antippen |
+| Link 2 | Titel „Reiseziele“ → `https://tinyurl.com/calmpass-laender` (→ /website/reiseziele/) | live |
+| Link 3 | Titel „Welcher Typ bist du?“ → `https://tinyurl.com/calmpass-typ` (→ /website/welcher-typ/) | live |
+| Link 4 | Titel „Impressum“ → `https://tinyurl.com/impressum-calmpass` (→ /website/impressum/) | im Profil 3 Links („e altri 2“), Martina lässt es so (20.12.2026) |
 | Prototyp-Hinweis | in der Bio („Prototyp (Bootcamp)“) und im Highlight „Start hier“: „Calmpass ist ein Prototyp aus dem AI-powered Marketing Bootcamp. Die Einreise-Infos sind echt, die App noch nicht.“ | bereit |
 | Highlights (Titel ≤ 15 Zeichen) | **Start hier** (wer wir sind, Prototyp) · **Länder** (Serie „Einreise in 30 Sekunden“) · **So geht's** (Gratis-Check, Testwoche) · **Quellen** (wie wir prüfen) · **FAQ** | Cover am Do |
 | 3 fixierte Posts | **Wer wir sind:** Reel Mauritius-Geschichte (Job Vertrauen) · **Was wir anbieten:** Carousel Gratis-Check (Job Handeln) · **Warum wir:** Carousel Quelle, Stand, Frist (Job Vertrauen) | Texte in `woche1-texte.md` |
