@@ -20,6 +20,6 @@ Was dann passiert, hängt von deinem Abflug ab:
 → **Jetzt starten:** Du testest ab heute 7 Tage lang alles. *(Jetzt testen)*
 → **Wunschtermin wählen:** Du bestimmst, wann deine 7 Tage starten. Unser Vorschlag: 8 Wochen vor Abflug. Bis dahin kommt deine Liste per Mail. *(Termin wählen)*
 
-*Die Testwoche endet spätestens 14 Tage vor deinem Abflug. Danach entscheidest du, ob du den Calmpass-Pass willst. Kein Abo.*
+*Die Testwoche endet spätestens 14 Tage vor deinem Abflug. Fliegst du in weniger als 3 Wochen, testest du stattdessen 48 Stunden, ab sofort. Danach entscheidest du, ob du den Calmpass-Pass willst. Kein Abo.*
 
 Beide Karten führen im Capstone auf `/angebot`, weil es die App noch nicht gibt.

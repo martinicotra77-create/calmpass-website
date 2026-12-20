@@ -105,7 +105,7 @@ Dein Ziel ist nicht dabei? [Sag uns, wohin du willst](/kontakt), dann wissen wir
 
 **Pass Plus:** 19,99 € pro Reise, dazu Dokumenten-Tresor, Reise-Assistent und Rückblick. **Gruppen-Pass Plus:** 49,99 € für bis zu 6 Personen. **Partner-Pass:** 4,99 € zum eigenen Pass.
 
-*Kleingedruckt:* Die Testphase endet spätestens 14 Tage vor deinem Abflug, damit du rechtzeitig weißt, ob du den Pass willst. Manche Links führen zu Partnern, zum Beispiel für Versicherungen. Die markieren wir immer als „Werbung“.
+*Kleingedruckt:* Die Testphase endet spätestens 14 Tage vor deinem Abflug, damit du rechtzeitig weißt, ob du den Pass willst. Bei Abflug in weniger als 3 Wochen gibt es stattdessen sofort 48 Stunden. Manche Links führen zu Partnern, zum Beispiel für Versicherungen. Die markieren wir immer als „Werbung“.
 
 ## 9 · FAQ
 

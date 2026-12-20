@@ -74,13 +74,13 @@ Aufbau jetzt: 1 Hero · 1b Auf einen Blick · 2 Kennst du das? · 3 Angebot am B
 
 ### 1b · Auf einen Blick
 - **Gratis-Check:** Deine Liste per Mail, das Dringendste oben.
-- **Testwoche:** 7 Tage die ganze App. Endet spätestens 14 Tage vor dem Abflug.
+- **Test:** Abflug in weniger als 3 Wochen: 48 Stunden die ganze App, ab sofort. Sonst 7 Tage.
 - **Calmpass-Pass:** ca. 10–12 € pro Reise, einmal zahlen.
 
 ### 5 · So läuft es ab: Drei Schritte bis zu *deiner Liste.*
 1. **Ziel und Abflugdatum eingeben.** Unten im Formular, ohne App und ohne Konto.
 2. **Adresse bestätigen, Liste lesen.** Ein Klick in der Mail, dann kommt deine Liste. Das Dringendste steht oben.
-3. **Testwoche starten.** Willst du Erinnerungen und den Express-Modus in der App, teste 7 Tage alles. Bei Abflug in wenigen Wochen am besten gleich.
+3. **Test starten.** Willst du Erinnerungen und den Express-Modus in der App, teste alles. Fliegst du in weniger als 3 Wochen, hast du 48 Stunden, ab sofort.
 
 Button: Meine Liste anfordern
 
