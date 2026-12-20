@@ -166,8 +166,12 @@ if (existsSync(social)) {
   const sm = [
     ['INSTAGRAM.md', 'instagram', 'INSTAGRAM.md', 'Instagram-Kanal: Zutaten, Spielregeln, Vorbilder, Profil, Content-System'],
     ['VOICE.md', 'voice', 'VOICE.md', 'Stimmprofil für alle Instagram-Texte'],
-    ['redaktionsplan.md', 'redaktionsplan', 'Redaktionsplan 18.12.–16.01.', '18 Feed-Posts mit Säule, Job, Formel, Hook, CTA'],
-    ['woche1-texte.md', 'woche1-texte', 'Woche 1: Texte', 'Reel-Skripte, Carousel-Folien, Captions (18.–24.12.)'],
+    ['SOCIAL-CD.md', 'social-cd', 'SOCIAL-CD.md', 'Instagram-Design: Farben pro Thema, Schriften, Carousel- und Reel-Regeln'],
+    ['redaktionsplan.md', 'redaktionsplan', 'Redaktionsplan 22.12.–29.01.', '17 Feed-Posts mit Säule, Job, Formel, Hook, CTA, Cover-Farbe und Status'],
+    ['woche1-texte.md', 'woche1-texte', 'Woche 1: Texte', 'Posts 1–6 (22.12.–10.01.): Reel-Skripte, Carousel-Folien, Captions'],
+    ['woche-2-texte.md', 'woche-2-texte', 'Woche 2: Texte', 'Posts 7–9 (12.–15.01., Wissen): Carousels und Reel-Skript'],
+    ['woche-3-texte.md', 'woche-3-texte', 'Woche 3: Texte', 'Posts 10–13 (17.–22.01., Mitmachen): Carousels, Reel-Skripte, POV-Reel'],
+    ['woche-4-texte.md', 'woche-4-texte', 'Woche 4: Texte', 'Posts 14–17 (24.–29.01., Angebot): Carousels, Reel-Skripte, Story mit Link'],
   ];
   for (const [quelle, name, titel, text] of sm) {
     const roh = readFileSync(join(social, quelle), 'utf8');
@@ -176,8 +180,11 @@ if (existsSync(social)) {
     karten.Social.push({ titel, text, html: `${name}.html`, md: `md/${name}.md` });
   }
   mkdirSync(join(ziel, 'social-media'), { recursive: true });
-  for (const d of ['oekosystem-map.svg', 'profilbild.png', 'redaktionsplan.csv']) cpSync(join(social, d), join(ziel, 'social-media', d));
+  mkdirSync(join(ziel, 'social-media', 'logbuch'), { recursive: true });
+  for (const d of ['oekosystem-map.svg', 'profilbild.png', 'redaktionsplan.csv', 'logbuch/profilraster.png', 'logbuch/highlights.png']) cpSync(join(social, d), join(ziel, 'social-media', d));
   karten.Social.unshift({ titel: 'Ökosystem-Map', text: 'Alle Kanäle um die Website, Paid, Owned, Shared, Earned', html: 'social-media/oekosystem-map.svg' });
+  karten.Social.push({ titel: 'Profilraster', text: 'Vorschau des Feeds: eine Cover-Farbe pro Thema', html: 'social-media/logbuch/profilraster.png' });
+  karten.Social.push({ titel: 'Highlight-Cover', text: 'Start hier, Länder, So geht\'s, Quellen, FAQ in den Palettenfarben', html: 'social-media/logbuch/highlights.png' });
   karten.Social.push({ titel: 'Redaktionsplan als CSV', text: 'Zum Import in Google Sheets', html: 'social-media/redaktionsplan.csv' });
 }
 karten.Strategie.push({ titel: 'Cockpit', text: 'Status, Reiter und To-dos des Capstones', html: 'https://martinicotra77-create.github.io/calmpass-cockpit/' });
