@@ -409,7 +409,7 @@ Aus Besucher:in wird Kontakt, wenn sie im Gratis-Check Reiseziel, Reisedatum und
 
 | Phase | Frage im Kopf (Mara · Tim) | Angebot (Ladder) | Touchpoint / Seite | Nächster Schritt | Funnel-KPI |
 | --- | --- | --- | --- | --- | --- |
-| Awareness | „Stimmt meine Liste überhaupt noch?“ · „Visum? Impfungen? Reicht die Zeit?“ | Länder-Check (offen, gratis) · später Instagram-DM | Google → `/reiseziele/[land]` (Hauptweg für Mara und Tim), Home-Hero · später Instagram (Reels, DM), Partner | Länder-Check lesen | Besuche der Länderseiten |
+| Awareness | „Stimmt meine Liste überhaupt noch?“ · „Visum? Impfungen? Reicht die Zeit?“ | Länder-Check (offen, gratis) · Instagram-Posts mit Quelle · später Keyword-DM | Google → `/reiseziele/[land]` (Hauptweg für Mara und Tim), Home-Hero · Instagram @hallocalmpass mit Bio-Link „Gratisliste“ (seit 20.12.2026) · später Partner | Länder-Check lesen | Besuche der Länderseiten |
 | Consideration | „Stimmen eure Infos? Noch eine App?“ · „Googeln ist gratis.“ | Gratis-Check (Freebie, Übergabepunkt) | `/gratis-check`, `/lp/fruehplaner`, `/lp/last-minute`, `/angebot`, FAQ, Über uns | Liste anfordern | Leads (Gratis-Checks) |
 | Decision | „Lohnen sich 10 € für eine Reise in 9 Monaten?“ · „Reicht nicht die Gratis-Liste?“ | Testwoche nach Wahl → Pass, Partner-Pass, Pass Plus, Gruppen-Pass Plus | `/danke`, Mail-Strecke A/B, Preise auf `/angebot`, Kasse in der App | Testwoche starten → Pass kaufen | Anteil Check → Testwoche · Testwoche → Pass (Engpass) |
 | Retention | „Was, wenn sich bis April etwas ändert?“ · „Hab ich am Gate wirklich alles?“ | Pass im Einsatz · Upsell Pass Plus (14 Tage vor Abflug) · Cross-Sell eSIM, Versicherung | Push und Mail aus der App, Dokumenten-Tresor | Erstes To-do erledigt, Upgrade auf Plus | Aktivierung (erstes To-do in den ersten 7 Tagen), Anteil Upgrades |
@@ -549,7 +549,7 @@ Logik von Coach Mia auf Calmpass übertragen. Capstone-Typ: **App (B2C)**. Grund
 
 | # | Phase | Was Calmpass tut | Seite oder Werkzeug | Funnel-Stufe |
 | --- | --- | --- | --- | --- |
-| 0 | Gefunden werden (laufend) | Länderseiten mit Einreiseregeln und Quelle, später Instagram (Reels, DM per Stichwort), Funke Japan-Gruppen | Google → `/reiseziele/[land]`, Home, später Instagram | Awareness |
+| 0 | Gefunden werden (laufend) | Länderseiten mit Einreiseregeln und Quelle, Instagram (Reels, Carousels, später DM per Stichwort), Funke Japan-Gruppen | Google → `/reiseziele/[land]`, Home, Instagram @hallocalmpass | Awareness |
 | 1 | Liste holen | Gratis-Check: Ziel, Datum, E-Mail → Liste per Mail | Länderseite, `/gratis-check`, Sales-Pages `/lp/last-minute`, `/lp/fruehplaner` (für Instagram, Ads, Newsletter, QR) | Consideration (Lead) |
 | 2 | Testwoche planen | Sofort starten oder Wunschtermin buchen | `/danke` mit HubSpot-Terminbuchung | Decision (Deal „Testwoche geplant“) |
 | 3 | Testwoche erleben | 7 Tage alles testen (Pass Plus), App schlägt ca. 8 Wochen vor Abflug vor | App, Push und Mail | Decision (Deal „Testwoche läuft“) |
@@ -634,7 +634,7 @@ Aus dem Leitfaden „Das Netz“, Schritt 1 bis 5. Capstone-Typ: **App (B2C)**. 
 | Wo ist sie/er vor Ort? | Reisemedizinische Beratung, Hausarztpraxis | Flughafen, Bürgeramt (Pass) | [A] |
 | Wie spricht sie/er mit Anbietern? | E-Mail (Gratis-Check), Instagram-DM | E-Mail, WhatsApp mit Reisebegleitung | [F] Gratis-Check per Mail · [A] DM, WhatsApp |
 
-**Ehrlich:** Wo Mara und Tim **zuerst** nach Einreise-Infos suchen, ist noch nicht gefragt worden (To-do seit 07.12.: 5 Leute fragen). Bis dahin gilt Google als Hauptweg aus der Keyword-Recherche.
+**Ehrlich:** Wo Mara und Tim **zuerst** nach Einreise-Infos suchen, wird bewusst nicht befragt (Capstone-Rahmen, keine Interviews). Google gilt als Hauptweg aus der Keyword-Recherche, Instagram seit Part 3 als Hauptkanal 2.
 
 ### 1B · Ökosystem-Map (Mindmap: `../social-media/oekosystem-map.svg`)
 
