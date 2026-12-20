@@ -191,8 +191,7 @@ Siehe Abschnitt 3: übernehmen (Pflichtthema verständlich, Nutzer:innen-Inhalte
 4. **3 Pins:** oben **„Warum wir“** (Carousel, 22.12.), ab Januar dazu **„Wer wir sind“** (Reel, 5.1.) und **„Was wir anbieten“** (Carousel Gratis-Check, 8.1.). Reihenfolge danach: Wer wir sind · Was wir anbieten · Warum wir.
 ## 9 · Offen
 
-**Martina, vor Di 22.12.2026:**
-- Instagram-Konto fertig anlegen (Profi-Konto Unternehmen, App-Seite), Profil aus Abschnitt 4, kurze Links, Einstellungen; @-Namen an Claude
+**Martina, Mo 21.12.2026:**
 - Hashtags in der Instagram-Suche prüfen, Fremden-Test für den Account-Satz
 - Post 1 laut lesen, Thailand beim Auswärtigen Amt prüfen, posten, Pin, Stories, Nullmessung (`woche-1/01_carousel_warum-wir/post-pass.md`)
 - Post 2 (24.12.) einplanen, Highlights anlegen (Cover in `_vorlagen/highlights/`)
@@ -206,7 +205,6 @@ Siehe Abschnitt 3: übernehmen (Pflichtthema verständlich, Nutzer:innen-Inhalte
 - „in 2 Minuten“ im Gratis-Check nachmessen (Folie sagt vorerst „in wenigen Minuten“)
 
 **Claude danach:**
-- @-Namen überall einsetzen, Carousels neu rendern · Instagram-Link in Website-Footer und Schema `sameAs`
 - Texte für 12.–29.1. ausformulieren und gestalten (Werkstatt) · Planungs-Tool am 8.1. · W5: Kampagne „Was brauche ich für …?“, Keyword-DM, Freebie
 - whisper.cpp einrichten (für Untertitel und Referenz-Analyse)
 - Vor jedem Post: Länderangaben mit dem Auswärtigen Amt abgleichen (Website-Stand: abgerufen 08.12.2026)
