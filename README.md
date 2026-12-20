@@ -91,7 +91,6 @@ mich zuerst.
 **Instagram:** Offen-Liste steht in `../README.md` (Stand 20.12.2026), Account @hallocalmpass.
 
 **Bald, laut Kursplan:**
-- Mittwoch (Pricing): feste Preise statt „ca.“ (`preise.mjs`)
 - Woche 7: Mail nach dem Gratis-Check, Double-Opt-in
 
 **Nach der Präsentation:**
