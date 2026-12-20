@@ -16,7 +16,7 @@
 
 **Kontrolle (Januar, 15 Posts):** 7 Reels, 8 Carousels · Säulen: Einreise in 30 Sekunden 5, Reisefieber 4, Quelle statt Forum 3, Was wann dran ist 3 · Jobs: Vertrauen 5, Gefunden werden 5, Mitmachen 3, **Handeln 2 (13 %, also seltener als jeder sechste Post)** · Serie jeden Sonntag · Cover-Hooks höchstens 8 Wörter · höchstens 5 Hashtags · jeder Post genau ein CTA.
 
-**Status:** **gestaltet** = PNGs liegen in `woche-1/` · **Text** = in `woche1-texte.md` ausformuliert · **Hook** = Hook, Kernbotschaft, CTA stehen, Text ist Werkstatt.
+**Status:** **gestaltet** = PNGs liegen in `woche-1/` bis `woche-4/` (Texte: `woche1-texte.md`, `woche-2-texte.md` bis `woche-4-texte.md`, Stand 20.12.2026) · **Text** = in `woche1-texte.md` ausformuliert · **Hook** = Hook, Kernbotschaft, CTA stehen, Text ist Werkstatt.
 
 | # | Datum | Säule · Job · Formel | Format · Serie | Hook (Cover) | CTA | Status |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -26,17 +26,17 @@
 | 4 | Do 07.01. | **Einreise in 30 Sekunden** · Gefunden werden · PAS | Carousel (8) · Mythos vs. Fakt · Cover **Petrol** | **Der Personalausweis reicht nicht. Und dein *Reisepass*?** | Speicher dir das für deine nächste Buchung. | gestaltet |
 | 5 | Fr 08.01. | **Was wann dran ist** · Handeln · AIDA | Carousel (7) · Pin „Was wir anbieten“ · Freebie · Cover **Aqua** | **Ziel und Datum rein. Deine *Liste* raus.** | Deine Liste gratis: Link im Profil. | gestaltet |
 | 6 | So 10.01. | **Einreise in 30 Sekunden** · Gefunden werden · PAS | Reel (30 s) · Serie Teil 1 · Cover **Petrol** | **Thailand im Winter? Seit September gilt etwas *Neues*.** | Schick's der Person, mit der du fliegst. | Text, Stimme fehlt |
-| 7 | Di 12.01. | **Quelle statt Forum** · Vertrauen · AIDA | Carousel (8) · Vergleich · Cover **Off-White** | **Diese Einreisekarte ist gratis. Manche zahlen *69,95 €*.** | Speicher dir die Checks. | Hook |
-| 8 | Do 14.01. | **Quelle statt Forum** · Vertrauen · AIDA | Reel (Screen mit Stimme) · Cover **Off-White** | **So prüfen wir *jede* Einreiseregel.** | Speicher dir das. Mehr im Highlight „Quellen“. | Hook |
-| 9 | Fr 15.01. | **Einreise in 30 Sekunden** · Gefunden werden · AIDA | Carousel (8) · Checkliste · Cover **Petrol** | **Japan im Frühling? Das brauchst du *wirklich*.** | Speicher dir die Liste. | Hook |
-| 10 | So 17.01. | **Einreise in 30 Sekunden** · Gefunden werden · PAS | Reel (30 s) · Serie Teil 2 · Cover **Petrol** | **Japan: Dieses Dokument hast du *immer* dabei.** | Schick's der Person, mit der du fliegst. | Hook |
-| 11 | Di 19.01. | **Reisefieber** · Mitmachen · frei | Carousel (5) · Frage · Cover **Navy** | **Wohin geht's 2027? Sag uns dein *Land*.** | Schreib dein Land in die Kommentare. | Hook |
-| 12 | Do 21.01. | **Reisefieber** · Mitmachen · frei | Reel (POV, Text ohne Stimme) · Cover **Navy** | **POV: Gebucht. Und jetzt *30 Tabs* offen.** | Schreib uns, wie viele Tabs bei dir offen sind. | Hook |
-| 13 | Fr 22.01. | **Reisefieber** · Mitmachen · frei | Carousel (5) · Frage · Cover **Navy** | **Was hast du am Gate *fast* vergessen?** | Erzähl's uns in den Kommentaren. | Hook |
-| 14 | So 24.01. | **Einreise in 30 Sekunden** · Gefunden werden · PAS | Reel (30 s) · Serie Teil 3 · Cover **Petrol** | **USA: Vor dem Abflug gibt's etwas *Neues*.** | Schick's der Person, mit der du fliegst. | Hook |
-| 15 | Di 26.01. | **Was wann dran ist** · Vertrauen · BAB | Carousel (8) · Mara · Cover **Maize** | **Japan im April: Das ist *jetzt* dran.** | Speicher dir das. | Hook |
-| 16 | Do 28.01. | **Was wann dran ist** · Handeln · BAB | Reel (Screen-Demo) + Story mit Link · Cover **Aqua** | **Kenia in drei Wochen? Das ist *heute* dran.** | Deine Liste gratis: Link im Profil. | Hook |
-| 17 | Fr 29.01. | **Quelle statt Forum** · Vertrauen · BAB | Carousel (8) · Vergleich · Cover **Off-White** | **Calmpass oder „Sicher Reisen“? Ein *ehrlicher* Vergleich.** | Speicher dir den Vergleich. | Hook |
+| 7 | Di 12.01. | **Quelle statt Forum** · Vertrauen · AIDA | Carousel (8) · Vergleich · Cover **Off-White** | **Diese Einreisekarte ist gratis. Manche zahlen *69,95 €*.** | Speicher dir die Checks. | gestaltet |
+| 8 | Do 14.01. | **Quelle statt Forum** · Vertrauen · AIDA | Reel (Screen mit Stimme) · Cover **Off-White** | **So prüfen wir *jede* Einreiseregel.** | Speicher dir das. Mehr im Highlight „Quellen“. | Text, Stimme und Screens fehlen |
+| 9 | Fr 15.01. | **Einreise in 30 Sekunden** · Gefunden werden · AIDA | Carousel (8) · Checkliste · Cover **Petrol** | **Japan im Frühling? Das brauchst du *wirklich*.** | Speicher dir die Liste. | gestaltet |
+| 10 | So 17.01. | **Einreise in 30 Sekunden** · Gefunden werden · PAS | Reel (30 s) · Serie Teil 2 · Cover **Petrol** | **Japan: Dieses Dokument hast du *immer* dabei.** | Schick's der Person, mit der du fliegst. | Text, Stimme fehlt |
+| 11 | Di 19.01. | **Reisefieber** · Mitmachen · frei | Carousel (5) · Frage · Cover **Navy** | **Wohin geht's 2027? Sag uns dein *Land*.** | Schreib dein Land in die Kommentare. | gestaltet |
+| 12 | Do 21.01. | **Reisefieber** · Mitmachen · frei | Reel (POV, Text ohne Stimme) · Cover **Navy** | **POV: Gebucht. Und jetzt *30 Tabs* offen.** | Schreib uns, wie viele Tabs bei dir offen sind. | gestaltet (MP4 ohne Ton, Trend-Audio in der App) |
+| 13 | Fr 22.01. | **Reisefieber** · Mitmachen · frei | Carousel (5) · Frage · Cover **Navy** | **Was hast du am Gate *fast* vergessen?** | Erzähl's uns in den Kommentaren. | gestaltet |
+| 14 | So 24.01. | **Einreise in 30 Sekunden** · Gefunden werden · PAS | Reel (30 s) · Serie Teil 3 · Cover **Petrol** | **USA: Vor dem Abflug gibt's etwas *Neues*.** | Schick's der Person, mit der du fliegst. | Text, Stimme und Screens fehlen |
+| 15 | Di 26.01. | **Was wann dran ist** · Vertrauen · BAB | Carousel (8) · Mara · Cover **Maize** | **Japan im April: Das ist *jetzt* dran.** | Speicher dir das. | gestaltet |
+| 16 | Do 28.01. | **Was wann dran ist** · Handeln · BAB | Reel (Screen-Demo) + Story mit Link · Cover **Aqua** | **Kenia in drei Wochen? Das ist *heute* dran.** | Deine Liste gratis: Link im Profil. | Text, Screens fehlen |
+| 17 | Fr 29.01. | **Quelle statt Forum** · Vertrauen · BAB | Carousel (8) · Vergleich · Cover **Off-White** | **Calmpass oder „Sicher Reisen“? Ein *ehrlicher* Vergleich.** | Speicher dir den Vergleich. | gestaltet |
 
 **Cover-Farbe = Thema** (SOCIAL-CD.md 7, wie die Highlights): Navy = Calmpass und Reisefieber („Start hier“) · Petrol = Länder, Serie „Einreise in 30 Sekunden“ („Länder“) · Aqua = Gratis-Check und Angebot („So geht's“) · Off-White = Quelle statt Forum („Quellen“) · Maize = Was wann dran ist, Fragen und Fristen („FAQ“).
 

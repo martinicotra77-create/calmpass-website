@@ -202,9 +202,9 @@ Siehe Abschnitt 3: übernehmen (Pflichtthema verständlich, Nutzer:innen-Inhalte
 - 6 Vorbild-Accounts: Reel-Aufrufe für View-Ratio und Outlier-Faktor
 - 2–3 Sprachmemos → VOICE.md 1.1
 - eigene Mauritius-Fotos, Reel „Wer wir sind“ und Reel Thailand sprechen und in Edits schneiden
+- Januar-Reels: Stimme und Screens für # 8 „So prüfen wir“, # 10 Japan, # 14 USA, # 16 Kenia (Skripte in woche-2 bis woche-4, je 01_skript/skript.md), Trend-Audio für # 12 beim Hochladen
 - „in 2 Minuten“ im Gratis-Check nachmessen (Folie sagt vorerst „in wenigen Minuten“)
 
 **Claude danach:**
-- Texte für 12.–29.1. ausformulieren und gestalten (Werkstatt) · Planungs-Tool am 8.1. · W5: Kampagne „Was brauche ich für …?“, Keyword-DM, Freebie
-- whisper.cpp einrichten (für Untertitel und Referenz-Analyse)
+- Planungs-Tool am 8.1. · W5: Kampagne „Was brauche ich für …?“, Keyword-DM, Freebie
 - Vor jedem Post: Länderangaben mit dem Auswärtigen Amt abgleichen (Website-Stand: abgerufen 08.12.2026)
